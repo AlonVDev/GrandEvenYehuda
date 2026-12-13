@@ -6,8 +6,9 @@ import { resolve } from 'node:path';
 // and copy them into dist/chunks/ at build, so they are never duplicated in git.
 const chunks = resolve(import.meta.dirname, 'data/chunks');
 
-export default defineConfig({
-  base: './',
+// GitHub Pages project site: https://alonvdev.github.io/GrandEvenYehuda/
+export default defineConfig(({ command, isPreview }) => ({
+  base: command === 'build' || isPreview ? '/GrandEvenYehuda/' : '/',
   plugins: [{
     name: 'chunks',
     configureServer(server) {
@@ -20,4 +21,4 @@ export default defineConfig({
     },
     closeBundle() { cpSync(chunks, resolve(import.meta.dirname, 'dist/chunks'), { recursive: true }); },
   }],
-});
+}));

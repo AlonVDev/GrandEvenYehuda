@@ -1,33 +1,86 @@
-// Desktop input (keyboard + mouse) mapped to device-independent actions. Touch and gamepad join in M2.
-export interface Actions { moveX: number; moveY: number; lookX: number; lookY: number; zoom: number; run: boolean; jump: boolean; zoomStep: boolean }
+// All devices (keyboard + mouse, touch, gamepad) merged into one set of actions per frame.
+import { padActions } from './gamepad.ts';
+import { TouchControls } from './touch.ts';
+
+export type Device = 'keyboard' | 'touch' | 'gamepad';
+export interface Actions {
+  moveX: number; moveY: number;
+  /** Radians this frame. */
+  lookX: number; lookY: number;
+  zoom: number; run: boolean; jump: boolean; zoomStep: boolean;
+  /** Open or close the pause menu (Esc without pointer lock, gamepad Start). */
+  menu: boolean;
+  /** Menu navigation (gamepad and arrow keys). */
+  up: boolean; down: boolean; accept: boolean; back: boolean;
+}
 
 export class Input {
   private keys = new Set<string>();
   private pressed = new Set<string>();
-  private look = [0, 0];
+  private mouse = [0, 0];
   private wheel = 0;
+  private padPrev: boolean[] = [];
+  readonly touch: TouchControls;
+  device: Device = matchMedia('(pointer: coarse)').matches ? 'touch' : 'keyboard';
+  onDevice: (d: Device) => void = () => {};
+  sensitivity = 1;
+  invertY = false;
 
-  constructor(private canvas: HTMLCanvasElement) {
-    window.addEventListener('keydown', (e) => { if (!e.repeat) this.pressed.add(e.code); this.keys.add(e.code); });
+  constructor(private canvas: HTMLCanvasElement, touchRoot: HTMLElement) {
+    window.addEventListener('keydown', (e) => {
+      if (!e.repeat) this.pressed.add(e.code);
+      this.keys.add(e.code);
+      this.use('keyboard');
+    });
     window.addEventListener('keyup', (e) => this.keys.delete(e.code));
     window.addEventListener('blur', () => this.keys.clear());
-    canvas.addEventListener('click', () => { if (document.pointerLockElement !== canvas) canvas.requestPointerLock(); });
     window.addEventListener('mousemove', (e) => {
-      if (document.pointerLockElement === canvas) { this.look[0] += e.movementX; this.look[1] += e.movementY; }
+      if (document.pointerLockElement === canvas) { this.mouse[0] += e.movementX; this.mouse[1] += e.movementY; this.use('keyboard'); }
     });
     canvas.addEventListener('wheel', (e) => { this.wheel += Math.sign(e.deltaY); e.preventDefault(); }, { passive: false });
+    window.addEventListener('pointerdown', (e) => this.use(e.pointerType === 'mouse' ? 'keyboard' : 'touch'));
+    this.touch = new TouchControls(touchRoot, () => this.use('touch'));
   }
 
-  /** Read and reset this frame's actions. */
-  read(): Actions {
+  get locked() { return document.pointerLockElement === this.canvas; }
+  lock() { if (this.device === 'keyboard' && !this.locked) this.canvas.requestPointerLock()?.catch?.(() => {}); }
+
+  private use(d: Device) {
+    if (d === this.device) return;
+    this.device = d;
+    this.onDevice(d);
+  }
+
+  /** Read and reset this frame's actions from every device. */
+  read(dt: number): Actions {
     const k = (...c: string[]) => c.some((x) => this.keys.has(x));
+    const p = (c: string) => this.pressed.has(c);
+    const t = this.touch.read();
+    const s = this.sensitivity, inv = this.invertY ? -1 : 1;
     const a: Actions = {
-      moveX: (k('KeyD', 'ArrowRight') ? 1 : 0) - (k('KeyA', 'ArrowLeft') ? 1 : 0),
-      moveY: (k('KeyW', 'ArrowUp') ? 1 : 0) - (k('KeyS', 'ArrowDown') ? 1 : 0),
-      lookX: this.look[0], lookY: this.look[1], zoom: this.wheel,
-      run: k('ShiftLeft', 'ShiftRight'), jump: this.pressed.has('Space'), zoomStep: this.pressed.has('KeyZ'),
+      moveX: (k('KeyD', 'ArrowRight') ? 1 : 0) - (k('KeyA', 'ArrowLeft') ? 1 : 0) + this.touch.move[0],
+      moveY: (k('KeyW', 'ArrowUp') ? 1 : 0) - (k('KeyS', 'ArrowDown') ? 1 : 0) + this.touch.move[1],
+      lookX: (this.mouse[0] * 0.0025 + t.look[0] * 0.006) * s,
+      lookY: (this.mouse[1] * 0.0025 + t.look[1] * 0.006) * s * inv,
+      zoom: this.wheel, run: k('ShiftLeft', 'ShiftRight') || t.run,
+      jump: p('Space') || t.jump, zoomStep: p('KeyZ') || t.zoom,
+      menu: p('Escape') && !this.locked,
+      up: p('ArrowUp'), down: p('ArrowDown'), accept: false, back: false,
     };
-    this.look = [0, 0]; this.wheel = 0; this.pressed.clear();
+    this.mouse = [0, 0]; this.wheel = 0; this.pressed.clear();
+    for (const pad of navigator.getGamepads?.() ?? []) {
+      if (!pad || pad.mapping !== 'standard') continue;
+      const g = padActions(pad, this.padPrev, dt);
+      const used = g.moveX || g.moveY || g.lookX || g.lookY || pad.buttons.some((b) => b.pressed);
+      if (used) this.use('gamepad');
+      a.moveX += g.moveX; a.moveY += g.moveY;
+      a.lookX += g.lookX * s; a.lookY += g.lookY * s * inv;
+      a.run ||= g.run; a.jump ||= g.jump; a.zoomStep ||= g.zoomStep; a.menu ||= g.menu;
+      a.up ||= g.up; a.down ||= g.down; a.accept ||= g.accept; a.back ||= g.back;
+      break; // first standard pad only
+    }
+    const len = Math.hypot(a.moveX, a.moveY);
+    if (len > 1) { a.moveX /= len; a.moveY /= len; }
     return a;
   }
 }

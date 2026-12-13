@@ -1,7 +1,7 @@
 // Third-person orbit camera with collision against the world, and a zoom-out key (Z) for an aerial view.
 import * as THREE from 'three';
 import type { Physics } from './physics.ts';
-import type { Actions } from './input.ts';
+import type { Actions } from './input/input.ts';
 import type { Collider } from '@dimforge/rapier3d-compat';
 
 const ZOOMS = [5, 16, 70];
@@ -16,8 +16,8 @@ export class FollowCamera {
   constructor(readonly camera: THREE.PerspectiveCamera, private physics: Physics, private ignore: Collider) {}
 
   update(dt: number, a: Actions, target: THREE.Vector3) {
-    this.yaw -= a.lookX * 0.0025;
-    this.pitch = Math.min(1.45, Math.max(-0.35, this.pitch + a.lookY * 0.0025));
+    this.yaw -= a.lookX; // radians
+    this.pitch = Math.min(1.45, Math.max(-0.35, this.pitch + a.lookY));
     if (a.zoomStep) {
       this.zoomIndex = (this.zoomIndex + 1) % ZOOMS.length;
       this.dist = ZOOMS[this.zoomIndex];

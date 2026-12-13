@@ -1,7 +1,7 @@
 // On-foot character: Rapier kinematic controller plus a low-poly figure built from primitives.
 import * as THREE from 'three';
 import type { Physics } from './physics.ts';
-import type { Actions } from './input.ts';
+import type { Actions } from './input/input.ts';
 
 const HALF = 0.55, RADIUS = 0.35; // capsule: 1.8 m tall
 const WALK = 4, RUN = 8.5, JUMP = 6.5, GRAVITY = 22;
@@ -62,8 +62,8 @@ export class Player {
     let dx = 0, dz = 0;
     if (len > 0) {
       const fx = -Math.sin(yaw), fz = -Math.cos(yaw); // camera forward on the ground
-      dx = ((fx * a.moveY - fz * a.moveX) / len) * speed;
-      dz = ((fz * a.moveY + fx * a.moveX) / len) * speed;
+      dx = (fx * a.moveY - fz * a.moveX) * speed; // input is already clamped to length 1; analog sticks walk slower
+      dz = (fz * a.moveY + fx * a.moveX) * speed;
       const target = Math.atan2(dx, dz);
       let d = target - this.model.rotation.y;
       d = Math.atan2(Math.sin(d), Math.cos(d));
@@ -77,7 +77,7 @@ export class Player {
     this.grounded = this.controller.computedGrounded();
     if (this.grounded && this.vy < 0) this.vy = -1;
     // Procedural walk cycle.
-    const moving = len > 0 && this.grounded;
+    const moving = len > 0.1 && this.grounded;
     this.phase += moving ? dt * (a.run ? 13 : 8) : 0;
     const swing = moving ? Math.sin(this.phase) * (a.run ? 0.9 : 0.55) : 0;
     const ease = (o: THREE.Object3D, v: number) => (o.rotation.x += (v - o.rotation.x) * Math.min(1, dt * 15));

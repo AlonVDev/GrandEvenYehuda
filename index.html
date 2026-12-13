@@ -2,18 +2,64 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#4d86b8" />
   <title>Grand Even Yehuda</title>
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
   <canvas id="game"></canvas>
-  <div id="loading">Loading Even Yehuda…</div>
-  <div id="help">Click to look around · WASD / arrows move · Shift run · Space jump · Z zoom out · Esc free mouse</div>
-  <details id="credits">
-    <summary>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · Copernicus DEM</summary>
-    <ul id="attribution"></ul>
-  </details>
+
+  <div id="touch" hidden>
+    <div id="stick" hidden><div id="stick-knob"></div></div>
+    <div id="touch-buttons">
+      <button id="btn-jump" data-i18n="btn_jump"></button>
+      <button id="btn-zoom" data-i18n="btn_zoom"></button>
+    </div>
+  </div>
+  <button id="btn-menu" data-i18n="btn_menu" hidden></button>
+
+  <div id="help" hidden></div>
+
+  <div id="menu">
+    <section id="screen-title">
+      <h1 data-i18n="title"></h1>
+      <p data-i18n="subtitle"></p>
+      <button data-act="play" data-i18n="play" class="primary" disabled></button>
+      <button data-act="settings" data-i18n="settings"></button>
+      <button data-act="credits" data-i18n="credits"></button>
+      <button data-act="lang" class="lang"></button>
+      <p id="loading" data-i18n="loading"></p>
+    </section>
+    <section id="screen-pause" hidden>
+      <h2 data-i18n="paused"></h2>
+      <button data-act="resume" data-i18n="resume" class="primary"></button>
+      <button data-act="settings" data-i18n="settings"></button>
+      <button data-act="credits" data-i18n="credits"></button>
+    </section>
+    <section id="screen-settings" hidden>
+      <h2 data-i18n="settings"></h2>
+      <button data-act="lang" class="row"><span data-i18n="language"></span><b id="val-lang"></b></button>
+      <button data-act="quality" class="row"><span data-i18n="quality"></span><b id="val-quality"></b></button>
+      <button data-act="invert" class="row"><span data-i18n="invert"></span><b id="val-invert"></b></button>
+      <button data-act="sens" class="row"><span data-i18n="sensitivity"></span><b id="val-sens"></b></button>
+      <button data-act="back" data-i18n="back"></button>
+    </section>
+    <section id="screen-credits" hidden>
+      <h2 data-i18n="credits"></h2>
+      <p data-i18n="credits_map"></p>
+      <p data-i18n="credits_dem"></p>
+      <p><span data-i18n="credits_odbl"></span> <a id="tiles-link" target="_blank" rel="noopener" dir="ltr">chunks/index.json</a></p>
+      <p data-i18n="credits_code"></p>
+      <p data-i18n="credits_guess"></p>
+      <p data-i18n="credits_fiction"></p>
+      <p data-i18n="credits_original"></p>
+      <ul id="attribution" dir="ltr"></ul>
+      <button data-act="back" data-i18n="back"></button>
+    </section>
+  </div>
+
+  <div id="credit-line"><span dir="ltr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · Copernicus DEM</span></div>
   <pre id="debug" hidden></pre>
   <script type="module" src="/src/main.ts"></script>
 </body>

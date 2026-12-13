@@ -1,10 +1,43 @@
-html, body { margin: 0; height: 100%; overflow: hidden; background: #cfe3ee; font: 14px system-ui, "Arial Hebrew", Arial, sans-serif; }
-#game { display: block; width: 100vw; height: 100vh; touch-action: none; }
-#loading { position: fixed; inset: 0; display: grid; place-items: center; font-size: 28px; color: #fff; background: #4d86b8; transition: opacity .5s; }
-#loading.done { opacity: 0; pointer-events: none; }
-#help { position: fixed; inset-block-start: 10px; inset-inline-start: 50%; translate: -50%; padding: 6px 12px; border-radius: 8px; background: #0008; color: #fff; pointer-events: none; }
-#credits { position: fixed; inset-block-end: 0; inset-inline-end: 0; max-width: 60ch; padding: 3px 8px; background: #fffc; color: #222; font-size: 12px; border-start-start-radius: 6px; }
-#credits summary { cursor: pointer; }
-#credits a { color: #1f4e8c; }
-#credits ul { margin: 4px 0; padding-inline-start: 18px; }
-#debug { position: fixed; inset-block-start: 50px; inset-inline-start: 8px; margin: 0; padding: 6px 8px; background: #000a; color: #7f7; font: 12px ui-monospace, monospace; pointer-events: none; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #cfe3ee; font: 15px system-ui, "Arial Hebrew", "Noto Sans Hebrew", Arial, sans-serif; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+#game { display: block; position: fixed; inset: 0; width: 100vw; height: 100vh; touch-action: none; }
+button { font: inherit; cursor: pointer; }
+
+/* Menus: all layout uses logical properties so Hebrew mirrors automatically. */
+#menu { position: fixed; inset: 0; display: grid; place-items: center; background: #1d3b5acc; z-index: 10; }
+#menu[hidden] { display: none; }
+#menu section { display: flex; flex-direction: column; gap: 10px; inline-size: min(420px, 88vw); max-block-size: 88vh; overflow-y: auto; padding: 22px; border-radius: 14px; background: #f6f1e7; color: #222; box-shadow: 0 10px 40px #0006; }
+#menu section[hidden] { display: none; }
+#menu h1, #menu h2 { margin: 0 0 4px; text-align: center; color: #1f4e8c; }
+#menu h1 { font-size: 34px; }
+#menu p { margin: 0; line-height: 1.45; }
+#menu button { padding: 11px 14px; border: 2px solid #1f4e8c; border-radius: 10px; background: #fff; color: #1f4e8c; font-weight: 600; }
+#menu button.primary { background: #1f4e8c; color: #fff; font-size: 18px; }
+#menu button:disabled { opacity: .5; cursor: wait; }
+#menu button:focus-visible, #menu button.focus { outline: 3px solid #e0a020; outline-offset: 2px; }
+#menu button.row { display: flex; justify-content: space-between; gap: 12px; text-align: start; }
+#menu ul { margin: 0; padding-inline-start: 18px; font-size: 12px; color: #444; }
+#menu a { color: #1f4e8c; }
+#loading { text-align: center; color: #666; font-size: 13px; }
+#loading.done { display: none; }
+
+#help { position: fixed; inset-block-start: calc(58px + env(safe-area-inset-top)); /* below the touch menu button */ inset-inline: 10px; margin-inline: auto; inline-size: fit-content; max-inline-size: calc(100vw - 140px); padding: 6px 12px; border-radius: 8px; background: #0009; color: #fff; text-align: center; pointer-events: none; transition: opacity 1s; z-index: 5; }
+#help.fade { opacity: 0; }
+
+/* Bottom inline-start corner: away from the touch buttons, mirrored in Hebrew. */
+#credit-line { position: fixed; inset-block-end: 0; inset-inline-start: 0; padding: 2px 8px; background: #fffc; color: #222; font-size: 11px; border-start-end-radius: 6px; z-index: 20; }
+#credit-line a { color: #1f4e8c; }
+
+/* Touch: the stick lives on the inline-start half, buttons on the inline-end side (mirrored in Hebrew). */
+#touch { position: fixed; inset: 0; touch-action: none; z-index: 4; }
+#touch[hidden] { display: none; }
+#stick { position: absolute; top: 0; left: 0; /* physical: placed from touch clientX/Y */ inline-size: 120px; block-size: 120px; border-radius: 50%; background: #fff3; border: 2px solid #fff8; pointer-events: none; }
+#stick[hidden] { display: none; }
+#stick-knob { position: absolute; inset: 35px; border-radius: 50%; background: #fffc; }
+#touch-buttons { position: absolute; inset-block-end: max(28px, env(safe-area-inset-bottom)); inset-inline-end: max(22px, env(safe-area-inset-right)); display: grid; grid-template-columns: auto auto; gap: 14px; align-items: end; }
+#touch-buttons button, #btn-menu { border: 2px solid #fffa; background: #0006; color: #fff; font-weight: 700; touch-action: none; }
+#btn-jump { inline-size: 84px; block-size: 84px; border-radius: 50%; font-size: 16px; }
+#btn-zoom { inline-size: 60px; block-size: 60px; border-radius: 50%; font-size: 13px; }
+#btn-menu { position: fixed; inset-block-start: max(10px, env(safe-area-inset-top)); inset-inline-end: 10px; padding: 8px 14px; border-radius: 10px; z-index: 6; }
+#btn-menu[hidden] { display: none; }
+
+#debug { position: fixed; inset-block-start: 50px; left: 8px; margin: 0; padding: 6px 8px; background: #000a; color: #7f7; font: 12px ui-monospace, monospace; pointer-events: none; z-index: 30; direction: ltr; }

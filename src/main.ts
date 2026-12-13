@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import { FollowCamera } from './camera.ts';
-import { Input } from './input.ts';
+import { Input } from './input/input.ts';
 import { createPhysics } from './physics.ts';
 import { Player } from './player.ts';
+import { UI, type Settings } from './ui.ts';
 import { World, tileOf } from './world/tiles.ts';
 import type { TileIndex } from './world/types.ts';
 
@@ -52,14 +53,28 @@ resize();
 
 const base = new URL(`${import.meta.env.BASE_URL}chunks/`, location.href).href; // absolute: workers resolve relative URLs against their own script
 const [physics, index] = await Promise.all([createPhysics(), fetch(`${base}index.json`).then((r) => r.json() as Promise<TileIndex>)]);
-document.querySelector('#attribution')!.append(...index.attribution.map((line) => Object.assign(document.createElement('li'), { textContent: line })));
-
 const world = new World(index, base, scene, physics, renderer);
-const [sx, sy] = (params.get('at') ?? '0,0').split(',').map(Number); // data frame, meters from the town centre
+// Start at the council and shops (decisions.md, "After M1"). Data frame, meters from the map origin.
+const [sx, sy] = (params.get('at') ?? '850,195').split(',').map(Number);
 const player = new Player(physics, sx, 80, -sy);
 scene.add(player.model);
-const input = new Input(canvas);
+const input = new Input(canvas, document.querySelector('#touch')!);
 const follow = new FollowCamera(camera, physics, player.collider);
+follow.yaw = Math.PI / 2; // start looking west along the street by the council
+const ui = new UI(input, index.attribution, `${base}index.json`);
+
+function applySettings(s: Settings) {
+  const low = s.quality === 'low' || (s.quality === 'auto' && matchMedia('(pointer: coarse)').matches);
+  renderer.setPixelRatio(low ? 1 : Math.min(devicePixelRatio, 2));
+  world.radius = low ? 2 : 3;
+  sun.castShadow = !low;
+  (scene.fog as THREE.Fog).far = low ? 1800 : 2800;
+  input.sensitivity = s.sensitivity;
+  input.invertY = s.invertY;
+  resize();
+}
+ui.onSettings = applySettings;
+applySettings(ui.settings);
 
 let spawned = false;
 async function teleport(x: number, y: number) {
@@ -71,28 +86,30 @@ async function teleport(x: number, y: number) {
 }
 teleport(sx, sy);
 
-const loading = document.querySelector('#loading')!;
 const debugEl = document.querySelector<HTMLElement>('#debug')!;
 let frames = 0, fpsTime = 0, fps = 0;
 if (debug) {
   debugEl.hidden = false;
-  Object.assign(window, { game: { teleport, world, player, renderer, follow, get pos() { const p = player.position; return { x: p.x, y: -p.z, z: p.y }; } } });
+  Object.assign(window, { game: { teleport, world, player, renderer, follow, ui, input, get pos() { const p = player.position; return { x: p.x, y: -p.z, z: p.y }; } } });
 }
 
 let last = performance.now();
 renderer.setAnimationLoop((now) => {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
-  const a = input.read();
+  const a = input.read(dt);
+  ui.update(dt, a);
+  const playing = ui.state === 'playing';
   const p = player.position;
   world.update(p.x, -p.z);
   const frozen = !spawned || !world.hasCollider(p.x, -p.z);
-  if (!frozen) loading.classList.add('done');
-  player.update(dt, a, follow.yaw, frozen);
+  if (!frozen) ui.ready();
+  player.update(dt, a, follow.yaw, frozen || !playing);
   physics.world.timestep = dt;
   physics.world.step();
   player.sync();
   if (spawned && !frozen && player.position.y < 0) teleport(p.x, -p.z); // fell through the world: back onto a road
+  if (!playing) { a.lookX = 0.03 * dt; a.lookY = a.zoom = 0; a.zoomStep = false; } // slow orbit behind the menus
   follow.update(dt, a, player.model.position);
   skyDome.position.copy(camera.position);
   sun.target.position.copy(player.model.position);
