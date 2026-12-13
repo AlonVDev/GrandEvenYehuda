@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { Physics } from '../physics.ts';
-import type { Collider } from '@dimforge/rapier3d-compat';
+import type { Collider } from '@dimforge/rapier3d';
 import { TILE } from './geom.ts';
 import type { FarMesh, TileEntry, TileIndex, TileMesh } from './types.ts';
 

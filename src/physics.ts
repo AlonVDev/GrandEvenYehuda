@@ -1,11 +1,12 @@
 // Rapier world. Static colliders exist only for the tiles right around the player.
-import RAPIER from '@dimforge/rapier3d-compat';
+import type { Collider } from '@dimforge/rapier3d';
 import type { TileMesh } from './world/types.ts';
 
 export type Physics = Awaited<ReturnType<typeof createPhysics>>;
 
 export async function createPhysics() {
-  await RAPIER.init();
+  // Dynamic import: the .wasm downloads and compiles in parallel with index.json (main.ts awaits both).
+  const RAPIER = (await import('@dimforge/rapier3d')).default;
   const world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
   return {
     RAPIER, world,
@@ -19,6 +20,6 @@ export async function createPhysics() {
       for (let i = 0, base = g.length / 3; i < b.length / 3; i++) idx[m.ground.index.length + i] = base + i;
       return world.createCollider(RAPIER.ColliderDesc.trimesh(verts, idx));
     },
-    remove(c: RAPIER.Collider) { world.removeCollider(c, false); },
+    remove(c: Collider) { world.removeCollider(c, false); },
   };
 }

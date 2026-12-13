@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import type { Physics } from './physics.ts';
 import type { Actions } from './input/input.ts';
-import type { Collider } from '@dimforge/rapier3d-compat';
+import type { Collider } from '@dimforge/rapier3d';
 
 const ZOOMS = [5, 16, 70];
 
