@@ -5,7 +5,8 @@
   and a few friends. Not a public release.
 - Players walk and drive around the whole town. GTA-style elements: taking cars,
   police chases, cartoon fighting (no blood or gore).
-- Look: low-poly cartoon.
+- Look: low-poly cartoon for now. Future direction: semi-realistic, once better
+  sources are available (e.g. the GovMap API). Until then, keep the low-poly look.
 - Devices: desktop (keyboard and mouse), phone (touch), gamepad.
 - Languages: Hebrew and English, with correct right-to-left layout for Hebrew.
 
@@ -22,6 +23,11 @@ Targets: 60 fps on a desktop, 30 fps on a mid-range phone.
 ## Budget and me
 Zero spending beyond my Claude plan: free tools, data and assets only.
 I am comfortable with code.
+
+## Agents
+If a job needs an agent that is not in prompts.md or .claude/agents/, the lead
+may create one. Document it: add its role prompt to prompts.md, its definition
+to .claude/agents/ (name, description, model), and note it in docs/decisions.md.
 
 ## When to ask me
 Ask me about design choices and big decisions (teammates ask through the lead): architecture, new
