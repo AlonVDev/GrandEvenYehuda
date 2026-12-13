@@ -34,8 +34,6 @@ Record every answer in docs/decisions.md and read it before starting work.
 - Licenses are not a blocker (private game), but every source is still logged in
   docs/sources.md (link, license, date of the imagery, required credit) and
   credited in the game where possible.
-- Never scrape, bulk-download, screenshot or extract data from sites whose terms
-  forbid it (e.g. GovMap), and never get around a site's bot blocks.
 - Credit OpenStreetMap in the game.
 - No identifiable faces, license plates or residents' names in the game.
 - Crimes and fights must not target a real, named business or person. Real shop
