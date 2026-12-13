@@ -1,0 +1,115 @@
+import * as THREE from 'three';
+import { FollowCamera } from './camera.ts';
+import { Input } from './input.ts';
+import { createPhysics } from './physics.ts';
+import { Player } from './player.ts';
+import { World, tileOf } from './world/tiles.ts';
+import type { TileIndex } from './world/types.ts';
+
+const params = new URLSearchParams(location.search);
+const debug = params.has('debug');
+const HORIZON = new THREE.Color('#cfe3ee');
+
+const canvas = document.querySelector<HTMLCanvasElement>('#game')!;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+
+const scene = new THREE.Scene();
+scene.background = HORIZON;
+scene.fog = new THREE.Fog(HORIZON, 250, 2800);
+const camera = new THREE.PerspectiveCamera(60, 1, 0.2, 8000);
+
+// Sky dome: vertex-coloured gradient that follows the camera.
+const skyGeo = new THREE.SphereGeometry(5000, 24, 12);
+const zenith = new THREE.Color('#5d9bd6'), sky = skyGeo.attributes.position;
+skyGeo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(sky.count * 3).map((_, i) => {
+  const t = Math.max(0, sky.getY(Math.floor(i / 3)) / 5000) ** 0.6;
+  return HORIZON.clone().lerp(zenith, t).toArray()[i % 3];
+}), 3));
+const skyDome = new THREE.Mesh(skyGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false }));
+skyDome.renderOrder = -1;
+scene.add(skyDome);
+
+scene.add(new THREE.HemisphereLight('#d6e9ff', '#a89a72', 1.6));
+const sun = new THREE.DirectionalLight('#fff1d6', 2.4);
+const SUN_OFFSET = new THREE.Vector3(-100, 160, 90); // afternoon sun from the south-west
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -90, right: 90, top: 90, bottom: -90, near: 1, far: 500 });
+sun.shadow.bias = -0.0005;
+sun.shadow.normalBias = 0.05;
+scene.add(sun, sun.target);
+
+function resize() {
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+resize();
+
+const base = new URL(`${import.meta.env.BASE_URL}chunks/`, location.href).href; // absolute: workers resolve relative URLs against their own script
+const [physics, index] = await Promise.all([createPhysics(), fetch(`${base}index.json`).then((r) => r.json() as Promise<TileIndex>)]);
+document.querySelector('#attribution')!.append(...index.attribution.map((line) => Object.assign(document.createElement('li'), { textContent: line })));
+
+const world = new World(index, base, scene, physics, renderer);
+const [sx, sy] = (params.get('at') ?? '0,0').split(',').map(Number); // data frame, meters from the town centre
+const player = new Player(physics, sx, 80, -sy);
+scene.add(player.model);
+const input = new Input(canvas);
+const follow = new FollowCamera(camera, physics, player.collider);
+
+let spawned = false;
+async function teleport(x: number, y: number) {
+  spawned = false;
+  player.teleport(x, 80, -y);
+  const p = await world.nearestRoad(x, y);
+  player.teleport(p?.x ?? x, (p?.z ?? 60) + 0.3, -(p?.y ?? y));
+  spawned = true;
+}
+teleport(sx, sy);
+
+const loading = document.querySelector('#loading')!;
+const debugEl = document.querySelector<HTMLElement>('#debug')!;
+let frames = 0, fpsTime = 0, fps = 0;
+if (debug) {
+  debugEl.hidden = false;
+  Object.assign(window, { game: { teleport, world, player, renderer, get pos() { const p = player.position; return { x: p.x, y: -p.z, z: p.y }; } } });
+}
+
+let last = performance.now();
+renderer.setAnimationLoop((now) => {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  const a = input.read();
+  const p = player.position;
+  world.update(p.x, -p.z);
+  const frozen = !spawned || !world.hasCollider(p.x, -p.z);
+  if (!frozen) loading.classList.add('done');
+  player.update(dt, a, follow.yaw, frozen);
+  physics.world.timestep = dt;
+  physics.world.step();
+  player.sync();
+  if (spawned && !frozen && player.position.y < 0) teleport(p.x, -p.z); // fell through the world: back onto a road
+  follow.update(dt, a, player.model.position);
+  skyDome.position.copy(camera.position);
+  sun.target.position.copy(player.model.position);
+  sun.position.copy(player.model.position).add(SUN_OFFSET);
+  renderer.render(scene, camera);
+
+  frames++;
+  if (debug && now - fpsTime > 500) {
+    fps = (frames * 1000) / (now - fpsTime); frames = 0; fpsTime = now;
+    const info = renderer.info, q = player.position, [ix, iy] = tileOf(q.x, -q.z);
+    const mem = (performance as unknown as { memory?: { usedJSHeapSize: number } }).memory;
+    debugEl.textContent = [
+      `fps ${fps.toFixed(0)}  calls ${info.render.calls}  tris ${(info.render.triangles / 1000).toFixed(0)}k`,
+      `tiles ${world.loaded.size} (+${world.inflight.size})  colliders ${[...world.loaded.values()].filter((t) => t.collider).length}`,
+      `geo ${info.memory.geometries}  tex ${info.memory.textures}${mem ? `  heap ${(mem.usedJSHeapSize / 1e6).toFixed(0)}MB` : ''}`,
+      `pos ${q.x.toFixed(0)}, ${(-q.z).toFixed(0)}  elev ${q.y.toFixed(1)}  tile ${ix},${iy}`,
+      `protected ids ${world.protectedIds.size}`,
+    ].join('\n');
+  }
+});

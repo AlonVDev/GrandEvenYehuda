@@ -1,0 +1,10 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #cfe3ee; font: 14px system-ui, "Arial Hebrew", Arial, sans-serif; }
+#game { display: block; width: 100vw; height: 100vh; touch-action: none; }
+#loading { position: fixed; inset: 0; display: grid; place-items: center; font-size: 28px; color: #fff; background: #4d86b8; transition: opacity .5s; }
+#loading.done { opacity: 0; pointer-events: none; }
+#help { position: fixed; inset-block-start: 10px; inset-inline-start: 50%; translate: -50%; padding: 6px 12px; border-radius: 8px; background: #0008; color: #fff; pointer-events: none; }
+#credits { position: fixed; inset-block-end: 0; inset-inline-end: 0; max-width: 60ch; padding: 3px 8px; background: #fffc; color: #222; font-size: 12px; border-start-start-radius: 6px; }
+#credits summary { cursor: pointer; }
+#credits a { color: #1f4e8c; }
+#credits ul { margin: 4px 0; padding-inline-start: 18px; }
+#debug { position: fixed; inset-block-start: 50px; inset-inline-start: 8px; margin: 0; padding: 6px 8px; background: #000a; color: #7f7; font: 12px ui-monospace, monospace; pointer-events: none; }

@@ -1,0 +1,190 @@
+// Chunk streaming: asks the worker for tiles near the player, adds/removes meshes and colliders.
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import type { Physics } from '../physics.ts';
+import type { Collider } from '@dimforge/rapier3d-compat';
+import { TILE } from './geom.ts';
+import type { FarMesh, TileEntry, TileIndex, TileMesh } from './types.ts';
+
+const key = (ix: number, iy: number) => `${ix},${iy}`;
+export const tileOf = (x: number, y: number) => [Math.floor(x / TILE), Math.floor(y / TILE)] as const;
+
+interface Loaded { group: THREE.Group; mesh: TileMesh; collider?: Collider; dispose: () => void }
+
+const flat = (o: THREE.MeshLambertMaterialParameters = {}) => new THREE.MeshLambertMaterial({ flatShading: true, ...o });
+const roadMat = flat({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+const buildingMat = flat({ vertexColors: true });
+const treeMat = flat({ vertexColors: true });
+
+function treeGeometry() {
+  const paint = (g: THREE.BufferGeometry, c: string) => {
+    const k = new THREE.Color(c), n = g.attributes.position.count;
+    g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3).map((_, i) => [k.r, k.g, k.b][i % 3]), 3));
+    return g;
+  };
+  const trunk = paint(new THREE.CylinderGeometry(0.13, 0.2, 2.4, 5).translate(0, 1.2, 0).toNonIndexed(), '#7a5a3c');
+  const crown = paint(new THREE.IcosahedronGeometry(1.6, 0).scale(1, 0.85, 1).translate(0, 3.4, 0), '#5c8f3a');
+  return mergeGeometries([trunk, crown])!;
+}
+const treeGeo = treeGeometry();
+
+function geometry(pos: Float32Array, attrs: Record<string, [Float32Array, number]> = {}, index?: Uint32Array) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  for (const [k, [a, n]] of Object.entries(attrs)) g.setAttribute(k, new THREE.BufferAttribute(a, n));
+  if (index) g.setIndex(new THREE.BufferAttribute(index, 1));
+  g.computeBoundingSphere();
+  return g;
+}
+
+function texture(img: ImageBitmap, renderer: THREE.WebGLRenderer) {
+  const t = new THREE.Texture(img);
+  t.flipY = false; // ImageBitmaps ignore flipY; our uv rows already run north to south
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  t.needsUpdate = true;
+  return t;
+}
+
+export class World {
+  readonly entries = new Map<string, TileEntry>();
+  readonly loaded = new Map<string, Loaded>();
+  readonly inflight = new Set<string>();
+  /** Named buildings and POIs: never targets of crime or fights (decisions.md). */
+  readonly protectedIds = new Set<string>();
+  readonly root = new THREE.Group();
+  private worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
+  private mask: THREE.DataTexture;
+  private minIx: number;
+  private minIy: number;
+  private waiters = new Map<number, (v: unknown) => void>();
+  private nextId = 1;
+  private farRequested = false;
+  radius = 3;
+
+  constructor(readonly index: TileIndex, private base: string, private scene: THREE.Scene, private physics: Physics, private renderer: THREE.WebGLRenderer) {
+    for (const e of index.tiles) this.entries.set(key(e.ix, e.iy), e);
+    this.minIx = Math.min(...index.tiles.map((t) => t.ix));
+    this.minIy = Math.min(...index.tiles.map((t) => t.iy));
+    const w = Math.max(...index.tiles.map((t) => t.ix)) - this.minIx + 1, h = Math.max(...index.tiles.map((t) => t.iy)) - this.minIy + 1;
+    this.mask = new THREE.DataTexture(new Uint8Array(w * h), w, h, THREE.RedFormat);
+    this.mask.needsUpdate = true;
+    scene.add(this.root);
+    this.worker.postMessage({ type: 'base', base });
+    this.worker.onmessage = (ev) => this.onMessage(ev.data);
+  }
+
+  private onMessage(m: any) {
+    if (m.type === 'tile') this.add(m.mesh);
+    else if (m.type === 'error') { console.error('tile worker:', m.message); if (m.entry) this.inflight.delete(key(m.entry.ix, m.entry.iy)); }
+    if (m.id && this.waiters.has(m.id)) { this.waiters.get(m.id)!(m.result ?? null); this.waiters.delete(m.id); }
+  }
+
+  /** Nearest point on a car road to (x, y), searching that tile and its neighbours. Data frame plus ground height z. */
+  nearestRoad(x: number, y: number): Promise<{ x: number; y: number; z: number } | null> {
+    const [ix, iy] = tileOf(x, y), tiles: TileEntry[] = [];
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) { const e = this.entries.get(key(ix + dx, iy + dy)); if (e) tiles.push(e); }
+    const id = this.nextId++;
+    this.worker.postMessage({ type: 'nearestRoad', id, x, y, tiles });
+    return new Promise((res) => this.waiters.set(id, res as (v: unknown) => void));
+  }
+
+  /** Call every frame with the player's data-frame position. */
+  update(x: number, y: number) {
+    const [px, py] = tileOf(x, y), R = this.radius;
+    for (const [k, t] of this.loaded) {
+      const d = Math.max(Math.abs(t.mesh.ix - px), Math.abs(t.mesh.iy - py));
+      if (d > R + 1) { t.dispose(); this.loaded.delete(k); this.setMask(t.mesh.ix, t.mesh.iy, 0); }
+      else if (d <= 1 && !t.collider) t.collider = this.physics.addTile(t.mesh);
+      else if (d > 1 && t.collider) { this.physics.remove(t.collider); t.collider = undefined; }
+    }
+    if (this.inflight.size >= 2) return;
+    let best: TileEntry | null = null, bestD = Infinity;
+    for (let dx = -R; dx <= R; dx++) for (let dy = -R; dy <= R; dy++) {
+      const k = key(px + dx, py + dy), e = this.entries.get(k);
+      const d = dx * dx + dy * dy;
+      if (e && !this.loaded.has(k) && !this.inflight.has(k) && d < bestD) { best = e; bestD = d; }
+    }
+    if (best) {
+      this.inflight.add(key(best.ix, best.iy));
+      this.worker.postMessage({ type: 'tile', entry: best });
+    } else if (!this.inflight.size && !this.farRequested) this.requestFar();
+  }
+
+  hasCollider(x: number, y: number) { return !!this.loaded.get(key(...tileOf(x, y)))?.collider; }
+
+  private setMask(ix: number, iy: number, v: number) {
+    const img = this.mask.image as { data: Uint8Array; width: number };
+    img.data[(iy - this.minIy) * img.width + (ix - this.minIx)] = v;
+    this.mask.needsUpdate = true;
+  }
+
+  private add(m: TileMesh) {
+    const k = key(m.ix, m.iy);
+    this.inflight.delete(k);
+    if (this.loaded.has(k)) return;
+    const group = new THREE.Group();
+    const disposables: { dispose(): void }[] = [];
+    const add = (o: THREE.Mesh, cast = false) => {
+      o.castShadow = cast; o.receiveShadow = true; group.add(o);
+      disposables.push(o.geometry);
+      return o;
+    };
+    const gtex = texture(m.ground.image!, this.renderer);
+    const gmat = flat({ map: gtex });
+    disposables.push(gtex, gmat, { dispose: () => m.ground.image!.close() });
+    add(new THREE.Mesh(geometry(m.ground.pos, { uv: [m.ground.uv, 2] }, m.ground.index), gmat));
+    if (m.roads.pos.length) add(new THREE.Mesh(geometry(m.roads.pos, { color: [m.roads.color, 3] }), roadMat));
+    if (m.buildings.pos.length) add(new THREE.Mesh(geometry(m.buildings.pos, { color: [m.buildings.color, 3] }), buildingMat), true);
+    if (m.signs) {
+      const stex = texture(m.signs.image, this.renderer), smat = new THREE.MeshLambertMaterial({ map: stex });
+      disposables.push(stex, smat, { dispose: () => m.signs!.image.close() });
+      add(new THREE.Mesh(geometry(m.signs.pos, { uv: [m.signs.uv, 2] }), smat), true);
+    }
+    const n = m.trees.length / 5;
+    if (n) {
+      const trees = new THREE.InstancedMesh(treeGeo, treeMat, n);
+      const o = new THREE.Object3D(), c = new THREE.Color();
+      for (let i = 0; i < n; i++) {
+        const [x, y, z, s, r] = m.trees.subarray(i * 5, i * 5 + 5);
+        o.position.set(x, y, z); o.scale.setScalar(s); o.rotation.set(0, r, 0); o.updateMatrix();
+        trees.setMatrixAt(i, o.matrix);
+        const v = (i * 0.618) % 1; // per-tree tint so the crowns are not all one green
+        trees.setColorAt(i, c.setRGB(0.75 + v * 0.35, 0.85 + ((i * 0.37) % 1) * 0.25, 0.7 + v * 0.2));
+      }
+      trees.computeBoundingSphere();
+      trees.castShadow = true; trees.receiveShadow = true;
+      group.add(trees);
+      disposables.push({ dispose: () => trees.dispose() });
+    }
+    for (const id of m.protectedIds) this.protectedIds.add(id);
+    this.root.add(group);
+    this.loaded.set(k, {
+      group, mesh: m,
+      dispose: () => { this.root.remove(group); for (const d of disposables) d.dispose(); if (this.loaded.get(k)?.collider) this.physics.remove(this.loaded.get(k)!.collider!); },
+    });
+    this.setMask(m.ix, m.iy, 255);
+  }
+
+  /** Whole-town skyline from a second worker, hidden per tile wherever detailed tiles are shown. */
+  private requestFar() {
+    this.farRequested = true;
+    const w = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
+    w.postMessage({ type: 'base', base: this.base });
+    w.postMessage({ type: 'far', tiles: this.index.tiles, minIx: this.minIx, minIy: this.minIy });
+    w.onmessage = (ev) => {
+      if (ev.data.type !== 'far') return console.error('far worker:', ev.data.message);
+      w.terminate();
+      const f: FarMesh = ev.data.far;
+      const mat = flat({ vertexColors: true });
+      mat.onBeforeCompile = (sh) => {
+        sh.uniforms.uMask = { value: this.mask };
+        sh.vertexShader = 'uniform sampler2D uMask;\nattribute vec2 aTile;\n' + sh.vertexShader.replace('#include <project_vertex>',
+          '#include <project_vertex>\nif (texelFetch(uMask, ivec2(aTile), 0).r > 0.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);');
+      };
+      const mesh = new THREE.Mesh(geometry(f.pos, { color: [f.color, 3], aTile: [f.tile, 2] }), mat);
+      mesh.frustumCulled = false;
+      this.scene.add(mesh);
+    };
+  }
+}

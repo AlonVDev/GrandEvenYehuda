@@ -1,0 +1,75 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { Soup, heightAt, orientedBox, pointInRing } from './geom.ts';
+import { building, ground, protectedIds, roads, signPois, signs, terrainFn, trees } from './mesher.ts';
+import type { TileData } from './types.ts';
+
+const tile: TileData = JSON.parse(readFileSync(new URL('../../data/sample/c_0_0.json', import.meta.url), 'utf8'));
+
+/** Every triangle's normal (Three.js frame) for checking winding. */
+function normals(pos: Float32Array) {
+  const out: [number, number, number][] = [];
+  for (let i = 0; i < pos.length; i += 9) {
+    const a = [pos[i + 3] - pos[i], pos[i + 4] - pos[i + 1], pos[i + 5] - pos[i + 2]];
+    const b = [pos[i + 6] - pos[i], pos[i + 7] - pos[i + 1], pos[i + 8] - pos[i + 2]];
+    out.push([a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]);
+  }
+  return out;
+}
+
+test('terrain sampling hits grid points and edges', () => {
+  const cm = tile.terrain.cm, [x0, y0] = tile.bounds;
+  assert.equal(heightAt(cm, x0, y0, x0, y0), cm[0] / 100);
+  assert.equal(heightAt(cm, x0, y0, x0 + 256, y0 + 256), cm[33 * 33 - 1] / 100);
+  assert.equal(heightAt(cm, x0, y0, x0 + 8, y0), cm[1] / 100); // column 1 is 8 m east
+  assert.equal(heightAt(cm, x0, y0, x0, y0 + 8), cm[33] / 100); // row 1 is 8 m north
+});
+
+test('box building: walls face outward, flat roof faces up', () => {
+  const s = new Soup();
+  building(s, { id: 'w1', type: 'yes', roof: 'flat', h: 6, ring: [[0, 0], [10, 0], [10, 10], [0, 10]] }, () => 50);
+  const { pos } = s.out();
+  for (const [i, n] of normals(pos).entries()) {
+    const cx = (pos[i * 9] + pos[i * 9 + 3] + pos[i * 9 + 6]) / 3, cz = (pos[i * 9 + 2] + pos[i * 9 + 5] + pos[i * 9 + 8]) / 3;
+    const out = (cx - 5) * n[0] + (cz + 5) * n[2] + n[1]; // centre is (5, -5) in Three frame
+    assert.ok(out > 0, `triangle ${i} faces inward`);
+  }
+});
+
+test('clockwise rings and hipped roofs still face outward', () => {
+  const s = new Soup();
+  building(s, { id: 'w2', type: 'house', roof: 'hipped', h: 7, ring: [[0, 0], [0, 8], [12, 8], [12, 0]] }, () => 0);
+  const { pos } = s.out();
+  for (const [i, n] of normals(pos).entries()) {
+    const cx = (pos[i * 9] + pos[i * 9 + 3] + pos[i * 9 + 6]) / 3, cz = (pos[i * 9 + 2] + pos[i * 9 + 5] + pos[i * 9 + 8]) / 3;
+    assert.ok((cx - 6) * n[0] + (cz + 4) * n[2] + n[1] * 0.01 > -1e-6, `triangle ${i} faces inward`);
+  }
+  assert.ok(Math.max(...pos.filter((_, k) => k % 3 === 1)) === 7);
+});
+
+test('oriented box of a rotated rectangle', () => {
+  const r: [number, number][] = [[0, 0], [8, 6], [5, 10], [-3, 4]];
+  const b = orientedBox(r);
+  assert.ok(Math.abs(b.a - 5) < 1e-6 && Math.abs(b.b - 2.5) < 1e-6);
+});
+
+test('sample tile meshes without NaN and roads lie above terrain', () => {
+  const hAt = terrainFn(tile);
+  const r = new Soup(); roads(r, tile.roads, hAt);
+  const b = new Soup(); for (const x of tile.buildings) building(b, x, hAt);
+  for (const arr of [r.out().pos, b.out().pos, ground(tile).pos, trees(tile, hAt)]) assert.ok(arr.length && arr.every(Number.isFinite));
+  const rp = r.out().pos;
+  for (let i = 0; i < rp.length; i += 3) assert.ok(rp[i + 1] >= hAt(rp[i], -rp[i + 2]) + 0.05);
+  const t = trees(tile, hAt);
+  for (let i = 0; i < t.length; i += 5) assert.ok(!tile.buildings.some((x) => pointInRing(t[i], -t[i + 2], x.ring)));
+});
+
+test('signs and protected ids for named POIs', () => {
+  const t: TileData = JSON.parse(readFileSync(new URL('../../data/chunks/c_3_0.json', import.meta.url), 'utf8'));
+  assert.ok(signPois(t).length > 3);
+  const pois = signPois(t), s = signs(t, terrainFn(t), pois);
+  assert.ok(s.pos.length > 0 && s.pos.every(Number.isFinite));
+  const ids = protectedIds(t);
+  for (const p of pois) assert.ok(ids.includes(p.id));
+});

@@ -1,0 +1,90 @@
+// On-foot character: Rapier kinematic controller plus a low-poly figure built from primitives.
+import * as THREE from 'three';
+import type { Physics } from './physics.ts';
+import type { Actions } from './input.ts';
+
+const HALF = 0.55, RADIUS = 0.35; // capsule: 1.8 m tall
+const WALK = 4, RUN = 8.5, JUMP = 6.5, GRAVITY = 22;
+
+function figure() {
+  const g = new THREE.Group();
+  const m = (c: string) => new THREE.MeshLambertMaterial({ color: c, flatShading: true });
+  const skin = m('#d9a77c'), shirt = m('#d8452f'), jeans = m('#34507a'), shoe = m('#2b2b2b');
+  const part = (geo: THREE.BufferGeometry, mat: THREE.Material, y: number, parent: THREE.Object3D = g) => {
+    const mesh = new THREE.Mesh(geo, mat); mesh.position.y = y; mesh.castShadow = true; parent.add(mesh); return mesh;
+  };
+  part(new THREE.BoxGeometry(0.5, 0.6, 0.28), shirt, 1.2);
+  part(new THREE.IcosahedronGeometry(0.2, 1), skin, 1.72); // no face on purpose
+  const limb = (x: number, y: number, len: number, w: number, mat: THREE.Material, foot?: THREE.Material) => {
+    const pivot = new THREE.Group(); pivot.position.set(x, y, 0); g.add(pivot);
+    part(new THREE.BoxGeometry(w, len, w), mat, -len / 2, pivot);
+    if (foot) part(new THREE.BoxGeometry(w + 0.02, 0.08, w + 0.12), foot, -len, pivot).position.z = 0.05;
+    return pivot;
+  };
+  const legs = [limb(-0.13, 0.9, 0.86, 0.17, jeans, shoe), limb(0.13, 0.9, 0.86, 0.17, jeans, shoe)];
+  const arms = [limb(-0.33, 1.46, 0.62, 0.13, shirt), limb(0.33, 1.46, 0.62, 0.13, shirt)];
+  for (const a of arms) part(new THREE.BoxGeometry(0.12, 0.14, 0.12), skin, -0.36, a.children[0]); // hands
+  return { g, legs, arms };
+}
+
+export class Player {
+  readonly model: THREE.Group;
+  private parts: ReturnType<typeof figure>;
+  private body;
+  readonly collider;
+  private controller;
+  private vy = 0;
+  private phase = 0;
+  grounded = false;
+
+  constructor(private physics: Physics, x: number, y: number, z: number) {
+    const { RAPIER, world } = physics;
+    this.parts = figure();
+    this.model = this.parts.g;
+    this.body = world.createRigidBody(RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(x, y + HALF + RADIUS, z));
+    this.collider = world.createCollider(RAPIER.ColliderDesc.capsule(HALF, RADIUS), this.body);
+    this.controller = world.createCharacterController(0.03);
+    this.controller.setMaxSlopeClimbAngle((50 * Math.PI) / 180);
+    this.controller.enableAutostep(0.45, 0.2, true);
+    this.controller.enableSnapToGround(0.4);
+  }
+
+  /** Feet position in Three.js frame. */
+  get position() { const t = this.body.translation(); return new THREE.Vector3(t.x, t.y - HALF - RADIUS, t.z); }
+
+  teleport(x: number, y: number, z: number) { this.body.setTranslation({ x, y: y + HALF + RADIUS, z }, true); this.vy = 0; }
+
+  /** yaw: camera heading. frozen: no collider under us yet, so don't fall. */
+  update(dt: number, a: Actions, yaw: number, frozen: boolean, speedScale = 1) {
+    if (frozen) return;
+    const len = Math.hypot(a.moveX, a.moveY);
+    const speed = (a.run ? RUN : WALK) * speedScale;
+    let dx = 0, dz = 0;
+    if (len > 0) {
+      const fx = -Math.sin(yaw), fz = -Math.cos(yaw); // camera forward on the ground
+      dx = ((fx * a.moveY - fz * a.moveX) / len) * speed;
+      dz = ((fz * a.moveY + fx * a.moveX) / len) * speed;
+      const target = Math.atan2(dx, dz);
+      let d = target - this.model.rotation.y;
+      d = Math.atan2(Math.sin(d), Math.cos(d));
+      this.model.rotation.y += d * Math.min(1, dt * 12);
+    }
+    if (this.grounded && a.jump) this.vy = JUMP;
+    this.vy -= GRAVITY * dt;
+    this.controller.computeColliderMovement(this.collider, { x: dx * dt, y: this.vy * dt, z: dz * dt });
+    const m = this.controller.computedMovement(), t = this.body.translation();
+    this.body.setNextKinematicTranslation({ x: t.x + m.x, y: t.y + m.y, z: t.z + m.z });
+    this.grounded = this.controller.computedGrounded();
+    if (this.grounded && this.vy < 0) this.vy = -1;
+    // Procedural walk cycle.
+    const moving = len > 0 && this.grounded;
+    this.phase += moving ? dt * (a.run ? 13 : 8) : 0;
+    const swing = moving ? Math.sin(this.phase) * (a.run ? 0.9 : 0.55) : 0;
+    const ease = (o: THREE.Object3D, v: number) => (o.rotation.x += (v - o.rotation.x) * Math.min(1, dt * 15));
+    ease(this.parts.legs[0], swing); ease(this.parts.legs[1], -swing);
+    ease(this.parts.arms[0], -swing * 0.8); ease(this.parts.arms[1], swing * 0.8);
+  }
+
+  /** Copy the physics position to the model (call after world.step). */
+  sync() { this.model.position.copy(this.position); }
+}

@@ -1,0 +1,61 @@
+// Canvas baking in the worker: per-tile ground texture and sign atlas.
+import { CAR_ROADS, SIGN_CELL, signCell } from './mesher.ts';
+import type { Poi, TileData, XY } from './types.ts';
+
+const PX = 2; // pixels per meter: 512 px per 256 m tile
+export const AREA_COLOR: Record<string, string> = {
+  farmland: '#c8b97c', residential: '#c9c4a2', commercial: '#c8c0b0', industrial: '#b6b0a5', education: '#cfc4a4',
+  religious: '#cfc4a4', military: '#aaa780', railway: '#a59b8c', construction: '#bba077', cemetery: '#9fae7f',
+  grass: '#93bd5d', park: '#82b451', nature: '#93a862', scrub: '#a1a763', forest: '#6a9645', sports: '#82b451',
+  pitch: '#5fa24a', playground: '#d8b88a', parking: '#8d8c88', square: '#d6cfbf', sand: '#e1d3a0', rock: '#a9a49b',
+  pool: '#5ec4e6', water: '#4f97c9',
+};
+// Paint order: broad land use first, then nature, then small detailed areas on top.
+const ORDER = ['farmland', 'residential', 'commercial', 'industrial', 'education', 'religious', 'military', 'railway', 'construction',
+  'cemetery', 'grass', 'nature', 'scrub', 'forest', 'park', 'sports', 'pitch', 'playground', 'parking', 'square', 'sand', 'rock', 'pool', 'water'];
+export const BASE_GROUND = '#c6b98e';
+const LINE_COLOR: Record<string, string> = {
+  sidewalk: '#d2cdc2', footway: '#d8d2c4', pedestrian: '#d8d2c4', steps: '#bdb8ae', cycleway: '#b8705e',
+  path: '#c2a77a', track: '#b59a6c', construction: '#b59a6c',
+};
+
+export function bakeGround(t: TileData): ImageBitmap {
+  const size = 256 * PX, [x0, , , y1] = t.bounds;
+  const cv = new OffscreenCanvas(size, size), g = cv.getContext('2d')!;
+  const path = (pts: XY[], close: boolean) => {
+    pts.forEach(([x, y], i) => (i ? g.lineTo : g.moveTo).call(g, (x - x0) * PX, (y1 - y) * PX));
+    if (close) g.closePath();
+  };
+  g.fillStyle = BASE_GROUND; g.fillRect(0, 0, size, size);
+  const areas = t.areas.filter((a) => AREA_COLOR[a.kind]).sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind));
+  for (const a of areas) {
+    g.beginPath(); path(a.ring, true); for (const h of a.holes ?? []) path(h, true);
+    g.fillStyle = AREA_COLOR[a.kind]; g.fill('evenodd');
+  }
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  for (const r of [...t.sidewalks, ...t.roads.filter((r) => !CAR_ROADS.has(r.kind))]) {
+    g.beginPath(); path(r.pts, false);
+    g.strokeStyle = LINE_COLOR[r.kind] ?? '#c2a77a'; g.lineWidth = Math.max(1, r.w) * PX; g.stroke();
+  }
+  // Car roads are meshes; this underlay fills junction gaps and any spot where the terrain pokes through.
+  g.strokeStyle = '#4f5054';
+  for (const r of t.roads.filter((r) => CAR_ROADS.has(r.kind))) { g.beginPath(); path(r.pts, false); g.lineWidth = r.w * PX; g.stroke(); }
+  return cv.transferToImageBitmap();
+}
+
+export function bakeSigns(pois: Poi[], atlas: { w: number; h: number }): ImageBitmap {
+  const cv = new OffscreenCanvas(atlas.w, atlas.h), g = cv.getContext('2d')!;
+  g.fillStyle = '#2d3f5c'; g.fillRect(0, 0, 16, 16); // cell 0 corner: solid colour for posts and backs
+  pois.forEach((p, i) => {
+    const c = signCell(i + 1);
+    g.fillStyle = '#1f4e8c'; g.fillRect(c.x, c.y, SIGN_CELL.w, SIGN_CELL.h);
+    g.strokeStyle = '#f4f1e8'; g.lineWidth = 3; g.strokeRect(c.x + 4, c.y + 4, SIGN_CELL.w - 8, SIGN_CELL.h - 8);
+    const text = p.name!;
+    g.direction = /[֐-׿]/.test(text) ? 'rtl' : 'ltr';
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff';
+    let size = 34;
+    do { g.font = `bold ${size}px "Arial Hebrew", Arial, system-ui, sans-serif`; } while (g.measureText(text).width > SIGN_CELL.w - 20 && --size > 12);
+    g.fillText(text, c.x + SIGN_CELL.w / 2, c.y + SIGN_CELL.h / 2 + 2, SIGN_CELL.w - 20);
+  });
+  return cv.transferToImageBitmap();
+}

@@ -1,0 +1,30 @@
+{
+  "name": "grandevenyehuda",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "node --test src/**/*.test.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AlonVDev/GrandEvenYehuda.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/AlonVDev/GrandEvenYehuda/issues"
+  },
+  "homepage": "https://github.com/AlonVDev/GrandEvenYehuda#readme",
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  },
+  "private": true
+}

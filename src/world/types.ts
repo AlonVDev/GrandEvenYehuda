@@ -1,0 +1,32 @@
+// Tile format v1, see data/README.md. All x/y in meters, local frame (+X east, +Y north).
+export type XY = [number, number];
+
+export interface Road { id: string; kind: string; w: number; pts: XY[]; name?: string; name_en?: string; bridge?: boolean | number; tunnel?: boolean | number }
+export interface Building {
+  id: string; type: string; ring: XY[]; holes?: XY[][]; h: number; roof: string;
+  color?: string; roof_color?: string; name?: string; name_en?: string; tier?: string;
+}
+export interface Area { id: string; kind: string; ring: XY[]; holes?: XY[][]; name?: string }
+export interface Poi { id: string; kind: string; x: number; y: number; name?: string; name_en?: string }
+export interface TileData {
+  v: number; ix: number; iy: number; bounds: [number, number, number, number];
+  roads: Road[]; sidewalks: Road[]; buildings: Building[]; areas: Area[]; pois: Poi[];
+  trees?: XY[]; terrain: { n: number; cm: number[] };
+}
+export interface TileEntry { ix: number; iy: number; file: string; sha1: string; empty: boolean; in_town: boolean }
+export interface TileIndex { tile_size: number; terrain_grid: number; attribution: string[]; tiles: TileEntry[] }
+
+/** What the worker sends back for one tile. Positions are in Three.js frame (x, elevation, -y). */
+export interface TileMesh {
+  ix: number; iy: number;
+  ground: { pos: Float32Array; uv: Float32Array; index: Uint32Array; image: ImageBitmap | null };
+  roads: { pos: Float32Array; color: Float32Array };
+  buildings: { pos: Float32Array; color: Float32Array };
+  trees: Float32Array; // x, y, z, scale, rotation per tree
+  signs: { pos: Float32Array; uv: Float32Array; image: ImageBitmap } | null;
+  /** Named buildings and POIs: never targets of crime or fights (decisions.md). */
+  protectedIds: string[];
+}
+
+/** Low-detail whole-town layer: flat building boxes and a coarse ground, each vertex tagged with its tile. */
+export interface FarMesh { pos: Float32Array; color: Float32Array; tile: Float32Array }

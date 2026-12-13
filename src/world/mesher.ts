@@ -1,0 +1,265 @@
+// Turns one tile's JSON into geometry arrays. Pure (no DOM), so it runs in the worker and in node tests.
+import { ShapeUtils, Vector2 } from 'three';
+import {
+  GRID, STEP, Soup, centroid, closestOnSegment, heightAt, inPolygon, orientedBox, pointInRing, rgb, rng, signedArea,
+} from './geom.ts';
+import type { Building, Poi, Road, TileData, XY } from './types.ts';
+
+type V3 = [number, number, number];
+type Height = (x: number, y: number) => number;
+
+export const CAR_ROADS = new Set([
+  'motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'residential', 'living_street', 'service', 'unclassified',
+  'motorway_link', 'trunk_link', 'primary_link', 'secondary_link', 'tertiary_link',
+]);
+const ROAD_COLOR: Record<string, string> = { motorway: '#45464b', trunk: '#45464b', primary: '#48494e', secondary: '#4b4c51', tertiary: '#4e4f54', service: '#5d5d61', living_street: '#77706a' };
+const roadColor = (k: string) => ROAD_COLOR[k.replace('_link', '')] ?? '#525357';
+// Major roads sit a little higher so they win where they overlap minor ones at junctions.
+const roadLift = (k: string) => (/motorway|trunk|primary|secondary/.test(k) ? 0.12 : k === 'service' ? 0.07 : 0.09);
+
+const WALLS = ['#f3ede0', '#efe6d4', '#f7f4ec', '#e9dcc3', '#ddd0b6', '#efe3d8', '#e4e0d6'];
+const FLAT_ROOFS = ['#a3a19b', '#b3b0a8', '#97958f', '#c4c0b6'];
+const TILE_ROOFS = ['#b4553c', '#a84a35', '#c0613f', '#9c4634'];
+const HOME_TYPES = new Set(['yes', 'house', 'detached', 'apartments', 'residential', 'semidetached_house', 'terrace']);
+
+export const terrainFn = (t: TileData): Height => (x, y) => heightAt(t.terrain.cm, t.bounds[0], t.bounds[1], x, y);
+
+function ccw(r: XY[], want: boolean): XY[] { return (signedArea(r) > 0) === want ? r : r.slice().reverse(); }
+
+/** Vertical walls along a ring (CCW ring: outward faces; CW hole ring: faces into the hole). */
+function walls(s: Soup, r: XY[], z0: number, z1: number, color: [number, number, number]) {
+  for (let i = 0; i < r.length; i++) {
+    const p = r[i], q = r[(i + 1) % r.length];
+    s.quad([p[0], p[1], z0], [q[0], q[1], z0], [q[0], q[1], z1], [p[0], p[1], z1], color);
+  }
+}
+
+function cap(s: Soup, ring: XY[], holes: XY[][], z: number, color: [number, number, number]) {
+  const v = (r: XY[]) => r.map((p) => new Vector2(p[0], p[1]));
+  const all = [ring, ...holes].flat();
+  for (const [a, b, c] of ShapeUtils.triangulateShape(v(ring), holes.map(v))) {
+    s.triUp([all[a][0], all[a][1], z], [all[b][0], all[b][1], z], [all[c][0], all[c][1], z], color);
+  }
+}
+
+/** Box on the ground plane rotated by axis u. */
+function box(s: Soup, cx: number, cy: number, u: XY, hu: number, hv: number, z0: number, z1: number, color: [number, number, number]) {
+  const v: XY = [-u[1], u[0]];
+  const c = (su: number, sv: number): XY => [cx + u[0] * hu * su + v[0] * hv * sv, cy + u[1] * hu * su + v[1] * hv * sv];
+  const r = [c(-1, -1), c(1, -1), c(1, 1), c(-1, 1)];
+  walls(s, r, z0, z1, color);
+  cap(s, r, [], z1, color);
+}
+
+/** Extrude one building. `far` = low-detail skyline version (flat top, no extras). */
+export function building(s: Soup, b: Building, hAt: Height, far = false) {
+  const rand = rng(b.id);
+  const ring = ccw(b.ring, true);
+  const holes = (b.holes ?? []).map((h) => ccw(h, false));
+  const [cx, cy] = centroid(ring);
+  const ground = hAt(cx, cy);
+  const base = Math.min(...ring.map((p) => hAt(p[0], p[1]))) - 0.3; // walls start below ground, never float
+  const top = ground + b.h;
+  const wall = rgb(b.color ?? WALLS[Math.floor(rand() * WALLS.length)]);
+  const box_ = orientedBox(ring);
+  const area = Math.abs(signedArea(ring));
+  const pitchedKind = b.roof !== 'flat';
+  // shortcut: pitched roofs are built on the oriented bounding box, so only near-rectangular footprints get one;
+  // others fall back to flat. Upgrade to a straight-skeleton roof when real roof data needs it.
+  const pitched = pitchedKind && !far && !holes.length && area / (4 * box_.a * box_.b) > 0.8 && b.h > 3;
+  const roofCol = rgb(b.roof_color ?? (pitched ? TILE_ROOFS : FLAT_ROOFS)[Math.floor(rand() * 4)]);
+  if (far) {
+    const z = pitchedKind ? top - Math.min(2, b.h * 0.3) : top;
+    walls(s, ring, base, z, wall);
+    for (const h of holes) walls(s, h, base, z, wall);
+    cap(s, ring, holes, z, roofCol);
+    return;
+  }
+  const roofH = pitched ? Math.min(Math.max(box_.b * 0.6, 1), 4, b.h * 0.45) : 0;
+  const eave = top - roofH;
+  walls(s, ring, base, eave, wall);
+  for (const h of holes) walls(s, h, base, eave, wall);
+  if (pitched) return pitchedRoof(s, box_, eave, top, b.roof === 'gabled', roofCol, wall);
+  cap(s, ring, holes, eave, roofCol);
+  // Solar water heater (dud shemesh) on most flat home roofs: panel facing south plus a white tank.
+  const homeSized = area > 50 && area < 500 && HOME_TYPES.has(b.type);
+  if (homeSized && rand() < 0.65 && [[-2, -2], [2, -2], [2, 2], [-2, 2]].every(([dx, dy]) => inPolygon(cx + dx, cy + dy, ring, holes))) {
+    s.quad([cx - 1, cy - 1.2, eave + 0.2], [cx + 1, cy - 1.2, eave + 0.2], [cx + 1, cy + 0.2, eave + 1], [cx - 1, cy + 0.2, eave + 1], rgb('#2b3f63'));
+    box(s, cx, cy + 0.7, [1, 0], 0.8, 0.3, eave, eave + 0.9, rgb('#f2f2ee'));
+  }
+}
+
+function pitchedRoof(s: Soup, bx: ReturnType<typeof orientedBox>, eave: number, top: number, gabled: boolean, roof: [number, number, number], wall: [number, number, number]) {
+  const { c, u } = bx;
+  const v: XY = [-u[1], u[0]];
+  const a = bx.a + 0.4, b = bx.b + 0.4; // eave overhang
+  const p = (su: number, sv: number, z: number): V3 => [c[0] + u[0] * su + v[0] * sv, c[1] + u[1] * su + v[1] * sv, z];
+  const ridge = gabled ? a : Math.max(a - b, 0);
+  const P1 = p(-a, -b, eave), P2 = p(a, -b, eave), P3 = p(a, b, eave), P4 = p(-a, b, eave);
+  const R1 = p(-ridge, 0, top), R2 = p(ridge, 0, top);
+  s.quad(P1, P2, R2, R1, roof);
+  s.quad(P3, P4, R1, R2, roof);
+  s.tri(P2, P3, R2, gabled ? wall : roof);
+  s.tri(P4, P1, R1, gabled ? wall : roof);
+}
+
+/** Car roads as ribbons draped on the terrain, resampled every 4 m. */
+export function roads(s: Soup, list: Road[], hAt: Height) {
+  for (const r of list) {
+    if (!CAR_ROADS.has(r.kind) || r.tunnel) continue;
+    const pts: XY[] = [];
+    for (let i = 0; i < r.pts.length - 1; i++) {
+      const a = r.pts[i], b = r.pts[i + 1];
+      const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 4));
+      for (let k = 0; k < n; k++) pts.push([a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]);
+    }
+    pts.push(r.pts[r.pts.length - 1]);
+    if (pts.length < 2) continue;
+    const hw = r.w / 2, lift = roadLift(r.kind), col = rgb(roadColor(r.kind));
+    const edge = pts.map((p, i) => {
+      const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+      const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+      const nx = -(b[1] - a[1]) / len, ny = (b[0] - a[0]) / len;
+      const L: XY = [p[0] + nx * hw, p[1] + ny * hw], R: XY = [p[0] - nx * hw, p[1] - ny * hw];
+      return [[L[0], L[1], hAt(L[0], L[1]) + lift], [R[0], R[1], hAt(R[0], R[1]) + lift]] as [V3, V3];
+    });
+    for (let i = 0; i < edge.length - 1; i++) {
+      const [L0, R0] = edge[i], [L1, R1] = edge[i + 1];
+      s.triUp(L0, R0, R1, col);
+      s.triUp(L0, R1, L1, col);
+    }
+  }
+}
+
+/** 33x33 terrain grid in Three.js frame; uv row 0 = north edge (texture flipY = false). */
+export function ground(t: TileData) {
+  const [x0, y0] = t.bounds, n = GRID;
+  const pos = new Float32Array(n * n * 3), uv = new Float32Array(n * n * 2), index = new Uint32Array((n - 1) * (n - 1) * 6);
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const k = j * n + i;
+    pos.set([x0 + i * STEP, t.terrain.cm[k] / 100, -(y0 + j * STEP)], k * 3);
+    uv.set([i / (n - 1), 1 - j / (n - 1)], k * 2);
+  }
+  let o = 0;
+  for (let j = 0; j < n - 1; j++) for (let i = 0; i < n - 1; i++) {
+    const a = j * n + i, b = a + 1, c = a + n, d = c + 1;
+    index.set([a, b, d, a, d, c], o); o += 6;
+  }
+  return { pos, uv, index };
+}
+
+const TREE_DENSITY: Record<string, number> = { forest: 1 / 60, park: 1 / 220, cemetery: 1 / 200, playground: 1 / 300, nature: 1 / 350, scrub: 1 / 400, residential: 1 / 450, grass: 1 / 600, education: 1 / 500, religious: 1 / 400 };
+
+/** Placeholder trees scattered by area kind (seeded, so stable), plus the real OSM trees. x, y, z, scale, rot each. */
+export function trees(t: TileData, hAt: Height): Float32Array {
+  const out: number[] = [];
+  const add = (x: number, y: number, s: number, r: number) => out.push(x, hAt(x, y), -y, s, r);
+  for (const [x, y] of t.trees ?? []) add(x, y, 1.1, (x * 7 + y) % 6.28);
+  const rand = rng(`trees${t.ix},${t.iy}`);
+  const segs: { a: XY; b: XY; r: number }[] = [];
+  for (const r of [...t.roads, ...t.sidewalks]) for (let i = 0; i < r.pts.length - 1; i++) segs.push({ a: r.pts[i], b: r.pts[i + 1], r: r.w / 2 + 1.5 });
+  const blocked = (x: number, y: number) =>
+    t.buildings.some((b) => pointInRing(x, y, b.ring)) || segs.some((s) => closestOnSegment(x, y, s.a, s.b).d2 < s.r * s.r);
+  let budget = 600;
+  for (const a of t.areas) {
+    const dens = TREE_DENSITY[a.kind];
+    if (!dens) continue;
+    const xs = a.ring.map((p) => p[0]), ys = a.ring.map((p) => p[1]);
+    const minX = Math.min(...xs), minY = Math.min(...ys), w = Math.max(...xs) - minX, h = Math.max(...ys) - minY;
+    const tries = Math.min(Math.round(Math.abs(signedArea(a.ring)) * dens * 1.3), budget * 3);
+    for (let i = 0; i < tries && budget > 0; i++) {
+      const x = minX + rand() * w, y = minY + rand() * h;
+      if (!inPolygon(x, y, a.ring, a.holes) || blocked(x, y)) continue;
+      add(x, y, 0.7 + rand() * 0.7, rand() * 6.28);
+      budget--;
+    }
+  }
+  return new Float32Array(out);
+}
+
+/** Named POIs that get a sign board. Bus stops and road features do not. */
+export const signPois = (t: TileData): Poi[] =>
+  t.pois.filter((p) => p.name && !/^(public_transport|highway):/.test(p.kind)).slice(0, 31);
+
+export const SIGN_CELL = { w: 256, h: 64, cols: 2 };
+/** Atlas cell rect in pixels; cell 0 is a solid colour used for posts and backs. */
+export const signCell = (i: number) => ({ x: (i % SIGN_CELL.cols) * SIGN_CELL.w, y: Math.floor(i / SIGN_CELL.cols) * SIGN_CELL.h });
+export const atlasSize = (n: number) => ({ w: SIGN_CELL.w * SIGN_CELL.cols, h: Math.ceil((n + 1) / SIGN_CELL.cols) * SIGN_CELL.h });
+
+/** Sign boards: on the nearest wall when the POI is inside a building, otherwise on a post facing the nearest road. */
+export function signs(t: TileData, hAt: Height, pois: Poi[]) {
+  const atlas = atlasSize(pois.length);
+  const pos: number[] = [], uv: number[] = [];
+  const push = (p: V3, u: number, v: number) => { pos.push(p[0], p[2], -p[1]); uv.push(u / atlas.w, v / atlas.h); };
+  const solid = (p: V3) => push(p, 8, 8);
+  const quadSolid = (a: V3, b: V3, c: V3, d: V3) => { for (const p of [a, b, c, a, c, d]) solid(p); };
+  pois.forEach((poi, i) => {
+    const home = t.buildings.find((b) => pointInRing(poi.x, poi.y, b.ring));
+    let x = poi.x, y = poi.y, nx = 0, ny = -1, z: number;
+    if (home) {
+      const ring = ccw(home.ring, true);
+      let best = { d2: Infinity, x: 0, y: 0, nx: 0, ny: 0 };
+      ring.forEach((p, k) => {
+        const q = ring[(k + 1) % ring.length], c = closestOnSegment(poi.x, poi.y, p, q);
+        const len = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+        if (c.d2 < best.d2) best = { ...c, nx: (q[1] - p[1]) / len, ny: -(q[0] - p[0]) / len };
+      });
+      ({ nx, ny } = best);
+      x = best.x + nx * 0.08; y = best.y + ny * 0.08;
+      z = hAt(best.x, best.y) + Math.min(3.2, home.h * 0.55);
+    } else {
+      let best = { d2: Infinity, x: poi.x, y: poi.y - 1 };
+      for (const r of t.roads) for (let k = 0; k < r.pts.length - 1; k++) {
+        const c = closestOnSegment(poi.x, poi.y, r.pts[k], r.pts[k + 1]);
+        if (c.d2 < best.d2) best = c;
+      }
+      const len = Math.hypot(best.x - poi.x, best.y - poi.y) || 1;
+      nx = (best.x - poi.x) / len; ny = (best.y - poi.y) / len;
+      const g = hAt(x, y);
+      z = g + 2.6;
+      const px = (dx: number, dy: number, zz: number): V3 => [x + dx, y + dy, zz];
+      const r = 0.06;
+      quadSolid(px(-r, -r, g), px(r, -r, g), px(r, -r, z), px(-r, -r, z));
+      quadSolid(px(r, -r, g), px(r, r, g), px(r, r, z), px(r, -r, z));
+      quadSolid(px(r, r, g), px(-r, r, g), px(-r, r, z), px(r, r, z));
+      quadSolid(px(-r, r, g), px(-r, -r, g), px(-r, -r, z), px(-r, r, z));
+      x += nx * 0.1; y += ny * 0.1;
+    }
+    // Viewer stands in front (along n) looking back; their right is r = (-ny, nx).
+    const rx = -ny, ry = nx, hw = 1.3, hh = 0.33;
+    const c = signCell(i + 1);
+    const u0 = c.x + 2, u1 = c.x + SIGN_CELL.w - 2, vt = c.y + 2, vb = c.y + SIGN_CELL.h - 2;
+    const BL: V3 = [x - rx * hw, y - ry * hw, z - hh], BR: V3 = [x + rx * hw, y + ry * hw, z - hh];
+    const TR: V3 = [x + rx * hw, y + ry * hw, z + hh], TL: V3 = [x - rx * hw, y - ry * hw, z + hh];
+    push(BL, u0, vb); push(BR, u1, vb); push(TR, u1, vt);
+    push(BL, u0, vb); push(TR, u1, vt); push(TL, u0, vt);
+    for (const p of [BL, TR, BR, BL, TL, TR]) solid(p); // back face
+  });
+  return { pos: new Float32Array(pos), uv: new Float32Array(uv), atlas };
+}
+
+/** Ids that must never be crime or fight targets: named buildings, named POIs and the buildings holding them. */
+export function protectedIds(t: TileData): string[] {
+  const ids = new Set<string>();
+  for (const b of t.buildings) if (b.name) ids.add(b.id);
+  for (const p of t.pois) {
+    if (!p.name) continue;
+    ids.add(p.id);
+    const home = t.buildings.find((b) => pointInRing(p.x, p.y, b.ring));
+    if (home) ids.add(home.id);
+  }
+  return [...ids];
+}
+
+/** Nearest point on a car road to (x, y) within this tile, or null. */
+export function nearestRoad(t: TileData, x: number, y: number) {
+  let best: { d2: number; x: number; y: number } | null = null;
+  for (const r of t.roads) {
+    if (!CAR_ROADS.has(r.kind)) continue;
+    for (let k = 0; k < r.pts.length - 1; k++) {
+      const c = closestOnSegment(x, y, r.pts[k], r.pts[k + 1]);
+      if (!best || c.d2 < best.d2) best = c;
+    }
+  }
+  return best;
+}
