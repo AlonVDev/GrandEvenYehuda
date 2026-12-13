@@ -1,0 +1,27 @@
+# data/ (owner: map teammate)
+
+Rebuild everything: `data/scripts/fetch_osm.sh && data/.venv/bin/python data/scripts/fetch_dem.py && data/.venv/bin/python data/scripts/build_tiles.py data/chunks`
+Venv: `python3 -m venv data/.venv && data/.venv/bin/pip install shapely pyproj numpy rasterio`. `raw/` and `.venv/` are gitignored.
+Sample (4 center tiles): `build_tiles.py data/sample --tiles -1,-1 0,-1 -1,0 0,0`.
+
+## Coordinate frame
+- Local metric frame: transverse Mercator on WGS84 centered on `index.json.origin` (lat 32.2680, lon 34.8800). Units: meters.
+- +X east, +Y north, Z up. For Three.js (Y up) map: three.x = x, three.y = elevation, three.z = -y.
+- Tile (ix, iy) covers x in [ix*256, (ix+1)*256), y in [iy*256, (iy+1)*256). Files: `c_{ix}_{iy}.json` (ix, iy may be negative). Store raw JSON; the server gzips.
+
+## index.json
+`version, format, generated, osm_snapshot, origin{lat,lon}, frame, tile_size (256), terrain_grid (33), town_bounds [minx,miny,maxx,maxy], town_polygon [[x,y]..], margin_m, attribution[] (show these in the game), tiles[]`.
+Each tile entry: `ix, iy, file, bytes, gzip_bytes, sha1 (12 hex, for cache busting), counts{roads,sidewalks,buildings,areas,pois,trees}, in_town, empty`.
+Tiles not listed do not exist (outside town + margin). `empty: true` tiles have only terrain.
+
+## Tile JSON (v1). All x/y are meters, 1 decimal.
+- `v, ix, iy, bounds [x0,y0,x1,y1]`
+- `roads[]`: `id, kind` (OSM highway value: motorway, trunk, primary, secondary, tertiary, residential, living_street, service, unclassified, *_link, pedestrian, track, path, footway, cycleway, steps, construction), `w` road width m, `pts [[x,y]..]` centerline CLIPPED to the tile (a road crossing tiles appears in each, ends touch the tile edge), optional `name, name_en, oneway (1 forward / -1 reverse), bridge, tunnel, surface`. Widths are guesses from road class unless OSM has width/lanes.
+- `sidewalks[]`: `id, kind:"sidewalk", w, pts` (centerline, clipped), `src: "osm" | "generated"`. Generated ones are offset copies of road edges (guess, may cross driveways/buildings).
+- `buildings[]`: `id` (w/r + OSM id), `type` (OSM building value, "yes" = unknown), `ring [[x,y]..]` outer ring, counter-clockwise, NOT closed (do not repeat first point), optional `holes[]` (clockwise rings), `h` height m (roof top above ground), `height_src: osm|guess`, `levels?`, `roof` (flat|hipped|gabled|...), `roof_src: osm|guess`, `color?`, `roof_color?`, `name?, name_en?, addr?`, `tier: landmark|main|rest` (provisional), `conf: known|inferred|guess`, `outside_town` (in margin). Assigned to a tile by centroid; ring may overhang the tile edge. Base elevation: sample `terrain` at the centroid.
+- `areas[]`: `id, kind` (park, playground, pitch, sports, pool, nature, grass, forest, farmland, scrub, sand, rock, water, residential, commercial, industrial, education, religious, cemetery, construction, railway, military, parking, square), `ring, holes?, name?`; polygons CLIPPED to the tile.
+- `pois[]`: `id, kind` ("amenity:cafe", "shop:supermarket", "highway:bus_stop" ...), `x, y, name?, name_en?`. Real names are kept; no crime or fight may target a named place (decisions.md).
+- `trees[]`: `[x,y]` OSM natural=tree nodes.
+- `terrain`: `{n:33, cm:[...]}`, n*n Int16 elevations in CENTIMETERS above sea level, row-major, row 0 = south edge (y0), column 0 = west edge (x0); spacing 8 m, grid includes both tile edges so neighbours match. Source is 30 m DEM, so it shows hills not curbs.
+
+Heights: only a few OSM buildings have height/levels; the rest are rule-based guesses (`config/params.json`) with deterministic variation, marked `height_src: guess`.

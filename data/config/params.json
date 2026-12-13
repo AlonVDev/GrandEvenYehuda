@@ -1,0 +1,29 @@
+{
+  "origin": {"lat": 32.2680, "lon": 34.8800, "note": "Local frame origin near the town center. +X east, +Y north, meters."},
+  "tile_size": 256,
+  "terrain_grid": 33,
+  "margin_m": 500,
+  "coord_decimals": 1,
+  "road_width_m": {
+    "motorway": 14, "motorway_link": 7, "trunk": 12, "trunk_link": 7, "primary": 10, "primary_link": 6,
+    "secondary": 9, "secondary_link": 6, "tertiary": 7.5, "tertiary_link": 5, "unclassified": 6,
+    "residential": 6, "living_street": 5, "service": 4, "pedestrian": 4, "track": 3, "construction": 6,
+    "footway": 2, "path": 1.5, "cycleway": 2.5, "steps": 2, "corridor": 2, "raceway": 8
+  },
+  "lane_width_m": 3.2,
+  "sidewalk": {"width_m": 2.0, "gap_m": 0.3, "generated_for": ["primary","secondary","tertiary","residential","unclassified","living_street","primary_link","secondary_link","tertiary_link"]},
+  "skip_highway": ["proposed", "raceway", "corridor"],
+  "floor_height_m": 3.0,
+  "height_guess": {
+    "note": "Rule-based guesses, all marked height_src=guess. Variation is deterministic from the OSM id.",
+    "by_type": {
+      "house": [6.5, 1.0], "detached": [6.5, 1.0], "semidetached_house": [7, 1.0], "villa": [7, 1.0],
+      "apartments": [15, 3.0], "residential": [12, 3.0], "retail": [6, 1.0], "commercial": [9, 3.0],
+      "office": [12, 3.0], "industrial": [8, 1.5], "warehouse": [8, 1.5], "school": [9, 1.0],
+      "kindergarten": [4.5, 0.5], "college": [12, 2.0], "synagogue": [9, 1.5], "train_station": [8, 1.0],
+      "sports_hall": [10, 1.0], "civic": [10, 1.5], "greenhouse": [4, 0.5], "roof": [4, 0.3],
+      "garage": [3, 0.2], "garages": [3, 0.2], "shed": [2.8, 0.2], "carport": [3, 0.2], "hut": [2.8, 0.2]
+    },
+    "by_footprint_m2": [[40, 3.0, 0.3], [250, 6.5, 1.0], [500, 8.5, 1.5], [1200, 11, 2.5], [1e9, 10, 2.0]]
+  }
+}
