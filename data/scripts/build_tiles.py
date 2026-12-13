@@ -193,6 +193,21 @@ for el in load("buildings"):
         b["_p"] = p; buildings.append(b)
 print("buildings", len(buildings), "in town", sum(not b["outside_town"] for b in buildings))
 
+# request 4: cut generated sidewalks where they cross buildings or other roads (side streets, driveways); drop pieces < 3 m.
+from shapely.prepared import prep
+blk = [b["_p"].buffer(0.3) for b in buildings] + [r["pts"].buffer(r["w"] / 2) for r in roads if r["kind"] in ("service", "residential", "living_street", "unclassified", "tertiary", "secondary", "primary", "tertiary_link", "secondary_link", "primary_link") and not r.get("bridge") and not r.get("tunnel")]
+blk_owner = [None] * len(buildings) + [r["id"] for r in roads if r["kind"] in ("service", "residential", "living_street", "unclassified", "tertiary", "secondary", "primary", "tertiary_link", "secondary_link", "primary_link") and not r.get("bridge") and not r.get("tunnel")]
+blk_tree = STRtree(blk); cut_gen, n_cut = [], 0
+for g in gen:
+    parent = g["id"][1:-1]  # g<roadid><l|r>
+    hit = [blk[i] for i in blk_tree.query(g["pts"]) if blk_owner[i] != parent and blk[i].intersects(g["pts"])]
+    if not hit: cut_gen.append(g); continue
+    n_cut += 1
+    for k, piece in enumerate(lines(g["pts"].difference(unary_union(hit)))):
+        if piece.length >= 3: cut_gen.append({**g, "id": f"{g['id']}_{k}", "pts": piece})
+print("generated sidewalks cut:", n_cut, "->", len(cut_gen), "pieces")
+gen = cut_gen; sidewalks = sidewalks_osm + gen
+
 # ---------- areas ----------
 def area_kind(t):
     for k, vals in (("landuse", None), ("leisure", None), ("natural", None), ("waterway", None)):

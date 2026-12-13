@@ -59,3 +59,6 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 ## Skyline summary (request 5, additive)
 - `chunks/skyline.json` (listed in `index.json` as `skyline: {file, bytes, gzip_bytes, sha1, buildings, tiles}`; not in `sample/`), about 145 KB gzipped for the whole town.
 - `{v, note, tiles:[{ix, iy, cm9:[81 ints]}], buildings:[{id, t:[ix,iy], h, ring:[[x,y]..<=8 points]}]}`. `cm9` is the terrain at 32 m spacing (row 0 = south, col 0 = west, centimeters above sea level). Buildings: in-town only, footprints under 12 m2 left out; `h` is the same guessed or OSM height as in the tiles.
+
+## Sidewalk clipping (request 4)
+- Generated sidewalks (`src: "generated"`) are cut where they would cross a building (0.3 m buffer) or the surface of another road (side streets, service roads/driveways); pieces under 3 m are dropped. 1,859 offsets became 3,009 pieces (ids get a `_k` suffix when cut). The gaps at side streets are where pedestrians cross. Format unchanged. Cut sidewalks mean a driveway or building overlap is no longer drawn; sidewalks across small unmapped driveways are still possible.
