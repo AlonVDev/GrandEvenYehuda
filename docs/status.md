@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-13 by the lead, after coder milestone 1.
+Updated 2026-12-13 by the lead, after coder milestone 2.
 
 ## Done
 - Team set up: map, coder and researcher agents; agent teams enabled. The game is private (CLAUDE.md updated 2c454c4).
@@ -13,19 +13,26 @@ Updated 2026-12-13 by the lead, after coder milestone 1.
   - Far skyline of the whole town in one draw call. Third-person camera (Z cycles close, far and aerial). The OSM and Copernicus credit is always visible.
   - Coder's measurements (desktop preview): 120 fps (display cap), 43-116 draw calls, 137k-257k triangles, 52-71 MB heap. A north-to-south walk across the town showed no stalls or fall-through.
 
+- **Coder M2: phones, gamepad, menus** (a6dea4a). Lead checked that `tsc`, `npm test` (10 pass) and `npm run build` all pass, and that dist/chunks is in the build.
+  - Start point moved to the council street. Start, pause, settings (language, graphics Auto/Low/High, invert look, sensitivity) and a credits page.
+  - Hebrew (RTL) and English throughout; the touch layout mirrors in Hebrew.
+  - Touch stick, drag-look and buttons. Gamepad with menu navigation.
+  - GitHub Pages workflow (.github/workflows/pages.yml), base /GrandEvenYehuda/. Not pushed or deployed.
+- Real trees: 19,209 from the Survey of Israel canopy layer (544cc11). Map data requests 1, 2, 4 and 5 done: bridge layers, road graph, skyline.json, sidewalk clipping.
+
 ## In progress
-- Map: turning the canopy shapefile into trees (`trees_v2`, `trees_complete`).
+- Optimizer (opus): measuring a baseline and writing a plan, with no code changes yet.
+- Map: remaining work (trees_complete flag, request 3 signals and crossings).
 
 ## Blocked
-- Nothing.
+- First deploy: waits for the owner to make the repo public, set Pages to "GitHub Actions" and OK the push.
 
-## Known limits after M1
+## Known limits
 - Bridges are draped on the terrain (needs data request #1). Trees and sign posts have no colliders (planned for M3).
 - The JS bundle is 1.8 MB gzipped (mostly Rapier WASM). The skyline fetches every tile once (1.1 MB gzipped); request #5 asks for skyline.json.
-- Tested only in Chrome on desktop. Not tested on Firefox, Safari or phones. The help bar is English only.
-- The start point (origin) is about 800 m west of the council and shops.
+- Tested in Chrome only, phones emulated and the gamepad mocked. No real phone, gamepad, Firefox or Safari yet.
 
 ## Next
-1. Owner decides the start point and the hosting for a private game. Then the coder starts M2: touch, gamepad, Hebrew/English menus, first deploy.
-2. Map: after the trees, data requests 1-6 in docs/requests.md (bridges and the road graph first, which M3 needs).
-3. Optimizer starts after M2 (bundle size, phone fps).
+1. Owner: deploy (repo public, Pages source, push), then test on a real phone and gamepad.
+2. Owner approves the optimizer's plan; fixes go one at a time.
+3. Coder M3 (driving and taking cars): ask the owner first. It uses the road graph and bridge data.
