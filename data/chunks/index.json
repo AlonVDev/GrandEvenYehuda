@@ -3230,9 +3230,9 @@
    "ix": 1,
    "iy": 0,
    "file": "c_1_0.json",
-   "bytes": 33468,
+   "bytes": 33484,
    "gzip_bytes": 8185,
-   "sha1": "836dcd53bae6",
+   "sha1": "98b12e665177",
    "counts": {
     "roads": 35,
     "sidewalks": 39,

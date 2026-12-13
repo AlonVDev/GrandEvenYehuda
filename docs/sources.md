@@ -30,6 +30,16 @@ All CC BY 2.5, credit: author (see table below) / PikiWiki Israel, via Wikimedia
 | 94933 https://commons.wikimedia.org/wiki/File%3A94933_ibn_yehuda_center_PikiWiki_Israel.jpg | used (town style only) | night aerial; no faces; cars too small to read plates; shows flat-roofed blocks and red-tile pitched villas |
 | 94934 https://commons.wikimedia.org/wiki/File%3A94934_foundersamp39_square_PikiWiki_Israel.jpg | used | night aerial of Founders' Square drum; no faces/plates |
 | 94935 https://commons.wikimedia.org/wiki/File%3A94935_sderot_derech_rabin_PikiWiki_Israel.jpg | used (town style only) | night aerial of the main avenue; no faces; plates unreadable |
+| 78386 https://commons.wikimedia.org/wiki/File%3APikiWiki_Israel_78386_dongi_blessing_in_even_yehuda.jpg | used | no faces/plates; Dongi water tower exterior (title mentions a blessing, image shows only the tower) |
+| 78404 https://commons.wikimedia.org/wiki/File%3APikiWiki_Israel_78404_beit_yechiel_museum_rishonim_even_yehuda.jpg | not used | framed historic posters; no building information |
+| 78405 https://commons.wikimedia.org/wiki/File%3APikiWiki_Israel_78405_beit_yechiel_museum_rishonim_even_yehuda.jpg | not used | museum posters; no building information |
+| 78406 https://commons.wikimedia.org/wiki/File%3APikiWiki_Israel_78406_beit_yechiel_museum_rishonim_even_yehuda.jpg | not used | museum wall text; no building information |
+| 78407 https://commons.wikimedia.org/wiki/File%3APikiWiki_Israel_78407_beit_yechiel_museum_rishonim_even_yehuda.jpg | not used | museum interior display; no faces/plates |
+| 78408 https://commons.wikimedia.org/wiki/File%3APikiWiki_Israel_78408_beit_yechiel_museum_rishonim_even_yehuda.jpg | not used | museum display case; no faces/plates |
+| 78409 https://commons.wikimedia.org/wiki/File%3APikiWiki_Israel_78409_beit_yechiel_museum_rishonim_even_yehuda.jpg | not used | museum display niche; no faces/plates |
+| 94936 https://commons.wikimedia.org/wiki/File%3A94936_even_yehuda_and_netanya_PikiWiki_Israel.jpg | used (town style only) | night aerial; no faces; plates unreadable |
+| 94778 https://commons.wikimedia.org/wiki/File%3A94778_sunset_in_netanya_15223_PikiWiki_Israel.jpg | downloaded, not inspected | title says sunset; not building information |
+| 94932 https://commons.wikimedia.org/wiki/File%3A94932_paul_wingate_at_sunset_PikiWiki_Israel.jpg | downloaded, not inspected | title says sunset; not building information |
 
 ## Wikimedia Commons files inside the town (metadata only; images NOT downloaded or used yet)
 Each file keeps its own license; credit = author + license + link. Faces and license plates not yet checked: check before using any as a reference. Coordinates are the photo location (approximate).

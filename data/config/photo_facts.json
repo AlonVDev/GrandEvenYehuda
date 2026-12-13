@@ -1,11 +1,81 @@
 {
-  "note": "Facts read by eye from Commons photos (CC BY 2.5 / PikiWiki Israel). conf: known = seen directly in daylight photo of this building; inferred = photo is of an adjacent or night view, or building identity matched only by coordinates.",
-  "w1087141032": {"name_en": "Guard house (Beit HaShomer)", "photos": ["104458", "104459", "104460", "104461"],
-    "color": {"v": "#E9E2CF", "conf": "known"}, "floors": {"v": 2, "conf": "inferred"}, "roof": {"v": "flat", "conf": "known", "note": "concrete slab with overhang; remains of a wooden/tile eave on one side"},
-    "state": "derelict: windows without glass, peeling cream plaster"},
-  "w1083704041": {"name_en": "Beit Yechiel hall (Rishonim museum complex)", "photos": ["78400"],
-    "color": {"v": "#CDB892", "conf": "inferred"}, "floors": {"v": 1, "conf": "inferred"}, "roof": {"v": "flat", "conf": "inferred", "note": "flat roof, wide beige fascia, covered colonnade porch"},
-    "sign_text_seen": "בית יחיאל (name only)"},
-  "w1082861005": {"name_en": "Founders' Square central drum", "photos": ["94934"], "shape": {"v": "cylinder", "conf": "inferred"},
-    "color": {"v": "#E6D9C0", "conf": "inferred", "note": "seen only in a night aerial photo, colour uncertain"}}
+ "note": "Facts read by eye from Commons photos (CC BY 2.5 / PikiWiki Israel). conf: known = seen directly in daylight photo of this building; inferred = photo is of an adjacent or night view, or building identity matched only by coordinates.",
+ "w1087141032": {
+  "name_en": "Guard house (Beit HaShomer)",
+  "photos": [
+   "104458",
+   "104459",
+   "104460",
+   "104461"
+  ],
+  "color": {
+   "v": "#E9E2CF",
+   "conf": "known"
+  },
+  "floors": {
+   "v": 2,
+   "conf": "inferred"
+  },
+  "roof": {
+   "v": "flat",
+   "conf": "known",
+   "note": "concrete slab with overhang; remains of a wooden/tile eave on one side"
+  },
+  "state": "derelict: windows without glass, peeling cream plaster"
+ },
+ "w1083704041": {
+  "name_en": "Beit Yechiel hall (Rishonim museum complex)",
+  "photos": [
+   "78400"
+  ],
+  "color": {
+   "v": "#CDB892",
+   "conf": "inferred"
+  },
+  "floors": {
+   "v": 1,
+   "conf": "inferred"
+  },
+  "roof": {
+   "v": "flat",
+   "conf": "inferred",
+   "note": "flat roof, wide beige fascia, covered colonnade porch"
+  },
+  "sign_text_seen": "בית יחיאל (name only)"
+ },
+ "w1082861005": {
+  "name_en": "Founders' Square central drum",
+  "photos": [
+   "94934"
+  ],
+  "shape": {
+   "v": "cylinder",
+   "conf": "inferred"
+  },
+  "color": {
+   "v": "#E6D9C0",
+   "conf": "inferred",
+   "note": "seen only in a night aerial photo, colour uncertain"
+  }
+ },
+ "w1082901629": {
+  "name_en": "Dongi water tower (reservoir)",
+  "photos": [
+   "78386"
+  ],
+  "shape": {
+   "v": "cylinder",
+   "conf": "known"
+  },
+  "color": {
+   "v": "#A9A598",
+   "conf": "known",
+   "note": "bare board-marked concrete, stained"
+  },
+  "roof": {
+   "v": "flat",
+   "conf": "inferred",
+   "note": "open flat top with parapet"
+  }
+ }
 }
