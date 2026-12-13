@@ -57,3 +57,8 @@ Every answer from the owner, newest last. Read before starting work.
 - CC BY-SA and other licenses: allowed. Wikimedia photos of any license may be used for facts, still logged and credited.
 - Tree canopy file: data.gov.il blocks automated downloads; the owner can download it in a browser to data/raw/canopy/canopy.zip.
 - Hosting: a public GitHub Pages site would be visible to anyone with the link. Revisit at M2.
+
+## 2026-12-13: After M1
+- Start point: town centre at the council and shops (around ?at=850,195), not the map origin.
+- Hosting: GitHub Pages with the repo made public (code and data visible; the game at an open, unlisted URL). The owner changes the repo's visibility themselves at deploy time; agents never push or change visibility without the owner's go.
+- M2 approved: touch, gamepad, Hebrew/English menus with RTL, settings, credits page, first deploy.
