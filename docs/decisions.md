@@ -42,3 +42,11 @@ Every answer from the owner, newest last. Read before starting work.
 ## 2026-12-13: Map Phase 3 follow-ups
 - Commons photos: download and inspect 10-15 landmark files, only CC0, public domain and CC BY-family, each credited; check for faces and plates.
 - Landmarks: the automatic list of 41 is fine for now.
+
+## 2026-12-13: Tree source and more photos
+- Research: docs/research/tree-imagery.md (352405c).
+- The owner asked to use GovMap imagery anyway ("just for myself and some friends"). The lead declined: GovMap's terms forbid scraping, screenshots, bulk download, building databases and ML use without the Survey of Israel director's written consent, whatever the audience. CLAUDE.md also requires a license that allows use.
+- Trees: the Survey of Israel "National tree canopy mapping" on data.gov.il (from its 2021 aerials; portal licence: derived and commercial use allowed, credit the source, no implied state endorsement). Owner allowed it. Meta/WRI 1 m canopy height (CC BY 4.0) may add tree heights or fill gaps.
+- Download approved: nationalcanopytrees ZIP (~359 MB) into data/raw/, dev-only, never shipped.
+- Licence: the portal licence is enough; no email to the Survey of Israel.
+- Photos: fetch and inspect more of the 92 in-town Wikimedia Commons files (same rules: CC0, PD, CC BY-family; skip faces and plates).
