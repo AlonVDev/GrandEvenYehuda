@@ -187,13 +187,71 @@ export const SIGN_CELL = { w: 256, h: 64, cols: 2 };
 export const signCell = (i: number) => ({ x: (i % SIGN_CELL.cols) * SIGN_CELL.w, y: Math.floor(i / SIGN_CELL.cols) * SIGN_CELL.h });
 export const atlasSize = (n: number) => ({ w: SIGN_CELL.w * SIGN_CELL.cols, h: Math.ceil((n + 1) / SIGN_CELL.cols) * SIGN_CELL.h });
 
-/** Sign boards: on the nearest wall when the POI is inside a building, otherwise on a post facing the nearest road. */
-export function signs(t: TileData, hAt: Height, pois: Poi[]) {
-  const atlas = atlasSize(pois.length);
+export type Lang = 'he' | 'en';
+export interface Junction { x: number; y: number; streets: { name: string; text: string; dx: number; dy: number; w: number }[] }
+
+/** Junctions where two or more named streets meet (shared OSM node), merged within 25 m, at most 3 blades each.
+ * Only nodes inside this tile, so a junction on the border is built once. */
+export function junctions(t: TileData, lang: Lang): Junction[] {
+  const [x0, y0, x1, y1] = t.bounds;
+  const at = new Map<number, Junction>();
+  for (const r of t.roads) {
+    if (!r.name || !r.nodes) continue;
+    const text = lang === 'en' ? r.name_en ?? r.name : r.name;
+    r.nodes.forEach((id, i) => {
+      const p = r.pts[i], q = r.pts[i + 1] ?? r.pts[i - 1];
+      if (id == null || !q) return;
+      const len = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+      let j = at.get(id);
+      if (!j) at.set(id, (j = { x: p[0], y: p[1], streets: [] }));
+      if (!j.streets.some((s) => s.name === r.name)) j.streets.push({ name: r.name!, text, dx: (q[0] - p[0]) / len, dy: (q[1] - p[1]) / len, w: r.w });
+    });
+  }
+  const out: Junction[] = [];
+  for (const j of at.values()) {
+    if (j.streets.length < 2 || j.x < x0 || j.x >= x1 || j.y < y0 || j.y >= y1) continue;
+    const near = out.find((o) => (o.x - j.x) ** 2 + (o.y - j.y) ** 2 < 25 * 25);
+    if (!near) { out.push(j); continue; }
+    for (const s of j.streets) if (!near.streets.some((n) => n.name === s.name)) near.streets.push(s);
+  }
+  for (const j of out) j.streets = j.streets.slice(0, 3);
+  return out;
+}
+
+export interface SignText { text: string; street: boolean }
+
+/** POI boards (on the nearest wall when inside a building, otherwise on a post facing the nearest road)
+ * and street-name poles at junctions, all in one atlas so a tile draws its signs in one call. */
+export function signs(t: TileData, hAt: Height, pois: Poi[], streets: Junction[] = []) {
+  const texts: SignText[] = pois.map((p) => ({ text: p.name!, street: false }));
+  const cellOf = new Map<string, number>();
+  for (const j of streets) for (const s of j.streets) if (!cellOf.has(s.text)) { cellOf.set(s.text, texts.length + 1); texts.push({ text: s.text, street: true }); }
+  const atlas = atlasSize(texts.length);
   const pos: number[] = [], uv: number[] = [];
   const push = (p: V3, u: number, v: number) => { pos.push(p[0], p[2], -p[1]); uv.push(u / atlas.w, v / atlas.h); };
   const solid = (p: V3) => push(p, 8, 8);
   const quadSolid = (a: V3, b: V3, c: V3, d: V3) => { for (const p of [a, b, c, a, c, d]) solid(p); };
+  const post = (x: number, y: number, g: number, z: number, r: number) => {
+    const px = (dx: number, dy: number, zz: number): V3 => [x + dx, y + dy, zz];
+    quadSolid(px(-r, -r, g), px(r, -r, g), px(r, -r, z), px(-r, -r, z));
+    quadSolid(px(r, -r, g), px(r, r, g), px(r, r, z), px(r, -r, z));
+    quadSolid(px(r, r, g), px(-r, r, g), px(-r, r, z), px(r, r, z));
+    quadSolid(px(-r, r, g), px(-r, -r, g), px(-r, -r, z), px(-r, r, z));
+    quadSolid(px(-r, -r, z), px(r, -r, z), px(r, r, z), px(-r, r, z));
+  };
+  /** Board centred at (x, y, z); (rx, ry) is the reader's right on the front. Back shows the text mirrored-correct or plain. */
+  const board = (x: number, y: number, z: number, rx: number, ry: number, hw: number, hh: number, cell: number, backText: boolean) => {
+    const c = signCell(cell);
+    const u0 = c.x + 2, u1 = c.x + SIGN_CELL.w - 2, vt = c.y + 2, vb = c.y + SIGN_CELL.h - 2;
+    const BL: V3 = [x - rx * hw, y - ry * hw, z - hh], BR: V3 = [x + rx * hw, y + ry * hw, z - hh];
+    const TR: V3 = [x + rx * hw, y + ry * hw, z + hh], TL: V3 = [x - rx * hw, y - ry * hw, z + hh];
+    push(BL, u0, vb); push(BR, u1, vb); push(TR, u1, vt);
+    push(BL, u0, vb); push(TR, u1, vt); push(TL, u0, vt);
+    if (!backText) { for (const p of [BL, TR, BR, BL, TL, TR]) solid(p); return; }
+    // Seen from behind, BR is on the reader's left.
+    push(BR, u0, vb); push(BL, u1, vb); push(TL, u1, vt);
+    push(BR, u0, vb); push(TL, u1, vt); push(TR, u0, vt);
+  };
   pois.forEach((poi, i) => {
     const home = t.buildings.find((b) => pointInRing(poi.x, poi.y, b.ring));
     let x = poi.x, y = poi.y, nx = 0, ny = -1, z: number;
@@ -218,25 +276,28 @@ export function signs(t: TileData, hAt: Height, pois: Poi[]) {
       nx = (best.x - poi.x) / len; ny = (best.y - poi.y) / len;
       const g = hAt(x, y);
       z = g + 2.6;
-      const px = (dx: number, dy: number, zz: number): V3 => [x + dx, y + dy, zz];
-      const r = 0.06;
-      quadSolid(px(-r, -r, g), px(r, -r, g), px(r, -r, z), px(-r, -r, z));
-      quadSolid(px(r, -r, g), px(r, r, g), px(r, r, z), px(r, -r, z));
-      quadSolid(px(r, r, g), px(-r, r, g), px(-r, r, z), px(r, r, z));
-      quadSolid(px(-r, r, g), px(-r, -r, g), px(-r, -r, z), px(-r, r, z));
+      post(x, y, g, z, 0.06);
       x += nx * 0.1; y += ny * 0.1;
     }
-    // Viewer stands in front (along n) looking back; their right is r = (-ny, nx).
-    const rx = -ny, ry = nx, hw = 1.3, hh = 0.33;
-    const c = signCell(i + 1);
-    const u0 = c.x + 2, u1 = c.x + SIGN_CELL.w - 2, vt = c.y + 2, vb = c.y + SIGN_CELL.h - 2;
-    const BL: V3 = [x - rx * hw, y - ry * hw, z - hh], BR: V3 = [x + rx * hw, y + ry * hw, z - hh];
-    const TR: V3 = [x + rx * hw, y + ry * hw, z + hh], TL: V3 = [x - rx * hw, y - ry * hw, z + hh];
-    push(BL, u0, vb); push(BR, u1, vb); push(TR, u1, vt);
-    push(BL, u0, vb); push(TR, u1, vt); push(TL, u0, vt);
-    for (const p of [BL, TR, BR, BL, TL, TR]) solid(p); // back face
+    board(x, y, z, -ny, nx, 1.3, 0.33, i + 1, false);
   });
-  return { pos: new Float32Array(pos), uv: new Float32Array(uv), atlas };
+  for (const j of streets) {
+    // Pole on the corner between the first two streets, clear of both carriageways.
+    const [a, b] = j.streets;
+    let bx = a.dx + b.dx, by = a.dy + b.dy;
+    const bl = Math.hypot(bx, by);
+    if (bl < 0.2) { bx = -a.dy; by = a.dx; } else { bx /= bl; by /= bl; }
+    const off = (Math.max(...j.streets.map((s) => s.w)) / 2 + 1) * 1.45;
+    const x = j.x + bx * off, y = j.y + by * off, g = hAt(x, y);
+    const top = g + 2.5 + j.streets.length * 0.46;
+    post(x, y, g, top, 0.05);
+    j.streets.forEach((s, k) => {
+      // Each blade runs along its own street and sticks out from the pole.
+      const z = g + 2.5 + k * 0.46 + 0.21;
+      board(x + s.dx * 1, y + s.dy * 1, z, s.dx, s.dy, 1, 0.2, cellOf.get(s.text)!, true); // cartoon-sized: 2 m x 0.4 m
+    });
+  }
+  return { pos: new Float32Array(pos), uv: new Float32Array(uv), atlas, texts };
 }
 
 /** Ids that must never be crime or fight targets: named buildings, named POIs and the buildings holding them. */

@@ -1,7 +1,9 @@
 // Tile format v1, see data/README.md. All x/y in meters, local frame (+X east, +Y north).
 export type XY = [number, number];
 
-export interface Road { id: string; kind: string; w: number; pts: XY[]; name?: string; name_en?: string; bridge?: boolean | number; tunnel?: boolean | number }
+export interface Road { id: string; kind: string; w: number; pts: XY[]; name?: string; name_en?: string; bridge?: boolean | number; tunnel?: boolean | number;
+  /** OSM node id per point, null where the tile edge cut the road. */
+  nodes?: (number | null)[] }
 export interface Building {
   id: string; type: string; ring: XY[]; holes?: XY[][]; h: number; roof: string;
   color?: string; roof_color?: string; name?: string; name_en?: string; tier?: string;

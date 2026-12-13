@@ -1,6 +1,7 @@
 // Canvas baking in the worker: per-tile ground texture and sign atlas.
 import { CAR_ROADS, SIGN_CELL, signCell } from './mesher.ts';
-import type { Poi, TileData, XY } from './types.ts';
+import type { SignText } from './mesher.ts';
+import type { TileData, XY } from './types.ts';
 
 const PX = 2; // pixels per meter: 512 px per 256 m tile
 export const AREA_COLOR: Record<string, string> = {
@@ -43,16 +44,16 @@ export function bakeGround(t: TileData): ImageBitmap {
   return cv.transferToImageBitmap();
 }
 
-export function bakeSigns(pois: Poi[], atlas: { w: number; h: number }): ImageBitmap {
+export function bakeSigns(texts: SignText[], atlas: { w: number; h: number }): ImageBitmap {
   const cv = new OffscreenCanvas(atlas.w, atlas.h), g = cv.getContext('2d')!;
   g.fillStyle = '#2d3f5c'; g.fillRect(0, 0, 16, 16); // cell 0 corner: solid colour for posts and backs
-  pois.forEach((p, i) => {
+  texts.forEach(({ text, street }, i) => {
     const c = signCell(i + 1);
-    g.fillStyle = '#1f4e8c'; g.fillRect(c.x, c.y, SIGN_CELL.w, SIGN_CELL.h);
-    g.strokeStyle = '#f4f1e8'; g.lineWidth = 3; g.strokeRect(c.x + 4, c.y + 4, SIGN_CELL.w - 8, SIGN_CELL.h - 8);
-    const text = p.name!;
-    g.direction = /[֐-׿]/.test(text) ? 'rtl' : 'ltr';
-    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff';
+    // POI boards: blue with white text. Street blades: white with blue text and border.
+    g.fillStyle = street ? '#f7f7f2' : '#1f4e8c'; g.fillRect(c.x, c.y, SIGN_CELL.w, SIGN_CELL.h);
+    g.strokeStyle = street ? '#1f4e8c' : '#f4f1e8'; g.lineWidth = street ? 6 : 3; g.strokeRect(c.x + 4, c.y + 4, SIGN_CELL.w - 8, SIGN_CELL.h - 8);
+    g.direction = /[\u0590-\u05FF]/.test(text) ? 'rtl' : 'ltr';
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = street ? '#1f4e8c' : '#ffffff';
     let size = 34;
     do { g.font = `bold ${size}px "Arial Hebrew", Arial, system-ui, sans-serif`; } while (g.measureText(text).width > SIGN_CELL.w - 20 && --size > 12);
     g.fillText(text, c.x + SIGN_CELL.w / 2, c.y + SIGN_CELL.h / 2 + 2, SIGN_CELL.w - 20);

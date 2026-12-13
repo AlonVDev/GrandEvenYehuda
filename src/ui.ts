@@ -13,6 +13,7 @@ export class UI {
   state: 'menu' | 'playing' = 'menu';
   settings: Settings = { quality: 'auto', invertY: false, sensitivity: 1, ...JSON.parse(localStorage.getItem('settings') ?? '{}') };
   onSettings: (s: Settings) => void = () => {};
+  onLang: (l: typeof lang) => void = () => {};
   private menu = document.querySelector<HTMLElement>('#menu')!;
   private help = document.querySelector<HTMLElement>('#help')!;
   private menuBtn = document.querySelector<HTMLElement>('#btn-menu')!;
@@ -48,7 +49,7 @@ export class UI {
     if (a === 'play' || a === 'resume') return this.resume();
     if (a === 'settings' || a === 'credits') { this.backTo = this.screen; return this.show(a); }
     if (a === 'back') return this.show(this.backTo);
-    if (a === 'lang') setLang(lang === 'he' ? 'en' : 'he');
+    if (a === 'lang') { setLang(lang === 'he' ? 'en' : 'he'); this.onLang(lang); }
     if (a === 'quality') s.quality = QUALITY[(QUALITY.indexOf(s.quality) + 1) % QUALITY.length];
     if (a === 'invert') s.invertY = !s.invertY;
     if (a === 'sens') s.sensitivity = SENS[(SENS.indexOf(s.sensitivity) + 1) % SENS.length] ?? 1;

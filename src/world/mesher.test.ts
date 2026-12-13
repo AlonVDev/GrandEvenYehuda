@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { Soup, heightAt, orientedBox, pointInRing } from './geom.ts';
-import { building, ground, protectedIds, roads, signPois, signs, terrainFn, trees } from './mesher.ts';
+import { building, ground, junctions, protectedIds, roads, signPois, signs, terrainFn, trees } from './mesher.ts';
 import type { TileData } from './types.ts';
 
 const tile: TileData = JSON.parse(readFileSync(new URL('../../data/sample/c_0_0.json', import.meta.url), 'utf8'));
@@ -72,4 +72,20 @@ test('signs and protected ids for named POIs', () => {
   assert.ok(s.pos.length > 0 && s.pos.every(Number.isFinite));
   const ids = protectedIds(t);
   for (const p of pois) assert.ok(ids.includes(p.id));
+});
+
+test('street-name poles at junctions of named streets, in the chosen language', () => {
+  const t: TileData = JSON.parse(readFileSync(new URL('../../data/chunks/c_3_0.json', import.meta.url), 'utf8'));
+  const he = junctions(t, 'he'), en = junctions(t, 'en');
+  assert.ok(he.length > 0 && he.length === en.length);
+  for (const j of he) {
+    assert.ok(j.streets.length >= 2 && j.streets.length <= 3);
+    assert.ok(j.x >= t.bounds[0] && j.x < t.bounds[2] && j.y >= t.bounds[1] && j.y < t.bounds[3]);
+    assert.equal(new Set(j.streets.map((s) => s.name)).size, j.streets.length);
+  }
+  for (let a = 0; a < he.length; a++) for (let b = a + 1; b < he.length; b++) assert.ok(Math.hypot(he[a].x - he[b].x, he[a].y - he[b].y) >= 25);
+  assert.ok(en.some((j) => j.streets.some((s) => /^[A-Za-z]/.test(s.text))));
+  const s = signs(t, terrainFn(t), [], he);
+  assert.ok(s.pos.length > 0 && s.pos.every(Number.isFinite) && s.uv.every((v) => v >= 0 && v <= 1));
+  assert.ok(s.texts.every((x) => x.street));
 });

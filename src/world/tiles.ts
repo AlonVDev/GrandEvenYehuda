@@ -116,6 +116,13 @@ export class World {
     } else if (!this.inflight.size && !this.farRequested) this.requestFar();
   }
 
+  /** Street signs follow the UI language: tell the worker and rebuild the loaded tiles. */
+  setLang(lang: 'he' | 'en') {
+    this.worker.postMessage({ type: 'lang', lang });
+    for (const t of this.loaded.values()) { t.dispose(); this.setMask(t.mesh.ix, t.mesh.iy, 0); }
+    this.loaded.clear();
+  }
+
   hasCollider(x: number, y: number) { return !!this.loaded.get(key(...tileOf(x, y)))?.collider; }
 
   private setMask(ix: number, iy: number, v: number) {

@@ -2,19 +2,20 @@
 import { bakeGround, bakeSigns } from './bake.ts';
 import { farMesh } from './far.ts';
 import { Soup } from './geom.ts';
-import { building, ground, nearestRoad, protectedIds, roads, signPois, signs, terrainFn, trees } from './mesher.ts';
+import { type Lang, building, ground, junctions, nearestRoad, protectedIds, roads, signPois, signs, terrainFn, trees } from './mesher.ts';
 import type { Skyline, TileData, TileEntry, TileMesh } from './types.ts';
 
 let base = '';
+let lang: Lang = 'he';
 const load = (e: TileEntry): Promise<TileData> => fetch(`${base}${e.file}?v=${e.sha1}`).then((r) => r.json());
 
 function meshTile(t: TileData): { mesh: TileMesh; transfer: Transferable[] } {
   const hAt = terrainFn(t);
   const r = new Soup(); roads(r, t.roads, hAt);
   const b = new Soup(); for (const x of t.buildings) building(b, x, hAt);
-  const pois = signPois(t);
+  const pois = signPois(t), streets = junctions(t, lang);
   let sign: TileMesh['signs'] = null;
-  if (pois.length) { const s = signs(t, hAt, pois); sign = { pos: s.pos, uv: s.uv, image: bakeSigns(pois, s.atlas) }; }
+  if (pois.length || streets.length) { const s = signs(t, hAt, pois, streets); sign = { pos: s.pos, uv: s.uv, image: bakeSigns(s.texts, s.atlas) }; }
   const g = ground(t);
   const mesh: TileMesh = {
     ix: t.ix, iy: t.iy,
@@ -31,6 +32,7 @@ self.onmessage = async (ev: MessageEvent) => {
   const m = ev.data;
   try {
     if (m.type === 'base') base = m.base;
+    else if (m.type === 'lang') lang = m.lang;
     else if (m.type === 'tile') {
       const { mesh, transfer } = meshTile(await load(m.entry));
       postMessage({ type: 'tile', mesh }, { transfer });

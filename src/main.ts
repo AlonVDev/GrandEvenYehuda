@@ -3,6 +3,7 @@ import { FollowCamera } from './camera.ts';
 import { Input } from './input/input.ts';
 import { createPhysics } from './physics.ts';
 import { Player } from './player.ts';
+import { lang } from './i18n.ts';
 import { UI, type Settings } from './ui.ts';
 import { World, tileOf } from './world/tiles.ts';
 import type { TileIndex } from './world/types.ts';
@@ -74,6 +75,8 @@ function applySettings(s: Settings) {
   resize();
 }
 ui.onSettings = applySettings;
+world.setLang(lang);
+ui.onLang = (l) => world.setLang(l);
 applySettings(ui.settings);
 
 let spawned = false;
