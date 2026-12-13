@@ -60,6 +60,8 @@ export class World {
   private waiters = new Map<number, (v: unknown) => void>();
   private nextId = 1;
   private farRequested = false;
+  /** Skyline job time (request to mesh in scene), ms; for ?debug and docs/perf. */
+  farMs = 0;
   radius = 3;
 
   constructor(readonly index: TileIndex, private base: string, private scene: THREE.Scene, private physics: Physics, private renderer: THREE.WebGLRenderer) {
@@ -169,6 +171,7 @@ export class World {
   /** Whole-town skyline from a second worker, hidden per tile wherever detailed tiles are shown. */
   private requestFar() {
     this.farRequested = true;
+    const t0 = performance.now();
     const w = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
     w.postMessage({ type: 'base', base: this.base });
     w.postMessage({ type: 'far', tiles: this.index.tiles, minIx: this.minIx, minIy: this.minIy });
@@ -185,6 +188,8 @@ export class World {
       const mesh = new THREE.Mesh(geometry(f.pos, { color: [f.color, 3], aTile: [f.tile, 2] }), mat);
       mesh.frustumCulled = false;
       this.scene.add(mesh);
+      this.farMs = performance.now() - t0;
+      performance.mark('far-skyline-shown');
     };
   }
 }

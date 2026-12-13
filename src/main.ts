@@ -126,7 +126,7 @@ renderer.setAnimationLoop((now) => {
       `tiles ${world.loaded.size} (+${world.inflight.size})  colliders ${[...world.loaded.values()].filter((t) => t.collider).length}`,
       `geo ${info.memory.geometries}  tex ${info.memory.textures}${mem ? `  heap ${(mem.usedJSHeapSize / 1e6).toFixed(0)}MB` : ''}`,
       `pos ${q.x.toFixed(0)}, ${(-q.z).toFixed(0)}  elev ${q.y.toFixed(1)}  tile ${ix},${iy}`,
-      `protected ids ${world.protectedIds.size}`,
+      `protected ids ${world.protectedIds.size}  skyline ${world.farMs ? `${world.farMs.toFixed(0)} ms` : '…'}`,
     ].join('\n');
   }
 });
