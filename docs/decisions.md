@@ -75,3 +75,7 @@ Every answer from the owner, newest last. Read before starting work.
 - Local dev will need a hosts entry `127.0.0.1 grandevenyehuda.test` and Vite `server.allowedHosts`.
 - "Data layers to view" on that page is for layers the owner creates; it is not a way to pull GovMap data into the map. GovMap's public layers can still be shown live in the mini-map.
 - Researcher report docs/research/govmap-open-layers.md: open parcels and 2015 aerial photos exist; no choice made yet.
+
+## 2026-12-13 — Street names, mini-map, debug mode (coder plan)
+- Approved, with one change: street names go on pole signs at intersections, not painted on the road.
+- Kept as planned: a north-up mini-map with a big map on M/tap; our data only, with a background slot for GovMap later; debug fly (F, 60–600 m/s) and teleport by clicking the big map, behind ?debug.
