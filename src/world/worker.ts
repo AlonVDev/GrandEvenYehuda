@@ -37,6 +37,10 @@ self.onmessage = async (ev: MessageEvent) => {
     else if (m.type === 'tile') {
       const { mesh, transfer } = meshTile(await load(m.entry));
       postMessage({ type: 'tile', mesh }, { transfer });
+    } else if (m.type === 'mapTile') {
+      // Big map only: picture and labels, no meshing.
+      const t = await load(m.entry), image = bakeMap(t, m.size);
+      postMessage({ type: 'mapTile', ix: t.ix, iy: t.iy, size: m.size, image, labels: mapLabels(t, lang) }, { transfer: [image] });
     } else if (m.type === 'far') {
       const sky: Skyline = await fetch(`${base}${m.skyline.file}?v=${m.skyline.sha1}`).then((r) => r.json());
       const far = farMesh(sky, m.minIx, m.minIy), overview = bakeOverview(sky, m.minIx, m.minIy, m.maxIx, m.maxIy);
@@ -50,6 +54,6 @@ self.onmessage = async (ev: MessageEvent) => {
       postMessage({ type: 'nearestRoad', id: m.id, result: best });
     }
   } catch (err) {
-    postMessage({ type: 'error', id: m.id, entry: m.entry, message: String(err) });
+    postMessage({ type: 'error', id: m.id, entry: m.entry, size: m.size, message: String(err) });
   }
 };

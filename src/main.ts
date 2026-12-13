@@ -77,7 +77,7 @@ function applySettings(s: Settings) {
 }
 ui.onSettings = applySettings;
 world.setLang(lang);
-ui.onLang = (l) => world.setLang(l);
+ui.onLang = (l) => { world.setLang(l); minimap.setLang(l); };
 applySettings(ui.settings);
 
 let spawned = false;
@@ -92,6 +92,10 @@ teleport(sx, sy);
 
 const minimapEl = document.querySelector<HTMLElement>('#minimap')!;
 const minimap = new MiniMap(minimapEl, world);
+ui.mapOpen = () => minimap.big;
+minimap.setLang(lang);
+if (matchMedia('(pointer: coarse)').matches) minimap.hiCap = 40; // ~10 MB of map pictures on phones
+minimap.onClose = () => input.lock();
 if (debug) {
   // Debug: click the big map to teleport (staying airborne while flying); F or the Fly button toggles fly mode.
   minimap.onPick = (x, y) => (player.fly ? player.teleport(x, player.position.y, -y) : teleport(x, y));
@@ -111,6 +115,7 @@ renderer.setAnimationLoop((now) => {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
   const a = input.read(dt);
+  if (minimap.big && a.menu) { minimap.toggle(false); a.menu = false; } // Esc closes the big map first
   ui.update(dt, a);
   const playing = ui.state === 'playing';
   if (playing && a.map) minimap.toggle();

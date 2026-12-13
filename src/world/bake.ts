@@ -61,9 +61,10 @@ export function bakeSigns(texts: SignText[], atlas: { w: number; h: number }): I
   return cv.transferToImageBitmap();
 }
 
-/** Mini-map picture of one tile: 256 px (1 m per pixel), north up. Land use, roads, buildings, trees. */
-export function bakeMap(t: TileData): ImageBitmap {
-  const [x0, , , y1] = t.bounds, cv = new OffscreenCanvas(256, 256), g = cv.getContext('2d')!;
+/** Mini-map picture of one tile: `size` px (256 = 1 m per pixel), north up. Land use, roads, buildings, trees. */
+export function bakeMap(t: TileData, size = 256): ImageBitmap {
+  const [x0, , , y1] = t.bounds, cv = new OffscreenCanvas(size, size), g = cv.getContext('2d')!;
+  g.scale(size / 256, size / 256); // drawing below is in meters
   const path = (pts: XY[], close: boolean) => {
     pts.forEach(([x, y], i) => (i ? g.lineTo : g.moveTo).call(g, x - x0, y1 - y));
     if (close) g.closePath();

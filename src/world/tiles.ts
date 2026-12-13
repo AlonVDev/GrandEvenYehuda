@@ -68,7 +68,7 @@ export class World {
   onMapChange = () => {};
   radius = 3;
 
-  constructor(readonly index: TileIndex, private base: string, private scene: THREE.Scene, private physics: Physics, private renderer: THREE.WebGLRenderer) {
+  constructor(readonly index: TileIndex, readonly base: string, private scene: THREE.Scene, private physics: Physics, private renderer: THREE.WebGLRenderer) {
     for (const e of index.tiles) this.entries.set(key(e.ix, e.iy), e);
     this.minIx = Math.min(...index.tiles.map((t) => t.ix));
     this.minIy = Math.min(...index.tiles.map((t) => t.iy));

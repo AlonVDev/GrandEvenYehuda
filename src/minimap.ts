@@ -3,7 +3,7 @@
 // then a transparent canvas with our layer on top.
 import { OVERVIEW_MPP } from './world/bake.ts';
 import type { World } from './world/tiles.ts';
-import type { MapLabel } from './world/types.ts';
+import type { MapLabel, TileEntry } from './world/types.ts';
 
 /** A map layer that follows the view. Data frame: x east, y north, meters; mpp = meters per CSS pixel. */
 export interface MapLayer {
@@ -57,17 +57,76 @@ export class MiniMap {
       this.dirty = true;
     });
     this.canvas.addEventListener('pointerup', (e) => {
-      if (down && !down.moved && this.onPick) {
+      if (down && !down.moved) {
         const r = this.canvas.getBoundingClientRect();
-        this.onPick(this.view.cx + (e.clientX - r.left - r.width / 2) * this.view.mpp, this.view.cy - (e.clientY - r.top - r.height / 2) * this.view.mpp);
-        this.toggle(false);
+        const x = this.view.cx + (e.clientX - r.left - r.width / 2) * this.view.mpp, y = this.view.cy - (e.clientY - r.top - r.height / 2) * this.view.mpp;
+        if (this.onPick) { this.onPick(x, y); this.toggle(false); }
+        else { this.view.cx = x; this.view.cy = y; this.panned = true; this.zoom(1 / 1.5); } // outside debug: centre and zoom in
       }
       down = null;
     });
   }
 
+  /** Called after the big map closes, to take the mouse back for looking around. */
+  onClose = () => {};
+
+  // Big-map tiles outside the streamed area: pictures (hi: LRU-capped, lo: all 296 at 16 KB each) and labels.
+  private hiCache = new Map<string, ImageBitmap>();
+  private loCache = new Map<string, ImageBitmap>();
+  private labelCache = new Map<string, MapLabel[]>();
+  private inflight = new Set<string>();
+  private mapWorker: Worker | null = null;
+  private lang: 'he' | 'en' = 'he';
+  /** Max 256 px pictures kept for the big map (about 0.25 MB each). */
+  hiCap = 120;
+
+  setLang(l: 'he' | 'en') {
+    this.lang = l;
+    this.mapWorker?.postMessage({ type: 'lang', lang: l });
+    this.labelCache.clear();
+    this.dirty = true;
+  }
+
+  private touchLru(k: string) {
+    const img = this.hiCache.get(k);
+    if (img) { this.hiCache.delete(k); this.hiCache.set(k, img); }
+  }
+
+  private request(want: TileEntry[], size: number) {
+    if (!this.mapWorker) {
+      this.mapWorker = new Worker(new URL('./world/worker.ts', import.meta.url), { type: 'module' });
+      this.mapWorker.postMessage({ type: 'base', base: this.world.base });
+      this.mapWorker.postMessage({ type: 'lang', lang: this.lang });
+      this.mapWorker.onmessage = (ev) => {
+        const m = ev.data;
+        if (m.type === 'error') { if (m.entry) this.inflight.delete(`${m.entry.ix},${m.entry.iy},${m.size ?? ''}`); return; }
+        if (m.type !== 'mapTile') return;
+        const k = `${m.ix},${m.iy}`;
+        this.inflight.delete(`${k},${m.size}`);
+        const cache = m.size === 256 ? this.hiCache : this.loCache;
+        cache.get(k)?.close();
+        cache.set(k, m.image);
+        this.labelCache.set(k, m.labels);
+        while (this.hiCache.size > this.hiCap) { const [old, img] = this.hiCache.entries().next().value!; img.close(); this.hiCache.delete(old); }
+        this.dirty = true;
+      };
+    }
+    const { cx, cy } = this.view;
+    want.sort((a, b) => Math.hypot(a.ix * 256 + 128 - cx, a.iy * 256 + 128 - cy) - Math.hypot(b.ix * 256 + 128 - cx, b.iy * 256 + 128 - cy));
+    for (const e of want) {
+      if (this.inflight.size >= 4) { this.dirty = true; break; } // come back on the next redraw
+      const k = `${e.ix},${e.iy},${size}`;
+      if (this.inflight.has(k)) continue;
+      this.inflight.add(k);
+      this.mapWorker.postMessage({ type: 'mapTile', entry: e, size });
+    }
+  }
+
   toggle(big = !this.big) {
+    if (big === this.big) return;
     this.big = big;
+    if (big) document.exitPointerLock?.(); // show the cursor so the map can be clicked and dragged
+    else this.onClose();
     this.panned = false;
     this.root.classList.toggle('big', big);
     this.dirty = true;
@@ -103,13 +162,31 @@ export class MiniMap {
       g.imageSmoothingEnabled = true;
       g.drawImage(ov.image, sx(ov.x0), sy(ov.y1), (ov.image.width * OVERVIEW_MPP) / v.mpp, (ov.image.height * OVERVIEW_MPP) / v.mpp);
     }
-    const size = 256 / v.mpp;
-    const visible = [...world.loaded.values()].filter(({ mesh: m }) => {
-      const x = sx(m.ix * 256), y = sy((m.iy + 1) * 256);
+    const size = 256 / v.mpp, onScreen = (ix: number, iy: number) => {
+      const x = sx(ix * 256), y = sy((iy + 1) * 256);
       return x < w && y < h && x + size > 0 && y + size > 0;
-    });
-    for (const { mesh: m } of visible) g.drawImage(m.map.image, sx(m.ix * 256), sy((m.iy + 1) * 256), size, size);
-    if (this.big) this.labels(visible.flatMap((t) => t.mesh.map.labels), sx, sy, w, h);
+    };
+    if (!this.big) {
+      // Small map: the player's surroundings are always loaded, so the streamed tiles' pictures are enough.
+      for (const { mesh: m } of world.loaded.values()) if (onScreen(m.ix, m.iy)) g.drawImage(m.map.image, sx(m.ix * 256), sy((m.iy + 1) * 256), size, size);
+    } else {
+      // Big map: every tile in town. Loaded tiles reuse their picture; others come from the map worker
+      // (no meshing) at 256 px when zoomed in, 64 px when zoomed out.
+      const hi = v.mpp <= 2, labels: MapLabel[] = [], want: TileEntry[] = [];
+      for (const e of world.entries.values()) {
+        if (!onScreen(e.ix, e.iy)) continue;
+        const k = `${e.ix},${e.iy}`, live = world.loaded.get(k)?.mesh.map;
+        const hiImg = live?.image ?? this.hiCache.get(k), loImg = this.loCache.get(k);
+        const img = hi ? hiImg ?? loImg : loImg ?? hiImg;
+        if (hi && !live) this.touchLru(k);
+        if (img) g.drawImage(img, sx(e.ix * 256), sy((e.iy + 1) * 256), size, size);
+        const lab = live?.labels ?? this.labelCache.get(k);
+        if (lab) labels.push(...lab);
+        if (!(hi ? hiImg : loImg) || !lab) want.push(e);
+      }
+      this.request(want, hi ? 256 : 64);
+      this.labels(labels, sx, sy, w, h);
+    }
     // Player arrow: rotation.y points along (sin r, cos r) on screen (y down = south).
     g.save();
     g.translate(sx(this.player.x), sy(this.player.y));

@@ -14,6 +14,8 @@ export class UI {
   settings: Settings = { quality: 'auto', invertY: false, sensitivity: 1, ...JSON.parse(localStorage.getItem('settings') ?? '{}') };
   onSettings: (s: Settings) => void = () => {};
   onLang: (l: typeof lang) => void = () => {};
+  /** The big map frees the mouse on purpose; that must not pause the game. */
+  mapOpen: () => boolean = () => false;
   private menu = document.querySelector<HTMLElement>('#menu')!;
   private help = document.querySelector<HTMLElement>('#help')!;
   private menuBtn = document.querySelector<HTMLElement>('#btn-menu')!;
@@ -32,7 +34,7 @@ export class UI {
       if (act) this.act(act);
     });
     this.menuBtn.addEventListener('pointerdown', (e) => { e.stopPropagation(); this.pause(); });
-    document.addEventListener('pointerlockchange', () => { if (!input.locked && this.state === 'playing' && input.device === 'keyboard') this.pause(); });
+    document.addEventListener('pointerlockchange', () => { if (!input.locked && this.state === 'playing' && input.device === 'keyboard' && !this.mapOpen()) this.pause(); });
     document.querySelector('#game')!.addEventListener('click', () => { if (this.state === 'playing') input.lock(); });
     input.onDevice = () => this.refresh();
     this.refresh();
