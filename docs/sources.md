@@ -13,6 +13,24 @@ Notes
 - ODbL: the tiles are a Derived Database of OSM; publish them with the attribution above and under ODbL terms.
 
 <!-- commons-log -->
+## Commons files downloaded and inspected (kept in gitignored data/raw/photos/, 1000 px copies; not shipped in the game)
+All CC BY 2.5, credit: author (see table below) / PikiWiki Israel, via Wikimedia Commons, license https://creativecommons.org/licenses/by/2.5/. Image dates are in the table below (2018 to 2023).
+
+| File id | Result | Faces/plates check |
+|---|---|---|
+| 104458 https://commons.wikimedia.org/wiki/File%3A104458_even_yehuda_-_the_house_of_the_guards_PikiWiki_Israel.jpg | used | no faces/plates; exterior of guard house, info sign visible |
+| 104459 https://commons.wikimedia.org/wiki/File%3A104459_even_yehuda_-_the_house_of_the_guards_PikiWiki_Israel.jpg | used (context only) | no faces/plates; close-up of info sign (its small archival photo shows tiny, unidentifiable figures) |
+| 104460 https://commons.wikimedia.org/wiki/File%3A104460_even_yehuda_-_the_house_of_the_guards_PikiWiki_Israel.jpg | used | no faces/plates; side wall and eave |
+| 104461 https://commons.wikimedia.org/wiki/File%3A104461_even_yehuda_-_the_house_of_the_guards_PikiWiki_Israel.jpg | used | no faces/plates; facade, door, flat slab roof |
+| 78400 https://commons.wikimedia.org/wiki/File%3APikiWiki_Israel_78400_beit_yechiel_museum_rishonim_even_yehuda.jpg | used | no faces/plates; Beit Yechiel hall exterior |
+| 78401 https://commons.wikimedia.org/wiki/File%3APikiWiki_Israel_78401_beit_yechiel_museum_rishonim_even_yehuda.jpg | not used | no faces/plates; courtyard exhibits, no building information |
+| 78399 https://commons.wikimedia.org/wiki/File%3APikiWiki_Israel_78399_beit_yechiel_museum_rishonim_even_yehuda.jpg | UNUSABLE | info sign with archival crowd photo (identifiable faces) |
+| 78402 https://commons.wikimedia.org/wiki/File%3APikiWiki_Israel_78402_beit_yechiel_museum_rishonim_even_yehuda.jpg | UNUSABLE | museum interior with a portrait photo and an exhibit vehicle plate |
+| 78403 https://commons.wikimedia.org/wiki/File%3APikiWiki_Israel_78403_beit_yechiel_museum_rishonim_even_yehuda.jpg | UNUSABLE | archival photo of people |
+| 94933 https://commons.wikimedia.org/wiki/File%3A94933_ibn_yehuda_center_PikiWiki_Israel.jpg | used (town style only) | night aerial; no faces; cars too small to read plates; shows flat-roofed blocks and red-tile pitched villas |
+| 94934 https://commons.wikimedia.org/wiki/File%3A94934_foundersamp39_square_PikiWiki_Israel.jpg | used | night aerial of Founders' Square drum; no faces/plates |
+| 94935 https://commons.wikimedia.org/wiki/File%3A94935_sderot_derech_rabin_PikiWiki_Israel.jpg | used (town style only) | night aerial of the main avenue; no faces; plates unreadable |
+
 ## Wikimedia Commons files inside the town (metadata only; images NOT downloaded or used yet)
 Each file keeps its own license; credit = author + license + link. Faces and license plates not yet checked: check before using any as a reference. Coordinates are the photo location (approximate).
 

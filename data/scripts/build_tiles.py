@@ -199,6 +199,14 @@ for el in load("areas"):
     areas.append({"id": f"{el['type'][0]}{el['id']}", "kind": k, "name": t.get("name"), "_p": pg.simplify(0.3)})
 print("areas", len(areas))
 
+# Roof rule (c, owner-approved): unknown ("yes") buildings < 250 m2 and < 10 m inside residential landuse -> red-tile hipped roof (guess).
+res = unary_union([a["_p"] for a in areas if a["kind"] == "residential"])
+n_red = 0
+for b in buildings:
+    if b["type"] == "yes" and b["roof_src"] == "guess" and b["_p"].area < 250 and b["h"] < 10 and res.contains(b["_p"].centroid):
+        b["roof"], b["roof_color"] = "hipped", "#B5523B"; n_red += 1
+print("red-tile hipped roofs (rule c):", n_red)
+
 # ---------- POIs & trees ----------
 def poi_kind(t):
     for k in ("amenity", "shop", "tourism", "historic", "leisure", "office", "man_made", "public_transport", "highway"):

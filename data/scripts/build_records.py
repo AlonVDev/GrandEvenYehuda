@@ -36,6 +36,7 @@ for T in tiles.values():
 for c in commons:
     hit = sorted(near(c["x"], c["y"], 25), key=lambda i: polys[i].distance(Point(c["x"], c["y"])))
     if hit: photos[hit[0]].append(c)
+FACTS = json.load(open(D + "/config/photo_facts.json"))
 RANK = {"landmark": 0, "main": 1, "rest": 2}
 recs = collections.defaultdict(list); stat = collections.Counter(); wish = []
 for i, b in enumerate(B):
@@ -45,20 +46,24 @@ for i, b in enumerate(B):
     if photos[i]: tier = "landmark"; why.append("commons_photo")
     if b.get("name") and b["type"] in ("school", "college", "civic", "synagogue", "kindergarten", "sports_hall", "train_station"): tier = "landmark"
     b["tier"] = tier; b["ref_photos"] = len(photos[i])
+    F = FACTS.get(b["id"], {})
+    if F.get("color"): b["color"] = F["color"]["v"]
+    if F.get("floors"): b["levels"] = F["floors"]["v"]
+    if F.get("roof"): b["roof"], b["roof_src"] = F["roof"]["v"], "photo"
     osmh = b["height_src"] == "osm"
     names = [b["name"]] if b.get("name") else []
     names += [p["name"] for p in poi_hit[i] if p.get("name") and p["name"] not in names]
     r = {"id": b["id"], "tier": tier, "rank": RANK[tier], "why": why, "type": b["type"],
-         "shape": {"src": "osm_footprint", "conf": "inferred"},
+         "shape": ({"v": F["shape"]["v"], "src": "photo", "conf": F["shape"]["conf"]} if F.get("shape") else {"src": "osm_footprint", "conf": "inferred"}),
          "height_m": {"v": b["h"], "src": b["height_src"], "conf": "inferred" if osmh else "guess"},
-         "floors": {"v": b.get("levels") or max(1, round(b["h"] / P["floor_height_m"])), "src": "osm" if b.get("levels") else "guess", "conf": "inferred" if b.get("levels") else "guess"},
-         "color": {"v": b.get("color"), "src": "osm" if b.get("color") else None, "conf": "inferred" if b.get("color") else "unknown"},
-         "roof": {"v": b["roof"], "src": b["roof_src"], "conf": "inferred" if b["roof_src"] == "osm" else "guess"},
+         "floors": ({"v": F["floors"]["v"], "src": "photo", "conf": F["floors"]["conf"]} if F.get("floors") else {"v": b.get("levels") or max(1, round(b["h"] / P["floor_height_m"])), "src": "osm" if b.get("levels") else "guess", "conf": "inferred" if b.get("levels") else "guess"}),
+         "color": ({"v": F["color"]["v"], "src": "photo", "conf": F["color"]["conf"]} if F.get("color") else {"v": b.get("color"), "src": "osm" if b.get("color") else None, "conf": "inferred" if b.get("color") else "unknown"}),
+         "roof": {"v": b["roof"], "src": b["roof_src"], "conf": F["roof"]["conf"] if F.get("roof") else ("inferred" if b["roof_src"] == "osm" else "guess"), **({"color": b["roof_color"]} if b.get("roof_color") else {})},
          "signs": [{"text": n, "src": "osm_name"} for n in names],   # names only; how signs look is an owner decision
          "photos": [{"title": c["title"], "page": c["page"], "license": c["license"], "match": "inferred_by_coordinates"} for c in photos[i]]}
     # real visual info = a tagged height/levels/colour/roof, or a reference photo (not yet inspected by us)
-    has_tag = osmh or b.get("levels") or b.get("color") or b["roof_src"] == "osm"
-    r["visual"] = "photo_ref" if photos[i] else ("osm_tags" if has_tag else "guess")
+    has_tag = bool(F) or osmh or b.get("levels") or b.get("color") or b["roof_src"] == "osm"
+    r["visual"] = "photo_facts" if F else "photo_ref" if photos[i] else ("osm_tags" if has_tag else "guess")
     stat[(tier, r["visual"])] += 1; recs[b["_t"]].append(r)
     if tier == "landmark" and not photos[i]:
         lon, lat = inv.transform(*polys[i].centroid.coords[0]); wish.append((b["id"], names[0] if names else (why[0] if why else b["type"]), round(lat, 5), round(lon, 5)))
@@ -85,10 +90,11 @@ os.makedirs(D + "/reports", exist_ok=True)
 open(D + "/reports/phase3_coverage.md", "w").write(f"""# Phase 3 coverage (buildings inside the town boundary)
 Total: {tot}. Tiers: landmark {lm}, main street {mn}, rest {tot-lm-mn}.
 Real visual information (by best source per building):
-- Reference photo on Wikimedia Commons (matched by coordinates, photo not yet inspected, details still unrecorded): {vis['photo_ref']}
+- Facts read from an inspected Commons photo (colour/floors/roof/shape): {vis['photo_facts']}
+- Commons photo nearby, not usable or not informative (faces, interior, aerial) or not yet inspected: {vis['photo_ref']}
 - OSM tags only (height/levels/colour/roof): {vis['osm_tags']}
 - Pure guess (footprint is real, everything else is a rule): {vis['guess']}
-Colour known: 0 buildings. Roof shape known: 0. Sign text: names from OSM only.
+Colour from photo: {sum(1 for k in FACTS if k.startswith('w') and FACTS[k].get('color'))} buildings. Roof red-tile hipped (guess, rule c): see tiles roof_color. Sign text: names from OSM only.
 By tier (landmark/main/rest) x visual: {dict((f'{t}/{v}', n) for (t, v), n in sorted(stat.items()))}
 Commons files inside the town: {len(commons)} (logged in docs/sources.md). Their faces and plates are not yet checked; none are used in the game.
 Per-building records: data/buildings/b_{{ix}}_{{iy}}.json, same tile grid as chunks. Fields: tier, rank, why, shape, height_m, floors, color, roof (each v/src/conf), signs[] (names only), photos[], visual.
@@ -97,10 +103,15 @@ open(D + "/reports/photo_wishlist.md", "w").write("# Photo wishlist for the owne
 print(tot, lm, mn, dict(vis), len(commons))
 
 # Commons file log -> docs/sources.md (between markers)
+REVIEW = json.load(open(D + "/config/photo_review.json"))
 import re, html
 SRC = D + "/../docs/sources.md"; txt = open(SRC).read().split("<!-- commons-log -->")[0].rstrip() + "\n\n<!-- commons-log -->\n"
 clean = lambda v: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", v or ""))).strip()[:60]
-txt += "## Wikimedia Commons files inside the town (metadata only; images NOT downloaded or used yet)\nEach file keeps its own license; credit = author + license + link. Faces and license plates not yet checked: check before using any as a reference. Coordinates are the photo location (approximate).\n\n| File | License | Date | Author | Lat, Lon |\n|---|---|---|---|---|\n"
+txt += "## Commons files downloaded and inspected (kept in gitignored data/raw/photos/, 1000 px copies; not shipped in the game)\nAll CC BY 2.5, credit: author (see table below) / PikiWiki Israel, via Wikimedia Commons, license https://creativecommons.org/licenses/by/2.5/. Image dates are in the table below (2018 to 2023).\n\n| File id | Result | Faces/plates check |\n|---|---|---|\n"
+for fid, res, note in REVIEW:
+    m = [c for c in commons if fid in c["title"]]
+    txt += f"| {fid} {m[0]['page'] if m else ''} | {res} | {note} |\n"
+txt += "\n## Wikimedia Commons files inside the town (metadata only; images NOT downloaded or used yet)\nEach file keeps its own license; credit = author + license + link. Faces and license plates not yet checked: check before using any as a reference. Coordinates are the photo location (approximate).\n\n| File | License | Date | Author | Lat, Lon |\n|---|---|---|---|---|\n"
 for c in sorted(commons, key=lambda c: c["title"]):
     txt += f"| [{c['title'][5:]}]({c['page']}) | {c['license']} | {clean(c['date'])[:10]} | {clean(c['author'])} | {c['lat']:.4f}, {c['lon']:.4f} |\n"
 open(SRC, "w").write(txt)
