@@ -233,6 +233,18 @@ trees = []
 for el in load("trees"):
     x, y = xy(el["lon"], el["lat"])
     if playable.contains(Point(x, y)): trees.append((x, y))
+# Survey of Israel canopy -> individual trees (x, y, radius); see canopy_trees.py. Falls back to OSM tree nodes (r=2.5) if the canopy file is missing.
+trees = [(x, y, 2.5) for x, y in trees]
+cp = os.path.join(RAW, "canopy_town.json")
+if os.path.exists(cp):
+    sys.path.insert(0, HERE); import canopy_trees
+    allt = canopy_trees.build(cp); bu = STRtree([b["_p"] for b in buildings]); keep = []
+    for x, y, r in allt:
+        pt = Point(x, y)
+        if not playable.contains(pt): continue
+        if any(buildings[i]["_p"].contains(pt) for i in bu.query(pt)): continue  # canopy centre on a roof: ML error or overhang
+        keep.append((x, y, r))
+    print("canopy trees", len(allt), "kept", len(keep), "(dropped on roofs or outside playable area)"); trees = keep
 print("pois", len(pois), "trees", len(trees))
 
 # ---------- tile it ----------
@@ -274,7 +286,9 @@ def write_tile(ix, iy, outdir, trees_idx):
             d.update(poly_out(p)); al.append(d)
     T["areas"] = al
     T["pois"] = [p for p in pois if bx.bounds[0] <= p["x"] < bx.bounds[2] and bx.bounds[1] <= p["y"] < bx.bounds[3]]
-    T["trees"] = [[rnd(x), rnd(y)] for x, y in trees if bx.bounds[0] <= x < bx.bounds[2] and bx.bounds[1] <= y < bx.bounds[3]]
+    tt = [t for t in trees if bx.bounds[0] <= t[0] < bx.bounds[2] and bx.bounds[1] <= t[1] < bx.bounds[3]]
+    T["trees"] = [[rnd(x), rnd(y)] for x, y, r in tt]
+    T["trees_v2"] = [[rnd(x), rnd(y), round(r, 1)] for x, y, r in tt]
     T["terrain"] = {"n": P["terrain_grid"], "cm": elev_grid(ix, iy)}
     return T
 
@@ -306,6 +320,7 @@ def main():
         "margin_m": M,
         "attribution": [
             "Map data (c) OpenStreetMap contributors, licensed under the Open Database License (ODbL) 1.0. https://www.openstreetmap.org/copyright",
+            "Tree canopy: Survey of Israel (the Mapping Center of Israel), National Tree Canopy dataset from 2021 aerial photos (published 2023), via data.gov.il under its terms of use; used and modified by this project, not endorsed by the State of Israel. https://data.gov.il/dataset/nationalcanopytrees",
             "Contains modified Copernicus DEM GLO-30 data (c) European Union / ESA, provided free of charge. https://doi.org/10.5270/ESA-c5d3d65"],
         "tiles": entries}
     json.dump(idx, open(os.path.join(outdir, "index.json"), "w"), indent=1, ensure_ascii=False)

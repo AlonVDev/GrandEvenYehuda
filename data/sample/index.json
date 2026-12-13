@@ -1,7 +1,7 @@
 {
  "version": 1,
  "format": "even-yehuda-tiles",
- "generated": "2026-12-13T15:32:26Z",
+ "generated": "2026-12-13T15:34:29Z",
  "osm_snapshot": "2026-12-13T15:11:38Z",
  "origin": {
   "lat": 32.268,
@@ -505,6 +505,7 @@
  "margin_m": 500,
  "attribution": [
   "Map data (c) OpenStreetMap contributors, licensed under the Open Database License (ODbL) 1.0. https://www.openstreetmap.org/copyright",
+  "Tree canopy: Survey of Israel (the Mapping Center of Israel), National Tree Canopy dataset from 2021 aerial photos (published 2023), via data.gov.il under its terms of use; used and modified by this project, not endorsed by the State of Israel. https://data.gov.il/dataset/nationalcanopytrees",
   "Contains modified Copernicus DEM GLO-30 data (c) European Union / ESA, provided free of charge. https://doi.org/10.5270/ESA-c5d3d65"
  ],
  "tiles": [
@@ -512,16 +513,16 @@
    "ix": -1,
    "iy": -1,
    "file": "c_-1_-1.json",
-   "bytes": 34362,
-   "gzip_bytes": 7859,
-   "sha1": "1fae6d45bc3d",
+   "bytes": 41770,
+   "gzip_bytes": 10010,
+   "sha1": "9a3827fecd79",
    "counts": {
     "roads": 29,
     "sidewalks": 38,
     "buildings": 60,
     "areas": 14,
     "pois": 2,
-    "trees": 0
+    "trees": 217
    },
    "in_town": true,
    "empty": false
@@ -530,16 +531,16 @@
    "ix": -1,
    "iy": 0,
    "file": "c_-1_0.json",
-   "bytes": 27015,
-   "gzip_bytes": 6490,
-   "sha1": "1235756c5afe",
+   "bytes": 32835,
+   "gzip_bytes": 8222,
+   "sha1": "6b115b3dbee8",
    "counts": {
     "roads": 17,
     "sidewalks": 27,
     "buildings": 47,
     "areas": 21,
     "pois": 2,
-    "trees": 0
+    "trees": 180
    },
    "in_town": true,
    "empty": false
@@ -548,16 +549,16 @@
    "ix": 0,
    "iy": -1,
    "file": "c_0_-1.json",
-   "bytes": 32857,
-   "gzip_bytes": 8562,
-   "sha1": "93fae8ddb242",
+   "bytes": 41611,
+   "gzip_bytes": 11258,
+   "sha1": "dc92c6ab7429",
    "counts": {
     "roads": 40,
     "sidewalks": 35,
     "buildings": 37,
     "areas": 15,
     "pois": 6,
-    "trees": 0
+    "trees": 274
    },
    "in_town": true,
    "empty": false
@@ -566,16 +567,16 @@
    "ix": 0,
    "iy": 0,
    "file": "c_0_0.json",
-   "bytes": 30853,
-   "gzip_bytes": 8156,
-   "sha1": "a96db0ec1e21",
+   "bytes": 36687,
+   "gzip_bytes": 10014,
+   "sha1": "6f59fb21326b",
    "counts": {
     "roads": 26,
     "sidewalks": 38,
     "buildings": 44,
     "areas": 9,
     "pois": 0,
-    "trees": 0
+    "trees": 194
    },
    "in_town": true,
    "empty": false

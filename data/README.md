@@ -35,3 +35,11 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 ## Phase 3b additions (still v1, additive)
 - Tile building `roof_src` may now be `"photo"`; buildings may carry `roof_color` (hex). Rule (c): unknown ("yes") buildings under 250 m2 and 10 m inside residential landuse have `roof:"hipped"`, `roof_color:"#B5523B"`, `roof_src:"guess"`. Photo-derived facts live in `config/photo_facts.json` and are copied into tile `color`/`levels`/`roof` and into `buildings/` records (src "photo").
 - Run order: `build_tiles.py chunks`, `build_records.py`, then copy the 4 sample tiles from chunks and filter the index.
+
+## Trees (additive, still v1)
+- `trees[]` stays `[x,y]`. New `trees_v2[]` = `[x, y, radius_m]` (crown radius), same trees, same order.
+- Source: Survey of Israel national canopy polygons (2021 aerials), see docs/sources.md. `scripts/extract_canopy.py` (reads the shapefile from `raw/canopy/`, needs `pip install pyshp`) writes `raw/canopy_town.json`; `build_tiles.py` calls `scripts/canopy_trees.py`.
+- Crown split rule: area A, n = max(1, round(A / (pi * 3.5^2))) trees per polygon, placed by deterministic k-means on a 1 m grid; radius = sqrt(A/n/pi) clamped to 1.0-7.0 m; polygons under 3 m2 dropped; trees whose centre lies inside an OSM building footprint dropped (580). No random numbers: a rebuild gives identical output.
+- Without `raw/canopy_town.json`, trees fall back to OSM tree nodes (none in this town).
+- No tree heights (not in the data). Radius is the only size hint; the coder may derive height from it as a guess.
+- Index attribution has a new entry for the Survey of Israel layer.
