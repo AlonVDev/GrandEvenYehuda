@@ -31,3 +31,7 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 - `buildings/b_{ix}_{iy}.json`: `{v,ix,iy,buildings:[{id,tier,rank,why[],type,shape,height_m,floors,color,roof (each {v,src,conf}; conf = known|inferred|guess|unknown), signs[{text,src:"osm_name"}] (names only), photos[{title,page,license,match}], visual: photo_ref|osm_tags|guess}]}`. Same ids as tiles.
 - `tier` now: landmark (named public building, building holding a landmark POI such as school, synagogue, museum, or near a Commons photo), main (within 35 m of a named primary/secondary/tertiary road), rest.
 - `reports/phase3_coverage.md`, `reports/photo_wishlist.md`.
+
+## Phase 3b additions (still v1, additive)
+- Tile building `roof_src` may now be `"photo"`; buildings may carry `roof_color` (hex). Rule (c): unknown ("yes") buildings under 250 m2 and 10 m inside residential landuse have `roof:"hipped"`, `roof_color:"#B5523B"`, `roof_src:"guess"`. Photo-derived facts live in `config/photo_facts.json` and are copied into tile `color`/`levels`/`roof` and into `buildings/` records (src "photo").
+- Run order: `build_tiles.py chunks`, `build_records.py`, then copy the 4 sample tiles from chunks and filter the index.
