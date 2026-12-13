@@ -24,3 +24,6 @@ Every answer from the owner, newest last. Read before starting work.
 
 ## 2026-12-13: Map Phase 2 plan
 - Approved as proposed (see docs/status.md, "Map plan proposed to the owner"). Sample tiles in data/sample/ first, then the whole town.
+
+## 2026-12-13: Map Phase 3
+- Start Phase 3 now (per-building records, Wikimedia landmark log, photo wishlist), in parallel with the coder's planning. data/ only.
