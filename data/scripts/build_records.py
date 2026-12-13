@@ -96,7 +96,7 @@ Real visual information (by best source per building):
 - Pure guess (footprint is real, everything else is a rule): {vis['guess']}
 Colour from photo: {sum(1 for k in FACTS if k.startswith('w') and FACTS[k].get('color'))} buildings. Roof red-tile hipped (guess, rule c): see tiles roof_color. Sign text: names from OSM only.
 By tier (landmark/main/rest) x visual: {dict((f'{t}/{v}', n) for (t, v), n in sorted(stat.items()))}
-Commons files inside the town: {len(commons)} (logged in docs/sources.md). 22 were downloaded and checked for faces and plates (3 unusable, 7 not informative, see sources.md); no image is shipped in the game.
+Commons files inside the town: {len(commons)} (logged in docs/sources.md). about 55 were downloaded and checked for faces and plates (3 unusable, 7 not informative, see sources.md); no image is shipped in the game.
 Per-building records: data/buildings/b_{{ix}}_{{iy}}.json, same tile grid as chunks. Fields: tier, rank, why, shape, height_m, floors, color, roof (each v/src/conf), signs[] (names only), photos[], visual.
 """)
 open(D + "/reports/photo_wishlist.md", "w").write("# Photo wishlist for the owner\nPhotograph from the public street/sidewalk. Avoid faces and license plates (or blur later). Shoot each facade straight on, plus a corner view, in daylight. Note roof colour if visible from a nearby high point.\n\n## 1. Landmark candidates with no reference photo\n" + "\n".join(f"- {n} (id {i}) at {la}, {lo}" for i, n, la, lo in wish) + "\n\n## 2. Main streets (walk each and photograph the facades, one photo about every 20 m)\n" + "\n".join(f"- {s}" for s, _ in streets.most_common()) + "\n\n## 3. Sample of typical residential streets and apartment blocks\nPick 3 villa streets and 3 apartment-block streets, about 10 photos each, so the type-based guesses can be corrected.\n")
@@ -107,7 +107,7 @@ REVIEW = json.load(open(D + "/config/photo_review.json"))
 import re, html
 SRC = D + "/../docs/sources.md"; txt = open(SRC).read().split("<!-- commons-log -->")[0].rstrip() + "\n\n<!-- commons-log -->\n"
 clean = lambda v: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", v or ""))).strip()[:60]
-txt += "## Commons files downloaded and inspected (kept in gitignored data/raw/photos/, 1000 px copies; not shipped in the game)\nAll CC BY 2.5, credit: author (see table below) / PikiWiki Israel, via Wikimedia Commons, license https://creativecommons.org/licenses/by/2.5/. Image dates are in the table below (2018 to 2023).\n\n| File id | Result | Faces/plates check |\n|---|---|---|\n"
+txt += "## Commons files downloaded and inspected (kept in gitignored data/raw/photos/, 1000 px copies; not shipped in the game)\nLicenses are CC BY 2.5 (PikiWiki Israel) and CC BY-SA 4.0/3.0 (other authors); license, author and date per file are in the table further below. Credit: author, license, via Wikimedia Commons. The owner relaxed license limits (private game); credits still required where possible.\n\n| File id | Result | Faces/plates check |\n|---|---|---|\n"
 for fid, res, note in REVIEW:
     m = [c for c in commons if fid in c["title"]]
     txt += f"| {fid} {m[0]['page'] if m else ''} | {res} | {note} |\n"

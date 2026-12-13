@@ -1,7 +1,7 @@
 {
  "version": 1,
  "format": "even-yehuda-tiles",
- "generated": "2026-12-13T15:21:47Z",
+ "generated": "2026-12-13T15:32:26Z",
  "osm_snapshot": "2026-12-13T15:11:38Z",
  "origin": {
   "lat": 32.268,
@@ -548,9 +548,9 @@
    "ix": 0,
    "iy": -1,
    "file": "c_0_-1.json",
-   "bytes": 32828,
+   "bytes": 32857,
    "gzip_bytes": 8562,
-   "sha1": "c68fecadb5a3",
+   "sha1": "93fae8ddb242",
    "counts": {
     "roads": 40,
     "sidewalks": 35,

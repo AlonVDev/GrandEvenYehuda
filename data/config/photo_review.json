@@ -100,13 +100,188 @@
   "night aerial; no faces; plates unreadable"
  ],
  [
+  "council building - 1",
+  "used",
+  "no faces; car edge without readable plate"
+ ],
+ [
+  "council building - 2",
+  "used",
+  "no faces/plates"
+ ],
+ [
+  "council building - 3",
+  "used",
+  "no faces; car edge without plate"
+ ],
+ [
+  "council building - 4",
+  "not used",
+  "info sign with archival photo of workers (tiny)"
+ ],
+ [
+  "Leumi bank - 1",
+  "used",
+  "no faces/plates"
+ ],
+ [
+  "Leumi bank - 2",
+  "used",
+  "no faces/plates"
+ ],
+ [
+  "Leumi bank - 3",
+  "used (context)",
+  "no faces/plates; a rental sign with a phone number is deliberately NOT recorded"
+ ],
+ [
+  "Leumi bank - 4",
+  "not used",
+  "info sign"
+ ],
+ [
+  "main synagogue - 1",
+  "used",
+  "no faces/plates"
+ ],
+ [
+  "main synagogue - 2",
+  "used",
+  "no faces/plates"
+ ],
+ [
+  "main synagogue - 3",
+  "UNUSABLE",
+  "info sign with archival photo of identifiable men"
+ ],
+ [
+  "Yechiel house - 1",
+  "used",
+  "no faces/plates (museum facade)"
+ ],
+ [
+  "Yechiel house - 2",
+  "used",
+  "no faces/plates"
+ ],
+ [
+  "Yechiel house - 3",
+  "used",
+  "no faces/plates"
+ ],
+ [
+  "Yechiel house - 4",
+  "UNUSABLE",
+  "info sign with archival crowd photo"
+ ],
+ [
+  "Dongi well - 1",
+  "used",
+  "no faces/plates (tower)"
+ ],
+ [
+  "Dongi well - 2",
+  "used",
+  "no faces/plates (tower)"
+ ],
+ [
+  "Dongi well - 3",
+  "not used",
+  "info sign"
+ ],
+ [
+  "Dongi well - 4",
+  "not used",
+  "pump house with a printed portrait on the wall; facts not taken (identity risk)"
+ ],
+ [
+  "Dongi well - 5",
+  "not used",
+  "memorial plaque close-up"
+ ],
+ [
+  "Dongi well - 6",
+  "not reviewed",
+  "duplicate view of the pump house"
+ ],
+ [
+  "Dongi well - 7",
+  "not reviewed",
+  "duplicate view of the pump house"
+ ],
+ [
+  "Dongi well - 8",
+  "used",
+  "no faces/plates"
+ ],
+ [
+  "Dongi well - 9",
+  "used",
+  "no faces/plates (a car edge, no plate)"
+ ],
+ [
+  "Itamar garden - 1",
+  "UNUSABLE",
+  "parked cars with readable plates; no building info"
+ ],
+ [
+  "Itamar garden - 2",
+  "UNUSABLE",
+  "parked cars with readable plates; tree only"
+ ],
+ [
+  "Itamar garden - 3",
+  "not reviewed",
+  "garden, no building info"
+ ],
+ [
+  "guard house - 1",
+  "used",
+  "no faces/plates; confirms 2 floors and flat roof"
+ ],
+ [
+  "guard house - 2",
+  "not reviewed",
+  "duplicate of the PikiWiki series"
+ ],
+ [
+  "guard house - 3",
+  "not reviewed",
+  "duplicate"
+ ],
+ [
+  "guard house - 4",
+  "not reviewed",
+  "duplicate"
+ ],
+ [
+  "guard house - 5",
+  "not reviewed",
+  "duplicate"
+ ],
+ [
+  "IHM",
+  "used",
+  "low resolution; no faces/plates"
+ ],
+ [
+  "Flight IL-13-09",
+  "used (context)",
+  "aerial, Netanya stadium area, not Even Yehuda facts"
+ ],
+ [
+  "IL-13-10 A006",
+  "used (town style only)",
+  "day aerial: villas with red-tile hipped roofs, apartment blocks with flat roofs; supports roof rule (c); no faces, plates unreadable"
+ ],
+ [
   "94778",
-  "downloaded, not inspected",
-  "title says sunset; not building information"
+  "used (town style only)",
+  "dusk aerial: red-tile villas; no faces/plates"
  ],
  [
   "94932",
-  "downloaded, not inspected",
-  "title says sunset; not building information"
+  "used (context)",
+  "dusk aerial of fields and greenhouses; no building facts"
  ]
 ]

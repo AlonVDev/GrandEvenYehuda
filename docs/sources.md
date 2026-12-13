@@ -14,7 +14,7 @@ Notes
 
 <!-- commons-log -->
 ## Commons files downloaded and inspected (kept in gitignored data/raw/photos/, 1000 px copies; not shipped in the game)
-All CC BY 2.5, credit: author (see table below) / PikiWiki Israel, via Wikimedia Commons, license https://creativecommons.org/licenses/by/2.5/. Image dates are in the table below (2018 to 2023).
+Licenses are CC BY 2.5 (PikiWiki Israel) and CC BY-SA 4.0/3.0 (other authors); license, author and date per file are in the table further below. Credit: author, license, via Wikimedia Commons. The owner relaxed license limits (private game); credits still required where possible.
 
 | File id | Result | Faces/plates check |
 |---|---|---|
@@ -38,8 +38,43 @@ All CC BY 2.5, credit: author (see table below) / PikiWiki Israel, via Wikimedia
 | 78408 https://commons.wikimedia.org/wiki/File%3APikiWiki_Israel_78408_beit_yechiel_museum_rishonim_even_yehuda.jpg | not used | museum display case; no faces/plates |
 | 78409 https://commons.wikimedia.org/wiki/File%3APikiWiki_Israel_78409_beit_yechiel_museum_rishonim_even_yehuda.jpg | not used | museum display niche; no faces/plates |
 | 94936 https://commons.wikimedia.org/wiki/File%3A94936_even_yehuda_and_netanya_PikiWiki_Israel.jpg | used (town style only) | night aerial; no faces; plates unreadable |
-| 94778 https://commons.wikimedia.org/wiki/File%3A94778_sunset_in_netanya_15223_PikiWiki_Israel.jpg | downloaded, not inspected | title says sunset; not building information |
-| 94932 https://commons.wikimedia.org/wiki/File%3A94932_paul_wingate_at_sunset_PikiWiki_Israel.jpg | downloaded, not inspected | title says sunset; not building information |
+| council building - 1 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_The_local_council_building_-_1.jpg | used | no faces; car edge without readable plate |
+| council building - 2 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_The_local_council_building_-_2.jpg | used | no faces/plates |
+| council building - 3 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_The_local_council_building_-_3.jpg | used | no faces; car edge without plate |
+| council building - 4 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_The_local_council_building_-_4.jpg | not used | info sign with archival photo of workers (tiny) |
+| Leumi bank - 1 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_Leumi_bank_-_1.jpg | used | no faces/plates |
+| Leumi bank - 2 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_Leumi_bank_-_2.jpg | used | no faces/plates |
+| Leumi bank - 3 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_Leumi_bank_-_3.jpg | used (context) | no faces/plates; a rental sign with a phone number is deliberately NOT recorded |
+| Leumi bank - 4 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_Leumi_bank_-_4.jpg | not used | info sign |
+| main synagogue - 1 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_The_main_synagogue_-_1.jpg | used | no faces/plates |
+| main synagogue - 2 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_The_main_synagogue_-_2.jpg | used | no faces/plates |
+| main synagogue - 3 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_The_main_synagogue_-_3.jpg | UNUSABLE | info sign with archival photo of identifiable men |
+| Yechiel house - 1 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_Yechiel_house_-_1.jpg | used | no faces/plates (museum facade) |
+| Yechiel house - 2 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_Yechiel_house_-_2.jpg | used | no faces/plates |
+| Yechiel house - 3 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_Yechiel_house_-_3.jpg | used | no faces/plates |
+| Yechiel house - 4 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_Yechiel_house_-_4.jpg | UNUSABLE | info sign with archival crowd photo |
+| Dongi well - 1 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_The_water_reservoir_and_Dongi_well_-_1.jpg | used | no faces/plates (tower) |
+| Dongi well - 2 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_The_water_reservoir_and_Dongi_well_-_2.jpg | used | no faces/plates (tower) |
+| Dongi well - 3 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_The_water_reservoir_and_Dongi_well_-_3.jpg | not used | info sign |
+| Dongi well - 4 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_The_water_reservoir_and_Dongi_well_-_4.jpg | not used | pump house with a printed portrait on the wall; facts not taken (identity risk) |
+| Dongi well - 5 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_The_water_reservoir_and_Dongi_well_-_5.jpg | not used | memorial plaque close-up |
+| Dongi well - 6 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_The_water_reservoir_and_Dongi_well_-_6.jpg | not reviewed | duplicate view of the pump house |
+| Dongi well - 7 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_The_water_reservoir_and_Dongi_well_-_7.jpg | not reviewed | duplicate view of the pump house |
+| Dongi well - 8 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_The_water_reservoir_and_Dongi_well_-_8.jpg | used | no faces/plates |
+| Dongi well - 9 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_The_water_reservoir_and_Dongi_well_-_9.jpg | used | no faces/plates (a car edge, no plate) |
+| Itamar garden - 1 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_Itamar_garden_-_1.jpg | UNUSABLE | parked cars with readable plates; no building info |
+| Itamar garden - 2 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_Itamar_garden_-_2.jpg | UNUSABLE | parked cars with readable plates; tree only |
+| Itamar garden - 3 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_Itamar_garden_-_3.jpg | not reviewed | garden, no building info |
+| guard house - 1 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_The_guard_house_-_1.jpg | used | no faces/plates; confirms 2 floors and flat roof |
+| guard house - 2 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_The_guard_house_-_2.jpg | not reviewed | duplicate of the PikiWiki series |
+| guard house - 3 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_The_guard_house_-_3.jpg | not reviewed | duplicate |
+| guard house - 4 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_The_guard_house_-_4.jpg | not reviewed | duplicate |
+| guard house - 5 https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_The_guard_house_-_5.jpg | not reviewed | duplicate |
+| IHM https://commons.wikimedia.org/wiki/File%3AIHM_%D7%90%D7%95%D7%9C%D7%9D_%D7%A1%D7%A4%D7%95%D7%A8%D7%98_%D7%A8%D7%9C%D7%A3_%D7%A7%D7%9C%D7%99%D7%9F.jpeg | used | low resolution; no faces/plates |
+| Flight IL-13-09 https://commons.wikimedia.org/wiki/File%3AWikiAir_Flight_IL-13-09_089.jpg | used (context) | aerial, Netanya stadium area, not Even Yehuda facts |
+| IL-13-10 A006 https://commons.wikimedia.org/wiki/File%3AWikiAir_IL-13-10_A006.jpg | used (town style only) | day aerial: villas with red-tile hipped roofs, apartment blocks with flat roofs; supports roof rule (c); no faces, plates unreadable |
+| 94778 https://commons.wikimedia.org/wiki/File%3A94778_sunset_in_netanya_15223_PikiWiki_Israel.jpg | used (town style only) | dusk aerial: red-tile villas; no faces/plates |
+| 94932 https://commons.wikimedia.org/wiki/File%3A94932_paul_wingate_at_sunset_PikiWiki_Israel.jpg | used (context) | dusk aerial of fields and greenhouses; no building facts |
 
 ## Wikimedia Commons files inside the town (metadata only; images NOT downloaded or used yet)
 Each file keeps its own license; credit = author + license + link. Faces and license plates not yet checked: check before using any as a reference. Coordinates are the photo location (approximate).

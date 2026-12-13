@@ -6,42 +6,23 @@
    "104458",
    "104459",
    "104460",
-   "104461"
+   "104461",
+   "Even Yehuda - The guard house - 1"
   ],
   "color": {
-   "v": "#E9E2CF",
+   "v": "#EEEAE0",
    "conf": "known"
   },
   "floors": {
    "v": 2,
-   "conf": "inferred"
+   "conf": "known"
   },
   "roof": {
    "v": "flat",
    "conf": "known",
-   "note": "concrete slab with overhang; remains of a wooden/tile eave on one side"
+   "note": "concrete slab with overhang and a parapet box on top; remains of an eave"
   },
   "state": "derelict: windows without glass, peeling cream plaster"
- },
- "w1083704041": {
-  "name_en": "Beit Yechiel hall (Rishonim museum complex)",
-  "photos": [
-   "78400"
-  ],
-  "color": {
-   "v": "#CDB892",
-   "conf": "inferred"
-  },
-  "floors": {
-   "v": 1,
-   "conf": "inferred"
-  },
-  "roof": {
-   "v": "flat",
-   "conf": "inferred",
-   "note": "flat roof, wide beige fascia, covered colonnade porch"
-  },
-  "sign_text_seen": "בית יחיאל (name only)"
  },
  "w1082861005": {
   "name_en": "Founders' Square central drum",
@@ -76,6 +57,167 @@
    "v": "flat",
    "conf": "inferred",
    "note": "open flat top with parapet"
+  }
+ },
+ "w1083704041": {
+  "name_en": "Rishonim museum (Beit HaRishonim)",
+  "photos": [
+   "Yechiel house - 1"
+  ],
+  "color": {
+   "v": "#D6D0BE",
+   "conf": "known"
+  },
+  "floors": {
+   "v": 1,
+   "conf": "known"
+  },
+  "roof": {
+   "v": "flat",
+   "conf": "inferred",
+   "note": "only a parapet line is visible"
+  },
+  "sign_text_seen": "מוזיאון הראשונים (name only)"
+ },
+ "w1083704043": {
+  "name_en": "Beit Yechiel hall",
+  "photos": [
+   "78400",
+   "Yechiel house - 2",
+   "Yechiel house - 3"
+  ],
+  "color": {
+   "v": "#D9C4A0",
+   "conf": "known"
+  },
+  "floors": {
+   "v": 1,
+   "conf": "known"
+  },
+  "roof": {
+   "v": "flat",
+   "conf": "known",
+   "note": "wide beige fascia, colonnaded porch"
+  },
+  "sign_text_seen": "בית יחיאל (name only)"
+ },
+ "w1083211542": {
+  "name_en": "Local council building",
+  "photos": [
+   "council building - 2",
+   "council building - 3",
+   "council building - 1"
+  ],
+  "color": {
+   "v": "#E6E0A8",
+   "conf": "known"
+  },
+  "floors": {
+   "v": 2,
+   "conf": "inferred"
+  },
+  "roof": {
+   "v": "flat",
+   "conf": "inferred",
+   "note": "flat with parapet"
+  },
+  "sign_text_seen": "המועצה המקומית אבן יהודה (name only)"
+ },
+ "w1083704088": {
+  "name_en": "Former Leumi bank building",
+  "photos": [
+   "Leumi bank - 1",
+   "Leumi bank - 2"
+  ],
+  "color": {
+   "v": "#DDCB8E",
+   "conf": "known"
+  },
+  "floors": {
+   "v": 2,
+   "conf": "known"
+  },
+  "roof": {
+   "v": "flat",
+   "conf": "inferred",
+   "note": "flat with canopy awning at entrance"
+  }
+ },
+ "w1083704087": {
+  "name_en": "Main synagogue",
+  "photos": [
+   "main synagogue - 2",
+   "main synagogue - 1"
+  ],
+  "color": {
+   "v": "#F3F1EA",
+   "conf": "known"
+  },
+  "floors": {
+   "v": 1,
+   "conf": "inferred",
+   "note": "single tall hall behind a one-storey arcaded porch with white brick pillars"
+  },
+  "roof": {
+   "v": "flat",
+   "conf": "known"
+  }
+ },
+ "w176754935": {
+  "name_en": "Ralph Klein sports hall",
+  "photos": [
+   "IHM"
+  ],
+  "color": {
+   "v": "#D9CBA9",
+   "conf": "inferred",
+   "note": "low-resolution photo; sandy stone cladding"
+  },
+  "floors": {
+   "v": 2,
+   "conf": "inferred"
+  },
+  "roof": {
+   "v": "flat",
+   "conf": "inferred",
+   "note": "low-pitched dark grey roof, window band under the eave"
+  },
+  "sign_text_seen": "מרכז פיס קהילתי (name only)"
+ },
+ "w1083704044": {
+  "name_en": "Dongi well pump house",
+  "photos": [
+   "Dongi well - 8"
+  ],
+  "color": {
+   "v": "#F1EFE9",
+   "conf": "known"
+  },
+  "floors": {
+   "v": 1,
+   "conf": "known"
+  },
+  "roof": {
+   "v": "flat",
+   "conf": "known"
+  }
+ },
+ "w1082860942": {
+  "name_en": "Reservoir pump house",
+  "photos": [
+   "Dongi well - 9"
+  ],
+  "color": {
+   "v": "#EEE9DF",
+   "conf": "known"
+  },
+  "floors": {
+   "v": 1,
+   "conf": "known"
+  },
+  "roof": {
+   "v": "flat",
+   "conf": "known"
   }
  }
 }
