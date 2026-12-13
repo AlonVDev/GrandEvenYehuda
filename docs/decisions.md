@@ -68,3 +68,10 @@ Every answer from the owner, newest last. Read before starting work.
 - New libraries approved: switch to @dimforge/rapier3d and add vite-plugin-wasm (dev only).
 - Phone looks (simpler trees, ground texture on Low, pixel ratio): decide after the owner tests the live site on a real phone with ?debug.
 - Order: fix 1 first, then fixes 2 and 3, so only one teammate edits src/ at a time.
+
+## 2026-12-13 — GovMap mini-map via the official API
+- Owner wants a mini-map with GovMap aerial imagery. Allowed only through GovMap's official API (live display with a domain token), never by copying, tracing, saving or extracting GovMap content into our data.
+- Owner requested API tokens (govmap.gov.il/apiManagement) for alonvdev.github.io and grandevenyehuda.test (local dev; localhost and 127.0.0.1 are taken by other users). Both are pending approval.
+- Local dev will need a hosts entry `127.0.0.1 grandevenyehuda.test` and Vite `server.allowedHosts`.
+- "Data layers to view" on that page is for layers the owner creates; it is not a way to pull GovMap data into the map. GovMap's public layers can still be shown live in the mini-map.
+- Researcher report docs/research/govmap-open-layers.md: open parcels and 2015 aerial photos exist; no choice made yet.
