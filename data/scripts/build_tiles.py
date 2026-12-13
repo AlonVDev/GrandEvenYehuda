@@ -247,6 +247,8 @@ if os.path.exists(cp):
     print("canopy trees", len(allt), "kept", len(keep), "(dropped on roofs or outside playable area)"); trees = keep
 print("pois", len(pois), "trees", len(trees))
 
+# trees_complete rule: tile is mostly inside the town boundary (>=50% of its area) and mostly built-up (residential/commercial/industrial/education/religious landuse or buildings >= 40% of its area).
+BUILT = unary_union([a["_p"] for a in areas if a["kind"] in ("residential", "commercial", "industrial", "education", "religious", "sports")] + [b["_p"] for b in buildings])
 # ---------- tile it ----------
 def tile_range():
     minx, miny, maxx, maxy = playable.bounds
@@ -289,6 +291,8 @@ def write_tile(ix, iy, outdir, trees_idx):
     tt = [t for t in trees if bx.bounds[0] <= t[0] < bx.bounds[2] and bx.bounds[1] <= t[1] < bx.bounds[3]]
     T["trees"] = [[rnd(x), rnd(y)] for x, y, r in tt]
     T["trees_v2"] = [[rnd(x), rnd(y), round(r, 1)] for x, y, r in tt]
+    if os.path.exists(os.path.join(RAW, "canopy_town.json")) and bx.intersection(boundary).area >= 0.5 * bx.area and bx.intersection(BUILT).area >= 0.4 * bx.area:
+        T["trees_complete"] = True
     T["terrain"] = {"n": P["terrain_grid"], "cm": elev_grid(ix, iy)}
     return T
 

@@ -43,3 +43,4 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 - Without `raw/canopy_town.json`, trees fall back to OSM tree nodes (none in this town).
 - No tree heights (not in the data). Radius is the only size hint; the coder may derive height from it as a guess.
 - Index attribution has a new entry for the Survey of Israel layer.
+- `trees_complete: true` is set on a tile when the canopy data is used, at least 50% of the tile lies inside the town boundary and at least 40% of it is built-up (residential/commercial/industrial/education/religious/sports landuse or buildings). Other tiles (farmland, margin, boundary edge) leave it off so placeholder trees still fill them. Currently 63 of 160 in-town tiles qualify.
