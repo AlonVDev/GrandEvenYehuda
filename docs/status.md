@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-13 by the lead, after map Phase 2.
+Updated 2026-12-13 by the lead, after map Phase 3 and the coder plan.
 
 ## Done
 - Agent definitions in .claude/agents/ (map, coder, researcher, optimizer); agent teams enabled.
@@ -10,17 +10,23 @@ Updated 2026-12-13 by the lead, after map Phase 2.
   - Town: 2,699 buildings inside the boundary (3,341 with the 500 m margin), 3,065 roads, 2,403 sidewalks, 1,331 areas, 268 POIs.
   - Almost everything visual is a guess: 2,694 of 2,699 heights, all roofs, no colours, no trees in OSM.
 
+- Map Phase 3 (`1788ce7`): per-building records in data/buildings/, real tiers (41 landmark, 436 main, 2,222 rest), 92 Commons files logged, data/reports/phase3_coverage.md and photo_wishlist.md. 2,665 of 2,699 buildings are still pure guesses.
+- Coder plan (M1-M4) approved by the owner, along with camera, models, signs, skyline, roofs and hosting. See docs/decisions.md.
+
 ## In progress
-- Coder (opus): writing its milestone plan, plan only and no code. The owner approves it before any building starts.
+- Coder (opus): building M1, the whole town on foot on desktop, with the skyline.
+- Map (sonnet): inspecting 10-15 Commons landmark photos; adding guessed hipped roofs for small houses.
+- Researcher (sonnet): satellite imagery for real trees, including a fresh look at GovMap's license. Answer goes to docs/research/tree-imagery.md.
 
 ## Blocked
-- Nothing.
+- Real trees: waiting on the research and then the owner's choice. The coder uses placeholder trees until then.
 
 ## Next
-1. Show the owner the coder's plan and get the OK.
-2. Owner decides: roof guesses (hipped houses vs all flat) and trees (procedural in code vs seeded list in tiles). The coder weighs in first.
-3. Map Phase 3 (per-building records, Wikimedia landmark log, photo wishlist): start when the owner says so.
-4. Optimizer starts after coder milestone 2. Researcher only for specific questions.
+1. Owner picks a tree source from the research; the map teammate adds trees[].
+2. Coder M1 done: lead reviews, writes status, reports to the owner.
+3. Map takes on the coder's data requests (docs/requests.md) once the lead clears them.
+4. At M2: ask the owner whether to make the repo public or pay for GitHub Pages.
+5. Optimizer starts after coder M2.
 
 ## Map small decisions (Phase 2)
 - Origin lat 32.2680, lon 34.8800, with a tile corner at the origin. Tiles cover the boundary plus a 500 m margin.
