@@ -50,3 +50,10 @@ Every answer from the owner, newest last. Read before starting work.
 - Download approved: nationalcanopytrees ZIP (~359 MB) into data/raw/, dev-only, never shipped.
 - Licence: the portal licence is enough; no email to the Survey of Israel.
 - Photos: fetch and inspect more of the 92 in-town Wikimedia Commons files (same rules: CC0, PD, CC BY-family; skip faces and plates).
+
+## 2026-12-13: Private game, licenses relaxed
+- The owner: the game is private (owner and a few friends), so licenses don't matter; still include credits where possible. CLAUDE.md updated to match.
+- Kept by the lead: no scraping, screenshots or data extraction from sites whose terms forbid it (GovMap), and no getting around bot blocks. Google Maps/Street View rule, faces/plates/names rule and the no-targeting rule are unchanged.
+- CC BY-SA and other licenses: allowed. Wikimedia photos of any license may be used for facts, still logged and credited.
+- Tree canopy file: data.gov.il blocks automated downloads; the owner can download it in a browser to data/raw/canopy/canopy.zip.
+- Hosting: a public GitHub Pages site would be visible to anyone with the link. Revisit at M2.

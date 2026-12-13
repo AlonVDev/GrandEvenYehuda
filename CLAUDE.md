@@ -1,7 +1,8 @@
 # Grand Even Yehuda
 
 ## The game
-- A free, public web game set in the real town of Even Yehuda, Israel.
+- A free, private web game set in the real town of Even Yehuda, Israel, for me
+  and a few friends. Not a public release.
 - Players walk and drive around the whole town. GTA-style elements: taking cars,
   police chases, cartoon fighting (no blood or gore).
 - Look: low-poly cartoon.
@@ -30,12 +31,15 @@ Record every answer in docs/decisions.md and read it before starting work.
 
 ## Rules
 - Never copy, trace, screenshot or build models from Google Maps or Street View.
-- Use a source only if its license allows use in a public game. Log each one in
-  docs/sources.md: link, license, date of the imagery, required credit.
-- Credit OpenStreetMap in the game and follow its ODbL license.
+- Licenses are not a blocker (private game), but every source is still logged in
+  docs/sources.md (link, license, date of the imagery, required credit) and
+  credited in the game where possible.
+- Never scrape, bulk-download, screenshot or extract data from sites whose terms
+  forbid it (e.g. GovMap), and never get around a site's bot blocks.
+- Credit OpenStreetMap in the game.
 - No identifiable faces, license plates or residents' names in the game.
-- Crimes and fights must not target a real, named business or person. Ask me how
-  to handle signs on real shops.
+- Crimes and fights must not target a real, named business or person. Real shop
+  names on signs are fine (see docs/decisions.md).
 - Folders: map data in data/, game code in src/, research in docs/.
   Ask before editing another agent's folder.
 - Commit small, working changes.
