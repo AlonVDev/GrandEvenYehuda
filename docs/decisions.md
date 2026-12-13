@@ -62,3 +62,9 @@ Every answer from the owner, newest last. Read before starting work.
 - Start point: town centre at the council and shops (around ?at=850,195), not the map origin.
 - Hosting: GitHub Pages with the repo made public (code and data visible; the game at an open, unlisted URL). The owner changes the repo's visibility themselves at deploy time; agents never push or change visibility without the owner's go.
 - M2 approved: touch, gamepad, Hebrew/English menus with RTL, settings, credits page, first deploy.
+
+## 2026-12-13: Optimizer plan
+- Approved, one fix at a time with before/after numbers: (1) far skyline from skyline.json (coder), (2) Rapier WASM as a separate file (optimizer), (3) hide the keep-loaded outer ring of tiles (optimizer).
+- New libraries approved: switch to @dimforge/rapier3d and add vite-plugin-wasm (dev only).
+- Phone looks (simpler trees, ground texture on Low, pixel ratio): decide after the owner tests the live site on a real phone with ?debug.
+- Order: fix 1 first, then fixes 2 and 3, so only one teammate edits src/ at a time.
