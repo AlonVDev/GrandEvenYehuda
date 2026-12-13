@@ -44,3 +44,8 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 - No tree heights (not in the data). Radius is the only size hint; the coder may derive height from it as a guess.
 - Index attribution has a new entry for the Survey of Israel layer.
 - `trees_complete: true` is set on a tile when the canopy data is used, at least 50% of the tile lies inside the town boundary and at least 40% of it is built-up (residential/commercial/industrial/education/religious/sports landuse or buildings). Other tiles (farmland, margin, boundary edge) leave it off so placeholder trees still fill them. Currently 63 of 160 in-town tiles qualify.
+
+## Bridges and tunnels (request 1, additive)
+- Roads may carry `layer` (OSM layer tag, nonzero only) and, for `bridge` or `tunnel` pieces, `deck: {dz_m, z_cm[], src:"guess"}`.
+- `dz_m`: signed height of the deck over the terrain, a guess: +5.5 for a bridge crossing another road, +2.5 for other bridges, -4.5 for tunnels/culverts. `z_cm[]` is parallel to `pts`: terrain (DEM) at each point + `dz_m`, in cm above sea level. The DEM is a surface model that may already include the bridge, so `z_cm` is rough (ends can differ by a few meters): prefer ground height + `dz_m` with your own ramp profile, and use `layer` to decide which road goes over which.
+- OSM tags no deck heights; nothing here is measured.

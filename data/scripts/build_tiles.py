@@ -77,14 +77,16 @@ def elev_grid(ix, iy):
     n = P["terrain_grid"]; step = TS / (n - 1)
     xs = ix * TS + np.arange(n) * step; ys = iy * TS + np.arange(n) * step
     gx, gy = np.meshgrid(xs, ys)
-    lon, lat = inv.transform(gx.ravel(), gy.ravel())
+    return [int(round(v * 100)) for v in elev_m(gx.ravel(), gy.ravel())]
+def elev_m(xv, yv):
+    lon, lat = inv.transform(xv, yv)
     # bilinear in pixel space
     c, r = ~dem.transform * (np.array(lon), np.array(lat))
     c -= 0.5; r -= 0.5
     c0 = np.clip(np.floor(c).astype(int), 0, demarr.shape[1] - 2); r0 = np.clip(np.floor(r).astype(int), 0, demarr.shape[0] - 2)
     fc = np.clip(c - c0, 0, 1); fr = np.clip(r - r0, 0, 1)
     z = (demarr[r0, c0] * (1 - fc) * (1 - fr) + demarr[r0, c0 + 1] * fc * (1 - fr) + demarr[r0 + 1, c0] * (1 - fc) * fr + demarr[r0 + 1, c0 + 1] * fc * fr)
-    return [int(round(v * 100)) for v in z]
+    return z
 
 # ---------- roads ----------
 def road_width(t):
@@ -97,6 +99,7 @@ def road_width(t):
         except ValueError: pass
     return P["road_width_m"].get(t["highway"], 4)
 roads, sidewalks_osm = [], []
+BR = []  # bridge/tunnel pieces, to tell if a bridge crosses another road
 for el in load("highways"):
     t = el.get("tags", {}); h = t.get("highway")
     if h in P["skip_highway"] or el["type"] != "way" or len(el.get("geometry", [])) < 2: continue
@@ -108,10 +111,19 @@ for el in load("highways"):
     if t.get("bridge") and t["bridge"] != "no": rec["bridge"] = True
     if t.get("tunnel") and t["tunnel"] != "no": rec["tunnel"] = True
     if t.get("surface"): rec["surface"] = t["surface"]
+    try:
+        if t.get("layer") and int(t["layer"]) != 0: rec["layer"] = int(t["layer"])
+    except ValueError: pass
     rec["_t"] = t
     if h in ("footway",) and t.get("footway") == "sidewalk": rec["src"] = "osm"; sidewalks_osm.append(rec)
     else: roads.append(rec)
 print("roads", len(roads), "osm sidewalks", len(sidewalks_osm))
+road_tree = STRtree([r["pts"] for r in roads])
+for r in roads:  # deck offset (guess): bridge over another road/rail 5.5 m, other bridge 2.5 m, tunnel/culvert -4.5 m
+    if r.get("bridge"):
+        crosses = any(roads[i]["id"] != r["id"] and not roads[i].get("bridge") and roads[i]["kind"] not in ("path", "footway", "track", "cycleway", "steps") and roads[i]["pts"].crosses(r["pts"]) for i in road_tree.query(r["pts"]))
+        r["_dz"] = 5.5 if crosses else 2.5
+    elif r.get("tunnel"): r["_dz"] = -4.5
 
 # generated sidewalks
 sw = P["sidewalk"]; osm_sw_union = unary_union([r["pts"] for r in sidewalks_osm]).buffer(8) if sidewalks_osm else None
@@ -268,9 +280,13 @@ def write_tile(ix, iy, outdir, trees_idx):
                 d = {"id": r["id"], "kind": r["kind"], "w": r["w"]}
                 for k in extra:
                     if k in r: d[k] = r[k]
-                d["pts"] = line_out(seg); out.append(d)
+                d["pts"] = line_out(seg)
+                if "_dz" in r:
+                    xs_, ys_ = zip(*seg.coords); g = elev_m(np.array(xs_), np.array(ys_))
+                    d["deck"] = {"dz_m": r["_dz"], "z_cm": [int(round((v + r["_dz"]) * 100)) for v in g], "src": "guess"}
+                out.append(d)
         return out
-    T["roads"] = cl_lines(roads, ["name", "name_en", "oneway", "bridge", "tunnel", "surface"])
+    T["roads"] = cl_lines(roads, ["name", "name_en", "oneway", "bridge", "tunnel", "surface", "layer"])
     T["sidewalks"] = cl_lines(sidewalks, ["src"])
     bl = []
     for b in buildings:
