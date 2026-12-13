@@ -41,6 +41,6 @@ Updated 2026-12-13 by the lead, after the first three performance fixes.
 - Tested in Chrome only, phones emulated and the gamepad mocked. No real phone, gamepad, Firefox or Safari yet.
 
 ## Next
-1. Owner OKs a push of the perf fixes to the live site.
+1. Perf fixes pushed and live (deploy of 38bbbfa succeeded).
 2. Owner tests the live site on a real phone with ?debug (start and aerial view); then decides trees, ground texture and sharpness on phones.
-3. Coder M3 (driving and taking cars): ask the owner first. It uses the road graph, bridge decks and traffic data.
+3. Coder M3 (driving and taking cars): ON HOLD by the owner (out of tokens). The plan step was stopped before it reported. Restart it when the owner says so. It uses the road graph, bridge decks and traffic data.
