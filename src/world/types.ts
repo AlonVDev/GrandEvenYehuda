@@ -11,7 +11,7 @@ export interface Poi { id: string; kind: string; x: number; y: number; name?: st
 export interface TileData {
   v: number; ix: number; iy: number; bounds: [number, number, number, number];
   roads: Road[]; sidewalks: Road[]; buildings: Building[]; areas: Area[]; pois: Poi[];
-  trees?: XY[]; terrain: { n: number; cm: number[] };
+  trees?: XY[]; trees_complete?: boolean; terrain: { n: number; cm: number[] };
 }
 export interface TileEntry { ix: number; iy: number; file: string; sha1: string; empty: boolean; in_town: boolean }
 export interface TileIndex { tile_size: number; terrain_grid: number; attribution: string[]; tiles: TileEntry[] }

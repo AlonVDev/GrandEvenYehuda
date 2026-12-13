@@ -76,7 +76,7 @@ const debugEl = document.querySelector<HTMLElement>('#debug')!;
 let frames = 0, fpsTime = 0, fps = 0;
 if (debug) {
   debugEl.hidden = false;
-  Object.assign(window, { game: { teleport, world, player, renderer, get pos() { const p = player.position; return { x: p.x, y: -p.z, z: p.y }; } } });
+  Object.assign(window, { game: { teleport, world, player, renderer, follow, get pos() { const p = player.position; return { x: p.x, y: -p.z, z: p.y }; } } });
 }
 
 let last = performance.now();

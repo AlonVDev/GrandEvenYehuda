@@ -155,6 +155,7 @@ export function trees(t: TileData, hAt: Height): Float32Array {
   const out: number[] = [];
   const add = (x: number, y: number, s: number, r: number) => out.push(x, hAt(x, y), -y, s, r);
   for (const [x, y] of t.trees ?? []) add(x, y, 1.1, (x * 7 + y) % 6.28);
+  if (t.trees_complete) return new Float32Array(out); // real trees only, no placeholders
   const rand = rng(`trees${t.ix},${t.iy}`);
   const segs: { a: XY; b: XY; r: number }[] = [];
   for (const r of [...t.roads, ...t.sidewalks]) for (let i = 0; i < r.pts.length - 1; i++) segs.push({ a: r.pts[i], b: r.pts[i + 1], r: r.w / 2 + 1.5 });
