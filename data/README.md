@@ -62,3 +62,9 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 
 ## Sidewalk clipping (request 4)
 - Generated sidewalks (`src: "generated"`) are cut where they would cross a building (0.3 m buffer) or the surface of another road (side streets, service roads/driveways); pieces under 3 m are dropped. 1,859 offsets became 3,009 pieces (ids get a `_k` suffix when cut). The gaps at side streets are where pedestrians cross. Format unchanged. Cut sidewalks mean a driveway or building overlap is no longer drawn; sidewalks across small unmapped driveways are still possible.
+
+## Signals and crossings (request 3, additive)
+- Tiles get `traffic[]`: `{id, kind, x, y, node, crossing?, dir?}`; `kind` is the OSM `highway` value: `traffic_signals`, `crossing`, `stop`, `give_way`, `mini_roundabout`, `speed_camera` (also `level_crossing` for railway). `crossing` is OSM's crossing type (`uncontrolled`, `traffic_signals`, ...). `node` is the OSM node id, the same id as in `roads[].nodes[]` and `roads_graph.json`.
+- In `roads_graph.json` a node that carries one gets an optional 4th element with its kind: `[id, x, y, "traffic_signals"]`.
+- Counts in the town plus margin: 25 nodes (traffic signals and crossings). OSM has no `stop` or `give_way` nodes here; all other vehicle control (priority at junctions) must be guessed by the game. Index `counts` has a new `traffic` field.
+- Source file: `raw/traffic.json`, fetched by `fetch_osm.sh` (Overpass).

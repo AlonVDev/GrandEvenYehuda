@@ -17,4 +17,5 @@ q highways  "way[highway]($BB);out geom;"
 q areas     "(way[landuse]($BB);way[leisure]($BB);way[natural]($BB);way[waterway]($BB);way[amenity=parking]($BB);way[place=square]($BB);relation[landuse]($BB);relation[leisure]($BB);relation[natural]($BB););out geom;"
 q pois      "(node[amenity]($BB);node[shop]($BB);node[tourism]($BB);node[historic]($BB);node[leisure]($BB);node[office]($BB);node[public_transport]($BB);node[highway=bus_stop]($BB);way[amenity]($BB);way[shop]($BB);way[tourism]($BB);way[historic]($BB);way[man_made]($BB););out center tags;"
 q trees "node[natural=tree]($BB);out;"
+q traffic "(node[highway~\"^(traffic_signals|crossing|stop|give_way|mini_roundabout|speed_camera)$\"]($BB);node[crossing]($BB);node[railway=level_crossing]($BB););out;"
 date -u +%FT%TZ > fetched_at.txt

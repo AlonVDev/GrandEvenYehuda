@@ -258,6 +258,17 @@ for el in load("pois"):
     if t.get("name"): r["name"] = t["name"]
     if t.get("name:en"): r["name_en"] = t["name:en"]
     pois.append(r)
+traffic = []  # request 3: signals, crossings, stops, give-ways (OSM nodes)
+for el in load("traffic"):
+    t = el.get("tags", {}); k = t.get("highway") or ("level_crossing" if t.get("railway") else None)
+    if not k: continue
+    x, y = xy(el["lon"], el["lat"])
+    if not playable.contains(Point(x, y)): continue
+    d = {"id": f"n{el['id']}", "kind": k, "x": rnd(x), "y": rnd(y), "node": el["id"]}
+    if t.get("crossing"): d["crossing"] = t["crossing"]
+    if t.get("traffic_signals:direction") or t.get("direction"): d["dir"] = t.get("traffic_signals:direction") or t["direction"]
+    traffic.append(d)
+print("traffic nodes", len(traffic))
 trees = []
 for el in load("trees"):
     x, y = xy(el["lon"], el["lat"])
@@ -324,6 +335,7 @@ def write_tile(ix, iy, outdir, trees_idx):
     T["areas"] = al
     T["pois"] = [p for p in pois if bx.bounds[0] <= p["x"] < bx.bounds[2] and bx.bounds[1] <= p["y"] < bx.bounds[3]]
     tt = [t for t in trees if bx.bounds[0] <= t[0] < bx.bounds[2] and bx.bounds[1] <= t[1] < bx.bounds[3]]
+    T["traffic"] = [d for d in traffic if bx.bounds[0] <= d["x"] < bx.bounds[2] and bx.bounds[1] <= d["y"] < bx.bounds[3]]
     T["trees"] = [[rnd(x), rnd(y)] for x, y, r in tt]
     T["trees_v2"] = [[rnd(x), rnd(y), round(r, 1)] for x, y, r in tt]
     if os.path.exists(os.path.join(RAW, "canopy_town.json")) and bx.intersection(boundary).area >= 0.5 * bx.area and bx.intersection(BUILT).area >= 0.4 * bx.area:
@@ -354,7 +366,8 @@ def build_graph(outdir):
             for key in ("name", "layer", "bridge", "tunnel"):
                 if key in r: e[key] = r[key]
             edges.append(e); nodes[na] = pts[0]; nodes[nb] = pts[-1]
-    g = {"v": 1, "frame": "same local frame as tiles", "nodes": [[n, rnd(x), rnd(y)] for n, (x, y) in sorted(nodes.items())], "edges": edges}
+    ctl = {d["node"]: d["kind"] for d in traffic}
+    g = {"v": 1, "frame": "same local frame as tiles", "nodes": [[n, rnd(x), rnd(y)] + ([ctl[n]] if n in ctl else []) for n, (x, y) in sorted(nodes.items())], "edges": edges}
     s = json.dumps(g, separators=(",", ":"), ensure_ascii=False).encode(); open(os.path.join(outdir, "roads_graph.json"), "wb").write(s)
     return {"file": "roads_graph.json", "bytes": len(s), "gzip_bytes": len(zlib.compress(s, 6)), "sha1": hashlib.sha1(s).hexdigest()[:12], "nodes": len(nodes), "edges": len(edges)}
 
@@ -374,7 +387,7 @@ def main():
         s = json.dumps(T, separators=(",", ":"), ensure_ascii=False).encode()
         fn = f"c_{ix}_{iy}.json"; open(os.path.join(outdir, fn), "wb").write(s)
         entries.append({"ix": ix, "iy": iy, "file": fn, "bytes": len(s), "gzip_bytes": len(zlib.compress(s, 6)), "sha1": hashlib.sha1(s).hexdigest()[:12],
-                        "counts": {k: len(T[k]) for k in ("roads", "sidewalks", "buildings", "areas", "pois", "trees")},
+                        "counts": {k: len(T[k]) for k in ("roads", "sidewalks", "buildings", "areas", "pois", "trees", "traffic")},
                         "in_town": boundary.intersects(box(*T["bounds"])), "empty": bool(T.get("empty"))})
     idx = {
         "version": 1, "format": "even-yehuda-tiles",
