@@ -96,8 +96,11 @@ export class World {
     const [px, py] = tileOf(x, y), R = this.radius;
     for (const [k, t] of this.loaded) {
       const d = Math.max(Math.abs(t.mesh.ix - px), Math.abs(t.mesh.iy - py));
-      if (d > R + 1) { t.dispose(); this.loaded.delete(k); this.setMask(t.mesh.ix, t.mesh.iy, 0); }
-      else if (d <= 1 && !t.collider) t.collider = this.physics.addTile(t.mesh);
+      if (d > R + 1) { t.dispose(); this.loaded.delete(k); this.setMask(t.mesh.ix, t.mesh.iy, 0); continue; }
+      // The ring at R + 1 stays loaded (no reload when stepping back) but is drawn by the far skyline instead.
+      const show = d <= R;
+      if (t.group.visible !== show) { t.group.visible = show; this.setMask(t.mesh.ix, t.mesh.iy, show ? 255 : 0); }
+      if (d <= 1 && !t.collider) t.collider = this.physics.addTile(t.mesh);
       else if (d > 1 && t.collider) { this.physics.remove(t.collider); t.collider = undefined; }
     }
     if (this.inflight.size >= 2) return;
