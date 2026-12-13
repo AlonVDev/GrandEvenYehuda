@@ -44,3 +44,8 @@ Updated 2026-12-13 by the lead, after the first three performance fixes.
 1. Perf fixes pushed and live (deploy of 38bbbfa succeeded).
 2. Owner tests the live site on a real phone with ?debug (start and aerial view); then decides trees, ground texture and sharpness on phones.
 3. Coder M3 (driving and taking cars): ON HOLD by the owner (out of tokens). The plan step was stopped before it reported. Restart it when the owner says so. It uses the road graph, bridge decks and traffic data.
+
+## Update 2026-12-13 — fine-tuning before M3
+- Done (local, not pushed): street-name pole signs at junctions (509a4b5); mini-map + big map with our data, a GovMap background slot, and debug fly/teleport behind ?debug (3bd174b). tsc OK, 12 tests pass, build OK.
+- Pending: GovMap API tokens for alonvdev.github.io and grandevenyehuda.test (owner's account, awaiting approval). Owner reports trees look inaccurate; waiting on details.
+- Next: push when the owner says go; then GovMap background once the token arrives; M3 still on hold.
