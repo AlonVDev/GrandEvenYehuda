@@ -27,3 +27,18 @@ Every answer from the owner, newest last. Read before starting work.
 
 ## 2026-12-13: Map Phase 3
 - Start Phase 3 now (per-building records, Wikimedia landmark log, photo wishlist), in parallel with the coder's planning. data/ only.
+
+## 2026-12-13: Coder plan and game look
+- Coder plan approved: M1 whole town on foot (desktop), M2 touch/gamepad/he-en menus/first deploy, M3 driving, M4 police and cartoon fighting. Libraries: Three.js, Rapier, Vite, TypeScript only.
+- Models: simple primitives built in code for now; CC0 packs (e.g. Quaternius, Kenney) from M3, each logged in docs/sources.md.
+- Camera: third-person chase camera with mouse orbit, plus a zoom-out key.
+- Shop signs: real shop names on simple sign boards from now on. Those buildings (and every named POI) are excluded from any crime or fight targeting.
+- View range: fog plus a far skyline of simple building boxes for the whole town, from M1.
+- Start point: town centre (origin). Lead's call.
+- Hosting: GitHub Pages. It needs the repo public or a paid plan; ask the owner which one at the M2 deploy.
+- Roofs: the map data also guesses red-tile hipped roofs for small unknown buildings (<250 m², <10 m) in residential areas, marked roof_src: guess.
+- Trees: the owner wants satellite imagery used, and named GovMap. GovMap was rejected on 2026-12-13 for permission reasons, so a researcher checks GovMap's terms and open alternatives first. Until then the coder may scatter placeholder trees in code and draw any real trees[] from the data.
+
+## 2026-12-13: Map Phase 3 follow-ups
+- Commons photos: download and inspect 10-15 landmark files, only CC0, public domain and CC BY-family, each credited; check for faces and plates.
+- Landmarks: the automatic list of 41 is fine for now.
