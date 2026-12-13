@@ -21,3 +21,6 @@ Every answer from the owner, newest last. Read before starting work.
 - Dev-only data tools approved: DuckDB, GDAL/rasterio, shapely, pyproj (project-local venv or Homebrew; never in the game bundle).
 - Owner's photos: may be used in the public game as own work granted to the project; faces and plates avoided or blurred.
 - No data requests to the council or Survey of Israel for v1: open sources only.
+
+## 2026-12-13: Map Phase 2 plan
+- Approved as proposed (see docs/status.md, "Map plan proposed to the owner"). Sample tiles in data/sample/ first, then the whole town.
