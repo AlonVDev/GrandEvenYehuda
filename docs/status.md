@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-13 by the lead, after coder milestone 2.
+Updated 2026-12-13 by the lead, after the first three performance fixes.
 
 ## Done
 - Team set up: map, coder and researcher agents; agent teams enabled. The game is private (CLAUDE.md updated 2c454c4).
@@ -20,8 +20,14 @@ Updated 2026-12-13 by the lead, after coder milestone 2.
   - GitHub Pages workflow (.github/workflows/pages.yml), base /GrandEvenYehuda/. Not pushed or deployed.
 - Real trees: 19,209 from the Survey of Israel canopy layer (544cc11). Map data requests 1, 2, 4 and 5 done: bridge layers, road graph, skyline.json, sidewalk clipping.
 
+- Performance fixes 1-3 (332f7d7, 124a322, 35e36b3; numbers in docs/perf/fixes.md). Lead checked that tsc, tests (11 pass) and build pass. Not pushed yet.
+  - Skyline from skyline.json: 1,366 KB down to 142 KB; skyline job about 200 ms down to 42 ms.
+  - Rapier WASM as a separate file: JS + WASM 1,797 KB down to 1,366 KB gzipped; Play ready 399 ms down to 262 ms.
+  - Outer ring hidden: -17% triangles in the worst phone direction; slowest driving frame 12.9 ms down to 10.4 ms.
+  - First-visit download is now about 1.9 MB, down from 3.3 MB.
+
 ## In progress
-- Optimizer (opus): measuring a baseline and writing a plan, with no code changes yet.
+- Nothing. All teammates are idle.
 
 - **First deploy live** at https://alonvdev.github.io/GrandEvenYehuda/ (repo public, Pages source GitHub Actions, push of aac6146, run 49129462814 build and deploy succeeded). Lead loaded it: 49 tiles, 120 fps on desktop, no console errors.
 - Map: trees_complete (63 town tiles) and request 3 (signals and crossings) done (d204696, aac6146).
@@ -31,10 +37,10 @@ Updated 2026-12-13 by the lead, after coder milestone 2.
 
 ## Known limits
 - Bridges are draped on the terrain; deck data now exists (request 1), and the coder wires it in M3. Trees and sign posts have no colliders (planned for M3).
-- The JS bundle is 1.8 MB gzipped (mostly Rapier WASM). The skyline still fetches every tile; skyline.json (145 KB gzipped) exists, and the coder or optimizer wires it in.
+- Far ground is a single tan colour (skyline.json has no land use); buildings in the 500 m margin are not in the skyline.
 - Tested in Chrome only, phones emulated and the gamepad mocked. No real phone, gamepad, Firefox or Safari yet.
 
 ## Next
-1. Owner: test the live site on a real phone and gamepad.
-2. Owner approves the optimizer's plan; fixes go one at a time.
-3. Coder M3 (driving and taking cars): ask the owner first. It uses the road graph and bridge data.
+1. Owner OKs a push of the perf fixes to the live site.
+2. Owner tests the live site on a real phone with ?debug (start and aerial view); then decides trees, ground texture and sharpness on phones.
+3. Coder M3 (driving and taking cars): ask the owner first. It uses the road graph, bridge decks and traffic data.
