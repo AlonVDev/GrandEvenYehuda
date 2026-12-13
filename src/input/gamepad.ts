@@ -3,7 +3,7 @@ export interface PadLike { axes: readonly number[]; buttons: readonly { pressed:
 
 export interface PadActions {
   moveX: number; moveY: number; lookX: number; lookY: number; run: boolean;
-  jump: boolean; zoomStep: boolean; menu: boolean; up: boolean; down: boolean; accept: boolean; back: boolean;
+  jump: boolean; zoomStep: boolean; menu: boolean; map: boolean; up: boolean; down: boolean; accept: boolean; back: boolean;
 }
 
 const DEAD = 0.18;
@@ -28,7 +28,7 @@ export function padActions(p: PadLike, prev: boolean[], dt: number): PadActions 
   const a: PadActions = {
     moveX: mx, moveY: -my, lookX: lx * LOOK_SPEED * dt, lookY: ly * LOOK_SPEED * 0.8 * dt,
     run: (p.buttons[7]?.value ?? 0) > 0.3 || down(10) || down(5),
-    jump: edge(0), zoomStep: edge(3), menu: edge(9),
+    jump: edge(0), zoomStep: edge(3), menu: edge(9), map: edge(8),
     up: edge(12) || (stickUp && !prev[100]), down: edge(13) || (stickDown && !prev[101]), accept: edge(0), back: edge(1),
   };
   p.buttons.forEach((b, i) => (prev[i] = b.pressed));

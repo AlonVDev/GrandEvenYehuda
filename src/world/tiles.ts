@@ -62,6 +62,10 @@ export class World {
   private farRequested = false;
   /** Skyline job time (request to mesh in scene), ms; for ?debug and docs/perf. */
   farMs = 0;
+  /** Whole-town overview picture for the big map (OVERVIEW_MPP meters per pixel), once the far worker is done. */
+  overview: { image: ImageBitmap; x0: number; y1: number } | null = null;
+  /** Called when tiles or the overview change, so the mini-map redraws. */
+  onMapChange = () => {};
   radius = 3;
 
   constructor(readonly index: TileIndex, private base: string, private scene: THREE.Scene, private physics: Physics, private renderer: THREE.WebGLRenderer) {
@@ -173,9 +177,10 @@ export class World {
     this.root.add(group);
     this.loaded.set(k, {
       group, mesh: m,
-      dispose: () => { this.root.remove(group); for (const d of disposables) d.dispose(); if (this.loaded.get(k)?.collider) this.physics.remove(this.loaded.get(k)!.collider!); },
+      dispose: () => { m.map.image.close(); this.onMapChange(); this.root.remove(group); for (const d of disposables) d.dispose(); if (this.loaded.get(k)?.collider) this.physics.remove(this.loaded.get(k)!.collider!); },
     });
     this.setMask(m.ix, m.iy, 255);
+    this.onMapChange();
   }
 
   /** Whole-town skyline from a second worker, hidden per tile wherever detailed tiles are shown. */
@@ -184,11 +189,14 @@ export class World {
     const t0 = performance.now();
     const w = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
     w.postMessage({ type: 'base', base: this.base });
-    w.postMessage({ type: 'far', skyline: this.index.skyline, minIx: this.minIx, minIy: this.minIy });
+    w.postMessage({ type: 'far', skyline: this.index.skyline, minIx: this.minIx, minIy: this.minIy,
+      maxIx: Math.max(...this.index.tiles.map((t) => t.ix)), maxIy: Math.max(...this.index.tiles.map((t) => t.iy)) });
     w.onmessage = (ev) => {
       if (ev.data.type !== 'far') return console.error('far worker:', ev.data.message);
       w.terminate();
       const f: FarMesh = ev.data.far;
+      this.overview = { image: ev.data.overview, x0: this.minIx * TILE, y1: (Math.max(...this.index.tiles.map((t) => t.iy)) + 1) * TILE };
+      this.onMapChange();
       const mat = flat({ vertexColors: true });
       mat.onBeforeCompile = (sh) => {
         sh.uniforms.uMask = { value: this.mask };

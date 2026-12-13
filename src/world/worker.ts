@@ -1,8 +1,8 @@
 // Web worker: fetches tiles and builds all geometry off the main thread.
-import { bakeGround, bakeSigns } from './bake.ts';
+import { bakeGround, bakeMap, bakeOverview, bakeSigns } from './bake.ts';
 import { farMesh } from './far.ts';
 import { Soup } from './geom.ts';
-import { type Lang, building, ground, junctions, nearestRoad, protectedIds, roads, signPois, signs, terrainFn, trees } from './mesher.ts';
+import { type Lang, building, ground, junctions, mapLabels, nearestRoad, protectedIds, roads, signPois, signs, terrainFn, trees } from './mesher.ts';
 import type { Skyline, TileData, TileEntry, TileMesh } from './types.ts';
 
 let base = '';
@@ -21,9 +21,10 @@ function meshTile(t: TileData): { mesh: TileMesh; transfer: Transferable[] } {
     ix: t.ix, iy: t.iy,
     ground: { ...g, image: bakeGround(t) },
     roads: r.out(), buildings: b.out(), trees: trees(t, hAt), signs: sign, protectedIds: protectedIds(t),
+    map: { image: bakeMap(t), labels: mapLabels(t, lang) },
   };
   const transfer: Transferable[] = [g.pos.buffer, g.uv.buffer, g.index.buffer, mesh.ground.image!, mesh.roads.pos.buffer, mesh.roads.color.buffer,
-    mesh.buildings.pos.buffer, mesh.buildings.color.buffer, mesh.trees.buffer];
+    mesh.buildings.pos.buffer, mesh.buildings.color.buffer, mesh.trees.buffer, mesh.map.image];
   if (sign) transfer.push(sign.pos.buffer, sign.uv.buffer, sign.image);
   return { mesh, transfer };
 }
@@ -38,8 +39,8 @@ self.onmessage = async (ev: MessageEvent) => {
       postMessage({ type: 'tile', mesh }, { transfer });
     } else if (m.type === 'far') {
       const sky: Skyline = await fetch(`${base}${m.skyline.file}?v=${m.skyline.sha1}`).then((r) => r.json());
-      const far = farMesh(sky, m.minIx, m.minIy);
-      postMessage({ type: 'far', far }, { transfer: [far.pos.buffer, far.color.buffer, far.tile.buffer] });
+      const far = farMesh(sky, m.minIx, m.minIy), overview = bakeOverview(sky, m.minIx, m.minIy, m.maxIx, m.maxIy);
+      postMessage({ type: 'far', far, overview }, { transfer: [far.pos.buffer, far.color.buffer, far.tile.buffer, overview] });
     } else if (m.type === 'nearestRoad') {
       let best: { d2: number; x: number; y: number; z: number } | null = null;
       for (const e of m.tiles as TileEntry[]) {

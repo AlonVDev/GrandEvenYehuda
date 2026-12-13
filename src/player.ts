@@ -55,10 +55,14 @@ export class Player {
   teleport(x: number, y: number, z: number) { this.body.setTranslation({ x, y: y + HALF + RADIUS, z }, true); this.vy = 0; }
 
   /** yaw: camera heading. frozen: no collider under us yet, so don't fall. */
-  update(dt: number, a: Actions, yaw: number, frozen: boolean, speedScale = 1) {
+  /** Debug fly mode: no collisions or gravity, move where the camera looks. */
+  fly = false;
+
+  update(dt: number, a: Actions, yaw: number, frozen: boolean, pitch = 0) {
+    if (this.fly) return this.flyStep(dt, a, yaw, pitch);
     if (frozen) return;
     const len = Math.hypot(a.moveX, a.moveY);
-    const speed = (a.run ? RUN : WALK) * speedScale;
+    const speed = a.run ? RUN : WALK;
     let dx = 0, dz = 0;
     if (len > 0) {
       const fx = -Math.sin(yaw), fz = -Math.cos(yaw); // camera forward on the ground
@@ -83,6 +87,21 @@ export class Player {
     const ease = (o: THREE.Object3D, v: number) => (o.rotation.x += (v - o.rotation.x) * Math.min(1, dt * 15));
     ease(this.parts.legs[0], swing); ease(this.parts.legs[1], -swing);
     ease(this.parts.arms[0], -swing * 0.8); ease(this.parts.arms[1], swing * 0.8);
+  }
+
+  private flyStep(dt: number, a: Actions, yaw: number, pitch: number) {
+    const speed = a.run ? 600 : 60; // m/s; Shift (or a full stick push) for 10x
+    // Camera looks along -(sin yaw cos p, sin p, cos yaw cos p); right is (cos yaw, 0, -sin yaw).
+    const f = [-Math.sin(yaw) * Math.cos(pitch), -Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch)];
+    const up = (a.ascend ? 1 : 0) - (a.descend ? 1 : 0);
+    const t = this.body.translation();
+    this.body.setNextKinematicTranslation({
+      x: t.x + (f[0] * a.moveY + Math.cos(yaw) * a.moveX) * speed * dt,
+      y: t.y + (f[1] * a.moveY + up) * speed * dt,
+      z: t.z + (f[2] * a.moveY - Math.sin(yaw) * a.moveX) * speed * dt,
+    });
+    this.model.rotation.y = yaw + Math.PI;
+    this.vy = 0;
   }
 
   /** Copy the physics position to the model (call after world.step). */

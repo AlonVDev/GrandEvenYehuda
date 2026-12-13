@@ -15,11 +15,24 @@
     <div id="touch-buttons">
       <button id="btn-jump" data-i18n="btn_jump"></button>
       <button id="btn-zoom" data-i18n="btn_zoom"></button>
+      <button id="btn-fly" data-i18n="btn_fly" hidden></button>
     </div>
   </div>
   <button id="btn-menu" data-i18n="btn_menu" hidden></button>
 
   <div id="help" hidden></div>
+
+  <div id="minimap" hidden>
+    <div class="map-bg"></div>
+    <div class="map-canvas-slot"></div>
+    <div class="map-tools">
+      <button class="map-zoom-in" aria-label="+">+</button>
+      <button class="map-zoom-out" aria-label="-">−</button>
+      <button class="map-close" data-i18n="close"></button>
+    </div>
+    <div class="map-hint" data-i18n="map_teleport" hidden></div>
+    <div class="map-credit"><span dir="ltr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</span></div>
+  </div>
 
   <div id="menu">
     <section id="screen-title">

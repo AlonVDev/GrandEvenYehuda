@@ -4,6 +4,7 @@ import { Input } from './input/input.ts';
 import { createPhysics } from './physics.ts';
 import { Player } from './player.ts';
 import { lang } from './i18n.ts';
+import { MiniMap } from './minimap.ts';
 import { UI, type Settings } from './ui.ts';
 import { World, tileOf } from './world/tiles.ts';
 import type { TileIndex } from './world/types.ts';
@@ -89,11 +90,20 @@ async function teleport(x: number, y: number) {
 }
 teleport(sx, sy);
 
+const minimapEl = document.querySelector<HTMLElement>('#minimap')!;
+const minimap = new MiniMap(minimapEl, world);
+if (debug) {
+  // Debug: click the big map to teleport (staying airborne while flying); F or the Fly button toggles fly mode.
+  minimap.onPick = (x, y) => (player.fly ? player.teleport(x, player.position.y, -y) : teleport(x, y));
+  document.querySelector<HTMLElement>('#minimap .map-hint')!.hidden = false;
+  document.querySelector<HTMLElement>('#btn-fly')!.hidden = false;
+}
+
 const debugEl = document.querySelector<HTMLElement>('#debug')!;
 let frames = 0, fpsTime = 0, fps = 0;
 if (debug) {
   debugEl.hidden = false;
-  Object.assign(window, { game: { teleport, world, player, renderer, follow, ui, input, get pos() { const p = player.position; return { x: p.x, y: -p.z, z: p.y }; } } });
+  Object.assign(window, { game: { teleport, world, player, renderer, follow, ui, input, minimap, get pos() { const p = player.position; return { x: p.x, y: -p.z, z: p.y }; } } });
 }
 
 let last = performance.now();
@@ -103,21 +113,26 @@ renderer.setAnimationLoop((now) => {
   const a = input.read(dt);
   ui.update(dt, a);
   const playing = ui.state === 'playing';
+  if (playing && a.map) minimap.toggle();
+  if (playing && debug && a.fly) { player.fly = !player.fly; if (!player.fly) teleport(player.position.x, -player.position.z); }
   const p = player.position;
   world.update(p.x, -p.z);
   const frozen = !spawned || !world.hasCollider(p.x, -p.z);
   if (!frozen) ui.ready();
-  player.update(dt, a, follow.yaw, frozen || !playing);
+  if (playing || !player.fly) player.update(dt, a, follow.yaw, frozen || !playing, follow.pitch);
   physics.world.timestep = dt;
   physics.world.step();
   player.sync();
-  if (spawned && !frozen && player.position.y < 0) teleport(p.x, -p.z); // fell through the world: back onto a road
+  if (spawned && !frozen && !player.fly && player.position.y < 0) teleport(p.x, -p.z); // fell through the world: back onto a road
   if (!playing) { a.lookX = 0.03 * dt; a.lookY = a.zoom = 0; a.zoomStep = false; } // slow orbit behind the menus
   follow.update(dt, a, player.model.position);
   skyDome.position.copy(camera.position);
   sun.target.position.copy(player.model.position);
   sun.position.copy(player.model.position).add(SUN_OFFSET);
   renderer.render(scene, camera);
+  const q = player.position;
+  minimapEl.hidden = !playing;
+  if (playing) minimap.update(dt, q.x, -q.z, player.model.rotation.y, minimap.big ? 15 : input.device === 'touch' ? 10 : 30);
 
   frames++;
   if (debug && now - fpsTime > 500) {

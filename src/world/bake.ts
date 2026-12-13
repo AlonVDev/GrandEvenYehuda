@@ -1,7 +1,7 @@
 // Canvas baking in the worker: per-tile ground texture and sign atlas.
 import { CAR_ROADS, SIGN_CELL, signCell } from './mesher.ts';
 import type { SignText } from './mesher.ts';
-import type { TileData, XY } from './types.ts';
+import type { Skyline, TileData, XY } from './types.ts';
 
 const PX = 2; // pixels per meter: 512 px per 256 m tile
 export const AREA_COLOR: Record<string, string> = {
@@ -58,5 +58,49 @@ export function bakeSigns(texts: SignText[], atlas: { w: number; h: number }): I
     do { g.font = `bold ${size}px "Arial Hebrew", Arial, system-ui, sans-serif`; } while (g.measureText(text).width > SIGN_CELL.w - 20 && --size > 12);
     g.fillText(text, c.x + SIGN_CELL.w / 2, c.y + SIGN_CELL.h / 2 + 2, SIGN_CELL.w - 20);
   });
+  return cv.transferToImageBitmap();
+}
+
+/** Mini-map picture of one tile: 256 px (1 m per pixel), north up. Land use, roads, buildings, trees. */
+export function bakeMap(t: TileData): ImageBitmap {
+  const [x0, , , y1] = t.bounds, cv = new OffscreenCanvas(256, 256), g = cv.getContext('2d')!;
+  const path = (pts: XY[], close: boolean) => {
+    pts.forEach(([x, y], i) => (i ? g.lineTo : g.moveTo).call(g, x - x0, y1 - y));
+    if (close) g.closePath();
+  };
+  g.fillStyle = '#e8e2cf'; g.fillRect(0, 0, 256, 256);
+  for (const a of t.areas.filter((a) => AREA_COLOR[a.kind]).sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind))) {
+    g.beginPath(); path(a.ring, true); for (const h of a.holes ?? []) path(h, true);
+    g.fillStyle = AREA_COLOR[a.kind]; g.globalAlpha = a.kind === 'residential' || a.kind === 'farmland' ? 0.35 : 0.7; g.fill('evenodd');
+  }
+  g.globalAlpha = 1;
+  g.fillStyle = '#5f9a45';
+  for (const [x, y, r] of t.trees_v2 ?? (t.trees ?? []).map(([x, y]) => [x, y, 2] as const)) { g.beginPath(); g.arc(x - x0, y1 - y, Math.max(1, r * 0.8), 0, 6.3); g.fill(); }
+  g.fillStyle = '#9c8f80'; g.strokeStyle = '#7d7064'; g.lineWidth = 0.6;
+  for (const b of t.buildings) { g.beginPath(); path(b.ring, true); for (const h of b.holes ?? []) path(h, true); g.fill('evenodd'); g.stroke(); }
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  const car = t.roads.filter((r) => CAR_ROADS.has(r.kind) && !r.tunnel);
+  for (const [color, extra] of [['#8a8a8a', 2], ['#ffffff', 0]] as const) {
+    g.strokeStyle = color;
+    for (const r of car) { g.beginPath(); path(r.pts, false); g.lineWidth = Math.max(3, r.w) + extra; g.stroke(); }
+  }
+  g.strokeStyle = '#b59a6c'; g.lineWidth = 1.5; g.setLineDash([3, 2]);
+  for (const r of t.roads.filter((r) => !CAR_ROADS.has(r.kind))) { g.beginPath(); path(r.pts, false); g.stroke(); }
+  return cv.transferToImageBitmap();
+}
+
+export const OVERVIEW_MPP = 8;
+/** Whole-town overview for the big map from skyline.json (buildings only), 8 m per pixel, north up. */
+export function bakeOverview(sky: Skyline, minIx: number, minIy: number, maxIx: number, maxIy: number): ImageBitmap {
+  const x0 = minIx * 256, y1 = (maxIy + 1) * 256, k = 1 / OVERVIEW_MPP;
+  const cv = new OffscreenCanvas(((maxIx - minIx + 1) * 256) * k, ((maxIy - minIy + 1) * 256) * k), g = cv.getContext('2d')!;
+  g.fillStyle = '#e8e2cf';
+  for (const t of sky.tiles) g.fillRect((t.ix * 256 - x0) * k, (y1 - (t.iy + 1) * 256) * k, 256 * k, 256 * k);
+  g.fillStyle = '#9c8f80';
+  for (const b of sky.buildings) {
+    g.beginPath();
+    b.ring.forEach(([x, y], i) => (i ? g.lineTo : g.moveTo).call(g, (x - x0) * k, (y1 - y) * k));
+    g.fill();
+  }
   return cv.transferToImageBitmap();
 }

@@ -6,14 +6,14 @@ export interface Road { id: string; kind: string; w: number; pts: XY[]; name?: s
   nodes?: (number | null)[] }
 export interface Building {
   id: string; type: string; ring: XY[]; holes?: XY[][]; h: number; roof: string;
-  color?: string; roof_color?: string; name?: string; name_en?: string; tier?: string;
+  color?: string; roof_color?: string; name?: string; name_en?: string; tier?: string; addr?: string;
 }
 export interface Area { id: string; kind: string; ring: XY[]; holes?: XY[][]; name?: string }
 export interface Poi { id: string; kind: string; x: number; y: number; name?: string; name_en?: string }
 export interface TileData {
   v: number; ix: number; iy: number; bounds: [number, number, number, number];
   roads: Road[]; sidewalks: Road[]; buildings: Building[]; areas: Area[]; pois: Poi[];
-  trees?: XY[]; trees_complete?: boolean; terrain: { n: number; cm: number[] };
+  trees?: XY[]; trees_v2?: [number, number, number][]; trees_complete?: boolean; terrain: { n: number; cm: number[] };
 }
 export interface TileEntry { ix: number; iy: number; file: string; sha1: string; empty: boolean; in_town: boolean }
 export interface TileIndex { tile_size: number; terrain_grid: number; attribution: string[]; tiles: TileEntry[]; skyline: { file: string; sha1: string } }
@@ -33,7 +33,12 @@ export interface TileMesh {
   signs: { pos: Float32Array; uv: Float32Array; image: ImageBitmap } | null;
   /** Named buildings and POIs: never targets of crime or fights (decisions.md). */
   protectedIds: string[];
+  /** Mini-map picture of the tile (1 m per pixel, north up) and its text labels. */
+  map: { image: ImageBitmap; labels: MapLabel[] };
 }
+
+/** Text for the big map. angle: radians, counter-clockwise from east (data frame). */
+export interface MapLabel { kind: 'street' | 'house' | 'poi'; x: number; y: number; text: string; angle?: number }
 
 /** Low-detail whole-town layer: flat building boxes and a coarse ground, each vertex tagged with its tile. */
 export interface FarMesh { pos: Float32Array; color: Float32Array; tile: Float32Array }

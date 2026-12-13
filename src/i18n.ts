@@ -21,10 +21,10 @@ const en = {
   on: 'On',
   off: 'Off',
   sensitivity: 'Look sensitivity',
-  help_keyboard: 'Click to look around · WASD / arrows move · Shift run · Space jump · Z zoom out · Esc menu',
-  help_touch_ltr: 'Left side: move (push far to run) · Right side: look · buttons: jump, zoom, menu',
-  help_touch_rtl: 'Right side: move (push far to run) · Left side: look · buttons: jump, zoom, menu',
-  help_gamepad: 'Left stick move · Right stick look · A jump · RT run · Y zoom out · Start menu',
+  help_keyboard: 'Click to look around · WASD / arrows move · Shift run · Space jump · Z zoom out · M map · Esc menu',
+  help_touch_ltr: 'Left side: move (push far to run) · Right side: look · buttons: jump, zoom, menu · tap the map to open it',
+  help_touch_rtl: 'Right side: move (push far to run) · Left side: look · buttons: jump, zoom, menu · tap the map to open it',
+  help_gamepad: 'Left stick move · Right stick look · A jump · RT run · Y zoom out · Select map · Start menu',
   credits_map: 'Map data © OpenStreetMap contributors, under the Open Database License (ODbL) 1.0.',
   credits_dem: 'Terrain: contains modified Copernicus DEM GLO-30 data © European Union / ESA.',
   credits_odbl: 'The game’s map tiles are a derived database of OpenStreetMap under the ODbL, available here:',
@@ -35,6 +35,9 @@ const en = {
   btn_jump: 'Jump',
   btn_zoom: 'Zoom',
   btn_menu: 'Menu',
+  btn_fly: 'Fly',
+  close: 'Close',
+  map_teleport: 'Debug: click a point to teleport there',
 };
 type Strings = typeof en;
 
@@ -58,10 +61,10 @@ const he: Strings = {
   on: 'פועל',
   off: 'כבוי',
   sensitivity: 'רגישות מבט',
-  help_keyboard: 'לחצו כדי להסתכל סביב · WASD / חיצים לתנועה · Shift לריצה · רווח לקפיצה · Z להתרחקות · Esc לתפריט',
-  help_touch_ltr: 'צד שמאל: תנועה (דחיפה חזקה לריצה) · צד ימין: מבט · כפתורים: קפיצה, זום, תפריט',
-  help_touch_rtl: 'צד ימין: תנועה (דחיפה חזקה לריצה) · צד שמאל: מבט · כפתורים: קפיצה, זום, תפריט',
-  help_gamepad: 'סטיק שמאלי לתנועה · סטיק ימני למבט · A לקפיצה · RT לריצה · Y להתרחקות · Start לתפריט',
+  help_keyboard: 'לחצו כדי להסתכל סביב · WASD / חיצים לתנועה · Shift לריצה · רווח לקפיצה · Z להתרחקות · M למפה · Esc לתפריט',
+  help_touch_ltr: 'צד שמאל: תנועה (דחיפה חזקה לריצה) · צד ימין: מבט · כפתורים: קפיצה, זום, תפריט · הקישו על המפה כדי לפתוח אותה',
+  help_touch_rtl: 'צד ימין: תנועה (דחיפה חזקה לריצה) · צד שמאל: מבט · כפתורים: קפיצה, זום, תפריט · הקישו על המפה כדי לפתוח אותה',
+  help_gamepad: 'סטיק שמאלי לתנועה · סטיק ימני למבט · A לקפיצה · RT לריצה · Y להתרחקות · Select למפה · Start לתפריט',
   credits_map: 'נתוני המפה © תורמי OpenStreetMap, ברישיון Open Database License (ODbL) 1.0.',
   credits_dem: 'פני השטח: מכיל נתוני Copernicus DEM GLO-30 מעובדים © האיחוד האירופי / ESA.',
   credits_odbl: 'אריחי המפה של המשחק הם מסד נתונים נגזר מ-OpenStreetMap ברישיון ODbL, וזמינים כאן:',
@@ -72,6 +75,9 @@ const he: Strings = {
   btn_jump: 'קפיצה',
   btn_zoom: 'זום',
   btn_menu: 'תפריט',
+  btn_fly: 'טיסה',
+  close: 'סגירה',
+  map_teleport: 'מצב דיבאג: לחצו על נקודה כדי לקפוץ אליה',
 };
 
 const tables = { en, he };

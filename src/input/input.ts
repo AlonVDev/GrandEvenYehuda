@@ -8,6 +8,8 @@ export interface Actions {
   /** Radians this frame. */
   lookX: number; lookY: number;
   zoom: number; run: boolean; jump: boolean; zoomStep: boolean;
+  /** Toggle the big map. Debug: toggle fly mode; hold to climb or sink while flying. */
+  map: boolean; fly: boolean; ascend: boolean; descend: boolean;
   /** Open or close the pause menu (Esc without pointer lock, gamepad Start). */
   menu: boolean;
   /** Menu navigation (gamepad and arrow keys). */
@@ -65,6 +67,7 @@ export class Input {
       zoom: this.wheel, run: k('ShiftLeft', 'ShiftRight') || t.run,
       jump: p('Space') || t.jump, zoomStep: p('KeyZ') || t.zoom,
       menu: p('Escape') && !this.locked,
+      map: p('KeyM'), fly: p('KeyF') || t.fly, ascend: k('Space'), descend: k('KeyC'),
       up: p('ArrowUp'), down: p('ArrowDown'), accept: false, back: false,
     };
     this.mouse = [0, 0]; this.wheel = 0; this.pressed.clear();
@@ -75,7 +78,7 @@ export class Input {
       if (used) this.use('gamepad');
       a.moveX += g.moveX; a.moveY += g.moveY;
       a.lookX += g.lookX * s; a.lookY += g.lookY * s * inv;
-      a.run ||= g.run; a.jump ||= g.jump; a.zoomStep ||= g.zoomStep; a.menu ||= g.menu;
+      a.run ||= g.run; a.jump ||= g.jump; a.zoomStep ||= g.zoomStep; a.menu ||= g.menu; a.map ||= g.map;
       a.up ||= g.up; a.down ||= g.down; a.accept ||= g.accept; a.back ||= g.back;
       break; // first standard pad only
     }

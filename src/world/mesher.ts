@@ -3,7 +3,7 @@ import { ShapeUtils, Vector2 } from 'three';
 import {
   GRID, STEP, Soup, centroid, closestOnSegment, heightAt, inPolygon, orientedBox, pointInRing, rgb, rng, signedArea,
 } from './geom.ts';
-import type { Building, Poi, Road, TileData, XY } from './types.ts';
+import type { Building, MapLabel, Poi, Road, TileData, XY } from './types.ts';
 
 type V3 = [number, number, number];
 type Height = (x: number, y: number) => number;
@@ -298,6 +298,28 @@ export function signs(t: TileData, hAt: Height, pois: Poi[], streets: Junction[]
     });
   }
   return { pos: new Float32Array(pos), uv: new Float32Array(uv), atlas, texts };
+}
+
+/** Labels for the big map: one per named street piece (on its longest segment), house numbers and POI names. */
+export function mapLabels(t: TileData, lang: Lang): MapLabel[] {
+  const out: MapLabel[] = [];
+  for (const r of t.roads) {
+    if (!r.name || r.pts.length < 2) continue;
+    let best = 0, len = 0;
+    for (let i = 0; i < r.pts.length - 1; i++) {
+      const l = Math.hypot(r.pts[i + 1][0] - r.pts[i][0], r.pts[i + 1][1] - r.pts[i][1]);
+      if (l > len) { len = l; best = i; }
+    }
+    if (len < 15) continue;
+    const [a, b] = [r.pts[best], r.pts[best + 1]];
+    out.push({ kind: 'street', x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, text: lang === 'en' ? r.name_en ?? r.name : r.name, angle: Math.atan2(b[1] - a[1], b[0] - a[0]) });
+  }
+  for (const b of t.buildings) {
+    const num = b.addr?.match(/\d+\S*$/)?.[0];
+    if (num) { const [x, y] = centroid(b.ring); out.push({ kind: 'house', x, y, text: num }); }
+  }
+  for (const p of t.pois) if (p.name && !/^(public_transport|highway):/.test(p.kind)) out.push({ kind: 'poi', x: p.x, y: p.y, text: lang === 'en' ? p.name_en ?? p.name : p.name });
+  return out;
 }
 
 /** Ids that must never be crime or fight targets: named buildings, named POIs and the buildings holding them. */

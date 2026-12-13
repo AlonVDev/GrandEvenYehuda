@@ -7,6 +7,7 @@ export class TouchControls {
   private look: [number, number] = [0, 0];
   private jump = false;
   private zoom = false;
+  private fly = false;
   private stickId: number | null = null;
   private lookId: number | null = null;
   private origin = [0, 0];
@@ -19,6 +20,7 @@ export class TouchControls {
     this.knob = root.querySelector('#stick-knob')!;
     root.querySelector('#btn-jump')!.addEventListener('pointerdown', (e) => { e.stopPropagation(); this.jump = true; });
     root.querySelector('#btn-zoom')!.addEventListener('pointerdown', (e) => { e.stopPropagation(); this.zoom = true; });
+    root.querySelector('#btn-fly')!.addEventListener('pointerdown', (e) => { e.stopPropagation(); this.fly = true; });
     root.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse') return;
       onUse();
@@ -58,8 +60,8 @@ export class TouchControls {
 
   /** Pixel look deltas and button presses since the last read. */
   read() {
-    const r = { look: this.look, jump: this.jump, zoom: this.zoom, run: Math.hypot(...this.move) > 0.92 };
-    this.look = [0, 0]; this.jump = false; this.zoom = false;
+    const r = { look: this.look, jump: this.jump, zoom: this.zoom, fly: this.fly, run: Math.hypot(...this.move) > 0.92 };
+    this.look = [0, 0]; this.jump = false; this.zoom = false; this.fly = false;
     return r;
   }
 }
