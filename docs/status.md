@@ -22,17 +22,19 @@ Updated 2026-12-13 by the lead, after coder milestone 2.
 
 ## In progress
 - Optimizer (opus): measuring a baseline and writing a plan, with no code changes yet.
-- Map: remaining work (trees_complete flag, request 3 signals and crossings).
+
+- **First deploy live** at https://alonvdev.github.io/GrandEvenYehuda/ (repo public, Pages source GitHub Actions, push of aac6146, run 49129462814 build and deploy succeeded). Lead loaded it: 49 tiles, 120 fps on desktop, no console errors.
+- Map: trees_complete (63 town tiles) and request 3 (signals and crossings) done (d204696, aac6146).
 
 ## Blocked
-- First deploy: waits for the owner to make the repo public, set Pages to "GitHub Actions" and OK the push.
+- Nothing.
 
 ## Known limits
-- Bridges are draped on the terrain (needs data request #1). Trees and sign posts have no colliders (planned for M3).
-- The JS bundle is 1.8 MB gzipped (mostly Rapier WASM). The skyline fetches every tile once (1.1 MB gzipped); request #5 asks for skyline.json.
+- Bridges are draped on the terrain; deck data now exists (request 1), and the coder wires it in M3. Trees and sign posts have no colliders (planned for M3).
+- The JS bundle is 1.8 MB gzipped (mostly Rapier WASM). The skyline still fetches every tile; skyline.json (145 KB gzipped) exists, and the coder or optimizer wires it in.
 - Tested in Chrome only, phones emulated and the gamepad mocked. No real phone, gamepad, Firefox or Safari yet.
 
 ## Next
-1. Owner: deploy (repo public, Pages source, push), then test on a real phone and gamepad.
+1. Owner: test the live site on a real phone and gamepad.
 2. Owner approves the optimizer's plan; fixes go one at a time.
 3. Coder M3 (driving and taking cars): ask the owner first. It uses the road graph and bridge data.
