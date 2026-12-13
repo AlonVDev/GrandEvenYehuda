@@ -1,7 +1,7 @@
 {
  "version": 1,
  "format": "even-yehuda-tiles",
- "generated": "2026-12-13T15:11:45Z",
+ "generated": "2026-12-13T15:15:59Z",
  "osm_snapshot": "2026-12-13T15:11:38Z",
  "origin": {
   "lat": 32.268,
@@ -527,30 +527,12 @@
    "empty": false
   },
   {
-   "ix": 0,
-   "iy": -1,
-   "file": "c_0_-1.json",
-   "bytes": 32109,
-   "gzip_bytes": 8487,
-   "sha1": "d1ca14958bd0",
-   "counts": {
-    "roads": 40,
-    "sidewalks": 35,
-    "buildings": 37,
-    "areas": 15,
-    "pois": 6,
-    "trees": 0
-   },
-   "in_town": true,
-   "empty": false
-  },
-  {
    "ix": -1,
    "iy": 0,
    "file": "c_-1_0.json",
-   "bytes": 26177,
+   "bytes": 26215,
    "gzip_bytes": 6404,
-   "sha1": "ad5d4eb90132",
+   "sha1": "92c48c48b9b1",
    "counts": {
     "roads": 17,
     "sidewalks": 27,
@@ -564,11 +546,29 @@
   },
   {
    "ix": 0,
+   "iy": -1,
+   "file": "c_0_-1.json",
+   "bytes": 32128,
+   "gzip_bytes": 8487,
+   "sha1": "405ce88391e5",
+   "counts": {
+    "roads": 40,
+    "sidewalks": 35,
+    "buildings": 37,
+    "areas": 15,
+    "pois": 6,
+    "trees": 0
+   },
+   "in_town": true,
+   "empty": false
+  },
+  {
+   "ix": 0,
    "iy": 0,
    "file": "c_0_0.json",
-   "bytes": 29797,
+   "bytes": 29835,
    "gzip_bytes": 8098,
-   "sha1": "1ad4a115793e",
+   "sha1": "c6d6791a0a13",
    "counts": {
     "roads": 26,
     "sidewalks": 38,

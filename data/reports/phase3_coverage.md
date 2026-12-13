@@ -1,0 +1,10 @@
+# Phase 3 coverage (buildings inside the town boundary)
+Total: 2699. Tiers: landmark 41, main street 436, rest 2222.
+Real visual information (by best source per building):
+- Reference photo on Wikimedia Commons (matched by coordinates, photo not yet inspected, details still unrecorded): 29
+- OSM tags only (height/levels/colour/roof): 5
+- Pure guess (footprint is real, everything else is a rule): 2665
+Colour known: 0 buildings. Roof shape known: 0. Sign text: names from OSM only.
+By tier (landmark/main/rest) x visual: {'landmark/guess': 11, 'landmark/osm_tags': 1, 'landmark/photo_ref': 29, 'main/guess': 435, 'main/osm_tags': 1, 'rest/guess': 2219, 'rest/osm_tags': 3}
+Commons files inside the town: 92 (logged in docs/sources.md). Their faces and plates are not yet checked; none are used in the game.
+Per-building records: data/buildings/b_{ix}_{iy}.json, same tile grid as chunks. Fields: tier, rank, why, shape, height_m, floors, color, roof (each v/src/conf), signs[] (names only), photos[], visual.

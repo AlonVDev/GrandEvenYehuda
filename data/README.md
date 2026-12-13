@@ -25,3 +25,9 @@ Tiles not listed do not exist (outside town + margin). `empty: true` tiles have 
 - `terrain`: `{n:33, cm:[...]}`, n*n Int16 elevations in CENTIMETERS above sea level, row-major, row 0 = south edge (y0), column 0 = west edge (x0); spacing 8 m, grid includes both tile edges so neighbours match. Source is 30 m DEM, so it shows hills not curbs.
 
 Heights: only a few OSM buildings have height/levels; the rest are rule-based guesses (`config/params.json`) with deterministic variation, marked `height_src: guess`.
+
+## Phase 3 additions (tile format v1 unchanged; fields only added)
+- Order: `build_tiles.py chunks` then `build_records.py` (patches `tier` and adds optional `ref_photos` to chunk buildings, refreshes index sha1, writes `buildings/`, `reports/`, and the Commons log in docs/sources.md). `sample/` = copy of 4 chunk tiles.
+- `buildings/b_{ix}_{iy}.json`: `{v,ix,iy,buildings:[{id,tier,rank,why[],type,shape,height_m,floors,color,roof (each {v,src,conf}; conf = known|inferred|guess|unknown), signs[{text,src:"osm_name"}] (names only), photos[{title,page,license,match}], visual: photo_ref|osm_tags|guess}]}`. Same ids as tiles.
+- `tier` now: landmark (named public building, building holding a landmark POI such as school, synagogue, museum, or near a Commons photo), main (within 35 m of a named primary/secondary/tertiary road), rest.
+- `reports/phase3_coverage.md`, `reports/photo_wishlist.md`.
