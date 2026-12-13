@@ -6,13 +6,14 @@ export const TILE = 256;
 export const GRID = 33;
 export const STEP = TILE / (GRID - 1);
 
-/** Bilinear terrain height in meters at (x, y); clamped to the tile's grid. */
-export function heightAt(cm: ArrayLike<number>, x0: number, y0: number, x: number, y: number): number {
-  const gx = Math.min(GRID - 1, Math.max(0, (x - x0) / STEP));
-  const gy = Math.min(GRID - 1, Math.max(0, (y - y0) / STEP));
-  const i = Math.min(GRID - 2, Math.floor(gx)), j = Math.min(GRID - 2, Math.floor(gy));
+/** Bilinear terrain height in meters at (x, y) from an n x n cm grid over one tile; clamped to the grid. */
+export function heightAt(cm: ArrayLike<number>, x0: number, y0: number, x: number, y: number, n = GRID): number {
+  const step = TILE / (n - 1);
+  const gx = Math.min(n - 1, Math.max(0, (x - x0) / step));
+  const gy = Math.min(n - 1, Math.max(0, (y - y0) / step));
+  const i = Math.min(n - 2, Math.floor(gx)), j = Math.min(n - 2, Math.floor(gy));
   const fx = gx - i, fy = gy - j;
-  const h = (a: number, b: number) => cm[b * GRID + a];
+  const h = (a: number, b: number) => cm[b * n + a];
   return ((h(i, j) * (1 - fx) + h(i + 1, j) * fx) * (1 - fy) + (h(i, j + 1) * (1 - fx) + h(i + 1, j + 1) * fx) * fy) / 100;
 }
 

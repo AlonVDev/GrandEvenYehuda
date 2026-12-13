@@ -14,7 +14,12 @@ export interface TileData {
   trees?: XY[]; trees_complete?: boolean; terrain: { n: number; cm: number[] };
 }
 export interface TileEntry { ix: number; iy: number; file: string; sha1: string; empty: boolean; in_town: boolean }
-export interface TileIndex { tile_size: number; terrain_grid: number; attribution: string[]; tiles: TileEntry[] }
+export interface TileIndex { tile_size: number; terrain_grid: number; attribution: string[]; tiles: TileEntry[]; skyline: { file: string; sha1: string } }
+/** chunks/skyline.json: whole-town summary for the far layer (data/README.md, request 5). */
+export interface Skyline {
+  tiles: { ix: number; iy: number; cm9: number[] }[];
+  buildings: { id: string; t: [number, number]; h: number; ring: XY[] }[];
+}
 
 /** What the worker sends back for one tile. Positions are in Three.js frame (x, elevation, -y). */
 export interface TileMesh {

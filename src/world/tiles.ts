@@ -174,7 +174,7 @@ export class World {
     const t0 = performance.now();
     const w = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
     w.postMessage({ type: 'base', base: this.base });
-    w.postMessage({ type: 'far', tiles: this.index.tiles, minIx: this.minIx, minIy: this.minIy });
+    w.postMessage({ type: 'far', skyline: this.index.skyline, minIx: this.minIx, minIy: this.minIy });
     w.onmessage = (ev) => {
       if (ev.data.type !== 'far') return console.error('far worker:', ev.data.message);
       w.terminate();
