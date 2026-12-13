@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build 256 m JSON tiles from raw OSM + DEM. Usage: build_tiles.py <outdir> [--tiles ix,iy ix,iy ...]
 Data (c) OpenStreetMap contributors, ODbL. Terrain: Copernicus DEM GLO-30 (modified)."""
-import json, math, os, sys, hashlib, zlib, datetime
+import json, math, os, sys, hashlib, zlib, datetime, collections
 import numpy as np, rasterio
 from pyproj import Transformer
 from shapely.geometry import Polygon, LineString, Point, MultiPolygon, box, shape, mapping
@@ -115,9 +115,11 @@ for el in load("highways"):
         if t.get("layer") and int(t["layer"]) != 0: rec["layer"] = int(t["layer"])
     except ValueError: pass
     rec["_t"] = t
+    rec["_nodes"] = el["nodes"]
     if h in ("footway",) and t.get("footway") == "sidewalk": rec["src"] = "osm"; sidewalks_osm.append(rec)
     else: roads.append(rec)
 print("roads", len(roads), "osm sidewalks", len(sidewalks_osm))
+for r in roads: r["_nid"] = {(round(x, 2), round(y, 2)): n for (x, y), n in zip(r["pts"].coords, r["_nodes"])}
 road_tree = STRtree([r["pts"] for r in roads])
 for r in roads:  # deck offset (guess): bridge over another road/rail 5.5 m, other bridge 2.5 m, tunnel/culvert -4.5 m
     if r.get("bridge"):
@@ -281,6 +283,8 @@ def write_tile(ix, iy, outdir, trees_idx):
                 for k in extra:
                     if k in r: d[k] = r[k]
                 d["pts"] = line_out(seg)
+                if "_nid" in r:  # OSM node ids parallel to pts; null where the tile edge cut the road
+                    d["nodes"] = [r["_nid"].get((round(x, 2), round(y, 2))) for x, y in seg.coords]
                 if "_dz" in r:
                     xs_, ys_ = zip(*seg.coords); g = elev_m(np.array(xs_), np.array(ys_))
                     d["deck"] = {"dz_m": r["_dz"], "z_cm": [int(round((v + r["_dz"]) * 100)) for v in g], "src": "guess"}
@@ -312,6 +316,33 @@ def write_tile(ix, iy, outdir, trees_idx):
     T["terrain"] = {"n": P["terrain_grid"], "cm": elev_grid(ix, iy)}
     return T
 
+DRIVE = {"motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link", "tertiary", "tertiary_link", "unclassified", "residential", "living_street", "service"}
+def build_graph(outdir):
+    """roads_graph.json: whole-town road graph. Junction = OSM node shared by 2+ ways or a way end. Edges follow travel direction for one-way roads."""
+    use = collections.Counter()
+    for r in roads:
+        for n in set(r["_nodes"]): use[n] += 1
+    nodes, edges = {}, []
+    for r in roads:
+        co = list(r["pts"].coords); ids = r["_nodes"]; cut = [0]
+        for i in range(1, len(ids) - 1):
+            if use[ids[i]] > 1 or ids[i] == ids[0]: cut.append(i)
+        cut.append(len(ids) - 1)
+        for k, (a, b) in enumerate(zip(cut, cut[1:])):
+            if a == b: continue
+            pts = co[a:b + 1]; na, nb = ids[a], ids[b]; ow = r.get("oneway", 0)
+            if ow == -1: pts = pts[::-1]; na, nb = nb, na
+            if not boundary.buffer(M + 100).intersects(LineString(pts)): continue
+            e = {"id": f"{r['id']}_{k}", "way": r["id"], "a": na, "b": nb, "len": rnd(LineString(pts).length), "kind": r["kind"], "w": r["w"], "drive": r["kind"] in DRIVE,
+                 "pts": [[rnd(x), rnd(y)] for x, y in pts]}
+            if ow: e["oneway"] = 1
+            for key in ("name", "layer", "bridge", "tunnel"):
+                if key in r: e[key] = r[key]
+            edges.append(e); nodes[na] = pts[0]; nodes[nb] = pts[-1]
+    g = {"v": 1, "frame": "same local frame as tiles", "nodes": [[n, rnd(x), rnd(y)] for n, (x, y) in sorted(nodes.items())], "edges": edges}
+    s = json.dumps(g, separators=(",", ":"), ensure_ascii=False).encode(); open(os.path.join(outdir, "roads_graph.json"), "wb").write(s)
+    return {"file": "roads_graph.json", "bytes": len(s), "gzip_bytes": len(zlib.compress(s, 6)), "sha1": hashlib.sha1(s).hexdigest()[:12], "nodes": len(nodes), "edges": len(edges)}
+
 def main():
     outdir = os.path.abspath(sys.argv[1]); os.makedirs(outdir, exist_ok=True)
     only = None
@@ -342,7 +373,7 @@ def main():
             "Map data (c) OpenStreetMap contributors, licensed under the Open Database License (ODbL) 1.0. https://www.openstreetmap.org/copyright",
             "Tree canopy: Survey of Israel (the Mapping Center of Israel), National Tree Canopy dataset from 2021 aerial photos (published 2023), via data.gov.il under its terms of use; used and modified by this project, not endorsed by the State of Israel. https://data.gov.il/dataset/nationalcanopytrees",
             "Contains modified Copernicus DEM GLO-30 data (c) European Union / ESA, provided free of charge. https://doi.org/10.5270/ESA-c5d3d65"],
-        "tiles": entries}
+        "graph": build_graph(outdir) if not only else None, "tiles": entries}
     json.dump(idx, open(os.path.join(outdir, "index.json"), "w"), indent=1, ensure_ascii=False)
     print("tiles", len(entries), "total MB", round(sum(e["bytes"] for e in entries) / 1e6, 1), "gzip MB", round(sum(e["gzip_bytes"] for e in entries) / 1e6, 1))
 main()

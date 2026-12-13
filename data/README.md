@@ -49,3 +49,9 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 - Roads may carry `layer` (OSM layer tag, nonzero only) and, for `bridge` or `tunnel` pieces, `deck: {dz_m, z_cm[], src:"guess"}`.
 - `dz_m`: signed height of the deck over the terrain, a guess: +5.5 for a bridge crossing another road, +2.5 for other bridges, -4.5 for tunnels/culverts. `z_cm[]` is parallel to `pts`: terrain (DEM) at each point + `dz_m`, in cm above sea level. The DEM is a surface model that may already include the bridge, so `z_cm` is rough (ends can differ by a few meters): prefer ground height + `dz_m` with your own ramp profile, and use `layer` to decide which road goes over which.
 - OSM tags no deck heights; nothing here is measured.
+
+## Road graph (request 2, additive)
+- Road records in tiles get `nodes[]`, parallel to `pts`: OSM node id per point, `null` where the tile edge cut the road (match those by position, they touch the neighbour tile's first/last point).
+- New file `chunks/roads_graph.json` (listed in `index.json` as `graph: {file, bytes, gzip_bytes, sha1, nodes, edges}`; absent from `sample/`): `{v, frame, nodes:[[osm_node_id, x, y]], edges:[{id, way, a, b, len, kind, w, drive, pts[[x,y]], oneway?, name?, layer?, bridge?, tunnel?}]}`.
+- Edges run between junction nodes (shared by 2+ ways, or a way end). For one-way roads (`oneway: 1`) the edge is stored in travel direction (reverse ways are flipped), so `a -> b` is the only allowed direction; otherwise both directions are allowed. `len` in meters, `pts` the full geometry including `a` and `b`. `drive: true` for car roads (motorway to service, living_street, unclassified); false for paths, tracks, footways, construction, pedestrian.
+- Not modelled: turn restrictions, access tags, and layer-separated crossings (nodes are only shared where OSM connects ways). The main drivable component has 1,990 nodes; 10 tiny disconnected pieces remain (OSM gaps, margin edges).
