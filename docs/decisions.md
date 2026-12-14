@@ -144,3 +144,7 @@ Every answer from the owner, newest last. Read before starting work.
 18. The extra branch is gone.
 19. Optimizer: yes, after the new map is live.
 20. Coder fixes the ?debug box overlapping buttons on phones.
+
+## 2026-12-14: Buildings as close to real as possible
+- House look (question 5): the owner wants every building as close to the real one as possible: the exact shape, in order of how much information exists, made to look like the building from photos and facts (photos describe the building; they are not pasted on as textures). Free CC0 models for props, CC0 textures for materials. Draft work plan: docs/plans/buildings.md (open questions at its end).
+- Player height: an average 1.76 m. The owner says buildings look about player height; the coder checks why (data median building height is 7.2 m, capsule 1.8 m).
