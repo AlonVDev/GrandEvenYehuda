@@ -81,3 +81,6 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 
 ## Ring tiles filled (2026-12-14; `fetch_ring_overture.py`, `fill_ring_tiles.py`)
 - Overpass is blocked here, so the 3 terrain-only ring tiles (-2,11), (6,-7), (8,5) got roads and land use from Overture's OSM-derived transportation and land_use layers, clipped to the 200 m ring zone (only slivers of (-2,11) and (8,5) lie in it; (6,-7) has 17,373 m2). Records: `src:"overture"`, roads `ring:true`, areas `ring_zone:true`. No buildings, POIs or graph edges. Real OSM can replace it later: fetch_osm.sh then rebuild.
+
+## Skyline land-use colour (2026-12-14, additive)
+- `skyline.json` tiles now carry `col` (average ground colour `#rrggbb` from land use, same palette and paint order as the game's ground texture; roads and buildings not painted), `use` (dominant land-use kind, `base` = nothing painted) and `tree` (canopy fraction 0-1 of the tile from in-area trees). Ring tiles get colours from their land use too.

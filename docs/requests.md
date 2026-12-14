@@ -12,3 +12,4 @@ The coder never edits data/. Each request has a priority and the milestone that 
 4. **Generated sidewalks cross buildings**. Clipped against buildings and crossing roads (data/README.md, "Sidewalk clipping"). The game picks it up with no code change.
 5. **Skyline summary file**. `chunks/skyline.json`. The far skyline is now built from it instead of fetching all 296 tiles.
 6. **Tree positions**. `trees_v2[]` (with crown radius) and `trees_complete` (63 of 160 in-town tiles). The game already skips placeholder trees where `trees_complete` is set. Using `trees_v2` crown radius is still to do, in the coder's work.
+7. **Land-use colour per tile for the far ground** (play-area edge work). Done 2026-12-14: `chunks/skyline.json` tiles have `col` (average ground colour), `use` (dominant land use) and `tree` (canopy fraction). See data/README.md, "Skyline land-use colour".

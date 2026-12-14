@@ -4992,9 +4992,9 @@
  "note_town_polygon": "town_polygon/town_bounds are the old municipal boundary (OSM relation 1395619), kept for reference; the play area is `playarea`.",
  "skyline": {
   "file": "skyline.json",
-  "bytes": 442839,
-  "gzip_bytes": 133309,
-  "sha1": "44eb627e8182",
+  "bytes": 452611,
+  "gzip_bytes": 135168,
+  "sha1": "b65dba915f21",
   "buildings": 2755,
   "tiles": 212
  },
