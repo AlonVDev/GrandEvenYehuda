@@ -17,4 +17,8 @@ test('skyline.json builds a tagged far mesh for the whole town', () => {
   for (let i = 0; i < m.tile.length; i++) assert.ok(m.tile[i] >= 0 && Number.isInteger(m.tile[i]));
   // Elevations stay in a plausible band for Even Yehuda (sea level to ~100 m).
   for (let i = 1; i < m.pos.length; i += 3) assert.ok(m.pos[i] > -5 && m.pos[i] < 120);
+  // Far ground takes each tile's land-use colour (request 7): more than one colour in the first 64 quads per tile.
+  const cols = new Set<string>();
+  for (let t = 0; t < sky.tiles.length; t++) { const i = t * 64 * 6 * 3; cols.add(`${m.color[i]},${m.color[i + 1]},${m.color[i + 2]}`); }
+  assert.ok(cols.size > 3, `${cols.size} ground colours`);
 });

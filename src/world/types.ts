@@ -27,7 +27,8 @@ export interface PlayAreaInfo { polygon: XY[]; bounds: [number, number, number, 
 export interface TileIndex { tile_size: number; terrain_grid: number; attribution: string[]; tiles: TileEntry[]; skyline: { file: string; sha1: string }; playarea: PlayAreaInfo }
 /** chunks/skyline.json: whole-town summary for the far layer (data/README.md, request 5). */
 export interface Skyline {
-  tiles: { ix: number; iy: number; cm9: number[] }[];
+  /** col: average ground colour of the tile from land use (request 7); use: dominant land use; tree: canopy fraction. */
+  tiles: { ix: number; iy: number; cm9: number[]; col?: string; use?: string; tree?: number }[];
   buildings: { id: string; t: [number, number]; h: number; ring: XY[] }[];
 }
 

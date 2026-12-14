@@ -9,8 +9,8 @@ export function farMesh(sky: Skyline, minIx: number, minIy: number): FarMesh {
   const s = new Soup(), tile: number[] = [];
   const tag = (ix: number, iy: number) => { while (tile.length < (s.pos.length / 3) * 2) tile.push(ix - minIx, iy - minIy); };
   const terrain = new Map(sky.tiles.map((t) => [`${t.ix},${t.iy}`, t]));
-  const ground = rgb(BASE_GROUND); // shortcut: skyline.json has no land use, so the far ground is one colour
   for (const t of sky.tiles) {
+    const ground = rgb(t.col ?? BASE_GROUND); // average land-use colour of the tile (request 7)
     const n = 9, step = TILE / (n - 1), x0 = t.ix * TILE, y0 = t.iy * TILE;
     const at = (i: number, j: number): [number, number, number] => [x0 + i * step, y0 + j * step, t.cm9[j * n + i] / 100 - 0.3];
     for (let j = 0; j < n - 1; j++) for (let i = 0; i < n - 1; i++) s.quad(at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1), ground);

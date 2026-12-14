@@ -96,8 +96,10 @@ export const OVERVIEW_MPP = 8;
 export function bakeOverview(sky: Skyline, minIx: number, minIy: number, maxIx: number, maxIy: number): ImageBitmap {
   const x0 = minIx * 256, y1 = (maxIy + 1) * 256, k = 1 / OVERVIEW_MPP;
   const cv = new OffscreenCanvas(((maxIx - minIx + 1) * 256) * k, ((maxIy - minIy + 1) * 256) * k), g = cv.getContext('2d')!;
-  g.fillStyle = '#e8e2cf';
-  for (const t of sky.tiles) g.fillRect((t.ix * 256 - x0) * k, (y1 - (t.iy + 1) * 256) * k, 256 * k, 256 * k);
+  for (const t of sky.tiles) {
+    g.fillStyle = t.col ?? '#e8e2cf';
+    g.fillRect((t.ix * 256 - x0) * k, (y1 - (t.iy + 1) * 256) * k, 256 * k, 256 * k);
+  }
   g.fillStyle = '#9c8f80';
   for (const b of sky.buildings) {
     g.beginPath();
