@@ -88,3 +88,48 @@ Compared against: no comparison was possible (see blocked hosts), so no commit o
 | Source | Link | License | Date | Required credit | Used for |
 |---|---|---|---|---|---|
 | GlobalBuildingAtlas (GBA.Height, GBA.LoD1, GBA.ODbLPolygon) | https://mediatum.ub.tum.de/1782307 ; https://huggingface.co/datasets/zhu-xlab/GBA.LoD1 ; https://huggingface.co/datasets/zhu-xlab/GBA.ODbLPolygon | LoD1/Height CC BY-NC 4.0; ODbL polygons ODbL 1.0 | published 2025-09-02; PlanetScope imagery (year UNVERIFIED) | Zhu et al., ESSD 17, 6647-6668 (2025), doi 10.5194/essd-17-6647-2025 | NOT USED YET: candidate per-building heights |
+
+## Addendum 2: GlobalBuildingAtlas streamed and compared (2026-12-14)
+
+The earlier addendum said downloads were blocked. After `us.aws.cdn.hf.co` was allowed I streamed the files through a filter and kept only the crop 32.25-32.30 N, 34.86-34.92 E. No big file was saved; scratch copies (about 7 MB) are in `/tmp/claude-0/s/628374549565/scratchpad/gba/out/`.
+
+### What was read
+- `GBA.ODbLPolygon` tile `e030_n35_e035_n30.geojson` (975 MB, one feature per line, EPSG:3857): 14.3 million features read, 11,170 in the crop. All 11,170 have `source: ms` (Microsoft ML Buildings, ids like `Israel_122112223_1292`, region ISR). So Israel is covered, and the footprints in this part are Microsoft's, not OSM's.
+- `GBA.LoD1` tile `LoD1/africa/e030_n35_e035_n30.json` (1.2 GB): one JSON object, id (`ms` + id + region) to `{height, var}`. Streamed in 1 MB chunks. All 11,170 ids found, so every footprint has a height and a variance.
+- The 5.6 GB `Polygon` file (Google/CLSM polygons) was not needed for the join and I stopped that stream. Google-sourced polygons for Israel (if any) are therefore not in the test. UNVERIFIED.
+- Data date: Microsoft footprints plus PlanetScope-based heights; the mediaTUM record says data generation ended 2025-04-30; the imagery year (2018-2020 per the paper, UNVERIFIED) is not stated on the pages I could read. Height resolution about 3 m grid, but heights are per building (one value per polygon, plus variance).
+
+### Method
+Our footprints from `data/chunks/c_*.json` rings (local tmerc frame, same projection as `data/scripts/build_tiles.py`), compared with GBA polygons converted to the same frame. For each of our buildings: the GBA polygon with the largest overlap gives its height and IoU. Guesses compared at two commits: `bab846c` (old rule: median 6.9 m, max 17.5 m, `height_src: guess`) and `b93ebf7` (map teammate's new rules and landmark heights: median 7.2 m, max 20.0 m). 2,755 buildings both times.
+
+### Results
+- Coverage: 2,650 of 2,755 (96%) overlap at least one GBA polygon; 1,998 have at least half their area covered; only 727 (26%) have IoU of 0.5 or more, and 74 have IoU 0.7 or more. Microsoft's outlines are shifted or merged against OSM, so a footprint match is often loose. 105 of ours have no GBA polygon.
+- GBA height in our buildings: percentiles 5/25/50/75/95 = 2.8 / 4.2 / 5.0 / 5.9 / 7.6 m. In the whole crop (11,170): median 4.6, 95th 7.5, 99th 13.3, max 40.5. It is a narrow, low distribution.
+- Versus our guesses (2,650 matched): GBA is lower by a median of 2.1 m (old) and 2.5 m (new). Within 1.5 m: 34% (old), 29% (new); within 3 m: 69% (old), 59% (new). Correlation of GBA with our guess is only 0.12 (old) and 0.15 (new), so GBA does not track our rules at all. The larger the building, the bigger the gap: footprints of 300 m2 or more (494): GBA median 5.2 m vs 8.8 old / 9.9 new; footprints under 100 m2 (144): GBA 4.0 vs 6.4 old / 4.1 new.
+- Named buildings (old / new guess, GBA, IoU):
+
+| Building | Old | New | GBA | IoU |
+|---|---|---|---|---|
+| Dongi water tower (w1082901629), 62 m2 | 7.5 | 20.0 | 5.0 | 0.40 |
+| Council / town hall (w1083211542) | 8.5 | 8.5 | 5.6 | 0.53 |
+| Museum (w1083704041) | 8.3 | 5.5 | 6.3 | 0.56 |
+| Apartments w1082637267 (425 m2) | 17.5 | 13.3 | 4.9 | 0.55 |
+| Apartments w1082637263 | 16.1 | 13.3 | 5.4 | 0.55 |
+| Apartments w1082637264 | 15.6 | 13.4 | 4.5 | 0.57 |
+| School w1082860989 (3,004 m2) | 9.5 | 8.4 | 4.7 | 0.17 |
+| Largest GBA in town, w1083141734 (2,632 m2) | 8.6 | 10.8 | 13.9 | 0.61 |
+
+  All five tagged apartment blocks get 4.5-7.2 m from GBA (our guess 10-17.5 m), which is 1.5-2 floors, clearly too low. The water tower, a tall thin cylinder, is flattened to 5 m (4 m-class resolution and a 62 m2 footprint). The tallest GBA values in town (10-14 m) sit on a few large commercial or industrial buildings near (180,-432) and (1500,-500) and I did not check them against photos.
+- Reading: GBA looks like a regression-to-the-mean model. It separates "small shed" from "mid-size building" but compresses everything toward 4-7 m, and underestimates tall residential blocks and towers badly. It is not a reliable height for single buildings here.
+
+### Options (final)
+- A (recommended): keep rule-based guesses plus the teammate's landmark heights. They already look better than GBA on the two cases that matter (apartment blocks, water tower).
+- B-light: use GBA only as a weak hint: where IoU is 0.7 or more and GBA is 9 m or more, raise a guess; where the guess is much above GBA on a footprint under 100 m2, lower it. About 80-100 buildings would change; modest realism gain; adds a CC BY-NC dependency and a data-prep script. Not worth it alone.
+- B-full: replace guesses with GBA wherever it matches. Not recommended: low correlation, systematically lower by 2 to 3 m, and wrong on the buildings players notice.
+- Recommendation: A. Keep GBA as a note only; revisit if the owner can supply real floor counts for the apartment blocks (those are the real gain). If B-light is wanted later, the crop and script are reproducible: `scripts/crop_poly.py`, `crop_h.py`, `compare.py` in the scratchpad (not in the repo; ask to have them added to `data/scripts/`).
+
+### Pending for docs/sources.md
+Unchanged from addendum 1 (GlobalBuildingAtlas row), still "not used". Credit if ever used: Zhu et al., ESSD 17, 6647-6668 (2025), CC BY-NC 4.0; Microsoft footprints are ODbL (Microsoft ML Building Footprints).
+
+### UNVERIFIED
+Imagery year of the height model; licence terms page (host blocked); Google polygons for the area; whether the 10-14 m GBA buildings are really that tall; accuracy of the new teammate heights (compared only against GBA, not ground truth).
