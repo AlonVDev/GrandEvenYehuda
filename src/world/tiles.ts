@@ -5,6 +5,7 @@ import type { Physics } from '../physics.ts';
 import type { Collider } from '@dimforge/rapier3d';
 import { edgeFog } from './edgefog.ts';
 import { TILE } from './geom.ts';
+import { TREE_STRIDE } from './mesher.ts';
 import type { FarMesh, TileEntry, TileIndex, TileMesh } from './types.ts';
 
 const key = (ix: number, iy: number) => `${ix},${iy}`;
@@ -160,13 +161,13 @@ export class World {
       disposables.push(stex, smat, { dispose: () => m.signs!.image.close() });
       add(new THREE.Mesh(geometry(m.signs.pos, { uv: [m.signs.uv, 2] }), smat), true);
     }
-    const n = m.trees.length / 5;
+    const n = m.trees.length / TREE_STRIDE;
     if (n) {
       const trees = new THREE.InstancedMesh(treeGeo, treeMat, n);
       const o = new THREE.Object3D(), c = new THREE.Color();
       for (let i = 0; i < n; i++) {
-        const [x, y, z, s, r] = m.trees.subarray(i * 5, i * 5 + 5);
-        o.position.set(x, y, z); o.scale.setScalar(s); o.rotation.set(0, r, 0); o.updateMatrix();
+        const [x, y, z, s, sy, r] = m.trees.subarray(i * TREE_STRIDE, (i + 1) * TREE_STRIDE);
+        o.position.set(x, y, z); o.scale.set(s, sy, s); o.rotation.set(0, r, 0); o.updateMatrix();
         trees.setMatrixAt(i, o.matrix);
         const v = (i * 0.618) % 1; // per-tree tint so the crowns are not all one green
         trees.setColorAt(i, c.setRGB(0.75 + v * 0.35, 0.85 + ((i * 0.37) % 1) * 0.25, 0.7 + v * 0.2));

@@ -153,12 +153,27 @@ export function ground(t: TileData) {
 
 const TREE_DENSITY: Record<string, number> = { forest: 1 / 60, park: 1 / 220, cemetery: 1 / 200, playground: 1 / 300, nature: 1 / 350, scrub: 1 / 400, residential: 1 / 450, grass: 1 / 600, education: 1 / 500, religious: 1 / 400 };
 
-/** Placeholder trees scattered by area kind (seeded, so stable), plus the real OSM trees. x, y, z, scale, rot each. */
+/** Floats per tree in trees(): x, y (elevation), z, crown scale, height scale, rotation (Three.js frame). */
+export const TREE_STRIDE = 6;
+/** The shared tree mesh (tiles.ts): crown radius 1.6 m, total height 4.76 m at scale 1. */
+export const TREE_MODEL = { crown: 1.6, height: 4.76 };
+
+/** Height from crown radius (a 3.5 m crown gives about 7.8 m), with a deterministic spread so rows don't look cloned. */
+export function treeSize(x: number, y: number, r: number): [number, number] {
+  const h1 = (Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1, h2 = (Math.sin(x * 39.346 + y * 11.135) * 24634.6345) % 1;
+  const a = Math.abs(h1), b = Math.abs(h2);
+  const height = Math.min(14, Math.max(3.5, 2.5 + 1.5 * r)) * (0.88 + 0.24 * a);
+  return [(r / TREE_MODEL.crown) * (0.92 + 0.16 * b), height / TREE_MODEL.height];
+}
+
+/** Real trees (trees_v2 with crown radius, plus ring trees outside the edge as decor) and, only on tiles without
+ * full canopy data (`trees_complete`), placeholders scattered by area kind (seeded, so stable). */
 export function trees(t: TileData, hAt: Height): Float32Array {
   const out: number[] = [];
-  const add = (x: number, y: number, s: number, r: number) => out.push(x, hAt(x, y), -y, s, r);
-  for (const [x, y] of [...(t.trees ?? []), ...(t.ring_trees ?? [])]) add(x, y, 1.1, (x * 7 + y) % 6.28); // ring trees: decor outside the edge
-  if (t.trees_complete) return new Float32Array(out); // real trees only, no placeholders
+  const add = (x: number, y: number, s: number, sy: number, r: number) => out.push(x, hAt(x, y), -y, s, sy, r);
+  const real = (v2?: [number, number, number][], v1?: XY[]) => v2 ?? (v1 ?? []).map(([x, y]) => [x, y, 1.8] as [number, number, number]);
+  for (const [x, y, r] of [...real(t.trees_v2, t.trees), ...real(t.ring_trees_v2, t.ring_trees)]) add(x, y, ...treeSize(x, y, r), (x * 7 + y) % 6.28);
+  if (t.trees_complete) return new Float32Array(out); // canopy data covers this tile: real trees only
   const rand = rng(`trees${t.ix},${t.iy}`);
   const segs: { a: XY; b: XY; r: number }[] = [];
   for (const r of [...t.roads, ...t.sidewalks]) for (let i = 0; i < r.pts.length - 1; i++) segs.push({ a: r.pts[i], b: r.pts[i + 1], r: r.w / 2 + 1.5 });
@@ -174,7 +189,8 @@ export function trees(t: TileData, hAt: Height): Float32Array {
     for (let i = 0; i < tries && budget > 0; i++) {
       const x = minX + rand() * w, y = minY + rand() * h;
       if (!inPolygon(x, y, a.ring, a.holes) || blocked(x, y)) continue;
-      add(x, y, 0.7 + rand() * 0.7, rand() * 6.28);
+      const s = 0.7 + rand() * 0.7;
+      add(x, y, s, s, rand() * 6.28);
       budget--;
     }
   }

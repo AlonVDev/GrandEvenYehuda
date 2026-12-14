@@ -37,7 +37,7 @@ export interface TileMesh {
   ground: { pos: Float32Array; uv: Float32Array; index: Uint32Array; image: ImageBitmap | null };
   roads: { pos: Float32Array; color: Float32Array };
   buildings: { pos: Float32Array; color: Float32Array };
-  trees: Float32Array; // x, y, z, scale, rotation per tree
+  trees: Float32Array; // x, y, z, crown scale, height scale, rotation per tree (TREE_STRIDE)
   signs: { pos: Float32Array; uv: Float32Array; image: ImageBitmap } | null;
   /** Named buildings and POIs: never targets of crime or fights (decisions.md). */
   protectedIds: string[];

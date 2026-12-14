@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { Soup, heightAt, orientedBox, pointInRing } from './geom.ts';
-import { building, ground, junctions, mapLabels, nearestRoad, protectedIds, roads, signPois, signs, terrainFn, trees } from './mesher.ts';
+import { TREE_MODEL, TREE_STRIDE, building, ground, junctions, mapLabels, nearestRoad, protectedIds, roads, signPois, signs, terrainFn, treeSize, trees } from './mesher.ts';
 import type { TileData } from './types.ts';
 
 const tile: TileData = JSON.parse(readFileSync(new URL('../../data/sample/c_0_0.json', import.meta.url), 'utf8'));
@@ -65,7 +65,7 @@ test('sample tile meshes without NaN and roads lie above terrain', () => {
   const rp = r.out().pos;
   for (let i = 0; i < rp.length; i += 3) assert.ok(rp[i + 1] >= hAt(rp[i], -rp[i + 2]) + 0.05);
   const t = trees(tile, hAt);
-  for (let i = 0; i < t.length; i += 5) assert.ok(!tile.buildings.some((x) => pointInRing(t[i], -t[i + 2], x.ring)));
+  for (let i = 0; i < t.length; i += TREE_STRIDE) assert.ok(!tile.buildings.some((x) => pointInRing(t[i], -t[i + 2], x.ring)));
 });
 
 test('signs and protected ids for named POIs', () => {
@@ -109,12 +109,26 @@ test('ring records (outside the play area) are decor: no street signs, POI board
 });
 
 test('ring trees are drawn', () => {
-  const hAt = terrainFn(tile), base = trees(tile, hAt).length / 5;
+  const hAt = terrainFn(tile), base = trees(tile, hAt).length / TREE_STRIDE;
   const t: TileData = { ...tile, ring_trees: [[tile.bounds[0] + 3, tile.bounds[1] + 3], [tile.bounds[0] + 9, tile.bounds[1] + 3]] };
-  assert.equal(trees(t, hAt).length / 5, base + 2);
+  assert.equal(trees(t, hAt).length / TREE_STRIDE, base + 2);
 });
 
 test('Overture places marked protected are protected ids', () => {
   const t: TileData = { ...tile, pois: [...tile.pois, { id: 'ov_test', kind: 'overture:cafe', x: tile.bounds[0] + 5, y: tile.bounds[1] + 5, protected: true }] };
   assert.ok(protectedIds(t).includes('ov_test'));
+});
+
+test('canopy tiles: real trees only, sized from their crown radius with a little spread', () => {
+  const t: TileData = JSON.parse(readFileSync(new URL('../../data/chunks/c_3_0.json', import.meta.url), 'utf8'));
+  assert.ok(t.trees_complete && t.trees_v2?.length);
+  const out = trees(t, terrainFn(t));
+  assert.equal(out.length / TREE_STRIDE, t.trees_v2!.length + (t.ring_trees_v2 ?? t.ring_trees ?? []).length, 'no placeholders');
+  const [, , r] = t.trees_v2![0], s = out[3], sy = out[4];
+  assert.ok(Math.abs(s * TREE_MODEL.crown - r) <= r * 0.09, `crown ${s * TREE_MODEL.crown} vs ${r}`);
+  const h = sy * TREE_MODEL.height;
+  assert.ok(h > 5 && h < 11, `height ${h}`);
+  const hs = new Set(Array.from({ length: 50 }, (_, i) => treeSize(i * 7.3, i * 3.1, 3.5)[1].toFixed(3)));
+  assert.ok(hs.size > 30, 'heights vary');
+  for (const [x, y] of [[0, 0], [1e4, -1e4]]) for (const r of [0.5, 3.5, 12]) for (const v of treeSize(x, y, r)) assert.ok(Number.isFinite(v) && v > 0);
 });
