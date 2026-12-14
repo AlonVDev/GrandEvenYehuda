@@ -1,0 +1,816 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "building_spec.schema.json",
+ "title": "Per-building spec (draft v0.1, 2026-12-14)",
+ "description": "One spec per building id (same ids as chunks/ and buildings/). Every value is a `sourced` object {v, src, conf, ...} so the game and the surveyor always know where a number came from. Missing fields mean: use the default stated in each field's `default`/description (the generator decides the look; the spec never has to be complete). The footprint is NOT in the spec: it always comes from the tile (OSM). Never put faces, plates or residents' names in a spec.",
+ "type": "object",
+ "required": [
+  "spec_version",
+  "id",
+  "status"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "spec_version": {
+   "const": 1
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[wr][0-9]+(_[0-9]+)?$",
+   "description": "building id from the tiles"
+  },
+  "status": {
+   "enum": [
+    "default",
+    "partial",
+    "surveyed"
+   ],
+   "description": "default = rules only (no photo or fact); partial = some fields from photos/facts; surveyed = every visible face checked"
+  },
+  "updated": {
+   "type": "string",
+   "description": "ISO date of the last edit"
+  },
+  "by": {
+   "type": "string",
+   "description": "who wrote it: surveyor, map-defaults, owner, ..."
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/source"
+   },
+   "description": "the photos/facts the fields refer to by key (see `refs`)"
+  },
+  "kind": {
+   "$ref": "#/$defs/sourced_enum_kind",
+   "description": "house | villa | terrace | apartment_block | public | shop | industrial | religious | school | utility | other. Default: from OSM type and footprint (map rule)."
+  },
+  "parts": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/$defs/part"
+   },
+   "description": "Volumes of the building. Default: one part `main` covering the whole footprint with floors and heights from the record in buildings/ (height_m, floors)."
+  },
+  "walls": {
+   "$ref": "#/$defs/walls",
+   "description": "Building-wide wall look; a part may override."
+  },
+  "windows": {
+   "$ref": "#/$defs/windows"
+  },
+  "balconies": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/balcony"
+   },
+   "default": []
+  },
+  "roof_equipment": {
+   "$ref": "#/$defs/roof_equipment"
+  },
+  "ac_units": {
+   "$ref": "#/$defs/sourced_int",
+   "description": "visible outdoor AC units, count over the whole building. Default 0 (generator may scatter on apartment blocks as a rule)."
+  },
+  "plot": {
+   "$ref": "#/$defs/plot"
+  },
+  "signs": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/sign"
+   },
+   "default": [],
+   "description": "Shop and institution name boards. Real business and public-place names only, never a resident's or owner's personal name."
+  },
+  "notes": {
+   "type": "string"
+  }
+ },
+ "$defs": {
+  "src": {
+   "enum": [
+    "photo",
+    "osm",
+    "fact",
+    "rule",
+    "owner",
+    "overture"
+   ],
+   "description": "photo = read from an inspected photo; osm = OSM tag; fact = written source (Wikipedia, council, Commons caption); rule = default by neighbourhood/type (map script); owner = told by the owner; overture = Overture place"
+  },
+  "conf": {
+   "enum": [
+    "known",
+    "inferred",
+    "guess"
+   ],
+   "description": "known = seen/stated directly; inferred = from an adjacent view, night view or matching by coordinates; guess = rule or estimate"
+  },
+  "source": {
+   "type": "object",
+   "required": [
+    "key",
+    "kind"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "key": {
+     "type": "string",
+     "description": "short key used in `refs`, e.g. p1"
+    },
+    "kind": {
+     "enum": [
+      "commons",
+      "mapillary",
+      "kartaview",
+      "owner_photo",
+      "wikipedia",
+      "council",
+      "osm",
+      "other"
+     ]
+    },
+    "title": {
+     "type": "string"
+    },
+    "url": {
+     "type": "string"
+    },
+    "license": {
+     "type": "string"
+    },
+    "date": {
+     "type": "string"
+    },
+    "facade": {
+     "type": "string",
+     "description": "which side the photo shows"
+    }
+   }
+  },
+  "meta": {
+   "type": "object",
+   "properties": {
+    "src": {
+     "$ref": "#/$defs/src"
+    },
+    "conf": {
+     "$ref": "#/$defs/conf"
+    },
+    "refs": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "keys from `sources`"
+    },
+    "note": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "src",
+    "conf"
+   ]
+  },
+  "sourced_num": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/meta"
+    },
+    {
+     "type": "object",
+     "required": [
+      "v"
+     ],
+     "properties": {
+      "v": {
+       "type": "number"
+      }
+     }
+    }
+   ]
+  },
+  "sourced_int": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/meta"
+    },
+    {
+     "type": "object",
+     "required": [
+      "v"
+     ],
+     "properties": {
+      "v": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    }
+   ]
+  },
+  "sourced_bool": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/meta"
+    },
+    {
+     "type": "object",
+     "required": [
+      "v"
+     ],
+     "properties": {
+      "v": {
+       "type": "boolean"
+      }
+     }
+    }
+   ]
+  },
+  "sourced_colour": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/meta"
+    },
+    {
+     "type": "object",
+     "required": [
+      "v"
+     ],
+     "properties": {
+      "v": {
+       "type": "string",
+       "pattern": "^#[0-9A-Fa-f]{6}$"
+      }
+     }
+    }
+   ]
+  },
+  "sourced_enum_kind": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/meta"
+    },
+    {
+     "type": "object",
+     "required": [
+      "v"
+     ],
+     "properties": {
+      "v": {
+       "enum": [
+        "house",
+        "villa",
+        "terrace",
+        "apartment_block",
+        "public",
+        "shop",
+        "industrial",
+        "religious",
+        "school",
+        "utility",
+        "other"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "facade": {
+   "type": "string",
+   "enum": [
+    "street",
+    "back",
+    "left",
+    "right",
+    "N",
+    "E",
+    "S",
+    "W",
+    "all"
+   ],
+   "description": "street = side facing the nearest road (the generator resolves it from the footprint); left/right as seen from the street"
+  },
+  "material": {
+   "enum": [
+    "plaster",
+    "jerusalem_stone",
+    "stone_cladding",
+    "exposed_concrete",
+    "brick",
+    "render_painted",
+    "metal",
+    "wood",
+    "glass",
+    "tile",
+    "other"
+   ]
+  },
+  "part": {
+   "type": "object",
+   "required": [
+    "id"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "area": {
+     "description": "Which footprint area the part covers. Default \"all\". A sub-polygon (local metres, same frame as tiles) is allowed for wings and towers.",
+     "oneOf": [
+      {
+       "const": "all"
+      },
+      {
+       "type": "object",
+       "required": [
+        "ring"
+       ],
+       "properties": {
+        "ring": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         },
+         "minItems": 3
+        }
+       }
+      },
+      {
+       "type": "object",
+       "required": [
+        "frac"
+       ],
+       "properties": {
+        "frac": {
+         "type": "string",
+         "enum": [
+          "street_half",
+          "back_half",
+          "left_half",
+          "right_half"
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "floors": {
+     "$ref": "#/$defs/sourced_int",
+     "description": "above-ground storeys. Default: records in buildings/ (`floors`), rule-based."
+    },
+    "floor_height_m": {
+     "$ref": "#/$defs/sourced_num",
+     "description": "default 3.0 (1 floor houses 3.5)"
+    },
+    "base_m": {
+     "$ref": "#/$defs/sourced_num",
+     "description": "height of the ground floor above ground (stairs, raised plinth). Default 0.4"
+    },
+    "pilotis": {
+     "type": "object",
+     "properties": {
+      "present": {
+       "$ref": "#/$defs/sourced_bool"
+      },
+      "height_m": {
+       "$ref": "#/$defs/sourced_num"
+      },
+      "columns": {
+       "$ref": "#/$defs/sourced_int"
+      },
+      "enclosed_core": {
+       "$ref": "#/$defs/sourced_bool"
+      }
+     },
+     "description": "open ground floor on columns. Default absent."
+    },
+    "roof": {
+     "$ref": "#/$defs/roof"
+    },
+    "walls": {
+     "$ref": "#/$defs/walls"
+    },
+    "windows": {
+     "$ref": "#/$defs/windows"
+    }
+   }
+  },
+  "roof": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "form": {
+     "allOf": [
+      {
+       "$ref": "#/$defs/meta"
+      },
+      {
+       "type": "object",
+       "required": [
+        "v"
+       ],
+       "properties": {
+        "v": {
+         "enum": [
+          "flat",
+          "hipped",
+          "gabled",
+          "shed",
+          "pyramid",
+          "dome",
+          "cylinder_flat",
+          "mansard",
+          "saw_tooth"
+         ]
+        }
+       }
+      }
+     ],
+     "description": "default flat (apartments, public, shops); hipped red tile on villas where that is the local pattern (rule)"
+    },
+    "height_m": {
+     "$ref": "#/$defs/sourced_num",
+     "description": "ridge/crown height above the top floor slab (0 for flat). Default: pitch based."
+    },
+    "pitch_deg": {
+     "$ref": "#/$defs/sourced_num",
+     "description": "default 28 for hipped/gabled"
+    },
+    "colour": {
+     "$ref": "#/$defs/sourced_colour",
+     "description": "default #B5523B for tile roofs, #CFCAC0 for flat"
+    },
+    "material": {
+     "allOf": [
+      {
+       "$ref": "#/$defs/meta"
+      },
+      {
+       "type": "object",
+       "required": [
+        "v"
+       ],
+       "properties": {
+        "v": {
+         "enum": [
+          "clay_tile",
+          "concrete",
+          "bitumen",
+          "metal",
+          "stone",
+          "membrane",
+          "gravel",
+          "other"
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "overhang_m": {
+     "$ref": "#/$defs/sourced_num",
+     "description": "eave overhang. Default 0.5 on pitched roofs, 0 on flat"
+    },
+    "parapet": {
+     "type": "object",
+     "properties": {
+      "present": {
+       "$ref": "#/$defs/sourced_bool"
+      },
+      "height_m": {
+       "$ref": "#/$defs/sourced_num"
+      },
+      "colour": {
+       "$ref": "#/$defs/sourced_colour"
+      }
+     },
+     "description": "wall or railing round a flat roof. Default present, 0.6 m, wall colour, on flat roofs"
+    }
+   }
+  },
+  "walls": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "colour": {
+     "$ref": "#/$defs/sourced_colour",
+     "description": "default by neighbourhood and type (map rule): white/cream plaster"
+    },
+    "material": {
+     "allOf": [
+      {
+       "$ref": "#/$defs/meta"
+      },
+      {
+       "type": "object",
+       "required": [
+        "v"
+       ],
+       "properties": {
+        "v": {
+         "$ref": "#/$defs/material"
+        }
+       }
+      }
+     ]
+    },
+    "accent_colour": {
+     "$ref": "#/$defs/sourced_colour"
+    },
+    "accent_where": {
+     "type": "string",
+     "description": "free text, e.g. 'ground floor band', 'stairwell tower'"
+    },
+    "state": {
+     "type": "string",
+     "description": "optional: derelict, painted recently, stained"
+    }
+   }
+  },
+  "windows": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "pattern": {
+     "allOf": [
+      {
+       "$ref": "#/$defs/meta"
+      },
+      {
+       "type": "object",
+       "required": [
+        "v"
+       ],
+       "properties": {
+        "v": {
+         "enum": [
+          "grid",
+          "ribbon",
+          "sparse",
+          "arched",
+          "none"
+         ]
+        }
+       }
+      }
+     ],
+     "description": "default grid"
+    },
+    "per_floor": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/sourced_int"
+     },
+     "description": "windows per floor per facade, keys are facade names (street, back, left, right). Default: spaced every 3.2 m along each facade."
+    },
+    "shutters": {
+     "$ref": "#/$defs/sourced_bool",
+     "description": "default false (roller shutters are drawn as a thin box at the lintel when true)"
+    },
+    "frame_colour": {
+     "$ref": "#/$defs/sourced_colour",
+     "description": "default #6E6A64"
+    },
+    "glass_ratio": {
+     "$ref": "#/$defs/sourced_num",
+     "description": "share of facade covered by glass, 0-1. Default 0.18; shops and public buildings higher"
+    }
+   }
+  },
+  "balcony": {
+   "type": "object",
+   "required": [
+    "facade"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "facade": {
+     "$ref": "#/$defs/facade"
+    },
+    "floors": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "description": "floor numbers (1 = first above ground floor); default all upper floors"
+    },
+    "count_per_floor": {
+     "$ref": "#/$defs/sourced_int"
+    },
+    "width_m": {
+     "$ref": "#/$defs/sourced_num"
+    },
+    "depth_m": {
+     "$ref": "#/$defs/sourced_num"
+    },
+    "railing": {
+     "enum": [
+      "solid",
+      "bars",
+      "glass",
+      "none"
+     ]
+    },
+    "colour": {
+     "$ref": "#/$defs/sourced_colour"
+    },
+    "meta": {
+     "$ref": "#/$defs/meta"
+    }
+   }
+  },
+  "roof_equipment": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "solar_heaters": {
+     "$ref": "#/$defs/sourced_int",
+     "description": "solar water heater panels (dud shemesh) on the roof. Default by rule: 1 per flat-roofed house, 1 per 2 flats on blocks"
+    },
+    "water_tanks": {
+     "$ref": "#/$defs/sourced_int",
+     "description": "default = same as solar_heaters"
+    },
+    "antennas": {
+     "$ref": "#/$defs/sourced_int"
+    },
+    "pv_panels": {
+     "$ref": "#/$defs/sourced_bool"
+    }
+   }
+  },
+  "plot": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "The garden edge. Default: none (generator draws nothing) except by rule on villas (low wall).",
+   "properties": {
+    "fence": {
+     "type": "object",
+     "properties": {
+      "type": {
+       "allOf": [
+        {
+         "$ref": "#/$defs/meta"
+        },
+        {
+         "type": "object",
+         "required": [
+          "v"
+         ],
+         "properties": {
+          "v": {
+           "enum": [
+            "none",
+            "stone_wall",
+            "plaster_wall",
+            "metal_fence",
+            "wooden_fence",
+            "chain_link",
+            "hedge_only"
+           ]
+          }
+         }
+        }
+       ]
+      },
+      "height_m": {
+       "$ref": "#/$defs/sourced_num"
+      },
+      "colour": {
+       "$ref": "#/$defs/sourced_colour"
+      },
+      "sides": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/facade"
+       }
+      }
+     }
+    },
+    "hedge": {
+     "type": "object",
+     "properties": {
+      "present": {
+       "$ref": "#/$defs/sourced_bool"
+      },
+      "height_m": {
+       "$ref": "#/$defs/sourced_num"
+      }
+     }
+    },
+    "gate": {
+     "type": "object",
+     "properties": {
+      "type": {
+       "enum": [
+        "pedestrian",
+        "car",
+        "both",
+        "none"
+       ]
+      },
+      "width_m": {
+       "type": "number"
+      },
+      "colour": {
+       "$ref": "#/$defs/sourced_colour"
+      },
+      "facade": {
+       "$ref": "#/$defs/facade"
+      },
+      "meta": {
+       "$ref": "#/$defs/meta"
+      }
+     }
+    },
+    "driveway": {
+     "$ref": "#/$defs/sourced_bool"
+    },
+    "pergola": {
+     "$ref": "#/$defs/sourced_bool"
+    },
+    "carport": {
+     "$ref": "#/$defs/sourced_bool"
+    }
+   }
+  },
+  "sign": {
+   "type": "object",
+   "required": [
+    "text",
+    "src"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "text": {
+     "type": "string"
+    },
+    "text_en": {
+     "type": "string"
+    },
+    "src": {
+     "enum": [
+      "osm_name",
+      "overture",
+      "photo",
+      "fact",
+      "owner"
+     ]
+    },
+    "kind": {
+     "enum": [
+      "board",
+      "projecting",
+      "painted",
+      "plaque",
+      "neon"
+     ]
+    },
+    "facade": {
+     "$ref": "#/$defs/facade"
+    },
+    "floor": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "colours": {
+     "type": "object",
+     "properties": {
+      "background": {
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
+      }
+     }
+    },
+    "refs": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "conf": {
+     "$ref": "#/$defs/conf"
+    },
+    "poi_id": {
+     "type": "string",
+     "description": "id of the POI in the tile, if any (protected from targets)"
+    }
+   }
+  }
+ }
+}

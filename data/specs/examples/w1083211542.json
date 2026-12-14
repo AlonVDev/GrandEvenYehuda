@@ -1,0 +1,31 @@
+{
+ "spec_version": 1,
+ "id": "w1083211542",
+ "status": "partial",
+ "updated": "2026-12-14",
+ "by": "map (example filled from data/config/photo_facts.json; not surveyed)",
+ "sources": [
+  {"key": "p1", "kind": "commons", "title": "Even Yehuda - The local council building - 2", "url": "https://commons.wikimedia.org/wiki/File%3AEven_Yehuda_-_The_local_council_building_-_2.jpg", "license": "CC BY-SA 4.0"},
+  {"key": "o1", "kind": "osm", "title": "OSM name and amenity=townhall"}
+ ],
+ "kind": {"v": "public", "src": "osm", "conf": "known", "refs": ["o1"]},
+ "parts": [
+  {
+   "id": "main",
+   "area": "all",
+   "floors": {"v": 2, "src": "photo", "conf": "inferred", "refs": ["p1"]},
+   "floor_height_m": {"v": 4.0, "src": "rule", "conf": "guess", "note": "public building, 8.5 m total height from photo_facts"},
+   "roof": {
+    "form": {"v": "flat", "src": "photo", "conf": "inferred", "refs": ["p1"]},
+    "parapet": {"present": {"v": true, "src": "rule", "conf": "guess"}, "height_m": {"v": 0.6, "src": "rule", "conf": "guess"}}
+   }
+  }
+ ],
+ "walls": {
+  "colour": {"v": "#E6E0A8", "src": "photo", "conf": "known", "refs": ["p1"]},
+  "material": {"v": "plaster", "src": "rule", "conf": "guess"}
+ },
+ "windows": {"pattern": {"v": "grid", "src": "rule", "conf": "guess"}, "glass_ratio": {"v": 0.25, "src": "rule", "conf": "guess"}},
+ "signs": [{"text": "מועצה מקומית אבן יהודה", "text_en": "Even Yehuda Local Council", "src": "osm_name", "kind": "board", "facade": "street", "conf": "known", "poi_id": "see tile pois"}],
+ "notes": "Everything not listed uses the defaults in the schema. Only wall colour is read from a photo; floors and flat roof are inferred."
+}

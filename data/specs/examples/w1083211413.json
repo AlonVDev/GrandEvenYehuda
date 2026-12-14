@@ -1,0 +1,27 @@
+{
+ "spec_version": 1,
+ "id": "w1083211413",
+ "status": "default",
+ "updated": "2026-12-14",
+ "by": "map-defaults (example of a no-information villa, all values are rules)",
+ "kind": {"v": "villa", "src": "rule", "conf": "guess", "note": "138 m2 footprint, residential area, building=yes"},
+ "parts": [
+  {
+   "id": "main",
+   "area": "all",
+   "floors": {"v": 2, "src": "rule", "conf": "guess", "note": "height_rule: villa: 110-280 m2, two floors"},
+   "floor_height_m": {"v": 3.1, "src": "rule", "conf": "guess"},
+   "roof": {
+    "form": {"v": "hipped", "src": "rule", "conf": "guess"},
+    "pitch_deg": {"v": 28, "src": "rule", "conf": "guess"},
+    "colour": {"v": "#B5523B", "src": "rule", "conf": "guess"},
+    "material": {"v": "clay_tile", "src": "rule", "conf": "guess"},
+    "overhang_m": {"v": 0.5, "src": "rule", "conf": "guess"}
+   }
+  }
+ ],
+ "walls": {"colour": {"v": "#EFE8D8", "src": "rule", "conf": "guess"}, "material": {"v": "plaster", "src": "rule", "conf": "guess"}},
+ "windows": {"pattern": {"v": "grid", "src": "rule", "conf": "guess"}, "shutters": {"v": true, "src": "rule", "conf": "guess"}},
+ "roof_equipment": {"solar_heaters": {"v": 1, "src": "rule", "conf": "guess"}, "water_tanks": {"v": 1, "src": "rule", "conf": "guess"}},
+ "plot": {"fence": {"type": {"v": "plaster_wall", "src": "rule", "conf": "guess"}, "height_m": {"v": 1.0, "src": "rule", "conf": "guess"}, "sides": ["street"]}, "hedge": {"present": {"v": true, "src": "rule", "conf": "guess"}}}
+}
