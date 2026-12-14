@@ -9,7 +9,15 @@ export interface Road { id: string; kind: string; w: number; pts: XY[]; name?: s
 export interface Building {
   id: string; type: string; ring: XY[]; holes?: XY[][]; h: number; roof: string;
   color?: string; roof_color?: string; name?: string; name_en?: string; tier?: string; addr?: string;
+  /** Rule and source fields (data/README.md): guessed height rule, levels from OSM, materials, roof equipment. */
+  height_rule?: string; levels?: number; wall_material?: string; roof_material?: string; solar_heaters?: number;
+  /** Edge i (ring[i] -> ring[i+1]) faces the nearest car road within 40 m; null when none. */
+  street_edge?: { i: number; road?: string; d?: number } | null;
+  /** Compact building spec merged at build time (data/scripts/merge_specs.py). */
+  spec?: import('./buildings/spec.ts').CompactSpec;
 }
+/** Approximate plot outline per building (data/scripts/add_plots.py); one tag per edge. */
+export interface Plot { id: string; ring: XY[]; holes?: XY[][]; edges: ('street' | 'side' | 'back')[]; area_m2?: number }
 /** `ring` is the outline here, so areas outside the play area use `ring_zone`. */
 export interface Area { id: string; kind: string; ring: XY[]; holes?: XY[][]; name?: string; ring_zone?: boolean }
 export interface Poi { id: string; kind: string; x: number; y: number; name?: string; name_en?: string; ring?: boolean; protected?: boolean }
@@ -19,6 +27,7 @@ export interface TileData {
   trees?: XY[]; trees_v2?: [number, number, number][]; trees_complete?: boolean; terrain: { n: number; cm: number[] };
   /** Trees outside the play area (decor). */
   ring_trees?: XY[]; ring_trees_v2?: [number, number, number][]; ring?: boolean;
+  plots?: Plot[];
 }
 /** in_town: the tile touches the play area. ring: it lies wholly in the 200 m decor strip outside it. */
 export interface TileEntry { ix: number; iy: number; file: string; sha1: string; empty: boolean; in_town: boolean; ring?: boolean }

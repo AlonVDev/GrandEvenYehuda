@@ -1,0 +1,86 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { signedArea } from '../geom.ts';
+import { terrainFn } from '../mesher.ts';
+import type { Building, TileData, XY } from '../types.ts';
+import { BSoup } from './bsoup.ts';
+import { generate, offsetRing, rectangles } from './generate.ts';
+import { facades, resolve } from './spec.ts';
+
+const tile = (f: string): TileData => JSON.parse(readFileSync(new URL(`../../../data/chunks/${f}`, import.meta.url), 'utf8'));
+const box = (w: number, d: number): XY[] => [[0, 0], [w, 0], [w, d], [0, d]];
+const flat = () => 50;
+
+test('facades: street side from the normal, left/right as seen from the street', () => {
+  // Street to the south (normal 0,-1): edge 0 (bottom) is street, edge 2 back; east edge is the viewer's right.
+  assert.deepEqual(facades(box(10, 8), [0, -1]), ['street', 'right', 'back', 'left']);
+});
+
+test('rectangles: an L-shaped footprint splits into two rectangles of the same area', () => {
+  const L: XY[] = [[0, 0], [12, 0], [12, 5], [5, 5], [5, 11], [0, 11]];
+  const r = rectangles(L)!;
+  assert.equal(r.length, 2);
+  const sum = r.reduce((s, x) => s + 4 * x.a * x.b, 0);
+  assert.ok(Math.abs(sum - Math.abs(signedArea(L))) < 0.5, `${sum}`);
+  assert.equal(rectangles([[0, 0], [10, 0], [14, 6], [3, 9]]), null, 'not rectilinear');
+});
+
+test('offsetRing moves a square in and out by the distance', () => {
+  const o = offsetRing(box(10, 10), -1);
+  assert.deepEqual(o.map((p) => p.map((v) => Math.round(v * 100) / 100)), [[1, 1], [9, 1], [9, 9], [1, 9]]);
+});
+
+test('resolve: the record height drives floors; a trusted spec wins', () => {
+  const b: Building = { id: 'w1', type: 'yes', ring: box(10, 12), h: 7.3, roof: 'hipped', height_rule: 'villa: 110-280 m2, two floors' };
+  const r = resolve(b, 120);
+  assert.equal(r.kind, 'villa'); assert.equal(r.floors, 2);
+  assert.ok(Math.abs(r.wallTop - (7.3 - 1)) < 1e-6, `${r.wallTop}`);
+  const s = resolve({ ...b, spec: { parts: [{ floors: 3, floor_height_m: 3.2, base_m: 0.5, trusted: true }] } }, 120);
+  assert.equal(s.floors, 3); assert.ok(Math.abs(s.wallTop - (0.5 + 9.6)) < 1e-6);
+});
+
+test('a block and a villa generate closed, finite geometry within the triangle budget', () => {
+  for (const [b, maxMass, maxDetail] of [
+    [{ id: 'w2', type: 'yes', ring: box(24, 14), h: 13.3, roof: 'flat', height_rule: 'block: 280-1500 m2, rectangular (4 floors)', street_edge: { i: 0 } }, 600, 6000],
+    [{ id: 'w3', type: 'yes', ring: box(12, 10), h: 7.3, roof: 'hipped', height_rule: 'villa: 110-280 m2, two floors', street_edge: { i: 0 } }, 400, 1500],
+  ] as [Building, number, number][]) {
+    const m = new BSoup(), d = new BSoup(), r = generate(b, flat, m, { detail: d });
+    const mo = m.out(), dout = d.out();
+    for (const a of [mo.pos, mo.normal, mo.uv, mo.win, dout.pos]) assert.ok(a.every(Number.isFinite));
+    assert.ok(mo.pos.length / 9 < maxMass, `${b.id} mass ${mo.pos.length / 9} tris`);
+    assert.ok(dout.pos.length / 9 < maxDetail, `${b.id} detail ${dout.pos.length / 9} tris`);
+    const ys = mo.pos.filter((_, i) => i % 3 === 1);
+    assert.ok(Math.max(...ys) >= 50 + r.wallTop - 0.01, 'reaches the wall top');
+    for (let i = 0; i < mo.normal.length; i += 3) assert.ok(Math.abs(Math.hypot(mo.normal[i], mo.normal[i + 1], mo.normal[i + 2]) - 1) < 1e-4);
+  }
+});
+
+test('walls follow the exact footprint: every footprint corner is a wall vertex', () => {
+  const ring: XY[] = [[0, 0], [9, 0], [11, 4], [7, 9], [2, 8], [-1, 3]];
+  const m = new BSoup(); generate({ id: 'w4', type: 'yes', ring, h: 7, roof: 'hipped' }, flat, m);
+  const pos = m.out().pos;
+  for (const [x, y] of ring) {
+    let hit = false;
+    for (let i = 0; i < pos.length; i += 3) if (Math.abs(pos[i] - x) < 1e-4 && Math.abs(-pos[i + 2] - y) < 1e-4) hit = true;
+    assert.ok(hit, `corner ${x},${y}`);
+  }
+});
+
+test('every building on the start tiles generates; same input, same output', () => {
+  for (const f of ['c_3_0.json', 'c_2_0.json']) {
+    const t = tile(f), hAt = terrainFn(t);
+    let tris = 0, dtris = 0;
+    for (const b of t.buildings) {
+      const m = new BSoup(), d = new BSoup();
+      generate(b, hAt, m, { pois: t.pois, plot: t.plots?.find((p) => p.id === b.id), detail: d });
+      const o = m.out();
+      assert.ok(o.pos.every(Number.isFinite) && d.out().pos.every(Number.isFinite), b.id);
+      tris += o.pos.length / 9; dtris += d.count / 3;
+    }
+    assert.ok(tris < 60000 && dtris < 120000, `${f}: mass ${tris}, detail ${dtris}`);
+    const b = t.buildings[0], a1 = new BSoup(), a2 = new BSoup();
+    generate(b, hAt, a1, { pois: t.pois }); generate(b, hAt, a2, { pois: t.pois });
+    assert.deepEqual(a1.pos, a2.pos);
+  }
+});
