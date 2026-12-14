@@ -59,7 +59,7 @@ seen, then sorts them. Output: data/reports/building_priority.csv.
 4. **Better defaults (map)** – heights (now in progress), roof type and colour by
    neighbourhood and type, so even "no information" buildings look local.
 5. **Building generator (coder)** – generate the 3D building from the spec in the
-   low-poly style: parts, floors, pillars, roofs, parapets, windows, balconies,
+   realistic/semi-realistic style: parts, floors, pillars, roofs, parapets, windows, balconies,
    solar heaters, fences. Merged and instanced so the town stays at 60 fps desktop
    / 30 fps phone, with a simpler version at distance.
 6. **Materials and props (assets)** – CC0 textures (plaster, stone, concrete, roof

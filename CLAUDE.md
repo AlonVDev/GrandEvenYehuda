@@ -5,8 +5,8 @@
   and a few friends. Not a public release.
 - Players walk and drive around the whole town. GTA-style elements: taking cars,
   police chases, cartoon fighting (no blood or gore).
-- Look: low-poly cartoon for now. Future direction: semi-realistic, once better
-  sources are available (e.g. the GovMap API). Until then, keep the low-poly look.
+- Look: realistic / semi-realistic, as close to the real Even Yehuda as the
+  sources allow (not low-poly).
 - Devices: desktop (keyboard and mouse), phone (touch), gamepad.
 - Languages: Hebrew and English, with correct right-to-left layout for Hebrew.
 
