@@ -1,26 +1,122 @@
 {
   "version": 2,
-  "status": "draft, to be confirmed with the coder and the schema enum list",
-  "textureSets": { "256": "tex/256/", "512": "tex/512/" },
-  "note": "All textures are square, tileable JPG, same file names in both sets. layer = index for a texture array / atlas; 0 is a plain white layer for glass, fences, hedges (colour comes from the spec/flatColors). tintable=true: near-white/grey, multiply by the spec wall colour. tintable=false: keeps its own colour.",
+  "status": "draft; keys match data/config/building_spec.schema.json (64ee258)",
+  "textureSets": {
+    "256": "tex/256/",
+    "512": "tex/512/"
+  },
+  "note": "All textures are square, tileable JPG, same file names in both sets. layer = index for a texture array / atlas; 0 is a plain white layer (flat, metal, glass) for glass, fences, hedges (colour comes from the spec/flatColors). tintable=true: near-white/grey, multiply by the spec wall colour. tintable=false: keeps its own colour.",
   "materials": {
-    "flat":            { "layer": 0, "file": "flat.jpg",            "tileMeters": 1, "tintable": true,  "roughness": 0.8 },
-    "plaster":         { "layer": 1, "file": "plaster.jpg",         "tileMeters": 3, "tintable": true,  "roughness": 0.9 },
-    "jerusalem_stone": { "layer": 2, "file": "jerusalem_stone.jpg", "tileMeters": 2, "tintable": false, "roughness": 0.85 },
-    "exposed_concrete":{ "layer": 3, "file": "exposed_concrete.jpg","tileMeters": 3, "tintable": true,  "roughness": 0.95 },
-    "clay_tile":       { "layer": 4, "file": "clay_tile.jpg",       "tileMeters": 2, "tintable": false, "roughness": 0.8 },
-    "bitumen":         { "layer": 5, "file": "bitumen.jpg",         "tileMeters": 3, "tintable": false, "roughness": 0.95 },
-    "asphalt":         { "layer": 6, "file": "asphalt.jpg",         "tileMeters": 4, "tintable": false, "roughness": 0.95 },
-    "paving":          { "layer": 7, "file": "paving.jpg",          "tileMeters": 2, "tintable": false, "roughness": 0.9, "note": "crazy paving, plazas only; sidewalks can use exposed_concrete tinted" }
+    "flat": {
+      "layer": 0,
+      "file": "flat.jpg",
+      "tileMeters": 1,
+      "tintable": true,
+      "roughness": 0.8
+    },
+    "plaster": {
+      "layer": 1,
+      "file": "plaster.jpg",
+      "tileMeters": 3,
+      "tintable": true,
+      "roughness": 0.9,
+      "defaultTint": "#f4efe4"
+    },
+    "plaster_cool": {
+      "layer": 1,
+      "file": "plaster.jpg",
+      "tileMeters": 3,
+      "tintable": true,
+      "roughness": 0.9,
+      "note": "same texture as plaster, cooler default tint",
+      "defaultTint": "#e6ebf0"
+    },
+    "stone": {
+      "layer": 2,
+      "file": "stone.jpg",
+      "tileMeters": 2,
+      "tintable": false,
+      "roughness": 0.85,
+      "note": "Jerusalem stone"
+    },
+    "concrete": {
+      "layer": 3,
+      "file": "concrete.jpg",
+      "tileMeters": 3,
+      "tintable": true,
+      "roughness": 0.95
+    },
+    "brick": {
+      "layer": 8,
+      "file": "brick.jpg",
+      "tileMeters": 2,
+      "tintable": false,
+      "roughness": 0.9,
+      "note": "ambientCG Bricks103 (CC0), orange brick"
+    },
+    "metal": {
+      "layer": 0,
+      "file": "flat.jpg",
+      "tintable": true,
+      "defaultColor": "#8a9199",
+      "roughness": 0.5,
+      "note": "flat layer, no texture"
+    },
+    "glass": {
+      "layer": 0,
+      "file": "flat.jpg",
+      "tintable": true,
+      "defaultColor": "#7f98a8",
+      "opacity": 0.6,
+      "roughness": 0.1,
+      "note": "flat layer, no texture"
+    }
   },
   "flatColors": {
-    "window_glass": { "color": "#7f98a8", "opacity": 0.6 },
+    "window_glass": {
+      "color": "#7f98a8",
+      "opacity": 0.6
+    },
     "metal_fence": "#2f4a3a",
     "hedge": "#2e6b34"
   },
-  "groundMaterialMap": { "road": "asphalt", "sidewalk": "exposed_concrete", "plaza": "paving" },
+  "groundMaterialMap": {
+    "road": "asphalt",
+    "sidewalk": "concrete",
+    "plaza": "paving"
+  },
   "props": {},
   "credits": [
-    { "pack": "ambientCG", "url": "https://ambientcg.com", "licence": "CC0 1.0", "line": "Textures: ambientCG.com (CC0)" }
-  ]
+    {
+      "pack": "ambientCG",
+      "url": "https://ambientcg.com",
+      "licence": "CC0 1.0",
+      "line": "Textures: ambientCG.com (CC0)"
+    }
+  ],
+  "roofMaterials": {
+    "clay_tile": "clay_tile",
+    "bitumen": "bitumen",
+    "concrete": "concrete",
+    "metal": "metal",
+    "none": null
+  },
+  "roofNote": "roof 'none' = no roof cap (no mesh, no material)",
+  "groundMaterials": {
+    "asphalt": {
+      "layer": 6,
+      "file": "asphalt.jpg",
+      "tileMeters": 4,
+      "tintable": false,
+      "roughness": 0.95
+    },
+    "paving": {
+      "layer": 7,
+      "file": "paving.jpg",
+      "tileMeters": 2,
+      "tintable": false,
+      "roughness": 0.9,
+      "note": "crazy paving, plazas only"
+    }
+  }
 }
