@@ -99,7 +99,6 @@ and anything hard to undo. Decide small details yourself and note them.
 Record every answer in docs/decisions.md and read it before starting work.
 
 ## Rules
-- Never copy, trace, screenshot or build models from Google Maps or Street View.
 - Use a source only if its license allows use in a public game. Log each one in
   docs/sources.md: link, license, date of the imagery, required credit.
 - Credit OpenStreetMap in the game and follow its ODbL license.
@@ -141,7 +140,7 @@ Finish each phase with a coverage report: how many buildings have real visual
 information, how many are guesses, and a list of places where I should take
 photos myself. I have no photos yet.
 
-Do not use Google Maps or Street View. Do not download from any site whose terms
+Do not download from any site whose terms
 forbid it. Write only in data/ and docs/sources.md.
 ```
 

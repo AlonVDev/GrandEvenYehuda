@@ -36,7 +36,6 @@ and anything hard to undo. Decide small details yourself and note them.
 Record every answer in docs/decisions.md and read it before starting work.
 
 ## Rules
-- Never copy, trace, screenshot or build models from Google Maps or Street View.
 - Licenses are not a blocker (private game), but every source is still logged in
   docs/sources.md (link, license, date of the imagery, required credit) and
   credited in the game where possible.
