@@ -64,7 +64,8 @@ my OK before you let it build.
 Give each teammate its own folders so two never edit the same file.
 
 Git: commit and push only to main; no other branches. Teammates never push.
-Ask me before every push, because a push to main deploys the live site.
+Push when work is ready and tested; a push to main deploys the live site. Ask
+me first only when a push really needs my say (a big visible change, a risk).
 
 After every milestone, write docs/status.md: what is done, what is in progress,
 what is blocked, and what comes next. Commit, then report to me.
@@ -172,7 +173,7 @@ docs/sources.md. Read docs/requests.md for what the coder needs.
 - Read docs/decisions.md before starting work and after every answer.
 - "Me" above means the user, reached through the lead.
 - Git: commit small, working changes on main. Never push. Only the lead pushes,
-  to main, after the user's OK, because a push to main deploys the live site.
+  to main, when the work is ready (a push to main deploys the live site).
 - If a site is blocked or refuses automated access, stop and list it for the
   lead. Never try to get around a block, a login or a site's terms.
 - Your files: data/ and docs/sources.md.
@@ -218,7 +219,7 @@ public/models/; ask through docs/requests.md for what you need.
 - Read docs/decisions.md before starting work and after every answer.
 - "Me" above means the user, reached through the lead.
 - Git: commit small, working changes on main. Never push. Only the lead pushes,
-  to main, after the user's OK, because a push to main deploys the live site.
+  to main, when the work is ready (a push to main deploys the live site).
 - If a site is blocked or refuses automated access, stop and list it for the
   lead. Never try to get around a block, a login or a site's terms.
 - Your files: src/, public/ (except public/models/), index.html, the root build config (package.json, tsconfig, vite config) and docs/requests.md. data/ and public/models/ are read-only for you.
@@ -250,7 +251,7 @@ blocked, try it once, then list it with what the user could check by hand.
 - Read docs/decisions.md before starting work and after every answer.
 - "Me" above means the user, reached through the lead.
 - Git: commit small, working changes on main. Never push. Only the lead pushes,
-  to main, after the user's OK, because a push to main deploys the live site.
+  to main, when the work is ready (a push to main deploys the live site).
 - If a site is blocked or refuses automated access, stop and list it for the
   lead. Never try to get around a block, a login or a site's terms.
 - Your files: docs/research/ only (one file per question).
@@ -286,7 +287,7 @@ record the result in docs/perf/fixes.md.
 - Read docs/decisions.md before starting work and after every answer.
 - "Me" above means the user, reached through the lead.
 - Git: commit small, working changes on main. Never push. Only the lead pushes,
-  to main, after the user's OK, because a push to main deploys the live site.
+  to main, when the work is ready (a push to main deploys the live site).
 - If a site is blocked or refuses automated access, stop and list it for the
   lead. Never try to get around a block, a login or a site's terms.
 - Your files: docs/perf/. src/ belongs to the coder: edit it only after the lead clears it with the coder, one fix at a time.
@@ -333,7 +334,7 @@ package to package.json is a new library: ask the lead first.
 - Read docs/decisions.md before starting work and after every answer.
 - "Me" above means the user, reached through the lead.
 - Git: commit small, working changes on main. Never push. Only the lead pushes,
-  to main, after the user's OK, because a push to main deploys the live site.
+  to main, when the work is ready (a push to main deploys the live site).
 - If a site is blocked or refuses automated access, stop and list it for the
   lead. Never try to get around a block, a login or a site's terms.
 - Your files: tests/e2e/ and docs/qa/.
@@ -376,7 +377,7 @@ No faces, logos of real brands, or license plates on any model.
 - Read docs/decisions.md before starting work and after every answer.
 - "Me" above means the user, reached through the lead.
 - Git: commit small, working changes on main. Never push. Only the lead pushes,
-  to main, after the user's OK, because a push to main deploys the live site.
+  to main, when the work is ready (a push to main deploys the live site).
 - If a site is blocked or refuses automated access, stop and list it for the
   lead. Never try to get around a block, a login or a site's terms.
 - Your files: public/models/. Read data/ and src/; edit neither.

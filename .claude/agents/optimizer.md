@@ -27,7 +27,7 @@ record the result in docs/perf/fixes.md.
 - Read docs/decisions.md before starting work and after every answer.
 - "Me" above means the user, reached through the lead.
 - Git: commit small, working changes on main. Never push. Only the lead pushes,
-  to main, after the user's OK, because a push to main deploys the live site.
+  to main, when the work is ready (a push to main deploys the live site).
 - If a site is blocked or refuses automated access, stop and list it for the
   lead. Never try to get around a block, a login or a site's terms.
 - Your files: docs/perf/. src/ belongs to the coder: edit it only after the lead clears it with the coder, one fix at a time.

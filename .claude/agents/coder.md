@@ -37,7 +37,7 @@ public/models/; ask through docs/requests.md for what you need.
 - Read docs/decisions.md before starting work and after every answer.
 - "Me" above means the user, reached through the lead.
 - Git: commit small, working changes on main. Never push. Only the lead pushes,
-  to main, after the user's OK, because a push to main deploys the live site.
+  to main, when the work is ready (a push to main deploys the live site).
 - If a site is blocked or refuses automated access, stop and list it for the
   lead. Never try to get around a block, a login or a site's terms.
 - Your files: src/, public/ (except public/models/), index.html, the root build config (package.json, tsconfig, vite config) and docs/requests.md. data/ and public/models/ are read-only for you.

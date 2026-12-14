@@ -122,3 +122,25 @@ Every answer from the owner, newest last. Read before starting work.
 - Tester: first run. Write the smoke tests in tests/e2e/ and run them on the live site (old map, "before") and the local build with the new play area.
 - Coder: plan only for the play-area edge (clamp at the edge, ring tiles as decor, missing tiles, ring trees, cars off ring edges). Build only after the owner approves the plan.
 - Researcher: test Google Open Buildings heights against our guessed heights on a small area of Even Yehuda (answers open question 10 in part; GlobalBuildingAtlas noted only, its hosts are blocked).
+
+## 2026-12-14: Owner's answers to the open-question list
+1. Play-area edge on foot: B, soft push-back (up to about 15 m past the edge, slowing, a bilingual "turn back" hint). No "road closed" barriers for now.
+2. Beyond the ring: C, a fog wall that thickens past the edge (chosen over the coder's recommended flat ground).
+3. Building heights: both. The map teammate improves the guesses now (OSM height/levels tags, hand-set landmarks, taller apartment areas). GlobalBuildingAtlas is tested too (hosts allowed in the environment, or the owner downloads by hand).
+4. Pushing: the lead pushes to main whenever it judges the work ready, without waiting for the owner's OK. Ask first only when a push really needs the owner's say. Teammates still never push.
+5. House look: the owner wants it as close to the real Even Yehuda as possible and asked for the lead's recommendation before choosing CC0 models (open).
+6. Trees: many are in wrong places, many on roads, and recognisable trees are not in their real spots. Diagnose and fix.
+7. M3 driving starts only after the owner is happy with the map.
+8. 2015 aerial photos: not now.
+9. Overture places: yes, add them to shop signs (every one protected from targeting). Later the signs should be replaced by the real signs.
+10. Bus feed, weather, parcels: later, not this version.
+11. OSM fill for the 3 terrain-only ring tiles: lead's call (yes).
+12. Coder's data requests (land-use colour per tile for the far ground, more ring trees): lead's call (yes; ring trees after the tree fix).
+13. Survey of Israel requests: later.
+14. Allow in the environment: data.gov.il, www.gov.il, www.govmap.gov.il, api.govmap.gov.il and alonvdev.github.io.
+15. GovMap API key: the owner pastes the caching terms when it arrives.
+16. Real-phone frame rates: not now.
+17. Device checklist: the owner will do it later.
+18. The extra branch is gone.
+19. Optimizer: yes, after the new map is live.
+20. Coder fixes the ?debug box overlapping buttons on phones.
