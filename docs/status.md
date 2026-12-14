@@ -63,3 +63,11 @@ Updated 2026-12-13 by the lead, after the first three performance fixes.
 - In progress: coder (camera distance setting Near/Far, first-person view, far-ground colours, English shop names); researcher (KartaView coverage).
 - Next (building plan, docs/plans/buildings.md): spec format confirmed by the coder, building generator using public/models (7 CC0 textures), pilot on the council street, then the surveyor on landmarks.
 - Waiting on the owner (no rush): canopy ZIP and Kenney/Quaternius packs via a GitHub release; photo walk later.
+
+## Update 2026-12-14 (late night)
+- Building generator built and pushed, OFF by default (live game unchanged); `?gen=1` shows it. Exact footprints, roofs with overhangs, shader windows, near-player sills/balconies/AC/solar heaters, garden walls from plot outlines, 9 CC0 textures (512 + PBR-style on High). About +5 draw calls and 1.6-1.9x triangles at the start area (under budget). Pilot before/after shots in the lead's scratchpad for the 8:00 review.
+- Map: shared material enums, street_edge, compact spec merge, plot outlines for all 2,755 buildings (chunk gzip 1.10 -> 1.53 MB).
+- Assets: texture sets 256/512, manifest keyed by schema enums.
+- Look direction changed to realistic/semi-realistic (CLAUDE.md). Trees and the player are still low-poly: biggest mismatch now.
+- Geographer: photo catalogue in progress.
+- 8:00 questions: pilot verdict, realistic trees, phone detail level, plus the geographer's.
