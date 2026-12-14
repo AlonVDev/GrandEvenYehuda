@@ -92,3 +92,6 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 - Rule-based roof form/colour and wall colour/material by neighbourhood and type, only where there is no OSM/photo value. New tile building fields: `roof_src: "rule"` (was "guess"), `color` + `color_src: "rule"`, `wall_material` (plaster | stone_cladding), `solar_heaters` + `equip_src: "rule"`, `style_rule` (text). Records in `buildings/` get `roof`/`color` with `src: "rule"`, `solar_heaters`, `style_rule`. Heights untouched. All guesses; the pitched-roof shares per neighbourhood (old centre and Hadassim 85%, rest of Even Yehuda 65%, Bnei Dror 45%) are assumptions to check against photos.
 ## Building priority (`scripts/building_priority.py`, `reports/building_priority.csv|md`)
 - Bands A-E by photos and visibility; only landmarks have photos today (A 29, D 442, E 2,284; B and C empty).
+
+## GlobalBuildingAtlas nudge (2026-12-14; `fetch_gba.py`, `improve_heights_gba.py`)
+- Weak relative hint only: IoU >= 0.5 match, outlier against matched neighbours within 250 m, one floor (3 m) up or down, with locks (see script header). Changed buildings: `height_src: "guess+gba"`, tile fields `gba_h`, `gba_iou`, `gba_nudge`; records `height_m.gba_h/gba_iou`; floors = max(1, round((h - 0.5) / 3)). Credit in index.json attribution. `raw/gba_crop.json` is dev only.
