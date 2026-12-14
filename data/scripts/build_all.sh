@@ -17,3 +17,4 @@ $PY scripts/fix_tree_positions.py
 $PY scripts/build_skyline.py
 $PY scripts/make_sample.py
 $PY scripts/coverage_report.py
+$PY scripts/building_priority.py > /dev/null
