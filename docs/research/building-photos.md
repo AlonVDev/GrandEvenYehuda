@@ -15,10 +15,10 @@ Marks: MEASURED = I ran it this session. UNVERIFIED = not checked (reason given)
 | Wikidata | MEASURED: 3 items located in Even Yehuda: Rishonim museum (Q20501921), American international school (Q7966873), Hadassim youth village (Q12408533). None has floors, architect or inception. 66 items within 4 km are mostly other towns, roads, prisons, malls in Netanya | - | CC0 | courtesy | `query.wikidata.org` (SPARQL), `www.wikidata.org` | Low, but gives almost no building facts |
 | Wikipedia he/en | MEASURED: he article "Even Yehuda" (8k characters) gives history and founding dates, no building specs. he geosearch within 3.5 km: the town, Rishonim museum, American school, Hadassim, Dror school, Bnei Dror, Hadassim reserve, no other buildings. Rishonim museum article is empty (0 characters) | - | CC BY-SA 4.0 | article link | `he.wikipedia.org`, `en.wikipedia.org` | Low, little value for floors/roofs |
 | OSM tags in the town box | MEASURED (api.openstreetmap.org, 2916 buildings): `building:levels` 6, `height` 1, `name` 16, `wikidata` 1 (Rishonim museum), `image` 1 on a building (sports hall, Commons file) and 3 `image` tags on other features (Commons "IHM" files, a Wikimedia Israel project). `building:colour`, `building:material`, `roof:shape`, `wikimedia_commons`, `mapillary`: 0 | - | ODbL | OSM credit (already in game) | api.openstreetmap.org map call (bbox under 0.25 square degrees). overpass-api.de refused here (see 4) | Done |
-| KartaView | NOT MEASURED. The API host is `api.kartaview.org` (read from the site's own JavaScript, `/2.0/photo/?lat=&lng=&radius=` with no token documented for public reads); it is refused here, as is `api.openstreetcam.org`. `kartaview.org` (web app) is reachable but is a map viewer | - | CC BY-SA 4.0 | contributors | needs `api.kartaview.org` (and the image host named in the response) | Low once allowed |
+| KartaView | MEASURED (api.kartaview.org, 576 bbox-grid queries, 100 m radius, 2026-12-14): at least 265 photos in 13 sequences inside the town box, about 7.7 km of road covered. Captured 2018-02 (80 photos), 2022-04 (58), 2025 (127: March, June, August). All marked BLURRED (faces/plates auto-blurred). Only 29 of 2914 OSM buildings in the box have a photo within 30 m and 85 within 50 m; the sequences are mostly long through-roads, so this is facade-visible coverage of roughly 1-3%. The API returns one photo per sequence per query, so counts are from a dense grid and are a lower bound on photos, not on road length | 2018, 2022, 2025 | CC BY-SA 4.0 (per KartaView) | "Imagery (c) KartaView contributors, CC BY-SA 4.0" | `api.kartaview.org/2.0/photo/?lat=&lng=&radius=` (radius 1-500 m, no token for public photo reads). Image files are on `storage13.openstreetcam.org` (and probably other `storageNN.openstreetcam.org` hosts): refused here (tried once), so I could not view an image. Sequence details need a login ("Restricted access") | Low to fetch; small value |
 | Panoramax | MEASURED: zero pictures in a 15 km by 17 km box around the town (api.panoramax.xyz search, bbox 34.80-34.95, 32.20-32.35). The same query returns pictures in Tel Aviv, so the service and query work | - | CC BY-SA 4.0 | contributors | `api.panoramax.xyz`, no token | Nothing to use |
 | Flickr (CC, geotagged) | NOT MEASURED. `api.flickr.com` answers but needs a free API key (the test call said "Invalid API Key") | - | per photo | per photo | a Flickr API key (free) | Low expected value: few photos in this town |
-| Council site (evenyehuda.muni.il) | NOT CHECKED. Both `www.evenyehuda.muni.il` and `evenyehuda.muni.il` are refused from here, so its pages and terms are unread | - | UNVERIFIED | - | host blocked | By hand, see section 5 |
+| Council site (evenyehuda.muni.il) | NOT CHECKED. Both names are now on the allowed list, but the proxy answers 502 "connect_unreachable" (no public DNS or host down), so the site and its terms are unreadable from here. This is not a block I can fix by allowing hosts | - | UNVERIFIED | - | host blocked | By hand, see section 5 |
 | Hadassim site (www.hadassim.org.il) | MEASURED: home page loads (30 kB); footer only says "(c) 2026"; I found no terms or privacy page link on the home page. Treat the images as all rights reserved. Use the site for facts only (what the buildings are), never download images | - | none stated | none | reachable | Low value |
 | Malls, schools, synagogues, businesses | NOT CHECKED (not in the allowed list). Their images are copyrighted; read as facts only | - | - | - | - | - |
 | Owner photo walk (later) | Only the owner's pictures; the only source that can reach ordinary houses | - | owner's | none | none | Owner's time |
@@ -35,15 +35,17 @@ Conclusion: Commons adds perhaps 3-6 new buildings (Founders' Square drum area, 
 | Tier | Today with photo spec | Realistic with everything open and measured | How |
 |---|---|---|---|
 | Landmark (45) | 11 | 15-20 | Commons walk, two water towers, institution pages for facts, owner walk for the rest |
-| Main street (439) | 0 | 0-10 | no open street-level imagery in town (Mapillary none, Panoramax none, KartaView not measured but unlikely). Only the owner walk or KartaView, if it has anything, can change this |
+| Main street (439) | 0 | 10-40 | KartaView gives a photo within 30 m of 29 buildings town-wide (85 within 50 m), mostly on through-roads; Mapillary and Panoramax have none. The owner walk is the only real lever |
 | Other (2271) | 0 | 0 | defaults by type and neighbourhood, plus OSM levels where tagged (6 buildings) |
 
-So: **no open street-level source reaches the town streets that I could find**. The big lever is the owner's photo walk (section 6), and OSM `building:levels` plus the existing aerial/footprint rules for defaults. KartaView is the one unmeasured source; do not count on it.
+So: **no open street-level source covers the town streets; KartaView touches about 1-3% of buildings**. The big lever is the owner's photo walk (section 6), and OSM `building:levels` plus the existing aerial/footprint rules for defaults. KartaView is now measured: a small help, not a source for the town.
 
 ## 4. Hosts: tried, result
 - Worked: commons.wikimedia.org, upload.wikimedia.org (redirects), www.wikidata.org, query.wikidata.org, he.wikipedia.org, en.wikipedia.org, api.panoramax.xyz, www.hadassim.org.il, api.openstreetmap.org, kartaview.org (web app only), api.flickr.com (needs key). graph.mapillary.com answers HTTP 500 without a token (moot now).
-- Refused (proxy 403, tried once each, not worked around): api.openstreetcam.org, **api.kartaview.org** (the real KartaView API host), evenyehuda.muni.il and www.evenyehuda.muni.il, overpass-api.de.
-- To request if the lead wants them measured: `api.kartaview.org` (plus the image host from its answer), `www.evenyehuda.muni.il` / `evenyehuda.muni.il`. No tokens are needed for any source that is left. A Flickr key is optional and low value.
+- Now working: api.kartaview.org.
+- Refused (proxy 403, tried once, not worked around): `storage13.openstreetcam.org` (KartaView image files; other `storageNN.openstreetcam.org` names likely), api.openstreetcam.org, overpass-api.de.
+- Allowed but unreachable (proxy 502, host has no public answer): evenyehuda.muni.il, www.evenyehuda.muni.il.
+- To request only if KartaView images are wanted: `storage13.openstreetcam.org` (and any other storage host named in the results). No tokens are needed for any source that is left. A Flickr key is optional and low value.
 
 ## 5. Rules
 1. Photos describe, never become textures. Only the derived spec (floors, roof, colours, materials, balconies) is stored.
@@ -58,14 +60,14 @@ So: **no open street-level source reaches the town streets that I could find**. 
 Options for the owner:
 - **A. Commons + facts + defaults only.** No new hosts. 15-20 landmarks get photo specs, everything else uses rules. Cheapest, honest.
 - **B (recommended). A plus the owner's photo walk** for the main streets, in the order of data/reports/photo_wishlist.md (council street first, as decided). This is the only way to reach the 439 main-street buildings. The surveyor reads each batch of the owner's photos and writes specs.
-- **C. B plus KartaView** if `api.kartaview.org` is allowed and a count shows real coverage. Small expected gain.
+- **C. B plus KartaView** (measured: 29 buildings within 30 m of a photo). Needs the image host `storage13.openstreetcam.org`. Gain is small: use it to check or add to a few main-street buildings.
 
 Surveyor workflow:
 1. Finish the Commons set: fetch the roughly 25 building-relevant new files listed in section 2 (slowly), check faces and plates, log in docs/sources.md.
 2. Write landmark specs from photos plus Wikipedia/Wikidata facts; use OSM `building:levels` (6 buildings) as given.
 3. Pilot street with the owner's photos once available; show before/after.
 4. Rank everything else by the priority list; unknowns become the owner's walk list.
-5. If KartaView is allowed, run one bbox count first, then decide.
+5. KartaView: only if its image host is allowed; the 29 + 85 near-photo buildings are listed from the measured grid (scratchpad, regenerate with the 2.0/photo grid query).
 
 ## 7. Street-level views of Routes 4 and 553 (decor ring, low priority)
-Mapillary has imagery there (owner's check) but is dropped. No open alternative measured: Panoramax has nothing in the 15 km box; Commons has no street views; KartaView unmeasured (needs api.kartaview.org). For decor-ring roadsides the existing OSM and aerial rules are enough; if street views are ever wanted there, the owner's decision to re-allow Mapillary for Routes 4/553 only would be the cheapest route (a token would then be needed).
+Mapillary has imagery there (owner's check) but is dropped. No open alternative measured: Panoramax has nothing in the 15 km box; Commons has no street views; KartaView has sequences on through-roads (the ones measured above include road sections at the town box edge, not separated by road number). For decor-ring roadsides the existing OSM and aerial rules are enough; if street views are ever wanted there, the owner's decision to re-allow Mapillary for Routes 4/553 only would be the cheapest route (a token would then be needed).
