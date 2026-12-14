@@ -1,9 +1,10 @@
 // Start, pause, settings and credits screens; help bar; settings saved in localStorage.
 import { lang, setLang, t } from './i18n.ts';
 import type { Actions, Device, Input } from './input/input.ts';
+import type { CameraDistance } from './camera.ts';
 
 export type Quality = 'auto' | 'low' | 'high';
-export interface Settings { quality: Quality; invertY: boolean; sensitivity: number }
+export interface Settings { quality: Quality; invertY: boolean; sensitivity: number; camera: CameraDistance }
 const SENS = [0.5, 0.75, 1, 1.5, 2];
 const QUALITY: Quality[] = ['auto', 'low', 'high'];
 
@@ -11,7 +12,7 @@ type Screen = 'title' | 'pause' | 'settings' | 'credits';
 
 export class UI {
   state: 'menu' | 'playing' = 'menu';
-  settings: Settings = { quality: 'auto', invertY: false, sensitivity: 1, ...JSON.parse(localStorage.getItem('settings') ?? '{}') };
+  settings: Settings = { quality: 'auto', invertY: false, sensitivity: 1, camera: 'far', ...JSON.parse(localStorage.getItem('settings') ?? '{}') };
   onSettings: (s: Settings) => void = () => {};
   onLang: (l: typeof lang) => void = () => {};
   /** The big map frees the mouse on purpose; that must not pause the game. */
@@ -54,6 +55,7 @@ export class UI {
     if (a === 'lang') { setLang(lang === 'he' ? 'en' : 'he'); this.onLang(lang); }
     if (a === 'quality') s.quality = QUALITY[(QUALITY.indexOf(s.quality) + 1) % QUALITY.length];
     if (a === 'invert') s.invertY = !s.invertY;
+    if (a === 'camera') s.camera = s.camera === 'far' ? 'near' : 'far';
     if (a === 'sens') s.sensitivity = SENS[(SENS.indexOf(s.sensitivity) + 1) % SENS.length] ?? 1;
     localStorage.setItem('settings', JSON.stringify(s));
     this.onSettings(s);
@@ -115,6 +117,7 @@ export class UI {
     document.querySelector('[data-act="lang"].lang')!.textContent = lang === 'he' ? 'English' : 'עברית';
     document.querySelector('#val-quality')!.textContent = t(`quality_${s.quality}`);
     document.querySelector('#val-invert')!.textContent = t(s.invertY ? 'on' : 'off');
+    document.querySelector('#val-camera')!.textContent = t(s.camera === 'near' ? 'camera_near' : 'camera_far');
     document.querySelector('#val-sens')!.textContent = `${s.sensitivity}×`;
     const rtl = document.documentElement.dir === 'rtl';
     this.help.textContent = t(d === 'touch' ? (rtl ? 'help_touch_rtl' : 'help_touch_ltr') : d === 'gamepad' ? 'help_gamepad' : 'help_keyboard');

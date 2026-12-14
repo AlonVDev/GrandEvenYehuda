@@ -70,6 +70,7 @@ const follow = new FollowCamera(camera, physics, player.collider);
 follow.yaw = Math.PI / 2; // start looking west along the street by the council
 const ui = new UI(input, index.attribution, `${base}index.json`);
 
+let cameraSetting: Settings['camera'] | null = null;
 function applySettings(s: Settings) {
   const low = s.quality === 'low' || (s.quality === 'auto' && matchMedia('(pointer: coarse)').matches);
   renderer.setPixelRatio(low ? 1 : Math.min(devicePixelRatio, 2));
@@ -78,6 +79,7 @@ function applySettings(s: Settings) {
   (scene.fog as THREE.Fog).far = low ? 1800 : 2800;
   input.sensitivity = s.sensitivity;
   input.invertY = s.invertY;
+  if (s.camera !== cameraSetting) { cameraSetting = s.camera; follow.setDistance(s.camera); }
   resize();
 }
 ui.onSettings = applySettings;
@@ -142,6 +144,7 @@ renderer.setAnimationLoop((now) => {
   edgeHint.hidden = !(playing && !player.fly && player.edgeDist > 1);
   if (!playing) { a.lookX = 0.03 * dt; a.lookY = a.zoom = 0; a.zoomStep = false; } // slow orbit behind the menus
   follow.update(dt, a, player.model.position);
+  player.model.visible = !follow.firstPerson; // first person: no body in the way
   skyDome.position.copy(camera.position);
   sun.target.position.copy(player.model.position);
   sun.position.copy(player.model.position).add(SUN_OFFSET);
