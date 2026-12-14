@@ -160,3 +160,6 @@ Every answer from the owner, newest last. Read before starting work.
 - Heights: use GlobalBuildingAtlas, but only in a way that stays realistic (e.g. as a relative signal combined with rules and landmarks, never lowering obvious apartment blocks), and look for more height sources.
 - Building plan steps approved to start: photo-source search (researcher), spec format and priority list and better defaults (map, with the coder for the format), textures and props (assets).
 - Lead's call: the 5 Overture businesses dropped by the person-name filter (Spaces Innovate, Ylang Ylang, HaMitcham, Taltalim, Baba Even) go back in; "Dany Hason" stays out.
+
+## 2026-12-14: Mapillary not used
+- The owner checked: Mapillary has no imagery inside Even Yehuda, only on Route 4 and Route 553 outside the town. No Mapillary token is needed; the photo work skips Mapillary unless a better road source is missing later.
