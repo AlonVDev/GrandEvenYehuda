@@ -148,3 +148,9 @@ Every answer from the owner, newest last. Read before starting work.
 ## 2026-12-14: Buildings as close to real as possible
 - House look (question 5): the owner wants every building as close to the real one as possible: the exact shape, in order of how much information exists, made to look like the building from photos and facts (photos describe the building; they are not pasted on as textures). Free CC0 models for props, CC0 textures for materials. Draft work plan: docs/plans/buildings.md (open questions at its end).
 - Player height: an average 1.76 m. The owner says buildings look about player height; the coder checks why (data median building height is 7.2 m, capsule 1.8 m).
+
+## 2026-12-14: Building plan questions answered
+1. Photo sources: allow everything open, including Mapillary (reverses the first source decision) and KartaView, for describing buildings only. Google Street View and GovMap stay out by their terms.
+2. New agent **surveyor** (sonnet): reads photos and facts and writes each building's spec, in priority order. Definition .claude/agents/surveyor.md, role prompt in prompts.md. It owns data/specs/; data/buildings/ stays the map teammate's. Photos go to data/raw/ (not committed, never shipped).
+3. Owner photo walk: later, not now.
+4. Pilot street: the council street at the start point.
