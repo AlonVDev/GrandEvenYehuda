@@ -53,7 +53,10 @@ export class MiniMap {
       if (Math.hypot(dx, dy) > 6) down.moved = true;
       if (!down.moved) return;
       this.panned = true;
-      this.view.cx = down.cx - dx * this.view.mpp; this.view.cy = down.cy + dy * this.view.mpp;
+      // Pan no further than the play area plus its decor strip.
+      const [x0, y0, x1, y1] = this.world.index.playarea.bounds, m = this.world.index.playarea.ring_m;
+      this.view.cx = Math.min(x1 + m, Math.max(x0 - m, down.cx - dx * this.view.mpp));
+      this.view.cy = Math.min(y1 + m, Math.max(y0 - m, down.cy + dy * this.view.mpp));
       this.dirty = true;
     });
     this.canvas.addEventListener('pointerup', (e) => {
@@ -187,6 +190,7 @@ export class MiniMap {
       this.request(want, hi ? 256 : 64);
       this.labels(labels, sx, sy, w, h);
     }
+    this.outline(sx, sy, w, h);
     // Player arrow: rotation.y points along (sin r, cos r) on screen (y down = south).
     g.save();
     g.translate(sx(this.player.x), sy(this.player.y));
@@ -194,6 +198,20 @@ export class MiniMap {
     g.beginPath(); g.moveTo(0, -9); g.lineTo(6.5, 7); g.lineTo(0, 3.5); g.lineTo(-6.5, 7); g.closePath();
     g.fillStyle = '#e0301e'; g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke(); g.fill();
     g.restore();
+  }
+
+  /** Grey wash outside the play area and its outline. */
+  private outline(sx: (x: number) => number, sy: (y: number) => number, w: number, h: number) {
+    const g = this.g, poly = this.world.index.playarea.polygon;
+    g.beginPath();
+    g.rect(0, 0, w, h);
+    poly.forEach(([x, y], i) => (i ? g.lineTo : g.moveTo).call(g, sx(x), sy(y)));
+    g.closePath();
+    g.fillStyle = '#5a5a5a55'; g.fill('evenodd');
+    g.beginPath();
+    poly.forEach(([x, y], i) => (i ? g.lineTo : g.moveTo).call(g, sx(x), sy(y)));
+    g.closePath();
+    g.strokeStyle = '#7a1f1f'; g.lineWidth = this.big ? 2.5 : 2; g.setLineDash([8, 5]); g.stroke(); g.setLineDash([]);
   }
 
   private labels(list: MapLabel[], sx: (x: number) => number, sy: (y: number) => number, w: number, h: number) {
