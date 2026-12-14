@@ -1,0 +1,796 @@
+{
+ "version": 1,
+ "generated": "2026-12-14T21:16Z",
+ "frame": "local tmerc metres, origin lat 32.268 lon 34.88 (data/chunks/index.json)",
+ "sources": {
+  "kartaview": "api.kartaview.org 2.0/photo, grid scan radius 150 m step 200 m, 2026-12-14. 234 photos reached, 160 inside the play area, 20 with a building within 40 m in view. Image hosts storage13 (502 unreachable), storage7 and cdn.kartaview.org (403 refused) so no image was viewed.",
+  "commons": "commons.wikimedia.org API, category walk plus geosearch, see entries.",
+  "openverse": "api.openverse.org"
+ },
+ "photos": [
+  {
+   "id": "kartaview:2545898521",
+   "source": "kartaview",
+   "source_id": "2545898521",
+   "url": "https://kartaview.org/details/10622745/205/track-info",
+   "image_url": "https://storage13.openstreetcam.org/files/photo/2025/3/12/lth/10622745_83e78b7796fb7637ab24eb2df1bf1a68.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "KartaView contributor (sequence 10622745)",
+   "credit": "KartaView / OpenStreetCam contributors, CC BY-SA 4.0",
+   "camera": {
+    "lat": 32.28208,
+    "lon": 34.881248,
+    "x": 117.6,
+    "y": 1561.4,
+    "heading_deg": 285.76,
+    "pos_src": "source GPS (accuracy 5.3363 m)",
+    "heading_src": "source heading (direction of travel, forward-facing street camera)"
+   },
+   "date": {
+    "value": "2025-03-12",
+    "kind": "source capture date (shotDate)"
+   },
+   "subject": "street-level road view (forward camera); buildings along the road",
+   "shows": [
+    {
+     "building": "w1082901667",
+     "band": "D",
+     "dist_m": 24.5,
+     "off_axis_deg": 19,
+     "side_seen": "south-east facade",
+     "confidence": "unsure"
+    }
+   ],
+   "downloaded": false,
+   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+  },
+  {
+   "id": "kartaview:2545898553",
+   "source": "kartaview",
+   "source_id": "2545898553",
+   "url": "https://kartaview.org/details/10622745/207/track-info",
+   "image_url": "https://storage13.openstreetcam.org/files/photo/2025/3/12/lth/10622745_5c8475aec046759ee0f48e936d6d45ab.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "KartaView contributor (sequence 10622745)",
+   "credit": "KartaView / OpenStreetCam contributors, CC BY-SA 4.0",
+   "camera": {
+    "lat": 32.282117,
+    "lon": 34.880961,
+    "x": 90.5,
+    "y": 1565.5,
+    "heading_deg": 265.84,
+    "pos_src": "source GPS (accuracy 5.1189 m)",
+    "heading_src": "source heading (direction of travel, forward-facing street camera)"
+   },
+   "date": {
+    "value": "2025-03-12",
+    "kind": "source capture date (shotDate)"
+   },
+   "subject": "street-level road view (forward camera); buildings along the road",
+   "shows": [
+    {
+     "building": "w1082901668",
+     "band": "D",
+     "dist_m": 32.5,
+     "off_axis_deg": 25,
+     "side_seen": "east facade",
+     "confidence": "unsure"
+    }
+   ],
+   "downloaded": false,
+   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+  },
+  {
+   "id": "kartaview:2545898761",
+   "source": "kartaview",
+   "source_id": "2545898761",
+   "url": "https://kartaview.org/details/10622745/220/track-info",
+   "image_url": "https://storage13.openstreetcam.org/files/photo/2025/3/12/lth/10622745_52871bdcda077ce917b2957c901cf652.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "KartaView contributor (sequence 10622745)",
+   "credit": "KartaView / OpenStreetCam contributors, CC BY-SA 4.0",
+   "camera": {
+    "lat": 32.282169,
+    "lon": 34.879237,
+    "x": -71.9,
+    "y": 1571.2,
+    "heading_deg": 251.33,
+    "pos_src": "source GPS (accuracy 2.5089 m)",
+    "heading_src": "source heading (direction of travel, forward-facing street camera)"
+   },
+   "date": {
+    "value": "2025-03-12",
+    "kind": "source capture date (shotDate)"
+   },
+   "subject": "street-level road view (forward camera); buildings along the road",
+   "shows": [
+    {
+     "building": "w1082901679",
+     "band": "D",
+     "dist_m": 9.5,
+     "off_axis_deg": 58,
+     "side_seen": "south-east facade",
+     "confidence": "unsure"
+    },
+    {
+     "building": "w1082901682",
+     "band": "D",
+     "dist_m": 26.8,
+     "off_axis_deg": 15,
+     "side_seen": "east facade",
+     "confidence": "unsure"
+    },
+    {
+     "building": "w1082901684",
+     "band": "E",
+     "dist_m": 36.0,
+     "off_axis_deg": 50,
+     "side_seen": "south-east facade",
+     "confidence": "unsure"
+    }
+   ],
+   "downloaded": false,
+   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+  },
+  {
+   "id": "kartaview:2545898825",
+   "source": "kartaview",
+   "source_id": "2545898825",
+   "url": "https://kartaview.org/details/10622745/224/track-info",
+   "image_url": "https://storage13.openstreetcam.org/files/photo/2025/3/12/lth/10622745_897768c164de3d3a6bd7b61c7aaea2a7.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "KartaView contributor (sequence 10622745)",
+   "credit": "KartaView / OpenStreetCam contributors, CC BY-SA 4.0",
+   "camera": {
+    "lat": 32.28183,
+    "lon": 34.878609,
+    "x": -131.0,
+    "y": 1533.6,
+    "heading_deg": 225.54,
+    "pos_src": "source GPS (accuracy 2.2514 m)",
+    "heading_src": "source heading (direction of travel, forward-facing street camera)"
+   },
+   "date": {
+    "value": "2025-03-12",
+    "kind": "source capture date (shotDate)"
+   },
+   "subject": "street-level road view (forward camera); buildings along the road",
+   "shows": [
+    {
+     "building": "w1082901632",
+     "band": "D",
+     "dist_m": 32.7,
+     "off_axis_deg": 0,
+     "side_seen": "north-east facade",
+     "confidence": "unsure"
+    },
+    {
+     "building": "w1082901687",
+     "band": "D",
+     "dist_m": 34.9,
+     "off_axis_deg": 57,
+     "side_seen": "east facade",
+     "confidence": "unsure"
+    },
+    {
+     "building": "w1082901633",
+     "band": "D",
+     "dist_m": 36.0,
+     "off_axis_deg": -46,
+     "side_seen": "north facade",
+     "confidence": "unsure"
+    }
+   ],
+   "downloaded": false,
+   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+  },
+  {
+   "id": "kartaview:2575574985",
+   "source": "kartaview",
+   "source_id": "2575574985",
+   "url": "https://kartaview.org/details/11367417/59/track-info",
+   "image_url": "https://storage13.openstreetcam.org/files/photo/2025/6/9/lth/11367417_fefa4e40067a47471870a82fd8f8e27f.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "KartaView contributor (sequence 11367417)",
+   "credit": "KartaView / OpenStreetCam contributors, CC BY-SA 4.0",
+   "camera": {
+    "lat": 32.285387,
+    "lon": 34.893879,
+    "x": 1307.4,
+    "y": 1928.2,
+    "heading_deg": 274.36,
+    "pos_src": "source GPS (accuracy 10.6756 m)",
+    "heading_src": "source heading (direction of travel, forward-facing street camera)"
+   },
+   "date": {
+    "value": "2025-06-09",
+    "kind": "source capture date (shotDate)"
+   },
+   "subject": "street-level road view (forward camera); buildings along the road",
+   "shows": [
+    {
+     "building": "w1086946594",
+     "band": "E",
+     "dist_m": 26.2,
+     "off_axis_deg": 25,
+     "side_seen": "south-east facade",
+     "confidence": "unsure"
+    }
+   ],
+   "downloaded": false,
+   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+  },
+  {
+   "id": "kartaview:2575577001",
+   "source": "kartaview",
+   "source_id": "2575577001",
+   "url": "https://kartaview.org/details/11367417/185/track-info",
+   "image_url": "https://storage13.openstreetcam.org/files/photo/2025/6/9/lth/11367417_82a59b873564290faecbe12a0beceecd.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "KartaView contributor (sequence 11367417)",
+   "credit": "KartaView / OpenStreetCam contributors, CC BY-SA 4.0",
+   "camera": {
+    "lat": 32.283789,
+    "lon": 34.893892,
+    "x": 1308.6,
+    "y": 1751.0,
+    "heading_deg": 102.09,
+    "pos_src": "source GPS (accuracy 2.5667 m)",
+    "heading_src": "source heading (direction of travel, forward-facing street camera)"
+   },
+   "date": {
+    "value": "2025-06-09",
+    "kind": "source capture date (shotDate)"
+   },
+   "subject": "street-level road view (forward camera); buildings along the road",
+   "shows": [
+    {
+     "building": "w1086946576",
+     "band": "D",
+     "dist_m": 34.2,
+     "off_axis_deg": -38,
+     "side_seen": "west facade",
+     "confidence": "unsure"
+    }
+   ],
+   "downloaded": false,
+   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+  },
+  {
+   "id": "kartaview:2622590739",
+   "source": "kartaview",
+   "source_id": "2622590739",
+   "url": "https://kartaview.org/details/11573146/2/track-info",
+   "image_url": "https://storage13.openstreetcam.org/files/photo/2025/8/11/lth/11573146_704e8a0ac50d93afc0d76980aa0260cc.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "KartaView contributor (sequence 11573146)",
+   "credit": "KartaView / OpenStreetCam contributors, CC BY-SA 4.0",
+   "camera": {
+    "lat": 32.284462,
+    "lon": 34.892992,
+    "x": 1223.8,
+    "y": 1825.6,
+    "heading_deg": 53.64,
+    "pos_src": "source GPS (accuracy 12.6520 m)",
+    "heading_src": "source heading (direction of travel, forward-facing street camera)"
+   },
+   "date": {
+    "value": "2025-08-11",
+    "kind": "source capture date (shotDate)"
+   },
+   "subject": "street-level road view (forward camera); buildings along the road",
+   "shows": [
+    {
+     "building": "w1086946580",
+     "band": "E",
+     "dist_m": 31.7,
+     "off_axis_deg": -12,
+     "side_seen": "south-west facade",
+     "confidence": "unsure"
+    }
+   ],
+   "downloaded": false,
+   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+  },
+  {
+   "id": "kartaview:2622590753",
+   "source": "kartaview",
+   "source_id": "2622590753",
+   "url": "https://kartaview.org/details/11573146/16/track-info",
+   "image_url": "https://storage13.openstreetcam.org/files/photo/2025/8/11/lth/11573146_4653b22f4f7c0805350836d3fff24447.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "KartaView contributor (sequence 11573146)",
+   "credit": "KartaView / OpenStreetCam contributors, CC BY-SA 4.0",
+   "camera": {
+    "lat": 32.283941,
+    "lon": 34.893875,
+    "x": 1307.0,
+    "y": 1767.8,
+    "heading_deg": 98.41,
+    "pos_src": "source GPS (accuracy 6.2760 m)",
+    "heading_src": "source heading (direction of travel, forward-facing street camera)"
+   },
+   "date": {
+    "value": "2025-08-11",
+    "kind": "source capture date (shotDate)"
+   },
+   "subject": "street-level road view (forward camera); buildings along the road",
+   "shows": [
+    {
+     "building": "w1086946576",
+     "band": "D",
+     "dist_m": 32.4,
+     "off_axis_deg": -5,
+     "side_seen": "west facade",
+     "confidence": "unsure"
+    }
+   ],
+   "downloaded": false,
+   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+  },
+  {
+   "id": "kartaview:2622791464",
+   "source": "kartaview",
+   "source_id": "2622791464",
+   "url": "https://kartaview.org/details/11575401/0/track-info",
+   "image_url": "https://storage13.openstreetcam.org/files/photo/2025/8/13/lth/11575401_45b15c43444fcae2b4f042182e03ba73.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "KartaView contributor (sequence 11575401)",
+   "credit": "KartaView / OpenStreetCam contributors, CC BY-SA 4.0",
+   "camera": {
+    "lat": 32.283964,
+    "lon": 34.89265,
+    "x": 1191.6,
+    "y": 1770.3,
+    "heading_deg": 313.18,
+    "pos_src": "source GPS (accuracy 82.7730 m)",
+    "heading_src": "source heading (direction of travel, forward-facing street camera)"
+   },
+   "date": {
+    "value": "2025-08-13",
+    "kind": "source capture date (shotDate)"
+   },
+   "subject": "street-level road view (forward camera); buildings along the road",
+   "shows": [
+    {
+     "building": "w1086946579",
+     "band": "E",
+     "dist_m": 21.0,
+     "off_axis_deg": 56,
+     "side_seen": "south facade",
+     "confidence": "unsure"
+    }
+   ],
+   "downloaded": false,
+   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+  },
+  {
+   "id": "kartaview:2622791503",
+   "source": "kartaview",
+   "source_id": "2622791503",
+   "url": "https://kartaview.org/details/11575401/39/track-info",
+   "image_url": "https://storage13.openstreetcam.org/files/photo/2025/8/13/lth/11575401_071d7821596f14cb2332ae7aeb32546b.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "KartaView contributor (sequence 11575401)",
+   "credit": "KartaView / OpenStreetCam contributors, CC BY-SA 4.0",
+   "camera": {
+    "lat": 32.280234,
+    "lon": 34.890518,
+    "x": 990.8,
+    "y": 1356.7,
+    "heading_deg": 206.42,
+    "pos_src": "source GPS (accuracy 4.0000 m)",
+    "heading_src": "source heading (direction of travel, forward-facing street camera)"
+   },
+   "date": {
+    "value": "2025-08-13",
+    "kind": "source capture date (shotDate)"
+   },
+   "subject": "street-level road view (forward camera); buildings along the road",
+   "shows": [
+    {
+     "building": "w1082860924",
+     "band": "E",
+     "dist_m": 18.5,
+     "off_axis_deg": 29,
+     "side_seen": "east facade",
+     "confidence": "unsure"
+    }
+   ],
+   "downloaded": false,
+   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+  },
+  {
+   "id": "kartaview:2622791508",
+   "source": "kartaview",
+   "source_id": "2622791508",
+   "url": "https://kartaview.org/details/11575401/44/track-info",
+   "image_url": "https://storage13.openstreetcam.org/files/photo/2025/8/13/lth/11575401_726663efa3cda32a4b35d89321f827a5.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "KartaView contributor (sequence 11575401)",
+   "credit": "KartaView / OpenStreetCam contributors, CC BY-SA 4.0",
+   "camera": {
+    "lat": 32.279504,
+    "lon": 34.890085,
+    "x": 950.1,
+    "y": 1275.7,
+    "heading_deg": 205.94,
+    "pos_src": "source GPS (accuracy 5.0000 m)",
+    "heading_src": "source heading (direction of travel, forward-facing street camera)"
+   },
+   "date": {
+    "value": "2025-08-13",
+    "kind": "source capture date (shotDate)"
+   },
+   "subject": "street-level road view (forward camera); buildings along the road",
+   "shows": [
+    {
+     "building": "w1082860927",
+     "band": "E",
+     "dist_m": 34.7,
+     "off_axis_deg": 45,
+     "side_seen": "east facade",
+     "confidence": "unsure"
+    }
+   ],
+   "downloaded": false,
+   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+  },
+  {
+   "id": "kartaview:2622791529",
+   "source": "kartaview",
+   "source_id": "2622791529",
+   "url": "https://kartaview.org/details/11575401/65/track-info",
+   "image_url": "https://storage13.openstreetcam.org/files/photo/2025/8/13/lth/11575401_1007b836884fbd850fe972243b0456f6.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "KartaView contributor (sequence 11575401)",
+   "credit": "KartaView / OpenStreetCam contributors, CC BY-SA 4.0",
+   "camera": {
+    "lat": 32.278623,
+    "lon": 34.887862,
+    "x": 740.6,
+    "y": 1178.0,
+    "heading_deg": 297.49,
+    "pos_src": "source GPS (accuracy 3.0000 m)",
+    "heading_src": "source heading (direction of travel, forward-facing street camera)"
+   },
+   "date": {
+    "value": "2025-08-13",
+    "kind": "source capture date (shotDate)"
+   },
+   "subject": "street-level road view (forward camera); buildings along the road",
+   "shows": [
+    {
+     "building": "w1083736515",
+     "band": "D",
+     "dist_m": 33.4,
+     "off_axis_deg": -43,
+     "side_seen": "east facade",
+     "confidence": "unsure"
+    }
+   ],
+   "downloaded": false,
+   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+  },
+  {
+   "id": "kartaview:2622791551",
+   "source": "kartaview",
+   "source_id": "2622791551",
+   "url": "https://kartaview.org/details/11575401/87/track-info",
+   "image_url": "https://storage13.openstreetcam.org/files/photo/2025/8/13/lth/11575401_f56a5261f6a746380b40fffa7fe594d1.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "KartaView contributor (sequence 11575401)",
+   "credit": "KartaView / OpenStreetCam contributors, CC BY-SA 4.0",
+   "camera": {
+    "lat": 32.279795,
+    "lon": 34.885369,
+    "x": 505.8,
+    "y": 1308.0,
+    "heading_deg": 321.0,
+    "pos_src": "source GPS (accuracy 3.0000 m)",
+    "heading_src": "source heading (direction of travel, forward-facing street camera)"
+   },
+   "date": {
+    "value": "2025-08-13",
+    "kind": "source capture date (shotDate)"
+   },
+   "subject": "street-level road view (forward camera); buildings along the road",
+   "shows": [
+    {
+     "building": "w1086910368",
+     "band": "D",
+     "dist_m": 18.4,
+     "off_axis_deg": 37,
+     "side_seen": "south facade",
+     "confidence": "unsure"
+    }
+   ],
+   "downloaded": false,
+   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+  },
+  {
+   "id": "kartaview:2622791559",
+   "source": "kartaview",
+   "source_id": "2622791559",
+   "url": "https://kartaview.org/details/11575401/95/track-info",
+   "image_url": "https://storage13.openstreetcam.org/files/photo/2025/8/13/lth/11575401_3678b4b9c27793ae753a9f5674c0b4ae.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "KartaView contributor (sequence 11575401)",
+   "credit": "KartaView / OpenStreetCam contributors, CC BY-SA 4.0",
+   "camera": {
+    "lat": 32.28053,
+    "lon": 34.884618,
+    "x": 435.0,
+    "y": 1389.5,
+    "heading_deg": 285.9,
+    "pos_src": "source GPS (accuracy 3.0000 m)",
+    "heading_src": "source heading (direction of travel, forward-facing street camera)"
+   },
+   "date": {
+    "value": "2025-08-13",
+    "kind": "source capture date (shotDate)"
+   },
+   "subject": "street-level road view (forward camera); buildings along the road",
+   "shows": [
+    {
+     "building": "w1086910321",
+     "band": "D",
+     "dist_m": 16.6,
+     "off_axis_deg": 20,
+     "side_seen": "south-east facade",
+     "confidence": "likely"
+    }
+   ],
+   "downloaded": false,
+   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+  },
+  {
+   "id": "kartaview:2622791567",
+   "source": "kartaview",
+   "source_id": "2622791567",
+   "url": "https://kartaview.org/details/11575401/103/track-info",
+   "image_url": "https://storage13.openstreetcam.org/files/photo/2025/8/13/lth/11575401_a39807c6438ea4fa2f5f691262259f62.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "KartaView contributor (sequence 11575401)",
+   "credit": "KartaView / OpenStreetCam contributors, CC BY-SA 4.0",
+   "camera": {
+    "lat": 32.28072,
+    "lon": 34.883463,
+    "x": 326.2,
+    "y": 1410.5,
+    "heading_deg": 278.5,
+    "pos_src": "source GPS (accuracy 3.2000 m)",
+    "heading_src": "source heading (direction of travel, forward-facing street camera)"
+   },
+   "date": {
+    "value": "2025-08-13",
+    "kind": "source capture date (shotDate)"
+   },
+   "subject": "street-level road view (forward camera); buildings along the road",
+   "shows": [
+    {
+     "building": "w1086910329",
+     "band": "D",
+     "dist_m": 23.7,
+     "off_axis_deg": 28,
+     "side_seen": "south-east facade",
+     "confidence": "unsure"
+    },
+    {
+     "building": "w1086910264",
+     "band": "D",
+     "dist_m": 29.9,
+     "off_axis_deg": -44,
+     "side_seen": "north-east facade",
+     "confidence": "unsure"
+    }
+   ],
+   "downloaded": false,
+   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+  },
+  {
+   "id": "kartaview:2622791574",
+   "source": "kartaview",
+   "source_id": "2622791574",
+   "url": "https://kartaview.org/details/11575401/110/track-info",
+   "image_url": "https://storage13.openstreetcam.org/files/photo/2025/8/13/lth/11575401_4b7eff3f3b41c92d27289ab75c7ebeb4.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "KartaView contributor (sequence 11575401)",
+   "credit": "KartaView / OpenStreetCam contributors, CC BY-SA 4.0",
+   "camera": {
+    "lat": 32.281083,
+    "lon": 34.882599,
+    "x": 244.8,
+    "y": 1450.8,
+    "heading_deg": 316.37,
+    "pos_src": "source GPS (accuracy 3.0000 m)",
+    "heading_src": "source heading (direction of travel, forward-facing street camera)"
+   },
+   "date": {
+    "value": "2025-08-13",
+    "kind": "source capture date (shotDate)"
+   },
+   "subject": "street-level road view (forward camera); buildings along the road",
+   "shows": [
+    {
+     "building": "w1086910253",
+     "band": "D",
+     "dist_m": 39.2,
+     "off_axis_deg": -25,
+     "side_seen": "east facade",
+     "confidence": "unsure"
+    }
+   ],
+   "downloaded": false,
+   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+  },
+  {
+   "id": "kartaview:2622791586",
+   "source": "kartaview",
+   "source_id": "2622791586",
+   "url": "https://kartaview.org/details/11575401/122/track-info",
+   "image_url": "https://storage13.openstreetcam.org/files/photo/2025/8/13/lth/11575401_6bf10910273c071393380569a4cae35c.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "KartaView contributor (sequence 11575401)",
+   "credit": "KartaView / OpenStreetCam contributors, CC BY-SA 4.0",
+   "camera": {
+    "lat": 32.282095,
+    "lon": 34.881247,
+    "x": 117.5,
+    "y": 1563.0,
+    "heading_deg": 278.0,
+    "pos_src": "source GPS (accuracy 3.0000 m)",
+    "heading_src": "source heading (direction of travel, forward-facing street camera)"
+   },
+   "date": {
+    "value": "2025-08-13",
+    "kind": "source capture date (shotDate)"
+   },
+   "subject": "street-level road view (forward camera); buildings along the road",
+   "shows": [
+    {
+     "building": "w1082901667",
+     "band": "D",
+     "dist_m": 23.5,
+     "off_axis_deg": 24,
+     "side_seen": "south-east facade",
+     "confidence": "unsure"
+    }
+   ],
+   "downloaded": false,
+   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+  },
+  {
+   "id": "kartaview:2622791599",
+   "source": "kartaview",
+   "source_id": "2622791599",
+   "url": "https://kartaview.org/details/11575401/135/track-info",
+   "image_url": "https://storage13.openstreetcam.org/files/photo/2025/8/13/lth/11575401_99f8779a8bc6490a77894d477d1c9a5c.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "KartaView contributor (sequence 11575401)",
+   "credit": "KartaView / OpenStreetCam contributors, CC BY-SA 4.0",
+   "camera": {
+    "lat": 32.28219,
+    "lon": 34.879261,
+    "x": -69.6,
+    "y": 1573.6,
+    "heading_deg": 256.06,
+    "pos_src": "source GPS (accuracy 3.0000 m)",
+    "heading_src": "source heading (direction of travel, forward-facing street camera)"
+   },
+   "date": {
+    "value": "2025-08-13",
+    "kind": "source capture date (shotDate)"
+   },
+   "subject": "street-level road view (forward camera); buildings along the road",
+   "shows": [
+    {
+     "building": "w1082901679",
+     "band": "D",
+     "dist_m": 10.3,
+     "off_axis_deg": 35,
+     "side_seen": "south-east facade",
+     "confidence": "unsure"
+    },
+    {
+     "building": "w1082901682",
+     "band": "D",
+     "dist_m": 29.3,
+     "off_axis_deg": 6,
+     "side_seen": "east facade",
+     "confidence": "unsure"
+    },
+    {
+     "building": "w1082901684",
+     "band": "E",
+     "dist_m": 36.8,
+     "off_axis_deg": 40,
+     "side_seen": "south-east facade",
+     "confidence": "unsure"
+    }
+   ],
+   "downloaded": false,
+   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+  },
+  {
+   "id": "kartaview:2622791604",
+   "source": "kartaview",
+   "source_id": "2622791604",
+   "url": "https://kartaview.org/details/11575401/140/track-info",
+   "image_url": "https://storage13.openstreetcam.org/files/photo/2025/8/13/lth/11575401_196722996be29665bfc49c0b2a8cd38a.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "KartaView contributor (sequence 11575401)",
+   "credit": "KartaView / OpenStreetCam contributors, CC BY-SA 4.0",
+   "camera": {
+    "lat": 32.281879,
+    "lon": 34.87861,
+    "x": -130.9,
+    "y": 1539.1,
+    "heading_deg": 231.27,
+    "pos_src": "source GPS (accuracy 3.6660 m)",
+    "heading_src": "source heading (direction of travel, forward-facing street camera)"
+   },
+   "date": {
+    "value": "2025-08-13",
+    "kind": "source capture date (shotDate)"
+   },
+   "subject": "street-level road view (forward camera); buildings along the road",
+   "shows": [
+    {
+     "building": "w1082901687",
+     "band": "D",
+     "dist_m": 34.2,
+     "off_axis_deg": 42,
+     "side_seen": "east facade",
+     "confidence": "unsure"
+    },
+    {
+     "building": "w1082901632",
+     "band": "D",
+     "dist_m": 36.7,
+     "off_axis_deg": -11,
+     "side_seen": "north-east facade",
+     "confidence": "unsure"
+    }
+   ],
+   "downloaded": false,
+   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+  },
+  {
+   "id": "kartaview:2622849894",
+   "source": "kartaview",
+   "source_id": "2622849894",
+   "url": "https://kartaview.org/details/11577234/40/track-info",
+   "image_url": "https://storage13.openstreetcam.org/files/photo/2025/8/14/lth/11577234_1269617f7c3f4546f2cc55acdfaa923d.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "KartaView contributor (sequence 11577234)",
+   "credit": "KartaView / OpenStreetCam contributors, CC BY-SA 4.0",
+   "camera": {
+    "lat": 32.254925,
+    "lon": 34.874613,
+    "x": -507.6,
+    "y": -1449.9,
+    "heading_deg": 87.67,
+    "pos_src": "source GPS (accuracy 6.0000 m)",
+    "heading_src": "source heading (direction of travel, forward-facing street camera)"
+   },
+   "date": {
+    "value": "2025-08-14",
+    "kind": "source capture date (shotDate)"
+   },
+   "subject": "street-level road view (forward camera); buildings along the road",
+   "shows": [
+    {
+     "building": "w1133432532",
+     "band": "E",
+     "dist_m": 7.1,
+     "off_axis_deg": -36,
+     "side_seen": "south-west facade",
+     "confidence": "unsure"
+    }
+   ],
+   "downloaded": false,
+   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+  }
+ ]
+}
