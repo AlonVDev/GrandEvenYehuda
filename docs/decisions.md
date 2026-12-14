@@ -117,3 +117,8 @@ Every answer from the owner, newest last. Read before starting work.
 - Download the Copernicus DEM GLO-30 tile again (open, already a logged source) for the 3 missing edge tiles; no guessed terrain.
 - The 200 m strip outside the edge: no buildings at all. Keep everything else there: all roads (every class, not only main roads), sidewalks, street lights, signals, crossings, signs and other road features, nature (fields, parks, woods, water, trees) and the terrain.
 - Inside the edge everything stays as before.
+
+## 2026-12-14: Three teammate runs approved
+- Tester: first run. Write the smoke tests in tests/e2e/ and run them on the live site (old map, "before") and the local build with the new play area.
+- Coder: plan only for the play-area edge (clamp at the edge, ring tiles as decor, missing tiles, ring trees, cars off ring edges). Build only after the owner approves the plan.
+- Researcher: test Google Open Buildings heights against our guessed heights on a small area of Even Yehuda (answers open question 10 in part; GlobalBuildingAtlas noted only, its hosts are blocked).
