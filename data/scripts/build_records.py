@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Phase 3: per-building records, real tiers, Commons photo links, coverage report + photo wishlist.
 Run after build_tiles.py (patches tier/ref_photos into chunks/ tiles and index.json). Writes buildings/b_{ix}_{iy}.json, reports/."""
-import json, os, hashlib, collections, math
+import json, os, hashlib, collections, math, sys, zlib
+FILL = "--fill" in sys.argv  # after trim_to_playarea.py: only add records for buildings that have none (no raw/commons.json needed)
 from pyproj import Transformer
 from shapely.geometry import Point, Polygon
 from shapely.strtree import STRtree
@@ -17,7 +18,7 @@ def landmark_poi(k):
     return a in LANDMARK_POI and (LANDMARK_POI[a] is None or b in LANDMARK_POI[a])
 # Commons files inside the town (+100 m)
 commons = []
-for c in json.load(open(RAW + "/commons.json")):
+for c in (json.load(open(RAW + "/commons.json")) if os.path.exists(RAW + "/commons.json") else []):
     x, y = fwd.transform(c["lon"], c["lat"])
     if town.buffer(100).contains(Point(x, y)): c["x"], c["y"] = x, y; commons.append(c)
 tiles = {}; B = []
@@ -39,8 +40,12 @@ for c in commons:
 FACTS = json.load(open(D + "/config/photo_facts.json"))
 RANK = {"landmark": 0, "main": 1, "rest": 2}
 recs = collections.defaultdict(list); stat = collections.Counter(); wish = []
+have = set()
+if FILL:
+    import glob
+    for f in glob.glob(D + "/buildings/b_*.json"): have.update(b["id"] for b in json.load(open(f))["buildings"])
 for i, b in enumerate(B):
-    if b["outside_town"]: continue
+    if b["outside_town"] or (FILL and b["id"] in have): continue
     tier = b["tier"]; why = []
     if poi_hit[i]: tier = "landmark"; why.append("poi:" + ",".join(sorted({p["kind"] for p in poi_hit[i]})))
     if photos[i]: tier = "landmark"; why.append("commons_photo")
@@ -69,7 +74,9 @@ for i, b in enumerate(B):
         lon, lat = inv.transform(*polys[i].centroid.coords[0]); wish.append((b["id"], names[0] if names else (why[0] if why else b["type"]), round(lat, 5), round(lon, 5)))
 os.makedirs(D + "/buildings", exist_ok=True)
 for k, v in recs.items():
-    json.dump({"v": 1, "ix": k[0], "iy": k[1], "buildings": v}, open(f"{D}/buildings/b_{k[0]}_{k[1]}.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    fn = f"{D}/buildings/b_{k[0]}_{k[1]}.json"
+    if FILL and os.path.exists(fn): v = json.load(open(fn))["buildings"] + v
+    json.dump({"v": 1, "ix": k[0], "iy": k[1], "buildings": v}, open(fn, "w"), ensure_ascii=False, separators=(",", ":"))
 # patch tier/ref_photos into tile files (additive fields only) and refresh index entries
 for e in idx["tiles"]:
     T = tiles[(e["ix"], e["iy"])]
@@ -77,8 +84,10 @@ for e in idx["tiles"]:
         b.pop("_t", None)
         if not b["ref_photos"] if "ref_photos" in b else True: b.pop("ref_photos", None)
     s = json.dumps(T, separators=(",", ":"), ensure_ascii=False).encode()
-    open(f"{D}/chunks/{e['file']}", "wb").write(s); e["bytes"] = len(s); e["sha1"] = hashlib.sha1(s).hexdigest()[:12]
+    open(f"{D}/chunks/{e['file']}", "wb").write(s); e["bytes"] = len(s); e["gzip_bytes"] = len(zlib.compress(s, 6)); e["sha1"] = hashlib.sha1(s).hexdigest()[:12]
 json.dump(idx, open(D + "/chunks/index.json", "w"), indent=1, ensure_ascii=False)
+if FILL:
+    print("fill: added", sum(len(v) for v in recs.values()), "records"); sys.exit(0)
 # main-street wishlist: named main roads with the most main-tier buildings nearby
 streets = collections.Counter()
 for T in tiles.values():

@@ -32,7 +32,8 @@ def rtl(s):
 idx = json.load(open(os.path.join(CH, "index.json")))
 TS = idx["tile_size"]
 tiles = idx["tiles"]
-town = np.array(idx["town_polygon"])
+TRIMMED = "playarea" in idx
+town = np.array(idx["playarea"]["polygon"] if TRIMMED else idx["town_polygon"])
 if town.ndim == 1:
     town = town.reshape(-1, 2)
 
@@ -67,7 +68,7 @@ for f in sorted(glob.glob(os.path.join(CH, "c_*.json"))):
     d = json.load(open(f))
     for a in d["areas"]:
         areas[a["kind"]].append(a["ring"])
-        if a.get("name"):
+        if a.get("name") and not a.get("ring_zone"):
             named_area[(a["kind"], a["name"])].extend(a["ring"])
     for r in d["roads"]:
         roads[r["kind"]].append(r["pts"])
@@ -210,13 +211,13 @@ def render(path, long_px, scale):
         ax.text(sb_x + i * 250, sb_y + 28, f"{i * 250} m" if i < 4 else "1 km", fontsize=8 * scale, ha="center", va="bottom", zorder=12)
 
     # legend / title
-    ax.text(x1 - 20, y1 + 40, "Even Yehuda: everything currently in the game data (chunks index, 256 m tiles, labels = ix,iy)",
+    ax.text(x1 - 20, y1 + 40, "Even Yehuda: everything in the game data (chunks index, 256 m tiles, labels = ix,iy)",
             fontsize=8.5 * scale, ha="right", va="bottom", zorder=12)
     handles = [
-        ("#d01020", "Municipal boundary (OSM 1395619)"),
-        ("#6a8fc4", "Shaded blue: outside_town margin (500 m)"),
+        ("#d01020", "Play area edge" if TRIMMED else "Municipal boundary (OSM 1395619)"),
+        ("#6a8fc4", "Shaded blue: 200 m ring (no buildings)" if TRIMMED else "Shaded blue: outside_town margin (500 m)"),
         ("#8f8a86", "Building in town"),
-        ("#b07a68", "Building in margin (outside_town)"),
+        *([] if TRIMMED else [("#b07a68", "Building in margin (outside_town)")]),
         ("#2a6fd0", "Tile grid 256 m"),
     ]
     lx, ly = x0 + 100, y0 + 230
@@ -229,5 +230,6 @@ def render(path, long_px, scale):
     print("wrote", path)
 
 
-render(os.path.join(OUT, "map-overview.png"), 4000, 1.0)
-render(os.path.join(OUT, "map-overview-small.png"), 1500, 1.15)
+NAME = "map-after" if TRIMMED else "map-overview"
+render(os.path.join(OUT, NAME + ".png"), 4000, 1.0)
+render(os.path.join(OUT, NAME + "-small.png"), 1500, 1.15)

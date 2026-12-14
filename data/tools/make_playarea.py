@@ -37,8 +37,7 @@ V = [
  (-123.1, 1609.0, "old"), (-124.0, 2100.4, "old: new NW line starts here"),
  (-124.0, 2620.0, "NW corner (drawn line)"), (338.5, 2620.0, "on the old boundary, north of Hadassim"),
 ]
-# Optional extra: the eastern Bnei Dror residential block (x 1575..1800). Not part of the default area.
-OPT_B = [(1585, -250), (1800, -250), (1800, -1000), (1525, -1000), (1575, -700)]
+# The eastern Bnei Dror residential block (x 1575..1800) was offered as an option and the owner chose to leave it OUT.
 
 def wgs(pts):
     return [[round(a, 6), round(b, 6)] for a, b in (inv.transform(x, y) for x, y in pts)]
@@ -54,9 +53,8 @@ out = {"type": "FeatureCollection",
        "crs_note": "geometry is WGS84 lon/lat; properties.local_m is the same ring in the local metric frame of data/chunks/index.json",
        "features": [
            feat("playarea", [(x, y) for x, y, _ in V], dict(status="proposal", area_km2=round(P.area / 1e6, 3),
-                notes=[f"{x},{y}: {n}" for x, y, n in V if not n.startswith("old") or ":" in n])),
-           feat("optional_bnei_dror_east", OPT_B, dict(status="option, not part of playarea unless the owner chooses it",
-                note="adds the eastern Bnei Dror residential block (about 140 buildings); data stops at x=1792 for y<-480")),
+                notes=[f"{x},{y}: {n}" for x, y, n in V if not n.startswith("old") or ":" in n],
+                ring_m=200, decision="owner approved 2026-12-14; east Bnei Dror block stays out")),
        ]}
 os.makedirs(os.path.join(ROOT, "data", "config"), exist_ok=True)
 json.dump(out, open(os.path.join(ROOT, "data", "config", "playarea.geojson"), "w"), ensure_ascii=False, indent=1)

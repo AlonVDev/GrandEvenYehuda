@@ -250,7 +250,9 @@
      "-124.0,2100.4: old: new NW line starts here",
      "-124.0,2620.0: NW corner (drawn line)",
      "338.5,2620.0: on the old boundary, north of Hadassim"
-    ]
+    ],
+    "ring_m": 200,
+    "decision": "owner approved 2026-12-14; east Bnei Dror block stays out"
    },
    "geometry": {
     "type": "Polygon",
@@ -475,71 +477,6 @@
       [
        34.883755,
        32.292696
-      ]
-     ]
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "name": "optional_bnei_dror_east",
-    "local_m": [
-     [
-      1585,
-      -250
-     ],
-     [
-      1800,
-      -250
-     ],
-     [
-      1800,
-      -1000
-     ],
-     [
-      1525,
-      -1000
-     ],
-     [
-      1575,
-      -700
-     ],
-     [
-      1585,
-      -250
-     ]
-    ],
-    "status": "option, not part of playarea unless the owner chooses it",
-    "note": "adds the eastern Bnei Dror residential block (about 140 buildings); data stops at x=1792 for y<-480"
-   },
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       34.896822,
-       32.265744
-      ],
-      [
-       34.899104,
-       32.265744
-      ],
-      [
-       34.899103,
-       32.258981
-      ],
-      [
-       34.896184,
-       32.258981
-      ],
-      [
-       34.896716,
-       32.261686
-      ],
-      [
-       34.896822,
-       32.265744
       ]
      ]
     ]

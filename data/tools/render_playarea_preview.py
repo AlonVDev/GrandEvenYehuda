@@ -24,7 +24,7 @@ rtl = lambda s: s  # this matplotlib build lays out RTL itself
 gj = json.load(open(os.path.join(ROOT, "data", "config", "playarea.geojson")))
 F = {f["properties"]["name"]: f for f in gj["features"]}
 P = Polygon(F["playarea"]["properties"]["local_m"])
-B = Polygon(F["optional_bnei_dror_east"]["properties"]["local_m"])
+B = Polygon([(0,0),(1,0),(1,1)])  # option B was rejected; kept only so the old preview code runs
 PB = P.buffer(RING, join_style=2)
 idx = json.load(open(os.path.join(CH, "index.json")))
 old = np.array(idx["town_polygon"])
