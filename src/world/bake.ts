@@ -76,7 +76,8 @@ export function bakeMap(t: TileData, size = 256): ImageBitmap {
   }
   g.globalAlpha = 1;
   g.fillStyle = '#5f9a45';
-  for (const [x, y, r] of t.trees_v2 ?? (t.trees ?? []).map(([x, y]) => [x, y, 2] as const)) { g.beginPath(); g.arc(x - x0, y1 - y, Math.max(1, r * 0.8), 0, 6.3); g.fill(); }
+  const v2 = (a?: [number, number, number][], b?: [number, number][]) => a ?? (b ?? []).map(([x, y]) => [x, y, 2] as const);
+  for (const [x, y, r] of [...v2(t.trees_v2, t.trees), ...v2(t.ring_trees_v2, t.ring_trees)]) { g.beginPath(); g.arc(x - x0, y1 - y, Math.max(1, r * 0.8), 0, 6.3); g.fill(); }
   g.fillStyle = '#9c8f80'; g.strokeStyle = '#7d7064'; g.lineWidth = 0.6;
   for (const b of t.buildings) { g.beginPath(); path(b.ring, true); for (const h of b.holes ?? []) path(h, true); g.fill('evenodd'); g.stroke(); }
   g.lineCap = 'round'; g.lineJoin = 'round';

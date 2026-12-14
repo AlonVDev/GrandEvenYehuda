@@ -154,7 +154,7 @@ const TREE_DENSITY: Record<string, number> = { forest: 1 / 60, park: 1 / 220, ce
 export function trees(t: TileData, hAt: Height): Float32Array {
   const out: number[] = [];
   const add = (x: number, y: number, s: number, r: number) => out.push(x, hAt(x, y), -y, s, r);
-  for (const [x, y] of t.trees ?? []) add(x, y, 1.1, (x * 7 + y) % 6.28);
+  for (const [x, y] of [...(t.trees ?? []), ...(t.ring_trees ?? [])]) add(x, y, 1.1, (x * 7 + y) % 6.28); // ring trees: decor outside the edge
   if (t.trees_complete) return new Float32Array(out); // real trees only, no placeholders
   const rand = rng(`trees${t.ix},${t.iy}`);
   const segs: { a: XY; b: XY; r: number }[] = [];
@@ -180,7 +180,7 @@ export function trees(t: TileData, hAt: Height): Float32Array {
 
 /** Named POIs that get a sign board. Bus stops and road features do not. */
 export const signPois = (t: TileData): Poi[] =>
-  t.pois.filter((p) => p.name && !/^(public_transport|highway):/.test(p.kind)).slice(0, 31);
+  t.pois.filter((p) => p.name && !p.ring && !/^(public_transport|highway):/.test(p.kind)).slice(0, 31);
 
 export const SIGN_CELL = { w: 256, h: 64, cols: 2 };
 /** Atlas cell rect in pixels; cell 0 is a solid colour used for posts and backs. */
@@ -196,7 +196,7 @@ export function junctions(t: TileData, lang: Lang): Junction[] {
   const [x0, y0, x1, y1] = t.bounds;
   const at = new Map<number, Junction>();
   for (const r of t.roads) {
-    if (!r.name || !r.nodes) continue;
+    if (!r.name || !r.nodes || r.ring) continue; // no street signs outside the play area
     const text = lang === 'en' ? r.name_en ?? r.name : r.name;
     r.nodes.forEach((id, i) => {
       const p = r.pts[i], q = r.pts[i + 1] ?? r.pts[i - 1];
@@ -304,7 +304,7 @@ export function signs(t: TileData, hAt: Height, pois: Poi[], streets: Junction[]
 export function mapLabels(t: TileData, lang: Lang): MapLabel[] {
   const out: MapLabel[] = [];
   for (const r of t.roads) {
-    if (!r.name || r.pts.length < 2) continue;
+    if (!r.name || r.ring || r.pts.length < 2) continue;
     let best = 0, len = 0;
     for (let i = 0; i < r.pts.length - 1; i++) {
       const l = Math.hypot(r.pts[i + 1][0] - r.pts[i][0], r.pts[i + 1][1] - r.pts[i][1]);
@@ -318,7 +318,7 @@ export function mapLabels(t: TileData, lang: Lang): MapLabel[] {
     const num = b.addr?.match(/\d+\S*$/)?.[0];
     if (num) { const [x, y] = centroid(b.ring); out.push({ kind: 'house', x, y, text: num }); }
   }
-  for (const p of t.pois) if (p.name && !/^(public_transport|highway):/.test(p.kind)) out.push({ kind: 'poi', x: p.x, y: p.y, text: lang === 'en' ? p.name_en ?? p.name : p.name });
+  for (const p of t.pois) if (p.name && !p.ring && !/^(public_transport|highway):/.test(p.kind)) out.push({ kind: 'poi', x: p.x, y: p.y, text: lang === 'en' ? p.name_en ?? p.name : p.name });
   return out;
 }
 
@@ -327,7 +327,7 @@ export function protectedIds(t: TileData): string[] {
   const ids = new Set<string>();
   for (const b of t.buildings) if (b.name) ids.add(b.id);
   for (const p of t.pois) {
-    if (!p.name) continue;
+    if (!p.name && !p.protected) continue;
     ids.add(p.id);
     const home = t.buildings.find((b) => pointInRing(p.x, p.y, b.ring));
     if (home) ids.add(home.id);

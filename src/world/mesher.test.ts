@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { Soup, heightAt, orientedBox, pointInRing } from './geom.ts';
-import { building, ground, junctions, protectedIds, roads, signPois, signs, terrainFn, trees } from './mesher.ts';
+import { building, ground, junctions, mapLabels, nearestRoad, protectedIds, roads, signPois, signs, terrainFn, trees } from './mesher.ts';
 import type { TileData } from './types.ts';
 
 const tile: TileData = JSON.parse(readFileSync(new URL('../../data/sample/c_0_0.json', import.meta.url), 'utf8'));
@@ -88,4 +88,30 @@ test('street-name poles at junctions of named streets, in the chosen language', 
   const s = signs(t, terrainFn(t), [], he);
   assert.ok(s.pos.length > 0 && s.pos.every(Number.isFinite) && s.uv.every((v) => v >= 0 && v <= 1));
   assert.ok(s.texts.every((x) => x.street));
+});
+
+test('ring records (outside the play area) are decor: no street signs, POI boards, map labels or spawn roads', () => {
+  const [x0, y0] = tile.bounds;
+  assert.ok(junctions(tile, 'he').length && signPois(tile).length, 'sample has junctions and POIs to start with');
+  const ring: TileData = structuredClone(tile);
+  for (const r of ring.roads) r.ring = true;
+  for (const p of ring.pois) p.ring = true;
+  assert.equal(junctions(ring, 'he').length, 0);
+  assert.equal(signPois(ring).length, 0);
+  assert.ok(!mapLabels(ring, 'he').some((l) => l.kind === 'street' || l.kind === 'poi'));
+  assert.equal(nearestRoad(ring, x0 + 128, y0 + 128), null);
+  assert.ok(nearestRoad(tile, x0 + 128, y0 + 128));
+  // Named ring POIs still count as protected: protecting more is always safe.
+  assert.deepEqual(protectedIds(ring).sort(), protectedIds(tile).sort());
+});
+
+test('ring trees are drawn', () => {
+  const hAt = terrainFn(tile), base = trees(tile, hAt).length / 5;
+  const t: TileData = { ...tile, ring_trees: [[tile.bounds[0] + 3, tile.bounds[1] + 3], [tile.bounds[0] + 9, tile.bounds[1] + 3]] };
+  assert.equal(trees(t, hAt).length / 5, base + 2);
+});
+
+test('Overture places marked protected are protected ids', () => {
+  const t: TileData = { ...tile, pois: [...tile.pois, { id: 'ov_test', kind: 'overture:cafe', x: tile.bounds[0] + 5, y: tile.bounds[1] + 5, protected: true }] };
+  assert.ok(protectedIds(t).includes('ov_test'));
 });
