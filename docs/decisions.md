@@ -163,3 +163,8 @@ Every answer from the owner, newest last. Read before starting work.
 
 ## 2026-12-14: Mapillary not used
 - The owner checked: Mapillary has no imagery inside Even Yehuda, only on Route 4 and Route 553 outside the town. No Mapillary token is needed; the photo work skips Mapillary unless a better road source is missing later.
+
+## 2026-12-14: Camera, textures, roof defaults
+- Camera: A + B. A (camera 8-9 m back and a little lower) becomes a setting, Camera distance: Near (5 m, the old view) / Far (8-9 m); lead's call: Far is the default. B: a first-person view joins the Z camera cycle.
+- Textures: the 7 CC0 textures in docs/plans/assets-proposal.md are approved. The assets teammate adds them to public/models/ with a draft manifest.
+- Roof shares and the cream/white palette: approved for now; the owner will correct them later if anything looks wrong.
