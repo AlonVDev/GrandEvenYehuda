@@ -515,9 +515,9 @@
    "ix": -1,
    "iy": -1,
    "file": "c_-1_-1.json",
-   "bytes": 58938,
-   "gzip_bytes": 11807,
-   "sha1": "b1c67797da8f",
+   "bytes": 91511,
+   "gzip_bytes": 17980,
+   "sha1": "680dd0cefc92",
    "counts": {
     "roads": 29,
     "sidewalks": 53,
@@ -525,7 +525,8 @@
     "areas": 14,
     "pois": 3,
     "traffic": 0,
-    "trees": 215
+    "trees": 215,
+    "plots": 60
    },
    "in_town": true,
    "ring": false,
@@ -535,9 +536,9 @@
    "ix": -1,
    "iy": 0,
    "file": "c_-1_0.json",
-   "bytes": 46098,
-   "gzip_bytes": 9641,
-   "sha1": "b5467ef62de7",
+   "bytes": 71712,
+   "gzip_bytes": 14898,
+   "sha1": "5c87d63ca063",
    "counts": {
     "roads": 17,
     "sidewalks": 38,
@@ -545,7 +546,8 @@
     "areas": 21,
     "pois": 2,
     "traffic": 0,
-    "trees": 181
+    "trees": 181,
+    "plots": 47
    },
    "in_town": true,
    "ring": false,
@@ -555,9 +557,9 @@
    "ix": 0,
    "iy": -1,
    "file": "c_0_-1.json",
-   "bytes": 53397,
-   "gzip_bytes": 12972,
-   "sha1": "ef1842413605",
+   "bytes": 75264,
+   "gzip_bytes": 17472,
+   "sha1": "630bf6d52da3",
    "counts": {
     "roads": 40,
     "sidewalks": 49,
@@ -565,7 +567,8 @@
     "areas": 15,
     "pois": 8,
     "traffic": 0,
-    "trees": 277
+    "trees": 277,
+    "plots": 37
    },
    "in_town": true,
    "ring": false,
@@ -575,9 +578,9 @@
    "ix": 0,
    "iy": 0,
    "file": "c_0_0.json",
-   "bytes": 49665,
-   "gzip_bytes": 11682,
-   "sha1": "23c473fdc646",
+   "bytes": 74191,
+   "gzip_bytes": 16797,
+   "sha1": "f8467d457749",
    "counts": {
     "roads": 26,
     "sidewalks": 58,
@@ -585,7 +588,8 @@
     "areas": 9,
     "pois": 1,
     "traffic": 0,
-    "trees": 193
+    "trees": 193,
+    "plots": 44
    },
    "in_town": true,
    "ring": false,

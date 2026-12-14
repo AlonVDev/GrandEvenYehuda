@@ -102,3 +102,7 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 ## Spec materials, street edge (2026-12-14; `scripts/add_street_edges.py`)
 - Schema (`config/building_spec.schema.json`): parts may carry `on_part` and `inset_m`. One set of material names, shared with `public/models/manifest.json`: walls `plaster | plaster_cool | stone | concrete | brick | metal | glass` (default plaster); roofs `clay_tile | bitumen | concrete | metal | none`. Tile buildings carry `wall_material` and `roof_material` from these sets (rule defaults).
 - `buildings[].street_edge`: `{i, road, d}` or `null`. Edge `i` runs from `ring[i]` to `ring[(i+1) % n]`; it is the edge whose outward normal faces the nearest car road within 40 m (`d` = metres to the road centreline).
+
+## Compact spec merge and plots (2026-12-14; `scripts/merge_specs.py`, `scripts/add_plots.py`)
+- `buildings[].spec`: compact spec from `data/specs/<id>.json` (examples/ not read): values only (`{v,src,conf}` becomes `v`), only fields that differ from the rule values already in the tile, a part gets `trusted: true` when its heights come from photo/fact/owner/osm, status `default` is not shipped. None shipped yet (no specs besides examples; `--dir specs/examples --dry` shows the format).
+- `plots[]` in tiles (by the building centroid's tile): `{id (building), ring, holes?, edges[] ("street"|"side"|"back" for edge ring[i] -> ring[i+1]), area_m2}`. Approximate plot outlines: Voronoi split between buildings, clipped by road/sidewalk surfaces and 25 m from the footprint. Not parcels.
