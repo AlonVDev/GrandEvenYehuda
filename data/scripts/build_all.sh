@@ -13,7 +13,7 @@ $PY scripts/build_records.py --fill
 $PY scripts/improve_heights.py
 if [ -f raw/gba_crop.json ]; then $PY scripts/improve_heights_gba.py; else echo "skip improve_heights_gba (run fetch_gba.py)"; fi
 $PY scripts/improve_defaults.py
-if [ -f raw/overture_places.json ]; then $PY scripts/add_overture_places.py; else echo "skip add_overture_places (run fetch_overture_places.py)"; fi
+if [ -f raw/overture_places.json ]; then $PY scripts/add_overture_places.py && $PY scripts/add_overture_english.py; else echo "skip add_overture_places (run fetch_overture_places.py)"; fi
 if [ -f raw/ring_overture.json ]; then $PY scripts/fill_ring_tiles.py; else echo "skip fill_ring_tiles (run fetch_ring_overture.py)"; fi
 $PY scripts/fix_tree_positions.py
 $PY scripts/build_skyline.py

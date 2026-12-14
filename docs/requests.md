@@ -3,9 +3,9 @@
 The coder never edits data/. Each request has a priority and the milestone that needs it.
 
 ## Open
-8. **English names for Overture shop signs** (low, before the English sign pass). 92 of the 134 Overture POIs (`src: "overture"`) have a Hebrew `name` and no `name_en`, so English mode shows Hebrew on their signs and map labels (OSM POIs mostly have `name_en`). Please add `name_en` where a source has one (Overture `names.common`/`names.rules`, the OSM `name:en` of a matching place, the business's own Latin-script name); otherwise leave it out and the game keeps the Hebrew name. The game does not transliterate: unvowelled Hebrew gives poor guesses, and real names belong in the data.
 
 ## Done
+8. **English names for Overture shop signs** (done 2026-12-14, `add_overture_english.py`): 92 Hebrew-only POIs checked against Overture rules/common/brand names and nearby OSM name:en; only 3 had a real English name (`name_en` + `name_en_src`), 89 stay Hebrew (no invented translations).
 1. **Bridges and tunnels: layer or deck height** (M3). Roads now carry `layer` and `deck {dz_m, z_cm[], src:"guess"}` (data/README.md, "Bridges and tunnels"). The game does not use it yet; that is M3.
 2. **Road graph** (M3/M4). `roads[].nodes[]` in tiles plus `chunks/roads_graph.json` (data/README.md, "Road graph"). Not used yet; that is M3.
 3. **Traffic signals and crossings** (M3). `traffic[]` in tiles, with kinds marked in `roads_graph.json`. OSM has no stop or give-way nodes in town. Not used yet; that is M3.

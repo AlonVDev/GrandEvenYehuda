@@ -17,7 +17,8 @@ for r in t.to_pylist():
     rows.append({"id": r["id"], "lon": (r["bbox"]["xmin"] + r["bbox"]["xmax"]) / 2, "lat": (r["bbox"]["ymin"] + r["bbox"]["ymax"]) / 2,
                  "conf": r["confidence"], "name": nm.get("primary"), "common": nm.get("common"), "cat": r["basic_category"],
                  "tax": tx.get("primary") if isinstance(tx, dict) else None, "tax_h": tx.get("hierarchy") if isinstance(tx, dict) else None,
-                 "brand": (r["brand"] or {}).get("names", {}).get("primary") if r["brand"] else None,
+                 "brand": ((r["brand"] or {}).get("names") or {}).get("primary") if r["brand"] else None,
+                 "brand_common": ((r["brand"] or {}).get("names") or {}).get("common") if r["brand"] else None, "rules": nm.get("rules"),
                  "status": r["operating_status"], "src": sorted({s.get("dataset") for s in (r["sources"] or [])})})
 os.makedirs(D + "/raw", exist_ok=True)
 json.dump({"release": RELEASE, "places": rows}, open(D + "/raw/overture_places.json", "w"), ensure_ascii=False)

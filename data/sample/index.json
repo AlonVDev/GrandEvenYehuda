@@ -507,6 +507,7 @@
   "Map data (c) OpenStreetMap contributors, licensed under the Open Database License (ODbL) 1.0. https://www.openstreetmap.org/copyright",
   "Tree canopy: Survey of Israel (the Mapping Center of Israel), National Tree Canopy dataset from 2021 aerial photos (published 2023), via data.gov.il under its terms of use; used and modified by this project, not endorsed by the State of Israel. https://data.gov.il/dataset/nationalcanopytrees",
   "Contains modified Copernicus DEM GLO-30 data (c) European Union / ESA, provided free of charge. https://doi.org/10.5270/ESA-c5d3d65",
+  "Weak building-height hint: GlobalBuildingAtlas, Zhu et al., ESSD 17, 6647-6668 (2025), heights CC BY-NC 4.0 (private, non-commercial use). https://mediatum.ub.tum.de/1782307",
   "Shop names: places data (c) Overture Maps Foundation (release 2026-11-18.0), CDLA Permissive 2.0 (Meta, Microsoft and other sources). https://docs.overturemaps.org"
  ],
  "tiles": [
@@ -554,9 +555,9 @@
    "ix": 0,
    "iy": -1,
    "file": "c_0_-1.json",
-   "bytes": 53364,
-   "gzip_bytes": 12960,
-   "sha1": "42715047c48a",
+   "bytes": 53397,
+   "gzip_bytes": 12972,
+   "sha1": "ef1842413605",
    "counts": {
     "roads": 40,
     "sidewalks": 49,
@@ -574,9 +575,9 @@
    "ix": 0,
    "iy": 0,
    "file": "c_0_0.json",
-   "bytes": 49632,
-   "gzip_bytes": 11669,
-   "sha1": "3a006f93dd2b",
+   "bytes": 49665,
+   "gzip_bytes": 11682,
+   "sha1": "23c473fdc646",
    "counts": {
     "roads": 26,
     "sidewalks": 58,

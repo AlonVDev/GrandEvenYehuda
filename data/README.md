@@ -95,3 +95,6 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 
 ## GlobalBuildingAtlas nudge (2026-12-14; `fetch_gba.py`, `improve_heights_gba.py`)
 - Weak relative hint only: IoU >= 0.5 match, outlier against matched neighbours within 250 m, one floor (3 m) up or down, with locks (see script header). Changed buildings: `height_src: "guess+gba"`, tile fields `gba_h`, `gba_iou`, `gba_nudge`; records `height_m.gba_h/gba_iou`; floors = max(1, round((h - 0.5) / 3)). Credit in index.json attribution. `raw/gba_crop.json` is dev only.
+
+## Overture English names (`scripts/add_overture_english.py`)
+- Overture POIs get `name_en_src` (`overture_primary` for the Latin part of a bilingual name, `overture_rules_en`, `overture_common_en`, `overture_brand`, `osm_name_en`) when `name_en` is set from data. No translation or transliteration. 3 of 92 Hebrew-only POIs found; 89 stay Hebrew.
