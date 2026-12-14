@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "status": "draft, to be confirmed with the coder",
+  "materials": {
+    "plaster_cream": { "file": "tex/plaster_cream.jpg", "px": [256, 256], "tileMeters": [3, 3], "tintable": true, "roughness": 0.9 },
+    "plaster_cool":  { "file": "tex/plaster_cool.jpg",  "px": [256, 256], "tileMeters": [3, 3], "tintable": true, "roughness": 0.9 },
+    "stone_jerusalem": { "file": "tex/stone_jerusalem.jpg", "px": [512, 256], "tileMeters": [2.4, 1.2], "tintable": false, "roughness": 0.85 },
+    "concrete":      { "file": "tex/concrete.jpg",      "px": [256, 256], "tileMeters": [3, 3], "tintable": true, "roughness": 0.95 },
+    "roof_tile_red": { "file": "tex/roof_tile_red.jpg", "px": [512, 512], "tileMeters": [2, 2], "tintable": false, "roughness": 0.8 },
+    "asphalt":       { "file": "tex/asphalt.jpg",       "px": [256, 256], "tileMeters": [4, 4], "tintable": true, "roughness": 0.95 },
+    "paving":        { "file": "tex/paving.jpg",        "px": [256, 256], "tileMeters": [2, 2], "tintable": true, "roughness": 0.9, "note": "crazy paving, plazas only; sidewalks use tinted concrete" }
+  },
+  "flatColors": {
+    "window_glass": { "color": "#7f98a8", "opacity": 0.6 },
+    "metal_fence": "#2f4a3a",
+    "hedge": "#2e6b34",
+    "flat_roof": "#5a5a5a"
+  },
+  "wallMaterialMap": {
+    "plaster": "plaster_cream",
+    "plaster_cool": "plaster_cool",
+    "stone": "stone_jerusalem",
+    "concrete": "concrete",
+    "default": "plaster_cream"
+  },
+  "roofMaterialMap": {
+    "tiles": "roof_tile_red",
+    "hip": "roof_tile_red",
+    "gable": "roof_tile_red",
+    "flat": "flat_roof",
+    "default": "flat_roof"
+  },
+  "groundMaterialMap": { "road": "asphalt", "sidewalk": "concrete", "plaza": "paving" },
+  "props": {},
+  "credits": [
+    { "pack": "ambientCG", "url": "https://ambientcg.com", "licence": "CC0 1.0", "line": "Textures: ambientCG.com (CC0)" }
+  ]
+}
