@@ -502,7 +502,7 @@
    2738.6
   ]
  ],
- "margin_m": 500,
+ "margin_m": 200.0,
  "attribution": [
   "Map data (c) OpenStreetMap contributors, licensed under the Open Database License (ODbL) 1.0. https://www.openstreetmap.org/copyright",
   "Tree canopy: Survey of Israel (the Mapping Center of Israel), National Tree Canopy dataset from 2021 aerial photos (published 2023), via data.gov.il under its terms of use; used and modified by this project, not endorsed by the State of Israel. https://data.gov.il/dataset/nationalcanopytrees",
@@ -513,19 +513,20 @@
    "ix": -1,
    "iy": -1,
    "file": "c_-1_-1.json",
-   "bytes": 44402,
-   "gzip_bytes": 10532,
-   "sha1": "461fc0cd23a2",
+   "bytes": 44388,
+   "gzip_bytes": 10539,
+   "sha1": "8b999c7e2686",
    "counts": {
     "roads": 29,
     "sidewalks": 53,
     "buildings": 60,
     "areas": 14,
     "pois": 2,
-    "trees": 217,
-    "traffic": 0
+    "traffic": 0,
+    "trees": 217
    },
    "in_town": true,
+   "ring": false,
    "empty": false
   },
   {
@@ -533,18 +534,19 @@
    "iy": 0,
    "file": "c_-1_0.json",
    "bytes": 34837,
-   "gzip_bytes": 8631,
-   "sha1": "bb9657dc4955",
+   "gzip_bytes": 8650,
+   "sha1": "c041fd90a432",
    "counts": {
     "roads": 17,
     "sidewalks": 38,
     "buildings": 47,
     "areas": 21,
     "pois": 2,
-    "trees": 180,
-    "traffic": 0
+    "traffic": 0,
+    "trees": 180
    },
    "in_town": true,
+   "ring": false,
    "empty": false
   },
   {
@@ -552,18 +554,19 @@
    "iy": -1,
    "file": "c_0_-1.json",
    "bytes": 44492,
-   "gzip_bytes": 11814,
-   "sha1": "b7bdf60b1498",
+   "gzip_bytes": 11873,
+   "sha1": "718fe2d76e2f",
    "counts": {
     "roads": 40,
     "sidewalks": 49,
     "buildings": 37,
     "areas": 15,
     "pois": 6,
-    "trees": 274,
-    "traffic": 0
+    "traffic": 0,
+    "trees": 274
    },
    "in_town": true,
+   "ring": false,
    "empty": false
   },
   {
@@ -571,19 +574,251 @@
    "iy": 0,
    "file": "c_0_0.json",
    "bytes": 39589,
-   "gzip_bytes": 10539,
-   "sha1": "8469c6f06ed4",
+   "gzip_bytes": 10592,
+   "sha1": "afceaab02945",
    "counts": {
     "roads": 26,
     "sidewalks": 58,
     "buildings": 44,
     "areas": 9,
     "pois": 0,
-    "trees": 194,
-    "traffic": 0
+    "traffic": 0,
+    "trees": 194
    },
    "in_town": true,
+   "ring": false,
    "empty": false
   }
- ]
+ ],
+ "playarea": {
+  "polygon": [
+   [
+    353.7,
+    2738.6
+   ],
+   [
+    371.8,
+    2795.2
+   ],
+   [
+    375.1,
+    2816.7
+   ],
+   [
+    440.9,
+    2832.3
+   ],
+   [
+    552.5,
+    2815.2
+   ],
+   [
+    600.6,
+    2784.3
+   ],
+   [
+    655.5,
+    2784.3
+   ],
+   [
+    761.7,
+    2820.8
+   ],
+   [
+    998.8,
+    2743.6
+   ],
+   [
+    998.3,
+    2714.7
+   ],
+   [
+    972.8,
+    2451.9
+   ],
+   [
+    893.4,
+    2233.3
+   ],
+   [
+    1848.0,
+    2005.0
+   ],
+   [
+    1850.0,
+    1520.0
+   ],
+   [
+    1796.0,
+    900.0
+   ],
+   [
+    1672.0,
+    0.0
+   ],
+   [
+    1585.0,
+    -250.0
+   ],
+   [
+    1575.0,
+    -700.0
+   ],
+   [
+    1525.0,
+    -1000.0
+   ],
+   [
+    1500.0,
+    -1100.0
+   ],
+   [
+    1440.0,
+    -1560.0
+   ],
+   [
+    1385.0,
+    -1655.0
+   ],
+   [
+    -645.4,
+    -1655.0
+   ],
+   [
+    -608.1,
+    -1379.8
+   ],
+   [
+    -604.2,
+    -1379.7
+   ],
+   [
+    -563.5,
+    -1166.0
+   ],
+   [
+    -540.2,
+    -1094.6
+   ],
+   [
+    -537.2,
+    -1085.2
+   ],
+   [
+    -640.0,
+    -1052.0
+   ],
+   [
+    -640.0,
+    371.3
+   ],
+   [
+    -499.5,
+    493.4
+   ],
+   [
+    -404.7,
+    754.8
+   ],
+   [
+    -333.2,
+    789.5
+   ],
+   [
+    -376.7,
+    889.3
+   ],
+   [
+    -285.7,
+    920.9
+   ],
+   [
+    -368.9,
+    1017.9
+   ],
+   [
+    -191.2,
+    1092.1
+   ],
+   [
+    -200.2,
+    1158.0
+   ],
+   [
+    -157.7,
+    1152.7
+   ],
+   [
+    -62.8,
+    1151.1
+   ],
+   [
+    -53.3,
+    1352.1
+   ],
+   [
+    -68.2,
+    1376.2
+   ],
+   [
+    -85.3,
+    1380.2
+   ],
+   [
+    -81.1,
+    1384.1
+   ],
+   [
+    -92.6,
+    1388.4
+   ],
+   [
+    -206.2,
+    1463.2
+   ],
+   [
+    -205.8,
+    1507.8
+   ],
+   [
+    -189.3,
+    1512.1
+   ],
+   [
+    -173.2,
+    1566.5
+   ],
+   [
+    -156.1,
+    1589.1
+   ],
+   [
+    -123.1,
+    1609.0
+   ],
+   [
+    -124.0,
+    2100.4
+   ],
+   [
+    -124.0,
+    2620.0
+   ],
+   [
+    338.5,
+    2620.0
+   ]
+  ],
+  "bounds": [
+   -645.4,
+   -1655.0,
+   1850.0,
+   2832.3
+  ],
+  "ring_m": 200.0,
+  "source": "config/playarea.geojson",
+  "area_km2": 8.689,
+  "note": "Inside = play area. Records/tiles marked ring are the terrain/road/nature strip outside it (no buildings)."
+ },
+ "note_town_polygon": "town_polygon/town_bounds are the old municipal boundary (OSM relation 1395619), kept for reference; the play area is `playarea`."
 }
