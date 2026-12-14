@@ -1,11 +1,11 @@
 {
  "version": 1,
- "generated": "2026-12-14T22:58Z",
+ "generated": "2026-12-14T23:01Z",
  "frame": "local tmerc metres, origin lat 32.268 lon 34.88 (data/chunks/index.json)",
  "sources": {
   "kartaview": "api.kartaview.org 2.0/photo, grid scan radius 150 m step 200 m, 2026-12-14. 234 photos reached, 160 inside the play area, 20 with a building within 40 m in view. Image hosts storage13 (502 unreachable), storage7 and cdn.kartaview.org (403 refused) so no image was viewed.",
-  "commons": "commons.wikimedia.org API, category walk plus geosearch, see entries.",
-  "openverse": "api.openverse.org"
+  "commons": "commons.wikimedia.org API 2026-12-14: category walk of Even Yehuda (20 categories), Hadassim, Hadassim water tower = 309 files (many outside the play area: American school classrooms, Kfar Shemaryahu, historic JNF scans, officials); geosearch 1.5 km circles over the play area = 511 files, 80 inside the play area polygon. 46 files catalogued (pinned by title + geotag, none viewed except 78386/78400/94934 read earlier by the researcher), 19 skipped as interiors, people, food or non-buildings. thumb.wikimedia.org refused (403); upload.wikimedia.org answered 429 with Retry-After 600, so no image was downloaded; geotags in Commons may be the subject position not the camera. 8 geotagged files showing aerials, oil paintings, parks or highway sections are not catalogued.",
+  "openverse": "api.openverse.org 2026-12-14, 13 queries (English and Hebrew: Even Yehuda, Evan Yehuda, Hadassim, Hadassim Junction, Bnei Dror, Drorim Mall, ...): 194 results, 188 from Wikimedia (all either already in the Commons set or outside the play area: Bnei Dror kibbutz synagogue and memorial at x about 1900-2080 m, outside; Hadassim and Bnei Dror photos without geotag) and 6 Flickr photos (road signs, graffiti, a portrait, nature), none showing a catalogued building. Nothing added. Openverse has no coordinates, so Flickr CC photos cannot be pinned without a Flickr API key."
  },
  "photos": [
   {
