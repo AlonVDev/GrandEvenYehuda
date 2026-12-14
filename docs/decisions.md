@@ -92,3 +92,14 @@ Every answer from the owner, newest last. Read before starting work.
 ## 2026-12-14: Git workflow
 - The owner: commit and push only to main, with no side branches. A push to main still deploys the live site.
 - Branches main-fbmtcn and claude/optimistic-galileo-f4uw8k are to be deleted. docs/handoff.md was moved to main first.
+
+## 2026-12-14: Team changes (all of the lead's proposal approved)
+- New agent **tester** (sonnet): Playwright smoke tests on the local build and the live site, after each change to the game; a device checklist for what only a real phone or gamepad can check. Never fixes code.
+- New agent **assets** (sonnet): finds and prepares CC0 models and textures. It is defined now, but it starts only after the owner answers yes to CC0 models instead of simple boxes (still open).
+- Every agent: teammates never push; the lead pushes to main after the owner's OK. If a site is blocked, stop and report it; never get around it.
+- Coder: milestones updated to the approved four (M1 and M2 done, M3 driving next and on hold, M4 police and fighting). M3/M4 must add a test that no protected id can be targeted.
+- Map: Phases 1-3 done. A new Phase 4 (aerial colours, heights, extra shops, tree-split review) starts part by part on the owner's approval. Sources already turned down stay out.
+- Researcher: writes to docs/research/ and sends options to the lead, never straight to the owner.
+- Optimizer: targets and measuring points written in; edits to src/ only through the lead and coder; first job is to confirm fix 3.
+- prompts.md now mirrors .claude/agents/ (the master copy) and the current CLAUDE.md.
+- Folder ownership added: tester owns tests/e2e/ and docs/qa/; assets owns public/models/ (taken out of the coder's public/); assets sends docs/sources.md rows through the lead to the map agent.
