@@ -154,3 +154,9 @@ Every answer from the owner, newest last. Read before starting work.
 2. New agent **surveyor** (sonnet): reads photos and facts and writes each building's spec, in priority order. Definition .claude/agents/surveyor.md, role prompt in prompts.md. It owns data/specs/; data/buildings/ stays the map teammate's. Photos go to data/raw/ (not committed, never shipped).
 3. Owner photo walk: later, not now.
 4. Pilot street: the council street at the start point.
+
+## 2026-12-14: Trees, heights, next building steps
+- Trees: A + B. A now: the map teammate moves trunks off roads and sidewalks to the roadside; the coder stops placeholder trees where real tree data exists and draws trees at their data radius. B once the owner uploads the canopy ZIP to a GitHub release on the repo: re-split the canopy by crown shape (varied size and spacing, real rows), and re-extract ring trees. Later, the owner's photos of well-known trees for hand pinning.
+- Heights: use GlobalBuildingAtlas, but only in a way that stays realistic (e.g. as a relative signal combined with rules and landmarks, never lowering obvious apartment blocks), and look for more height sources.
+- Building plan steps approved to start: photo-source search (researcher), spec format and priority list and better defaults (map, with the coder for the format), textures and props (assets).
+- Lead's call: the 5 Overture businesses dropped by the person-name filter (Spaces Innovate, Ylang Ylang, HaMitcham, Taltalim, Baba Even) go back in; "Dany Hason" stays out.
