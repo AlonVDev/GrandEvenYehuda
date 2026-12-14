@@ -5,7 +5,7 @@ src "overture", conf, protected true), chunks/protected_ids.json, reports/overtu
 Filters (all counted in the report):
   - inside the play area (the ring has no shops), confidence >= MIN_CONF (0.7), not closed;
   - skip if a same-name OSM POI is within 30 m (names compared after removing punctuation/case; bilingual names are split);
-  - drop a place that looks like a private person's name only: no business word, no digit, 1-3 words, and either a
+  - drop a place that looks like a private person's name only: no business word, no digit, 2-3 words (no repeated word, not starting with the Hebrew article), and either a
     professional/personal-service category or no category (names with a business word, such as a clinic or a shop, stay);
   - same name within 30 m among Overture places: keep the higher confidence.
 Every added POI carries protected:true and goes into chunks/protected_ids.json together with all other named POIs and
@@ -23,7 +23,7 @@ fwd = Transformer.from_crs("EPSG:4326", f"+proj=tmerc +lat_0={O['lat']} +lon_0={
 BIZ = set("""קליניקה קליניקת מרכז חנות מספרת מסעדת מסעדה קפה בית גן מוסך סוכנות סוכנויות נדלן נדל"ן בעמ בע"מ סטודיו בוטיק פיצה
  מאפיית מכון מרפאת מרפאה משרד משרדי אולפני אולפן ספרייה הספרייה בנק קניון סופר מחסן משתלת משתלה צמיגי אופטיקה פרחי חצר מגדל
  שירותי שירות ייצוא יבוא עיצוב הדפסות הוצאה חברת קבוצת ארגון עמותת מועצה בית-ספר ספר גנון מעון פיזיותרפיה פילאטיס יוגה
- clinic studio shop store salon cafe coffee pizza bar restaurant gym fitness school kindergarten center centre garage market
+ אבן spaces innovate clinic studio shop store salon cafe coffee pizza bar restaurant gym fitness school kindergarten center centre garage market
  boutique design agency ltd real estate marketing group bakery pharmacy optic bank mall village club car wash hair barber""".split())
 PERSONISH_CATS = {None, "attorney_or_law_firm", "professional_service", "financial_service", "real_estate_service", "personal_or_beauty_service",
                   "wellness_service", "animal_or_pet_service", "behavioral_or_mental_health_clinic", "physical_medicine_and_rehabilitation",
@@ -36,7 +36,8 @@ def parts(s):
 def looks_like_person(name, cat):
     if cat not in PERSONISH_CATS: return False
     toks = re.findall(r"[^\s\-–,.|/()]+", name)
-    if not (1 <= len(toks) <= 3) or re.search(r"\d", name): return False
+    if not (2 <= len(toks) <= 3) or re.search(r"\d", name): return False        # a single word is a brand, not "first last"
+    if len({t.casefold() for t in toks}) < len(toks) or toks[0].startswith("ה"): return False   # repeated word or definite article: a brand or noun
     return not any(t.casefold() in BIZ or t.strip('"״') in BIZ for t in toks)
 def he_en(name):
     ps = parts(name); he = [p for p in ps if re.search(r"[֐-׿]", p)]; en = [p for p in ps if re.search(r"[A-Za-z]", p) and not re.search(r"[֐-׿]", p)]
@@ -101,7 +102,7 @@ def main():
 Release {release}, confidence >= {MIN_CONF}. Places in the town box: {stat['in_box']}. Added: {len(ov)}.
 Dropped: {', '.join(f'{k} {v}' for k, v in stat.items() if k != 'in_box')}.
 Protected ids total: {len(ids)} (all {len(ov)} Overture POIs included), file chunks/protected_ids.json.
-Person-name-only filter: no business word, no digit, 1-3 words, category professional/personal or missing. Dropped for that: {len(dropped_person)}:
+Person-name-only filter: no business word, no digit, 2-3 words (no repeated word, no leading Hebrew article), category professional/personal or missing. Dropped for that: {len(dropped_person)}:
 """ + "\n".join(f"- {n}" for n in dropped_person) + "\n\nDropped as same-name OSM POI within 30 m: " + "; ".join(dropped_osm) + "\n\nBy category: " + str(dict(cats.most_common())) + "\n"
     open(L.D + "/reports/overture_places.md", "w").write(rep)
     print(len(ov), "added;", stat, "protected", len(ids))

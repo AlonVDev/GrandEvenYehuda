@@ -75,7 +75,7 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 - Rule classes: tiny, outbuilding, house1, house2, villa, villa_big, block, district_block, wide_low, big_public, by_type (see script header).
 
 ## Overture places as shop signs (2026-12-14, additive; `fetch_overture_places.py`, `add_overture_places.py`)
-- `pois[]` gain records `{id "ov_...", kind "overture:<category>", x, y, name, name_en?, src:"overture", conf, protected:true, overture_id}` (129 inside the play area). Filters and counts: `reports/overture_places.md`. Same-name OSM POIs within 30 m, confidence < 0.7 and person-name-only places are left out.
+- `pois[]` gain records `{id "ov_...", kind "overture:<category>", x, y, name, name_en?, src:"overture", conf, protected:true, overture_id}` (134 inside the play area). Filters and counts: `reports/overture_places.md`. Same-name OSM POIs within 30 m, confidence < 0.7 and person-name-only places are left out.
 - `chunks/protected_ids.json` (listed in `index.json` as `protected_ids`): every id that no crime or fight may target (named POIs from OSM and Overture, named buildings, the buildings that hold a named POI) plus `overture_poi_ids`. It follows the rule of `protectedIds()` in the game, so the game's own list already includes the new POIs.
 - The owner wants the real shop-sign designs later; the signs today only show the name.
 
@@ -84,3 +84,6 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 
 ## Skyline land-use colour (2026-12-14, additive)
 - `skyline.json` tiles now carry `col` (average ground colour `#rrggbb` from land use, same palette and paint order as the game's ground texture; roads and buildings not painted), `use` (dominant land-use kind, `base` = nothing painted) and `tree` (canopy fraction 0-1 of the tile from in-area trees). Ring tiles get colours from their land use too.
+
+## Trees fix A (2026-12-14; `scripts/fix_tree_positions.py`, report `reports/trees_fix_a.md`)
+- Trunks on car-road or sidewalk surfaces moved to 0.6 m beyond roads, sidewalks and buildings (2,234 moved; radius kept; arrays `trees`, `trees_v2`, `ring_trees(_v2)` stay parallel). `trees_complete: true` now on 152 of 164 play-area tiles; 12 tiles are only partly covered by the canopy extract (listed in the report) and keep the placeholder trees.
