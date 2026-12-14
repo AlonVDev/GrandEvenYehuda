@@ -22,6 +22,8 @@ button { font: inherit; cursor: pointer; }
 
 #help { position: fixed; inset-block-start: calc(58px + env(safe-area-inset-top)); /* below the touch menu button */ inset-inline: 10px; margin-inline: auto; inline-size: fit-content; max-inline-size: calc(100vw - 140px); padding: 6px 12px; border-radius: 8px; background: #0009; color: #fff; text-align: center; pointer-events: none; transition: opacity 1s; z-index: 5; }
 #help.fade { opacity: 0; }
+#edge-hint { position: fixed; inset-block-start: 38%; inset-inline: 0; margin-inline: auto; inline-size: fit-content; max-inline-size: calc(100vw - 40px); padding: 10px 18px; border-radius: 10px; background: #000a; color: #fff; font-size: 18px; font-weight: 700; text-align: center; pointer-events: none; z-index: 5; }
+#edge-hint[hidden] { display: none; }
 
 /* Bottom inline-start corner: away from the touch buttons, mirrored in Hebrew. */
 #credit-line { position: fixed; inset-block-end: 0; inset-inline-start: 0; padding: 2px 8px; background: #fffc; color: #222; font-size: 11px; border-start-end-radius: 6px; z-index: 20; }

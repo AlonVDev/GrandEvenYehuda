@@ -50,6 +50,8 @@ self.onmessage = async (ev: MessageEvent) => {
       for (const e of m.tiles as TileEntry[]) {
         const t = await load(e), c = nearestRoad(t, m.x, m.y);
         if (c && (!best || c.d2 < best.d2)) best = { ...c, z: terrainFn(t)(c.x, c.y) };
+        // No road nearby: stand on the ground right here rather than at a guessed height.
+        if (!best && t.ix === Math.floor(m.x / 256) && t.iy === Math.floor(m.y / 256)) best = { d2: Infinity, x: m.x, y: m.y, z: terrainFn(t)(m.x, m.y) };
       }
       postMessage({ type: 'nearestRoad', id: m.id, result: best });
     }

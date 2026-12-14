@@ -6,6 +6,7 @@ import { Player } from './player.ts';
 import { lang } from './i18n.ts';
 import { MiniMap } from './minimap.ts';
 import { UI, type Settings } from './ui.ts';
+import { GIVE, PlayArea } from './world/playarea.ts';
 import { World, tileOf } from './world/tiles.ts';
 import type { TileIndex } from './world/types.ts';
 
@@ -56,9 +57,11 @@ resize();
 const base = new URL(`${import.meta.env.BASE_URL}chunks/`, location.href).href; // absolute: workers resolve relative URLs against their own script
 const [physics, index] = await Promise.all([createPhysics(), fetch(`${base}index.json`).then((r) => r.json() as Promise<TileIndex>)]);
 const world = new World(index, base, scene, physics, renderer);
+const area = new PlayArea(index.playarea.polygon);
 // Start at the council and shops (decisions.md, "After M1"). Data frame, meters from the map origin.
 const [sx, sy] = (params.get('at') ?? '850,195').split(',').map(Number);
 const player = new Player(physics, sx, 80, -sy);
+player.area = area;
 scene.add(player.model);
 const input = new Input(canvas, document.querySelector('#touch')!);
 const follow = new FollowCamera(camera, physics, player.collider);
@@ -81,7 +84,9 @@ ui.onLang = (l) => { world.setLang(l); minimap.setLang(l); };
 applySettings(ui.settings);
 
 let spawned = false;
+/** Put the player on the nearest road (or the ground) inside the play area; points outside snap in first. */
 async function teleport(x: number, y: number) {
+  [x, y] = area.snapInside(x, y);
   spawned = false;
   player.teleport(x, 80, -y);
   const p = await world.nearestRoad(x, y);
@@ -103,11 +108,12 @@ if (debug) {
   document.querySelector<HTMLElement>('#btn-fly')!.hidden = false;
 }
 
+const edgeHint = document.querySelector<HTMLElement>('#edge-hint')!;
 const debugEl = document.querySelector<HTMLElement>('#debug')!;
 let frames = 0, fpsTime = 0, fps = 0;
 if (debug) {
   debugEl.hidden = false;
-  Object.assign(window, { game: { teleport, world, player, renderer, follow, ui, input, minimap, get pos() { const p = player.position; return { x: p.x, y: -p.z, z: p.y }; } } });
+  Object.assign(window, { game: { teleport, world, area, player, renderer, follow, ui, input, minimap, get pos() { const p = player.position; return { x: p.x, y: -p.z, z: p.y }; } } });
 }
 
 let last = performance.now();
@@ -129,6 +135,9 @@ renderer.setAnimationLoop((now) => {
   physics.world.step();
   player.sync();
   if (spawned && !frozen && !player.fly && player.position.y < 0) teleport(p.x, -p.z); // fell through the world: back onto a road
+  // Safety net: on foot somewhere with no tile (a hole in the grid) or well past the soft edge: back inside.
+  else if (spawned && !player.fly && (!world.hasTile(p.x, -p.z) || player.edgeDist > GIVE + 10)) teleport(p.x, -p.z);
+  edgeHint.hidden = !(playing && !player.fly && player.edgeDist > 1);
   if (!playing) { a.lookX = 0.03 * dt; a.lookY = a.zoom = 0; a.zoomStep = false; } // slow orbit behind the menus
   follow.update(dt, a, player.model.position);
   skyDome.position.copy(camera.position);

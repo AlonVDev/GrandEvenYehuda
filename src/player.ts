@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import type { Physics } from './physics.ts';
 import type { Actions } from './input/input.ts';
+import type { PlayArea } from './world/playarea.ts';
 
 const HALF = 0.55, RADIUS = 0.35; // capsule: 1.8 m tall
 const WALK = 4, RUN = 8.5, JUMP = 6.5, GRAVITY = 22;
@@ -36,6 +37,10 @@ export class Player {
   private vy = 0;
   private phase = 0;
   grounded = false;
+  /** Soft play-area edge on foot (none in fly mode). */
+  area: PlayArea | null = null;
+  /** Meters past the play-area edge (negative inside), for the "turn back" hint. */
+  edgeDist = -Infinity;
 
   constructor(private physics: Physics, x: number, y: number, z: number) {
     const { RAPIER, world } = physics;
@@ -52,7 +57,7 @@ export class Player {
   /** Feet position in Three.js frame. */
   get position() { const t = this.body.translation(); return new THREE.Vector3(t.x, t.y - HALF - RADIUS, t.z); }
 
-  teleport(x: number, y: number, z: number) { this.body.setTranslation({ x, y: y + HALF + RADIUS, z }, true); this.vy = 0; }
+  teleport(x: number, y: number, z: number) { this.body.setTranslation({ x, y: y + HALF + RADIUS, z }, true); this.vy = 0; this.edgeDist = -Infinity; }
 
   /** yaw: camera heading. frozen: no collider under us yet, so don't fall. */
   /** Debug fly mode: no collisions or gravity, move where the camera looks. */
@@ -75,8 +80,15 @@ export class Player {
     }
     if (this.grounded && a.jump) this.vy = JUMP;
     this.vy -= GRAVITY * dt;
-    this.controller.computeColliderMovement(this.collider, { x: dx * dt, y: this.vy * dt, z: dz * dt });
-    const m = this.controller.computedMovement(), t = this.body.translation();
+    let mx = dx * dt, mz = dz * dt;
+    const t = this.body.translation();
+    if (this.area) {
+      [mx, mz] = this.area.soft(t.x, -t.z, mx, -mz, dt);
+      mz = -mz;
+      this.edgeDist = this.area.signed(t.x, -t.z).d;
+    }
+    this.controller.computeColliderMovement(this.collider, { x: mx, y: this.vy * dt, z: mz });
+    const m = this.controller.computedMovement();
     this.body.setNextKinematicTranslation({ x: t.x + m.x, y: t.y + m.y, z: t.z + m.z });
     this.grounded = this.controller.computedGrounded();
     if (this.grounded && this.vy < 0) this.vy = -1;

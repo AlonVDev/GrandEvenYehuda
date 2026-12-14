@@ -3,20 +3,28 @@ export type XY = [number, number];
 
 export interface Road { id: string; kind: string; w: number; pts: XY[]; name?: string; name_en?: string; bridge?: boolean | number; tunnel?: boolean | number;
   /** OSM node id per point, null where the tile edge cut the road. */
-  nodes?: (number | null)[] }
+  nodes?: (number | null)[];
+  /** Outside the play area: decor only (no signs, spawns or targets). */
+  ring?: boolean }
 export interface Building {
   id: string; type: string; ring: XY[]; holes?: XY[][]; h: number; roof: string;
   color?: string; roof_color?: string; name?: string; name_en?: string; tier?: string; addr?: string;
 }
-export interface Area { id: string; kind: string; ring: XY[]; holes?: XY[][]; name?: string }
-export interface Poi { id: string; kind: string; x: number; y: number; name?: string; name_en?: string }
+/** `ring` is the outline here, so areas outside the play area use `ring_zone`. */
+export interface Area { id: string; kind: string; ring: XY[]; holes?: XY[][]; name?: string; ring_zone?: boolean }
+export interface Poi { id: string; kind: string; x: number; y: number; name?: string; name_en?: string; ring?: boolean }
 export interface TileData {
   v: number; ix: number; iy: number; bounds: [number, number, number, number];
   roads: Road[]; sidewalks: Road[]; buildings: Building[]; areas: Area[]; pois: Poi[];
   trees?: XY[]; trees_v2?: [number, number, number][]; trees_complete?: boolean; terrain: { n: number; cm: number[] };
+  /** Trees outside the play area (decor). */
+  ring_trees?: XY[]; ring_trees_v2?: [number, number, number][]; ring?: boolean;
 }
-export interface TileEntry { ix: number; iy: number; file: string; sha1: string; empty: boolean; in_town: boolean }
-export interface TileIndex { tile_size: number; terrain_grid: number; attribution: string[]; tiles: TileEntry[]; skyline: { file: string; sha1: string } }
+/** in_town: the tile touches the play area. ring: it lies wholly in the 200 m decor strip outside it. */
+export interface TileEntry { ix: number; iy: number; file: string; sha1: string; empty: boolean; in_town: boolean; ring?: boolean }
+/** The owner's play area: polygon in local meters, bounds [x0, y0, x1, y1], decor strip width. */
+export interface PlayAreaInfo { polygon: XY[]; bounds: [number, number, number, number]; ring_m: number }
+export interface TileIndex { tile_size: number; terrain_grid: number; attribution: string[]; tiles: TileEntry[]; skyline: { file: string; sha1: string }; playarea: PlayAreaInfo }
 /** chunks/skyline.json: whole-town summary for the far layer (data/README.md, request 5). */
 export interface Skyline {
   tiles: { ix: number; iy: number; cm9: number[] }[];

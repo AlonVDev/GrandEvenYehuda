@@ -335,11 +335,11 @@ export function protectedIds(t: TileData): string[] {
   return [...ids];
 }
 
-/** Nearest point on a car road to (x, y) within this tile, or null. */
+/** Nearest point on a car road inside the play area to (x, y) within this tile, or null. Ring roads are decor. */
 export function nearestRoad(t: TileData, x: number, y: number) {
   let best: { d2: number; x: number; y: number } | null = null;
   for (const r of t.roads) {
-    if (!CAR_ROADS.has(r.kind)) continue;
+    if (!CAR_ROADS.has(r.kind) || r.ring) continue;
     for (let k = 0; k < r.pts.length - 1; k++) {
       const c = closestOnSegment(x, y, r.pts[k], r.pts[k + 1]);
       if (!best || c.d2 < best.d2) best = c;

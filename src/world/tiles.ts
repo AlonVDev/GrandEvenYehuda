@@ -127,6 +127,8 @@ export class World {
     this.loaded.clear();
   }
 
+  hasTile(x: number, y: number) { return this.entries.has(key(...tileOf(x, y))); }
+
   hasCollider(x: number, y: number) { return !!this.loaded.get(key(...tileOf(x, y)))?.collider; }
 
   private setMask(ix: number, iy: number, v: number) {

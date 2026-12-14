@@ -38,6 +38,7 @@ const en = {
   btn_fly: 'Fly',
   close: 'Close',
   map_teleport: 'Debug: click a point to teleport there',
+  edge_hint: 'Edge of the play area – turn back',
 };
 type Strings = typeof en;
 
@@ -78,6 +79,7 @@ const he: Strings = {
   btn_fly: 'טיסה',
   close: 'סגירה',
   map_teleport: 'מצב דיבאג: לחצו על נקודה כדי לקפוץ אליה',
+  edge_hint: 'קצה אזור המשחק – חזרו אחורה',
 };
 
 const tables = { en, he };
