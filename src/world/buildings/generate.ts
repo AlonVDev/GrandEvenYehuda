@@ -1,7 +1,7 @@
 // Building generator (docs/plans/generator.md): each building from its exact footprint, the tile record and the
 // optional compact spec. Two outputs per tile: `mass` (walls with shader-painted windows, roofs, parapets, pilotis,
-// plot walls; also the physics collider) and `detail` (window sills and shutter boxes, doors, balconies, AC units,
-// roof equipment), drawn only near the player. Pure: runs in the worker and in node tests.
+// also the physics collider) and `detail` (window sills and shutter boxes, doors, balconies, AC units,
+// roof equipment, plot walls, fences, gates, hedges), drawn only near the player; it collides too. Pure: runs in the worker and in node tests.
 import { ShapeUtils, Vector2 } from 'three';
 import { centroid, orientedBox, pointInRing, rgb, rng, signedArea } from '../geom.ts';
 import type { Building, Plot, Poi, XY } from '../types.ts';
@@ -115,9 +115,9 @@ export function generate(b: Building, hAt: Height, mass: BSoup, ctx: GenContext 
   } else pitchedRoof(mass, b, ring, top, R, wallCol, wallLayer, roofCol, roofLayer);
 
   // --- plot walls, fences, gates, hedges (data plot outlines, owner decision D3) ---
-  if (ctx.plot) plotWalls(mass, ctx.plot, hAt, R, wallCol, L, rand);
-
   if (!detail) return R;
+  // Plot walls are near-player detail: about 2/3 of a tile's triangles would otherwise be garden walls far away.
+  if (ctx.plot) plotWalls(detail, ctx.plot, hAt, R, wallCol, L, rand);
   // --- detail: sills, shutter boxes, door, balconies, AC units, roof equipment ---
   const frame: Paint = { col: rgb('#e9e6df'), layer: L.flat };
   const shutter: Paint = { col: rgb('#d8d4cc'), layer: L.flat };
@@ -336,8 +336,9 @@ function roofEquipment(s: BSoup, ring: XY[], top: number, R: Resolved, L: Layers
 
 function plotWalls(s: BSoup, plot: Plot, hAt: Height, R: Resolved, wallCol: RGB, L: Layers, rand: () => number) {
   if (R.kind === 'shed' || R.kind === 'industrial') return;
-  const ring = ccw(plot.ring, true), flip = ring !== plot.ring;
-  const tags = flip ? [...plot.edges].reverse().map((_, i, arr) => arr[(i + 1) % arr.length]) : plot.edges;
+  const ccwRing = ccw(plot.ring, true), flip = ccwRing !== plot.ring;
+  const rawTags = flip ? [...plot.edges].reverse().map((_, i, arr) => arr[(i + 1) % arr.length]) : plot.edges;
+  const { ring, tags } = simplifyTagged(ccwRing, rawTags);
   // Rule types (D4): homes get a plastered wall, half of them with a metal fence on top; blocks a low wall and hedge.
   const home = R.kind === 'house' || R.kind === 'villa' || R.kind === 'terrace';
   const streetH = home ? 1.0 : R.kind === 'apartment_block' ? 0.6 : 0.5, fence = home && rand() < 0.5;
@@ -354,6 +355,8 @@ function plotWalls(s: BSoup, plot: Plot, hAt: Height, R: Resolved, wallCol: RGB,
     const u: XY = [(q[0] - p[0]) / l, (q[1] - p[1]) / l], inw: XY = [-u[1], u[0]];
     const h = tag === 'street' ? streetH : home ? 1.6 : 0;
     if (!h) return;
+    // A side edge is shared with the neighbour's plot: only the plot on its west (or south) side builds it.
+    if (tag === 'side' && (Math.abs(inw[0]) > 0.05 ? inw[0] < 0 : inw[1] < 0)) return;
     const off = tag === 'side' ? 0.12 : 0.1;
     const gaps: [number, number][] = [];
     if (i === gi && l > 3) { gaps.push([l / 2 - 0.6, l / 2 + 0.6]); if (home && l > 12) gaps.push([l * 0.2 - 1.8, l * 0.2 + 1.8]); }
@@ -378,6 +381,23 @@ function plotWalls(s: BSoup, plot: Plot, hAt: Height, R: Resolved, wallCol: RGB,
   });
 }
 
+/** Merge runs of plot edges with the same tag that are nearly straight (Voronoi outlines have many tiny kinks). */
+export function simplifyTagged(ring: XY[], tags: string[]): { ring: XY[]; tags: string[] } {
+  const n = ring.length;
+  if (n < 4) return { ring, tags };
+  const keep = ring.map((p, i) => {
+    const a = ring[(i - 1 + n) % n], b = ring[(i + 1) % n];
+    if (tags[(i - 1 + n) % n] !== tags[i]) return true;
+    const ux = p[0] - a[0], uy = p[1] - a[1], vx = b[0] - p[0], vy = b[1] - p[1];
+    const lu = Math.hypot(ux, uy), lv = Math.hypot(vx, vy);
+    if (lu < 0.8 || lv < 0.8) return Math.min(lu, lv) >= 0.3 && Math.abs(ux * vy - uy * vx) / (lu * lv) > 0.5;
+    return Math.abs(ux * vy - uy * vx) / (lu * lv) > 0.2; // keep corners over ~12 degrees
+  });
+  const out: XY[] = [], t: string[] = [];
+  ring.forEach((p, i) => { if (keep[i]) { out.push(p); t.push(tags[i]); } });
+  return out.length >= 3 ? { ring: out, tags: t } : { ring, tags };
+}
+
 /** Garden wall piece from A to B, `t` half thick, following the ground; `from` = start height above ground. */
 function wallSeg(s: BSoup, A: XY, B: XY, inw: XY, t: number, h: number, hAt: Height, side: Paint, top: Paint, from = -0.3) {
   const za = hAt(A[0], A[1]), zb = hAt(B[0], B[1]);
@@ -385,6 +405,5 @@ function wallSeg(s: BSoup, A: XY, B: XY, inw: XY, t: number, h: number, hAt: Hei
   const Ao = o(A, 1), Bo = o(B, 1), Ai = o(A, -1), Bi = o(B, -1);
   s.wall(Ao, Bo, za + from, za + h, za, side, zb + from, zb + h);
   s.wall(Bi, Ai, zb + from, zb + h, zb, side, za + from, za + h);
-  s.wall(Ai, Ao, za + from, za + h, za, side); s.wall(Bo, Bi, zb + from, zb + h, zb, side);
   s.quad([Ao[0], Ao[1], za + h], [Bo[0], Bo[1], zb + h], [Bi[0], Bi[1], zb + h], [Ai[0], Ai[1], za + h], Ao, Bo, Bi, Ai, top);
 }

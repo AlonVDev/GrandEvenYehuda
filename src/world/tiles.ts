@@ -12,7 +12,7 @@ import type { FarMesh, TileEntry, TileIndex, TileMesh } from './types.ts';
 const key = (ix: number, iy: number) => `${ix},${iy}`;
 export const tileOf = (x: number, y: number) => [Math.floor(x / TILE), Math.floor(y / TILE)] as const;
 
-interface Loaded { group: THREE.Group; mesh: TileMesh; collider?: Collider; detail?: THREE.Mesh; dispose: () => void }
+interface Loaded { group: THREE.Group; mesh: TileMesh; collider?: Collider; detail?: THREE.Mesh; detailCollider?: Collider; dispose: () => void }
 
 const flat = (o: THREE.MeshLambertMaterialParameters = {}) => edgeFog(new THREE.MeshLambertMaterial({ flatShading: true, ...o }));
 const roadMat = flat({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
@@ -154,11 +154,13 @@ export class World {
     const mesh = new THREE.Mesh(buildingGeometry(arr), this.buildingMat);
     mesh.receiveShadow = true; mesh.castShadow = false; // small parts: shadows would cost more than they show
     t.detail = mesh; t.group.add(mesh);
+    t.detailCollider = this.physics.addTris(arr.pos);
   }
 
   private dropDetail(t: Loaded) {
     if (!t.detail) return;
     t.group.remove(t.detail); t.detail.geometry.dispose(); t.detail = undefined;
+    if (t.detailCollider) { this.physics.remove(t.detailCollider); t.detailCollider = undefined; }
   }
 
   hasTile(x: number, y: number) { return this.entries.has(key(...tileOf(x, y))); }

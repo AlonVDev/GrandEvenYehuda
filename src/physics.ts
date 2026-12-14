@@ -20,6 +20,11 @@ export async function createPhysics() {
       for (let i = 0, base = g.length / 3; i < b.length / 3; i++) idx[m.ground.index.length + i] = base + i;
       return world.createCollider(RAPIER.ColliderDesc.trimesh(verts, idx));
     },
+    /** Extra static triangles (near-player building details: garden walls, balconies). */
+    addTris(pos: Float32Array) {
+      const idx = new Uint32Array(pos.length / 3).map((_, i) => i);
+      return world.createCollider(RAPIER.ColliderDesc.trimesh(pos, idx));
+    },
     remove(c: Collider) { world.removeCollider(c, false); },
   };
 }
