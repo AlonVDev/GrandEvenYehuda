@@ -103,3 +103,10 @@ Every answer from the owner, newest last. Read before starting work.
 - Optimizer: targets and measuring points written in; edits to src/ only through the lead and coder; first job is to confirm fix 3.
 - prompts.md now mirrors .claude/agents/ (the master copy) and the current CLAUDE.md.
 - Folder ownership added: tester owns tests/e2e/ and docs/qa/; assets owns public/models/ (taken out of the coder's public/); assets sends docs/sources.md rows through the lead to the map agent.
+
+## 2026-12-14: New playable area (owner's drawing)
+- The owner drew a new play area on the overview picture (data/review/map-overview.png). It replaces "municipal boundary plus 300-500 m margin" from 2026-12-13.
+- Kept: Even Yehuda, all of Hadassim (also its west side, outside the town line), the business area and Hadassim Junction north-east of town, the whole Bnei Dror neighbourhood with Drorim Mall, and the old boundary's northern part above Hadassim (not erased in the drawing; the lead's reading).
+- Dropped: Beit Yehoshua, Tel Yitzhak, Kfar Neter, the old boundary's western bulge, the whole southern part (south of about y -1620 m, with the reservoirs), the Ilanot forest and the northern cemeteries.
+- The owner: "make it work as a map": the hand-drawn edge may be smoothed and moved to sensible lines (roads, field edges), and nothing may be cut in half.
+- The map teammate proposes the exact outline and the plan with a preview picture; the owner approves before any data changes.
