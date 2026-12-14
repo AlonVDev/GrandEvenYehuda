@@ -181,7 +181,8 @@ function pitchedRoof(s: BSoup, b: Building, ring: XY[], eave: number, R: Resolve
   }
   const hull = convexArea(ring);
   if (area / hull > 0.95) { pyramid(s, ring, eave, height(Math.sqrt(area) / 2), R.roof.overhang, roof, fascia, soffit); return; }
-  flatRoof(s, ring, [], eave, 0.6, wallCol, wallLayer, roofCol, roofLayer, DEFAULT_LAYERS); // odd concave shape: flat with a parapet
+  // Odd concave shape: flat with a parapet, in flat-roof colours (the tile colour would read as a red slab).
+  flatRoof(s, ring, [], eave, 0.6, wallCol, wallLayer, rgb('#b3b0a8'), DEFAULT_LAYERS.bitumen, DEFAULT_LAYERS);
   void b;
 }
 

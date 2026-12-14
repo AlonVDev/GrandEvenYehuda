@@ -46,7 +46,10 @@ export interface TileMesh {
   ix: number; iy: number;
   ground: { pos: Float32Array; uv: Float32Array; index: Uint32Array; image: ImageBitmap | null };
   roads: { pos: Float32Array; color: Float32Array };
-  buildings: { pos: Float32Array; color: Float32Array };
+  /** Generated building massing (also the collider); details come separately near the player. */
+  buildings: import('./buildings/bsoup.ts').BuildingArrays;
+  /** Worker time for the buildings of this tile, ms. */
+  buildMs?: number;
   trees: Float32Array; // x, y, z, crown scale, height scale, rotation per tree (TREE_STRIDE)
   signs: { pos: Float32Array; uv: Float32Array; image: ImageBitmap } | null;
   /** Named buildings and POIs: never targets of crime or fights (decisions.md). */

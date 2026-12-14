@@ -1,0 +1,125 @@
+// One material for every generated building: CC0 textures from public/models/manifest.json in a texture array
+// (one layer per material), tinted by the vertex colour, UVs in metres; windows painted in the shader from the
+// per-vertex window pattern (bsoup.ts Win), so mid-distance facades are never blank and cost no triangles.
+// High quality: MeshStandardMaterial + 512 px set; Low: MeshLambertMaterial + 256 px set.
+import * as THREE from 'three';
+import { edgeFog } from '../edgefog.ts';
+import { DEFAULT_LAYERS, type Layers } from './generate.ts';
+
+interface ManifestMat { layer: number; file: string; tileMeters?: number; tintable?: boolean }
+export interface Manifest { textureSets: Record<string, string>; materials: Record<string, ManifestMat>; groundMaterials?: Record<string, ManifestMat> }
+
+const MAX_LAYERS = 12;
+/** Texture contrast: 1 = as photographed; the owner chose clearly visible textures (D1). */
+const STRENGTH = 1.15;
+
+/** Layer per material name for the worker, from the manifest (missing roof entries fall back to the defaults). */
+export function layersOf(m: Manifest | null): Layers {
+  const out: Layers = { ...DEFAULT_LAYERS };
+  if (m) for (const [k, v] of Object.entries({ ...m.materials, ...(m.groundMaterials ?? {}) })) out[k] = v.layer;
+  return out;
+}
+
+export function createBuildingMaterial(high: boolean) {
+  const uniforms = {
+    uTex: { value: placeholder() },
+    uTexInfo: { value: Array.from({ length: MAX_LAYERS }, () => new THREE.Vector4(1, 1, 0, 0)) },
+    uTexAvg: { value: Array.from({ length: MAX_LAYERS }, () => new THREE.Vector3(1, 1, 1)) },
+  };
+  const mat = high
+    ? new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0 })
+    : new THREE.MeshLambertMaterial({ vertexColors: true });
+  mat.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, uniforms);
+    sh.vertexShader = `attribute vec2 aUvm;\nattribute float aLayer;\nattribute vec4 aWin;\nattribute vec2 aWin2;
+varying vec2 vUvm;\nvarying float vLayer;\nvarying vec4 vWin;\nvarying vec2 vWin2;\n` +
+      sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvUvm = aUvm; vLayer = aLayer; vWin = aWin; vWin2 = aWin2;');
+    sh.fragmentShader = `precision highp sampler2DArray;\nuniform sampler2DArray uTex;\nuniform vec4 uTexInfo[${MAX_LAYERS}];\nuniform vec3 uTexAvg[${MAX_LAYERS}];
+varying vec2 vUvm;\nvarying float vLayer;\nvarying vec4 vWin;\nvarying vec2 vWin2;\n` +
+      sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+{
+  int li = int(vLayer + 0.5);
+  vec4 info = uTexInfo[li];
+  vec3 t = texture(uTex, vec3(vUvm / info.x, vLayer)).rgb;
+  diffuseColor.rgb = info.y > 0.5 ? diffuseColor.rgb * mix(vec3(1.0), t / max(uTexAvg[li], vec3(0.02)), ${STRENGTH.toFixed(2)}) : t;
+  // Windows: floor height, bay, floors, floor-0 height; width share and shop-front flag (generate.ts sillOf/topOf).
+  if (vWin.y > 0.0) {
+    float fh = vWin.x, bay = vWin.y, hh = vUvm.y - vWin.w;
+    if (hh > 0.0 && hh < vWin.z * fh) {
+      float fi = floor(hh / fh), fy = hh - fi * fh;
+      bool shop = vWin2.y > 0.5 && fi < 0.5;
+      float sill = shop ? 0.3 : 0.9, top = shop ? fh - 0.4 : min(fh - 0.45, 2.3);
+      float hw = bay * (shop ? 0.85 : vWin2.x) * 0.5, bx = mod(vUvm.x, bay) - bay * 0.5;
+      float fr = 0.06, rv = 0.1;
+      // Fade the pattern out where it would alias (far away), towards its average darkening.
+      float aa = clamp(1.6 - (fwidth(vUvm.x) + fwidth(vUvm.y)) * 4.0, 0.0, 1.0);
+      if (abs(bx) < hw && fy > sill && fy < top) {
+        float gy = clamp((fy - sill) / (top - sill), 0.0, 1.0);
+        vec3 glass = mix(vec3(0.05, 0.07, 0.09), vec3(0.24, 0.31, 0.38), gy * 0.8 + 0.1 * sin(bx * 3.0 + fi));
+        vec3 frameC = vec3(0.80, 0.79, 0.76);
+        bool frame = abs(bx) > hw - fr || fy < sill + fr || fy > top - fr || (!shop && hw > 0.55 && abs(bx) < fr * 0.5);
+        bool reveal = !frame && (fy > top - fr - rv || abs(bx) > hw - fr - rv * 0.6);
+        vec3 w = frame ? frameC : reveal ? glass * 0.55 : glass;
+        diffuseColor.rgb = mix(diffuseColor.rgb * 0.8, w, aa);
+      } else if (aa < 1.0) {
+        diffuseColor.rgb *= mix(0.86, 1.0, aa);
+      }
+    }
+  }
+}`);
+  };
+  edgeFog(mat);
+  return {
+    material: mat,
+    /** Load the texture set into the array; the material works (untextured) until then. */
+    async load(manifest: Manifest, modelsUrl: string) {
+      const size = high ? 512 : 256, set = manifest.textureSets[String(size)] ?? 'tex/';
+      const mats = { ...manifest.materials, ...(manifest.groundMaterials ?? {}) };
+      const byLayer = new Map<number, ManifestMat>();
+      for (const m of Object.values(mats)) if (!byLayer.has(m.layer)) byLayer.set(m.layer, m);
+      // Roof materials have files but no entry of their own in the draft manifest.
+      for (const [name, layer, tileMeters, tintable] of [['clay_tile', DEFAULT_LAYERS.clay_tile, 2, true], ['bitumen', DEFAULT_LAYERS.bitumen, 3, true]] as const) {
+        if (!byLayer.has(layer)) byLayer.set(layer, { layer, file: `${name}.jpg`, tileMeters, tintable });
+      }
+      const n = Math.max(...byLayer.keys()) + 1, data = new Uint8Array(size * size * 4 * n).fill(255);
+      const cv = new OffscreenCanvas(size, size), g = cv.getContext('2d', { willReadFrequently: true })!;
+      await Promise.all([...byLayer.values()].map(async (m) => {
+        try {
+          const blob = await fetch(`${modelsUrl}${set}${m.file}`).then((r) => { if (!r.ok) throw new Error(`${r.status}`); return r.blob(); });
+          const img = await createImageBitmap(blob, { resizeWidth: size, resizeHeight: size });
+          return { m, img };
+        } catch (e) { console.warn('texture', m.file, e); return null; }
+      })).then((list) => {
+        for (const x of list) {
+          if (!x) continue;
+          const { m, img } = x;
+          g.clearRect(0, 0, size, size); g.drawImage(img, 0, 0); img.close();
+          const px = g.getImageData(0, 0, size, size).data;
+          data.set(px, m.layer * size * size * 4);
+          let r = 0, gg = 0, b = 0;
+          const lin = (v: number) => (v / 255) ** 2.2;
+          for (let i = 0; i < px.length; i += 64) { r += lin(px[i]); gg += lin(px[i + 1]); b += lin(px[i + 2]); }
+          const k = px.length / 64;
+          uniforms.uTexAvg.value[m.layer].set(r / k, gg / k, b / k);
+          uniforms.uTexInfo.value[m.layer].set(m.tileMeters ?? 3, m.tintable === false ? 0 : 1, 0, 0);
+        }
+      });
+      const tex = new THREE.DataArrayTexture(data, size, size, n);
+      tex.format = THREE.RGBAFormat;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.magFilter = THREE.LinearFilter;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.generateMipmaps = true;
+      tex.anisotropy = 4;
+      tex.needsUpdate = true;
+      uniforms.uTex.value = tex;
+    },
+  };
+}
+
+function placeholder() {
+  const t = new THREE.DataArrayTexture(new Uint8Array([255, 255, 255, 255]), 1, 1, 1);
+  t.needsUpdate = true;
+  return t;
+}

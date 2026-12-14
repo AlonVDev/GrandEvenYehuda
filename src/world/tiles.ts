@@ -5,17 +5,21 @@ import type { Physics } from '../physics.ts';
 import type { Collider } from '@dimforge/rapier3d';
 import { edgeFog } from './edgefog.ts';
 import { TILE } from './geom.ts';
+import type { BuildingArrays } from './buildings/bsoup.ts';
 import { TREE_STRIDE } from './mesher.ts';
 import type { FarMesh, TileEntry, TileIndex, TileMesh } from './types.ts';
 
 const key = (ix: number, iy: number) => `${ix},${iy}`;
 export const tileOf = (x: number, y: number) => [Math.floor(x / TILE), Math.floor(y / TILE)] as const;
 
-interface Loaded { group: THREE.Group; mesh: TileMesh; collider?: Collider; dispose: () => void }
+interface Loaded { group: THREE.Group; mesh: TileMesh; collider?: Collider; detail?: THREE.Mesh; dispose: () => void }
 
 const flat = (o: THREE.MeshLambertMaterialParameters = {}) => edgeFog(new THREE.MeshLambertMaterial({ flatShading: true, ...o }));
 const roadMat = flat({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-const buildingMat = flat({ vertexColors: true });
+/** Generated-building geometry: BSoup attributes (generator) or the old boxes padded to them (?gen=0). */
+function buildingGeometry(b: BuildingArrays) {
+  return geometry(b.pos, { normal: [b.normal, 3], color: [b.color, 3], aUvm: [b.uv, 2], aLayer: [b.layer, 1], aWin: [b.win, 4], aWin2: [b.win2, 2] });
+}
 const treeMat = flat({ vertexColors: true });
 
 function treeGeometry() {
@@ -69,8 +73,16 @@ export class World {
   /** Called when tiles or the overview change, so the mini-map redraws. */
   onMapChange = () => {};
   radius = 3;
+  /** Tiles within this distance get the near-player building details (generator L0). */
+  detailRadius = 1;
+  /** Building material (buildings/material.ts), set by main before tiles arrive. */
+  buildingMat: THREE.Material = new THREE.MeshLambertMaterial({ vertexColors: true });
+  /** Worker ms for buildings, last tile and last detail pass (?debug). */
+  workerMs = { tile: 0, detail: 0 };
+  private detailInflight = new Set<string>();
 
-  constructor(readonly index: TileIndex, readonly base: string, private scene: THREE.Scene, private physics: Physics, private renderer: THREE.WebGLRenderer) {
+  constructor(readonly index: TileIndex, readonly base: string, private scene: THREE.Scene, private physics: Physics, private renderer: THREE.WebGLRenderer,
+    options: { gen?: boolean; layers?: Record<string, number> } = {}) {
     for (const e of index.tiles) this.entries.set(key(e.ix, e.iy), e);
     this.minIx = Math.min(...index.tiles.map((t) => t.ix));
     this.minIy = Math.min(...index.tiles.map((t) => t.iy));
@@ -78,12 +90,13 @@ export class World {
     this.mask = new THREE.DataTexture(new Uint8Array(w * h), w, h, THREE.RedFormat);
     this.mask.needsUpdate = true;
     scene.add(this.root);
-    this.worker.postMessage({ type: 'base', base });
+    this.worker.postMessage({ type: 'base', base, gen: options.gen, layers: options.layers });
     this.worker.onmessage = (ev) => this.onMessage(ev.data);
   }
 
   private onMessage(m: any) {
     if (m.type === 'tile') this.add(m.mesh);
+    else if (m.type === 'detail') this.addDetail(m.ix, m.iy, m.detail, m.ms);
     else if (m.type === 'error') { console.error('tile worker:', m.message); if (m.entry) this.inflight.delete(key(m.entry.ix, m.entry.iy)); }
     if (m.id && this.waiters.has(m.id)) { this.waiters.get(m.id)!(m.result ?? null); this.waiters.delete(m.id); }
   }
@@ -108,6 +121,10 @@ export class World {
       if (t.group.visible !== show) { t.group.visible = show; this.setMask(t.mesh.ix, t.mesh.iy, show ? 255 : 0); }
       if (d <= 1 && !t.collider) t.collider = this.physics.addTile(t.mesh);
       else if (d > 1 && t.collider) { this.physics.remove(t.collider); t.collider = undefined; }
+      if (d <= this.detailRadius && !t.detail && !this.detailInflight.has(k) && this.detailInflight.size < 2) {
+        const e = this.entries.get(k);
+        if (e) { this.detailInflight.add(k); this.worker.postMessage({ type: 'detail', entry: e }); }
+      } else if (d > this.detailRadius && t.detail) this.dropDetail(t);
     }
     if (this.inflight.size >= 2) return;
     let best: TileEntry | null = null, bestD = Infinity;
@@ -127,6 +144,21 @@ export class World {
     this.worker.postMessage({ type: 'lang', lang });
     for (const t of this.loaded.values()) { t.dispose(); this.setMask(t.mesh.ix, t.mesh.iy, 0); }
     this.loaded.clear();
+  }
+
+  private addDetail(ix: number, iy: number, arr: BuildingArrays, ms: number) {
+    const k = key(ix, iy), t = this.loaded.get(k);
+    this.detailInflight.delete(k);
+    this.workerMs.detail = ms;
+    if (!t || t.detail || !arr.pos.length) return;
+    const mesh = new THREE.Mesh(buildingGeometry(arr), this.buildingMat);
+    mesh.receiveShadow = true; mesh.castShadow = false; // small parts: shadows would cost more than they show
+    t.detail = mesh; t.group.add(mesh);
+  }
+
+  private dropDetail(t: Loaded) {
+    if (!t.detail) return;
+    t.group.remove(t.detail); t.detail.geometry.dispose(); t.detail = undefined;
   }
 
   hasTile(x: number, y: number) { return this.entries.has(key(...tileOf(x, y))); }
@@ -155,7 +187,8 @@ export class World {
     disposables.push(gtex, gmat, { dispose: () => m.ground.image!.close() });
     add(new THREE.Mesh(geometry(m.ground.pos, { uv: [m.ground.uv, 2] }, m.ground.index), gmat));
     if (m.roads.pos.length) add(new THREE.Mesh(geometry(m.roads.pos, { color: [m.roads.color, 3] }), roadMat));
-    if (m.buildings.pos.length) add(new THREE.Mesh(geometry(m.buildings.pos, { color: [m.buildings.color, 3] }), buildingMat), true);
+    if (m.buildings.pos.length) add(new THREE.Mesh(buildingGeometry(m.buildings), this.buildingMat), true);
+    if (m.buildMs != null) this.workerMs.tile = m.buildMs;
     if (m.signs) {
       const stex = texture(m.signs.image, this.renderer), smat = edgeFog(new THREE.MeshLambertMaterial({ map: stex }));
       disposables.push(stex, smat, { dispose: () => m.signs!.image.close() });
@@ -181,7 +214,7 @@ export class World {
     this.root.add(group);
     this.loaded.set(k, {
       group, mesh: m,
-      dispose: () => { m.map.image.close(); this.onMapChange(); this.root.remove(group); for (const d of disposables) d.dispose(); if (this.loaded.get(k)?.collider) this.physics.remove(this.loaded.get(k)!.collider!); },
+      dispose: () => { const me = this.loaded.get(k); if (me) this.dropDetail(me); m.map.image.close(); this.onMapChange(); this.root.remove(group); for (const d of disposables) d.dispose(); if (this.loaded.get(k)?.collider) this.physics.remove(this.loaded.get(k)!.collider!); },
     });
     this.setMask(m.ix, m.iy, 255);
     this.onMapChange();

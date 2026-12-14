@@ -4,15 +4,50 @@ import { farMesh } from './far.ts';
 import { Soup } from './geom.ts';
 import { type Lang, building, ground, junctions, mapLabels, nearestRoad, protectedIds, roads, signPois, signs, terrainFn, trees } from './mesher.ts';
 import type { Skyline, TileData, TileEntry, TileMesh } from './types.ts';
+import { BSoup, type BuildingArrays, buildingTransfer } from './buildings/bsoup.ts';
+import { DEFAULT_LAYERS, type Layers, generate } from './buildings/generate.ts';
 
 let base = '';
 let lang: Lang = 'he';
-const load = (e: TileEntry): Promise<TileData> => fetch(`${base}${e.file}?v=${e.sha1}`).then((r) => r.json());
+/** Building generator on (default) or the old boxes (?gen=0); texture layers from the manifest. */
+let gen = true;
+let layers: Layers = DEFAULT_LAYERS;
+// A few parsed tiles kept for the detail pass, which comes soon after the tile itself.
+const cache = new Map<string, Promise<TileData>>();
+const load = (e: TileEntry): Promise<TileData> => {
+  const k = `${e.file}?v=${e.sha1}`;
+  let p = cache.get(k);
+  if (!p) { p = fetch(`${base}${k}`).then((r) => r.json()); cache.set(k, p); if (cache.size > 16) cache.delete(cache.keys().next().value!); }
+  return p;
+};
+
+/** Old look (?gen=0): flat-coloured boxes from mesher.building(), padded to the generator's attributes. */
+function oldBuildings(t: TileData, hAt: ReturnType<typeof terrainFn>): BuildingArrays {
+  const s = new Soup(); for (const x of t.buildings) building(s, x, hAt);
+  const { pos, color } = s.out(), n = pos.length / 3, normal = new Float32Array(pos.length);
+  for (let i = 0; i < pos.length; i += 9) {
+    const ux = pos[i + 3] - pos[i], uy = pos[i + 4] - pos[i + 1], uz = pos[i + 5] - pos[i + 2], vx = pos[i + 6] - pos[i], vy = pos[i + 7] - pos[i + 1], vz = pos[i + 8] - pos[i + 2];
+    let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l;
+    for (let k = 0; k < 3; k++) normal.set([nx, ny, nz], i + k * 3);
+  }
+  return { pos, normal, color, uv: new Float32Array(n * 2), layer: new Float32Array(n), win: new Float32Array(n * 4), win2: new Float32Array(n * 2) };
+}
+
+function genBuildings(t: TileData, hAt: ReturnType<typeof terrainFn>, detail: BSoup | null) {
+  const mass = new BSoup(), plots = new Map((t.plots ?? []).map((p) => [p.id, p]));
+  for (const b of t.buildings) {
+    try { generate(b, hAt, mass, { layers, pois: t.pois, plot: plots.get(b.id), detail }); }
+    catch (err) { console.warn('building', b.id, err); }
+  }
+  return mass;
+}
 
 function meshTile(t: TileData): { mesh: TileMesh; transfer: Transferable[] } {
   const hAt = terrainFn(t);
   const r = new Soup(); roads(r, t.roads, hAt);
-  const b = new Soup(); for (const x of t.buildings) building(b, x, hAt);
+  const t0 = performance.now();
+  const bld = gen ? genBuildings(t, hAt, null).out() : oldBuildings(t, hAt);
+  const ms = performance.now() - t0;
   const pois = signPois(t), streets = junctions(t, lang);
   let sign: TileMesh['signs'] = null;
   if (pois.length || streets.length) { const s = signs(t, hAt, pois, streets); sign = { pos: s.pos, uv: s.uv, image: bakeSigns(s.texts, s.atlas) }; }
@@ -20,11 +55,11 @@ function meshTile(t: TileData): { mesh: TileMesh; transfer: Transferable[] } {
   const mesh: TileMesh = {
     ix: t.ix, iy: t.iy,
     ground: { ...g, image: bakeGround(t) },
-    roads: r.out(), buildings: b.out(), trees: trees(t, hAt), signs: sign, protectedIds: protectedIds(t),
+    roads: r.out(), buildings: bld, buildMs: ms, trees: trees(t, hAt), signs: sign, protectedIds: protectedIds(t),
     map: { image: bakeMap(t), labels: mapLabels(t, lang) },
   };
   const transfer: Transferable[] = [g.pos.buffer, g.uv.buffer, g.index.buffer, mesh.ground.image!, mesh.roads.pos.buffer, mesh.roads.color.buffer,
-    mesh.buildings.pos.buffer, mesh.buildings.color.buffer, mesh.trees.buffer, mesh.map.image];
+    ...buildingTransfer(bld), mesh.trees.buffer, mesh.map.image];
   if (sign) transfer.push(sign.pos.buffer, sign.uv.buffer, sign.image);
   return { mesh, transfer };
 }
@@ -32,11 +67,17 @@ function meshTile(t: TileData): { mesh: TileMesh; transfer: Transferable[] } {
 self.onmessage = async (ev: MessageEvent) => {
   const m = ev.data;
   try {
-    if (m.type === 'base') base = m.base;
+    if (m.type === 'base') { base = m.base; gen = m.gen ?? true; layers = m.layers ?? DEFAULT_LAYERS; }
     else if (m.type === 'lang') lang = m.lang;
     else if (m.type === 'tile') {
       const { mesh, transfer } = meshTile(await load(m.entry));
       postMessage({ type: 'tile', mesh }, { transfer });
+    } else if (m.type === 'detail') {
+      // Near-player details (generator L0): sills, shutters, doors, balconies, AC units, roof equipment.
+      const t = await load(m.entry), t0 = performance.now(), d = new BSoup();
+      if (gen) genBuildings(t, terrainFn(t), d);
+      const detail = d.out();
+      postMessage({ type: 'detail', ix: t.ix, iy: t.iy, detail, ms: performance.now() - t0 }, { transfer: buildingTransfer(detail) });
     } else if (m.type === 'mapTile') {
       // Big map only: picture and labels, no meshing.
       const t = await load(m.entry), image = bakeMap(t, m.size);

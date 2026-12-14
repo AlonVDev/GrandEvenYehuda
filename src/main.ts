@@ -9,6 +9,7 @@ import { UI, type Settings } from './ui.ts';
 import { setEdgeField } from './world/edgefog.ts';
 import { GIVE, PlayArea } from './world/playarea.ts';
 import { World, tileOf } from './world/tiles.ts';
+import { type Manifest, createBuildingMaterial, layersOf } from './world/buildings/material.ts';
 import type { TileIndex } from './world/types.ts';
 
 const params = new URLSearchParams(location.search);
@@ -56,8 +57,19 @@ addEventListener('resize', resize);
 resize();
 
 const base = new URL(`${import.meta.env.BASE_URL}chunks/`, location.href).href; // absolute: workers resolve relative URLs against their own script
-const [physics, index] = await Promise.all([createPhysics(), fetch(`${base}index.json`).then((r) => r.json() as Promise<TileIndex>)]);
-const world = new World(index, base, scene, physics, renderer);
+const modelsUrl = new URL(`${import.meta.env.BASE_URL}models/`, location.href).href;
+const [physics, index, manifest] = await Promise.all([
+  createPhysics(), fetch(`${base}index.json`).then((r) => r.json() as Promise<TileIndex>),
+  fetch(`${modelsUrl}manifest.json`).then((r) => r.json() as Promise<Manifest>).catch(() => null),
+]);
+// Building generator (?gen=0 shows the old boxes). Texture set and material follow the graphics setting at load.
+const gen = params.get('gen') !== '0';
+const startSettings = JSON.parse(localStorage.getItem('settings') ?? '{}') as Partial<Settings>;
+const highQuality = startSettings.quality === 'high' || ((startSettings.quality ?? 'auto') === 'auto' && !matchMedia('(pointer: coarse)').matches);
+const bmat = createBuildingMaterial(highQuality);
+if (gen && manifest) bmat.load(manifest, modelsUrl).catch((e) => console.warn('building textures', e));
+const world = new World(index, base, scene, physics, renderer, { gen, layers: layersOf(manifest) });
+world.buildingMat = bmat.material;
 const area = new PlayArea(index.playarea.polygon);
 setEdgeField(area.distanceField(12, 480)); // covers the 200 m strip and the ring tiles' outer corners
 // Start at the council and shops (decisions.md, "After M1"). Data frame, meters from the map origin.
@@ -75,6 +87,7 @@ function applySettings(s: Settings) {
   const low = s.quality === 'low' || (s.quality === 'auto' && matchMedia('(pointer: coarse)').matches);
   renderer.setPixelRatio(low ? 1 : Math.min(devicePixelRatio, 2));
   world.radius = low ? 2 : 3;
+  world.detailRadius = low ? 0 : 1;
   sun.castShadow = !low;
   (scene.fog as THREE.Fog).far = low ? 1800 : 2800;
   input.sensitivity = s.sensitivity;
@@ -163,6 +176,7 @@ renderer.setAnimationLoop((now) => {
       `tiles ${world.loaded.size} (+${world.inflight.size})  colliders ${[...world.loaded.values()].filter((t) => t.collider).length}`,
       `geo ${info.memory.geometries}  tex ${info.memory.textures}${mem ? `  heap ${(mem.usedJSHeapSize / 1e6).toFixed(0)}MB` : ''}`,
       `pos ${q.x.toFixed(0)}, ${(-q.z).toFixed(0)}  elev ${q.y.toFixed(1)}  tile ${ix},${iy}`,
+      `buildings ${gen ? 'gen' : 'old'}  worker ms tile ${world.workerMs.tile.toFixed(0)} detail ${world.workerMs.detail.toFixed(0)}`,
       `protected ids ${world.protectedIds.size}  skyline ${world.farMs ? `${world.farMs.toFixed(0)} ms` : '…'}`,
     ].join('\n');
   }
