@@ -88,3 +88,7 @@ Every answer from the owner, newest last. Read before starting work.
 - The owner said they did not write the Google Maps/Street View rule and asked for it to be deleted. It is now gone from CLAUDE.md, prompts.md and .claude/agents/map.md. Google Open Buildings (open data, CC BY 4.0) can now be used.
 - Still in place: no downloading against a site's terms and no getting around bot blocks. That rule covers every site, Google's included.
 - The owner asked the researcher to check whether GovMap's aerial photos can be downloaded for our use. The researcher looks only for official or permitted ways to download them.
+
+## 2026-12-14: Git workflow
+- The owner: commit and push only to main, with no side branches. A push to main still deploys the live site.
+- Branches main-fbmtcn and claude/optimistic-galileo-f4uw8k are to be deleted. docs/handoff.md was moved to main first.
