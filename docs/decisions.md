@@ -175,3 +175,9 @@ Every answer from the owner, newest last. Read before starting work.
 ## 2026-12-14: Building generator plan; English shop names
 - The coder writes the building generator plan (confirm the spec format, build each house from its spec with the 7 textures, pilot on the council street). The owner approves the plan before any building.
 - The map teammate looks up English names for the 92 Hebrew-only Overture shops (request 8); signs without one stay in Hebrew.
+
+## 2026-12-14 (night): Exact shapes, Google Images, geographer
+- The owner repeated: every building should get its exact real-world shape. The generator plan must support any footprint and parts.
+- The owner asked to add Google Images as a photo source, and to find, date and locate photos of landmarks, places and houses. Lead's handling while the owner sleeps: the standing rule (no downloading against a site's terms, no getting around blocks) still applies, and Google's terms forbid scraping Google Images. So Google Images is used only through Google's official image-search API (or a comparable official API) with a key the owner creates; a researcher checks which official APIs exist, their free quota and terms tonight, and writes the owner's steps.
+- New agent **geographer** (sonnet), at the owner's suggestion: finds photos from allowed sources, dates them, pins each to the building and viewpoint, and keeps a photo catalogue in data/photos/catalogue.json for the surveyor. Definition .claude/agents/geographer.md, prompt in prompts.md. Buildings only: no people, faces, plates, residents' names or who lives where; no private social-media posts.
+- Tonight: the geographer starts on Commons and KartaView (already allowed).
