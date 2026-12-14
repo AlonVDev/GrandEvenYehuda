@@ -506,22 +506,23 @@
  "attribution": [
   "Map data (c) OpenStreetMap contributors, licensed under the Open Database License (ODbL) 1.0. https://www.openstreetmap.org/copyright",
   "Tree canopy: Survey of Israel (the Mapping Center of Israel), National Tree Canopy dataset from 2021 aerial photos (published 2023), via data.gov.il under its terms of use; used and modified by this project, not endorsed by the State of Israel. https://data.gov.il/dataset/nationalcanopytrees",
-  "Contains modified Copernicus DEM GLO-30 data (c) European Union / ESA, provided free of charge. https://doi.org/10.5270/ESA-c5d3d65"
+  "Contains modified Copernicus DEM GLO-30 data (c) European Union / ESA, provided free of charge. https://doi.org/10.5270/ESA-c5d3d65",
+  "Shop names: places data (c) Overture Maps Foundation (release 2026-11-18.0), CDLA Permissive 2.0 (Meta, Microsoft and other sources). https://docs.overturemaps.org"
  ],
  "tiles": [
   {
    "ix": -1,
    "iy": -1,
    "file": "c_-1_-1.json",
-   "bytes": 48163,
-   "gzip_bytes": 10882,
-   "sha1": "bae35fde0aaf",
+   "bytes": 48411,
+   "gzip_bytes": 11038,
+   "sha1": "c3c70345e937",
    "counts": {
     "roads": 29,
     "sidewalks": 53,
     "buildings": 60,
     "areas": 14,
-    "pois": 2,
+    "pois": 3,
     "traffic": 0,
     "trees": 217
    },
@@ -553,15 +554,15 @@
    "ix": 0,
    "iy": -1,
    "file": "c_0_-1.json",
-   "bytes": 46485,
-   "gzip_bytes": 12123,
-   "sha1": "3054f703f504",
+   "bytes": 46959,
+   "gzip_bytes": 12345,
+   "sha1": "da970e1175dd",
    "counts": {
     "roads": 40,
     "sidewalks": 49,
     "buildings": 37,
     "areas": 15,
-    "pois": 6,
+    "pois": 8,
     "traffic": 0,
     "trees": 274
    },
@@ -573,15 +574,15 @@
    "ix": 0,
    "iy": 0,
    "file": "c_0_0.json",
-   "bytes": 41761,
-   "gzip_bytes": 10850,
-   "sha1": "cb358407a6c4",
+   "bytes": 42016,
+   "gzip_bytes": 11003,
+   "sha1": "a8daf8a297a3",
    "counts": {
     "roads": 26,
     "sidewalks": 58,
     "buildings": 44,
     "areas": 9,
-    "pois": 0,
+    "pois": 1,
     "traffic": 0,
     "trees": 194
    },

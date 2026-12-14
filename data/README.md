@@ -73,3 +73,8 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 - Runs on trimmed data after `build_records.py --fill`, re-runnable (output depends only on type, footprint, id, neighbours). OSM `height`/`building:levels` are kept (`height_src: osm`, 7 buildings left in the play area; no raw OSM on this machine to re-read tags). Hand-set landmark heights live in `config/photo_facts.json` (`height_m {v, conf, note}`) and give `height_src: "photo"`. All other buildings get `height_src: "guess"` with a new tile field `height_rule` (short text of the rule used). Photo-sourced buildings also get `height_conf`.
 - Records in `buildings/`: `height_m {v, src, conf, rule?}`; `floors` re-derived for guessed ones.
 - Rule classes: tiny, outbuilding, house1, house2, villa, villa_big, block, district_block, wide_low, big_public, by_type (see script header).
+
+## Overture places as shop signs (2026-12-14, additive; `fetch_overture_places.py`, `add_overture_places.py`)
+- `pois[]` gain records `{id "ov_...", kind "overture:<category>", x, y, name, name_en?, src:"overture", conf, protected:true, overture_id}` (129 inside the play area). Filters and counts: `reports/overture_places.md`. Same-name OSM POIs within 30 m, confidence < 0.7 and person-name-only places are left out.
+- `chunks/protected_ids.json` (listed in `index.json` as `protected_ids`): every id that no crime or fight may target (named POIs from OSM and Overture, named buildings, the buildings that hold a named POI) plus `overture_poi_ids`. It follows the rule of `protectedIds()` in the game, so the game's own list already includes the new POIs.
+- The owner wants the real shop-sign designs later; the signs today only show the name.
