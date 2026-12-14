@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import type { Physics } from './physics.ts';
 import type { Actions } from './input/input.ts';
+import { EYE_H } from './player.ts';
 import type { Collider } from '@dimforge/rapier3d';
 
 const ZOOMS = [5, 16, 70];
@@ -24,7 +25,7 @@ export class FollowCamera {
       if (this.zoomIndex === 2) this.pitch = Math.max(this.pitch, 0.9);
     }
     this.dist = Math.min(150, Math.max(2.5, this.dist * (1 + a.zoom * 0.12)));
-    const head = target.clone().add(new THREE.Vector3(0, 1.6, 0));
+    const head = target.clone().add(new THREE.Vector3(0, EYE_H, 0));
     const dir = new THREE.Vector3(Math.sin(this.yaw) * Math.cos(this.pitch), Math.sin(this.pitch), Math.cos(this.yaw) * Math.cos(this.pitch));
     const { RAPIER, world } = this.physics;
     const hit = world.castRay(new RAPIER.Ray(head, dir), this.dist, true, undefined, undefined, this.ignore);

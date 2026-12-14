@@ -4,7 +4,10 @@ import type { Physics } from './physics.ts';
 import type { Actions } from './input/input.ts';
 import type { PlayArea } from './world/playarea.ts';
 
-const HALF = 0.55, RADIUS = 0.35; // capsule: 1.8 m tall
+/** Player height: an average 1.76 m (owner, 2026-12-14). Eye height for the camera target. */
+export const PLAYER_H = 1.76, EYE_H = 1.64;
+const RADIUS = 0.35, HALF = PLAYER_H / 2 - RADIUS; // capsule: PLAYER_H tall
+const FIGURE_H = 1.92; // the primitive figure below as modelled (feet at 0, head top at 1.92)
 const WALK = 4, RUN = 8.5, JUMP = 6.5, GRAVITY = 22;
 
 function figure() {
@@ -25,6 +28,7 @@ function figure() {
   const legs = [limb(-0.13, 0.9, 0.86, 0.17, jeans, shoe), limb(0.13, 0.9, 0.86, 0.17, jeans, shoe)];
   const arms = [limb(-0.33, 1.46, 0.62, 0.13, shirt), limb(0.33, 1.46, 0.62, 0.13, shirt)];
   for (const a of arms) part(new THREE.BoxGeometry(0.12, 0.14, 0.12), skin, -0.36, a.children[0]); // hands
+  g.scale.setScalar(PLAYER_H / FIGURE_H); // feet stay at 0
   return { g, legs, arms };
 }
 

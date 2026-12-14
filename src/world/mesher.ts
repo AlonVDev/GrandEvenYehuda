@@ -75,11 +75,14 @@ export function building(s: Soup, b: Building, hAt: Height, far = false) {
     cap(s, ring, holes, z, roofCol);
     return;
   }
-  const roofH = pitched ? Math.min(Math.max(box_.b * 0.6, 1), 4, b.h * 0.45) : 0;
-  const eave = top - roofH;
+  // Heights in the data are floors x 3.1 m + 1 m for the roof (data/scripts/improve_heights.py), so a pitched roof
+  // takes only that 1 m from the walls and rises above `h`; before, it ate up to 4 m and two-storey houses had
+  // one-and-a-half-storey walls.
+  const roofH = pitched ? Math.min(Math.max(box_.b * 0.6, 1), 3.5) : 0;
+  const eave = top - Math.min(roofH, 1), ridge = eave + roofH;
   walls(s, ring, base, eave, wall);
   for (const h of holes) walls(s, h, base, eave, wall);
-  if (pitched) return pitchedRoof(s, box_, eave, top, b.roof === 'gabled', roofCol, wall);
+  if (pitched) return pitchedRoof(s, box_, eave, ridge, b.roof === 'gabled', roofCol, wall);
   cap(s, ring, holes, eave, roofCol);
   // Solar water heater (dud shemesh) on most flat home roofs: panel facing south plus a white tank.
   const homeSized = area > 50 && area < 500 && HOME_TYPES.has(b.type);

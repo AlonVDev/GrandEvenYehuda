@@ -45,7 +45,10 @@ test('clockwise rings and hipped roofs still face outward', () => {
     const cx = (pos[i * 9] + pos[i * 9 + 3] + pos[i * 9 + 6]) / 3, cz = (pos[i * 9 + 2] + pos[i * 9 + 5] + pos[i * 9 + 8]) / 3;
     assert.ok((cx - 6) * n[0] + (cz + 4) * n[2] + n[1] * 0.01 > -1e-6, `triangle ${i} faces inward`);
   }
-  assert.ok(Math.max(...pos.filter((_, k) => k % 3 === 1)) === 7);
+  // Walls keep the floors (h minus the data's 1 m roof allowance); the 2.4 m roof (0.6 x half-width 4) rises above.
+  const ys = pos.filter((_, k) => k % 3 === 1);
+  assert.ok(Math.abs(Math.max(...ys) - 8.4) < 1e-5, `ridge at ${Math.max(...ys)}`);
+  assert.ok(ys.some((y) => Math.abs(y - 6) < 1e-5), 'eave at h - 1');
 });
 
 test('oriented box of a rotated rectangle', () => {
