@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-14T21:16Z",
+ "generated": "2026-12-14T22:58Z",
  "frame": "local tmerc metres, origin lat 32.268 lon 34.88 (data/chunks/index.json)",
  "sources": {
   "kartaview": "api.kartaview.org 2.0/photo, grid scan radius 150 m step 200 m, 2026-12-14. 234 photos reached, 160 inside the play area, 20 with a building within 40 m in view. Image hosts storage13 (502 unreachable), storage7 and cdn.kartaview.org (403 refused) so no image was viewed.",
@@ -791,6 +791,1828 @@
    ],
    "downloaded": false,
    "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+  },
+  {
+   "id": "commons:104458 even yehuda - the house of the guards PikiWiki Israel.jpg",
+   "source": "commons",
+   "source_id": "144702994",
+   "title": "104458 even yehuda - the house of the guards PikiWiki Israel.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:104458_even_yehuda_-_the_house_of_the_guards_PikiWiki_Israel.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/104458_even_yehuda_-_the_house_of_the_guards_PikiWiki_Israel.jpg",
+   "license": "CC BY 2.5",
+   "author": "סתיו קונשטיק",
+   "credit": "סתיו קונשטיק, CC BY 2.5, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.271389,
+    "lon": 34.881667,
+    "x": 157.1,
+    "y": 375.8,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2018",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2024-01-29"
+   },
+   "subject": "guard house (Beit HaShomer) exterior",
+   "shows": [
+    {
+     "building": "w1087141032",
+     "band": "A",
+     "side_seen": "see title (exterior, sign, side wall)",
+     "confidence": "likely",
+     "how": "title + geotag"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": "Researcher read these 4 by eye earlier (docs: data/config/photo_review.json): no faces/plates; 104459 is a close-up of the info sign."
+  },
+  {
+   "id": "commons:104459 even yehuda - the house of the guards PikiWiki Israel.jpg",
+   "source": "commons",
+   "source_id": "144704328",
+   "title": "104459 even yehuda - the house of the guards PikiWiki Israel.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:104459_even_yehuda_-_the_house_of_the_guards_PikiWiki_Israel.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/104459_even_yehuda_-_the_house_of_the_guards_PikiWiki_Israel.jpg",
+   "license": "CC BY 2.5",
+   "author": "סתיו קונשטיק",
+   "credit": "סתיו קונשטיק, CC BY 2.5, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.271667,
+    "lon": 34.881667,
+    "x": 157.1,
+    "y": 406.6,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2018",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2024-01-29"
+   },
+   "subject": "guard house (Beit HaShomer) exterior",
+   "shows": [
+    {
+     "building": "w1087141032",
+     "band": "A",
+     "side_seen": "see title (exterior, sign, side wall)",
+     "confidence": "likely",
+     "how": "title + geotag"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": "Researcher read these 4 by eye earlier (docs: data/config/photo_review.json): no faces/plates; 104459 is a close-up of the info sign."
+  },
+  {
+   "id": "commons:104460 even yehuda - the house of the guards PikiWiki Israel.jpg",
+   "source": "commons",
+   "source_id": "144704335",
+   "title": "104460 even yehuda - the house of the guards PikiWiki Israel.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:104460_even_yehuda_-_the_house_of_the_guards_PikiWiki_Israel.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/104460_even_yehuda_-_the_house_of_the_guards_PikiWiki_Israel.jpg",
+   "license": "CC BY 2.5",
+   "author": "סתיו קונשטיק",
+   "credit": "סתיו קונשטיק, CC BY 2.5, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.271667,
+    "lon": 34.881667,
+    "x": 157.1,
+    "y": 406.6,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2018",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2024-01-29"
+   },
+   "subject": "guard house (Beit HaShomer) exterior",
+   "shows": [
+    {
+     "building": "w1087141032",
+     "band": "A",
+     "side_seen": "see title (exterior, sign, side wall)",
+     "confidence": "likely",
+     "how": "title + geotag"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": "Researcher read these 4 by eye earlier (docs: data/config/photo_review.json): no faces/plates; 104459 is a close-up of the info sign."
+  },
+  {
+   "id": "commons:104461 even yehuda - the house of the guards PikiWiki Israel.jpg",
+   "source": "commons",
+   "source_id": "144704331",
+   "title": "104461 even yehuda - the house of the guards PikiWiki Israel.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:104461_even_yehuda_-_the_house_of_the_guards_PikiWiki_Israel.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/84/104461_even_yehuda_-_the_house_of_the_guards_PikiWiki_Israel.jpg",
+   "license": "CC BY 2.5",
+   "author": "סתיו קונשטיק",
+   "credit": "סתיו קונשטיק, CC BY 2.5, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.271667,
+    "lon": 34.881667,
+    "x": 157.1,
+    "y": 406.6,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2018",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2024-01-29"
+   },
+   "subject": "guard house (Beit HaShomer) exterior",
+   "shows": [
+    {
+     "building": "w1087141032",
+     "band": "A",
+     "side_seen": "see title (exterior, sign, side wall)",
+     "confidence": "likely",
+     "how": "title + geotag"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": "Researcher read these 4 by eye earlier (docs: data/config/photo_review.json): no faces/plates; 104459 is a close-up of the info sign."
+  },
+  {
+   "id": "commons:94934 foundersamp39 square PikiWiki Israel.jpg",
+   "source": "commons",
+   "source_id": "130163722",
+   "title": "94934 foundersamp39 square PikiWiki Israel.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:94934_foundersamp39_square_PikiWiki_Israel.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/94934_foundersamp39_square_PikiWiki_Israel.jpg",
+   "license": "CC BY 2.5",
+   "author": "דוידי ורדי",
+   "credit": "דוידי ורדי, CC BY 2.5, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.269174,
+    "lon": 34.880511,
+    "x": 48.1,
+    "y": 130.2,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "15.2.2023",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2023-03-30"
+   },
+   "subject": "Founders Square, night aerial",
+   "shows": [
+    {
+     "building": "w1082861005",
+     "band": "A",
+     "side_seen": "from above",
+     "confidence": "unsure",
+     "how": "title + geotag 14 m; central drum, earlier review: night aerial, colour uncertain"
+    }
+   ],
+   "viewed": true,
+   "downloaded": false,
+   "notes": "Night aerial; style only."
+  },
+  {
+   "id": "commons:97211 beit hashomer in even yehuda PikiWiki Israel.jpg",
+   "source": "commons",
+   "source_id": "136081102",
+   "title": "97211 beit hashomer in even yehuda PikiWiki Israel.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:97211_beit_hashomer_in_even_yehuda_PikiWiki_Israel.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/60/97211_beit_hashomer_in_even_yehuda_PikiWiki_Israel.jpg",
+   "license": "CC BY 2.5",
+   "author": "דר' אבישי טייכר",
+   "credit": "דר' אבישי טייכר, CC BY 2.5, via Wikimedia Commons",
+   "camera": {
+    "lat": null,
+    "lon": null,
+    "x": null,
+    "y": null,
+    "heading_deg": null,
+    "pos_src": "none (file has no geotag)",
+    "heading_src": "unknown",
+    "pos_conf": null
+   },
+   "date": {
+    "value": "4.8.2023",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2023-08-17"
+   },
+   "subject": "Beit HaShomer (guard house)",
+   "shows": [
+    {
+     "building": "w1087141032",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "likely",
+     "how": "title only: no geotag"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": "No geotag; identity from the title."
+  },
+  {
+   "id": "commons:97212 beit hashomer in even yehuda PikiWiki Israel.jpg",
+   "source": "commons",
+   "source_id": "136081101",
+   "title": "97212 beit hashomer in even yehuda PikiWiki Israel.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:97212_beit_hashomer_in_even_yehuda_PikiWiki_Israel.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/97212_beit_hashomer_in_even_yehuda_PikiWiki_Israel.jpg",
+   "license": "CC BY 2.5",
+   "author": "דר' אבישי טייכר",
+   "credit": "דר' אבישי טייכר, CC BY 2.5, via Wikimedia Commons",
+   "camera": {
+    "lat": null,
+    "lon": null,
+    "x": null,
+    "y": null,
+    "heading_deg": null,
+    "pos_src": "none (file has no geotag)",
+    "heading_src": "unknown",
+    "pos_conf": null
+   },
+   "date": {
+    "value": "4.8.2023",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2023-08-17"
+   },
+   "subject": "Beit HaShomer (guard house)",
+   "shows": [
+    {
+     "building": "w1087141032",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "likely",
+     "how": "title only: no geotag"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": "No geotag; identity from the title."
+  },
+  {
+   "id": "commons:97213 beit hashomer in even yehuda PikiWiki Israel.jpg",
+   "source": "commons",
+   "source_id": "136081103",
+   "title": "97213 beit hashomer in even yehuda PikiWiki Israel.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:97213_beit_hashomer_in_even_yehuda_PikiWiki_Israel.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/97213_beit_hashomer_in_even_yehuda_PikiWiki_Israel.jpg",
+   "license": "CC BY 2.5",
+   "author": "דר' אבישי טייכר",
+   "credit": "דר' אבישי טייכר, CC BY 2.5, via Wikimedia Commons",
+   "camera": {
+    "lat": null,
+    "lon": null,
+    "x": null,
+    "y": null,
+    "heading_deg": null,
+    "pos_src": "none (file has no geotag)",
+    "heading_src": "unknown",
+    "pos_conf": null
+   },
+   "date": {
+    "value": "4.8.2023",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2023-08-17"
+   },
+   "subject": "Beit HaShomer (guard house)",
+   "shows": [
+    {
+     "building": "w1087141032",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "likely",
+     "how": "title only: no geotag"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": "No geotag; identity from the title."
+  },
+  {
+   "id": "commons:97214 beit hashomer in even yehuda PikiWiki Israel.jpg",
+   "source": "commons",
+   "source_id": "136081106",
+   "title": "97214 beit hashomer in even yehuda PikiWiki Israel.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:97214_beit_hashomer_in_even_yehuda_PikiWiki_Israel.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/06/97214_beit_hashomer_in_even_yehuda_PikiWiki_Israel.jpg",
+   "license": "CC BY 2.5",
+   "author": "דר' אבישי טייכר",
+   "credit": "דר' אבישי טייכר, CC BY 2.5, via Wikimedia Commons",
+   "camera": {
+    "lat": null,
+    "lon": null,
+    "x": null,
+    "y": null,
+    "heading_deg": null,
+    "pos_src": "none (file has no geotag)",
+    "heading_src": "unknown",
+    "pos_conf": null
+   },
+   "date": {
+    "value": "4.8.2023",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2023-08-17"
+   },
+   "subject": "Beit HaShomer (guard house)",
+   "shows": [
+    {
+     "building": "w1087141032",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "likely",
+     "how": "title only: no geotag"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": "No geotag; identity from the title."
+  },
+  {
+   "id": "commons:Even Yehuda - Itamar garden - 1.jpg",
+   "source": "commons",
+   "source_id": "101913997",
+   "title": "Even Yehuda - Itamar garden - 1.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_Itamar_garden_-_1.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Even_Yehuda_-_Itamar_garden_-_1.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.269444,
+    "lon": 34.889722,
+    "x": 916.0,
+    "y": 160.2,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 10:57:16",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "Itamar garden (garden, structure unclear)",
+   "shows": [
+    {
+     "building": "w1083211453",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "unsure",
+     "how": "geotag 12-16 m; subject may be the garden not the building"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": ""
+  },
+  {
+   "id": "commons:Even Yehuda - Itamar garden - 2.jpg",
+   "source": "commons",
+   "source_id": "101913996",
+   "title": "Even Yehuda - Itamar garden - 2.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_Itamar_garden_-_2.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Even_Yehuda_-_Itamar_garden_-_2.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.269444,
+    "lon": 34.889444,
+    "x": 889.8,
+    "y": 160.2,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 10:57:02",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "Itamar garden (garden, structure unclear)",
+   "shows": [
+    {
+     "building": "w1083211453",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "unsure",
+     "how": "geotag 12-16 m; subject may be the garden not the building"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": ""
+  },
+  {
+   "id": "commons:Even Yehuda - Itamar garden - 3.jpg",
+   "source": "commons",
+   "source_id": "101913995",
+   "title": "Even Yehuda - Itamar garden - 3.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_Itamar_garden_-_3.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Even_Yehuda_-_Itamar_garden_-_3.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.269444,
+    "lon": 34.889444,
+    "x": 889.8,
+    "y": 160.2,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 10:56:39",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "Itamar garden (garden, structure unclear)",
+   "shows": [
+    {
+     "building": "w1083211453",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "unsure",
+     "how": "geotag 12-16 m; subject may be the garden not the building"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": ""
+  },
+  {
+   "id": "commons:Even Yehuda - Leumi bank - 1.jpg",
+   "source": "commons",
+   "source_id": "101911172",
+   "title": "Even Yehuda - Leumi bank - 1.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_Leumi_bank_-_1.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Even_Yehuda_-_Leumi_bank_-_1.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.269722,
+    "lon": 34.888056,
+    "x": 759.0,
+    "y": 191.0,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 11:01:33",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "Leumi bank branch",
+   "shows": [
+    {
+     "building": "w1083704088",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "likely",
+     "how": "title + geotag 2 m"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": "A bank branch building; real business name appears in title only."
+  },
+  {
+   "id": "commons:Even Yehuda - Leumi bank - 2.jpg",
+   "source": "commons",
+   "source_id": "101911174",
+   "title": "Even Yehuda - Leumi bank - 2.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_Leumi_bank_-_2.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Even_Yehuda_-_Leumi_bank_-_2.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.269722,
+    "lon": 34.888056,
+    "x": 759.0,
+    "y": 191.0,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 11:01:12",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "Leumi bank branch",
+   "shows": [
+    {
+     "building": "w1083704088",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "likely",
+     "how": "title + geotag 2 m"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": "A bank branch building; real business name appears in title only."
+  },
+  {
+   "id": "commons:Even Yehuda - Leumi bank - 3.jpg",
+   "source": "commons",
+   "source_id": "101911171",
+   "title": "Even Yehuda - Leumi bank - 3.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_Leumi_bank_-_3.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Even_Yehuda_-_Leumi_bank_-_3.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.269722,
+    "lon": 34.888333,
+    "x": 785.1,
+    "y": 191.0,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 11:00:51",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "Leumi bank branch",
+   "shows": [
+    {
+     "building": "w1083704088",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "likely",
+     "how": "title + geotag 12 m"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": ""
+  },
+  {
+   "id": "commons:Even Yehuda - Leumi bank - 4.jpg",
+   "source": "commons",
+   "source_id": "101911192",
+   "title": "Even Yehuda - Leumi bank - 4.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_Leumi_bank_-_4.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Even_Yehuda_-_Leumi_bank_-_4.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.269722,
+    "lon": 34.888333,
+    "x": 785.1,
+    "y": 191.0,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 11:00:33",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "Leumi bank branch",
+   "shows": [
+    {
+     "building": "w1083704088",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "likely",
+     "how": "title + geotag 12 m"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": ""
+  },
+  {
+   "id": "commons:Even Yehuda - The guard house - 1.jpg",
+   "source": "commons",
+   "source_id": "101909013",
+   "title": "Even Yehuda - The guard house - 1.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_guard_house_-_1.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Even_Yehuda_-_The_guard_house_-_1.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.271667,
+    "lon": 34.881667,
+    "x": 157.1,
+    "y": 406.6,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 11:16:16",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "guard house exterior (PikiWiki series 2018)",
+   "shows": [
+    {
+     "building": "w1087141032",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "likely",
+     "how": "title + geotag"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": ""
+  },
+  {
+   "id": "commons:Even Yehuda - The guard house - 2.jpg",
+   "source": "commons",
+   "source_id": "101909014",
+   "title": "Even Yehuda - The guard house - 2.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_guard_house_-_2.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Even_Yehuda_-_The_guard_house_-_2.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.271389,
+    "lon": 34.881667,
+    "x": 157.1,
+    "y": 375.8,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 11:15:55",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "guard house exterior (PikiWiki series 2018)",
+   "shows": [
+    {
+     "building": "w1087141032",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "likely",
+     "how": "title + geotag"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": ""
+  },
+  {
+   "id": "commons:Even Yehuda - The guard house - 3.jpg",
+   "source": "commons",
+   "source_id": "101909016",
+   "title": "Even Yehuda - The guard house - 3.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_guard_house_-_3.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Even_Yehuda_-_The_guard_house_-_3.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.271389,
+    "lon": 34.881667,
+    "x": 157.1,
+    "y": 375.8,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 11:15:38",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "guard house exterior (PikiWiki series 2018)",
+   "shows": [
+    {
+     "building": "w1087141032",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "likely",
+     "how": "title + geotag"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": ""
+  },
+  {
+   "id": "commons:Even Yehuda - The guard house - 4.jpg",
+   "source": "commons",
+   "source_id": "101909022",
+   "title": "Even Yehuda - The guard house - 4.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_guard_house_-_4.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Even_Yehuda_-_The_guard_house_-_4.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.271389,
+    "lon": 34.881667,
+    "x": 157.1,
+    "y": 375.8,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 11:15:09",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "guard house exterior (PikiWiki series 2018)",
+   "shows": [
+    {
+     "building": "w1087141032",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "likely",
+     "how": "title + geotag"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": ""
+  },
+  {
+   "id": "commons:Even Yehuda - The guard house - 5.jpg",
+   "source": "commons",
+   "source_id": "101909023",
+   "title": "Even Yehuda - The guard house - 5.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_guard_house_-_5.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Even_Yehuda_-_The_guard_house_-_5.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.271389,
+    "lon": 34.881667,
+    "x": 157.1,
+    "y": 375.8,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 11:14:46",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "guard house exterior (PikiWiki series 2018)",
+   "shows": [
+    {
+     "building": "w1087141032",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "likely",
+     "how": "title + geotag"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": ""
+  },
+  {
+   "id": "commons:Even Yehuda - The local council building - 1.jpg",
+   "source": "commons",
+   "source_id": "101910506",
+   "title": "Even Yehuda - The local council building - 1.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_local_council_building_-_1.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Even_Yehuda_-_The_local_council_building_-_1.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.269444,
+    "lon": 34.888056,
+    "x": 759.0,
+    "y": 160.2,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 11:03:02",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "local council building",
+   "shows": [
+    {
+     "building": "w1083211542",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "likely",
+     "how": "title"
+    },
+    {
+     "building": "w1083211544",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "unsure",
+     "how": "geotag is 1 m from this footprint"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": "Geotag lies on w1083211544 (1 m) and 7 m from w1083211542; title says council building."
+  },
+  {
+   "id": "commons:Even Yehuda - The local council building - 2.jpg",
+   "source": "commons",
+   "source_id": "101910504",
+   "title": "Even Yehuda - The local council building - 2.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_local_council_building_-_2.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Even_Yehuda_-_The_local_council_building_-_2.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.269444,
+    "lon": 34.888333,
+    "x": 785.1,
+    "y": 160.2,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 11:02:40",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "local council building",
+   "shows": [
+    {
+     "building": "w1083211542",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "likely",
+     "how": "title + geotag 12 m"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": ""
+  },
+  {
+   "id": "commons:Even Yehuda - The local council building - 3.jpg",
+   "source": "commons",
+   "source_id": "101910505",
+   "title": "Even Yehuda - The local council building - 3.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_local_council_building_-_3.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Even_Yehuda_-_The_local_council_building_-_3.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.269444,
+    "lon": 34.888333,
+    "x": 785.1,
+    "y": 160.2,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 11:02:23",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "local council building",
+   "shows": [
+    {
+     "building": "w1083211542",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "likely",
+     "how": "title + geotag 12 m"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": ""
+  },
+  {
+   "id": "commons:Even Yehuda - The local council building - 4.jpg",
+   "source": "commons",
+   "source_id": "101910522",
+   "title": "Even Yehuda - The local council building - 4.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_local_council_building_-_4.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Even_Yehuda_-_The_local_council_building_-_4.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.269444,
+    "lon": 34.888333,
+    "x": 785.1,
+    "y": 160.2,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 11:02:09",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "local council building",
+   "shows": [
+    {
+     "building": "w1083211542",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "likely",
+     "how": "title + geotag 12 m"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": ""
+  },
+  {
+   "id": "commons:Even Yehuda - The main synagogue - 1.jpg",
+   "source": "commons",
+   "source_id": "101907805",
+   "title": "Even Yehuda - The main synagogue - 1.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_main_synagogue_-_1.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Even_Yehuda_-_The_main_synagogue_-_1.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.269722,
+    "lon": 34.888333,
+    "x": 785.1,
+    "y": 191.0,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 11:00:10",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "main synagogue",
+   "shows": [
+    {
+     "building": "w1083704087",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "unsure",
+     "how": "title; geotag is 12 m from the neighbouring w1083704088 and 28 m from this one"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": ""
+  },
+  {
+   "id": "commons:Even Yehuda - The main synagogue - 2.jpg",
+   "source": "commons",
+   "source_id": "101907807",
+   "title": "Even Yehuda - The main synagogue - 2.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_main_synagogue_-_2.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Even_Yehuda_-_The_main_synagogue_-_2.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.27,
+    "lon": 34.888333,
+    "x": 785.1,
+    "y": 221.8,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 10:59:46",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "main synagogue",
+   "shows": [
+    {
+     "building": "w1083704087",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "likely",
+     "how": "title + geotag inside footprint"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": ""
+  },
+  {
+   "id": "commons:Even Yehuda - The main synagogue - 3.jpg",
+   "source": "commons",
+   "source_id": "101907810",
+   "title": "Even Yehuda - The main synagogue - 3.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_main_synagogue_-_3.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Even_Yehuda_-_The_main_synagogue_-_3.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.27,
+    "lon": 34.888333,
+    "x": 785.1,
+    "y": 221.8,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 10:59:34",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "main synagogue",
+   "shows": [
+    {
+     "building": "w1083704087",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "likely",
+     "how": "title + geotag inside footprint"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": ""
+  },
+  {
+   "id": "commons:Even Yehuda - The water reservoir and Dongi well - 1.jpg",
+   "source": "commons",
+   "source_id": "101912854",
+   "title": "Even Yehuda - The water reservoir and Dongi well - 1.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_water_reservoir_and_Dongi_well_-_1.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Even_Yehuda_-_The_water_reservoir_and_Dongi_well_-_1.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.269167,
+    "lon": 34.884444,
+    "x": 418.7,
+    "y": 129.4,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 10:41:25",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "water reservoir / Dongi well area",
+   "shows": [
+    {
+     "building": "w1083211405",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "unsure",
+     "how": "geotag nearest footprint; title names several structures"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": "Series covers reservoir, well and tower; which structure each photo shows needs a look at the image."
+  },
+  {
+   "id": "commons:Even Yehuda - The water reservoir and Dongi well - 2.jpg",
+   "source": "commons",
+   "source_id": "101912850",
+   "title": "Even Yehuda - The water reservoir and Dongi well - 2.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_water_reservoir_and_Dongi_well_-_2.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Even_Yehuda_-_The_water_reservoir_and_Dongi_well_-_2.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.27,
+    "lon": 34.885,
+    "x": 471.1,
+    "y": 221.8,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 10:40:51",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "water reservoir / Dongi well area",
+   "shows": [
+    {
+     "building": "w1083704047",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "unsure",
+     "how": "geotag nearest footprint; title names several structures"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": "Series covers reservoir, well and tower; which structure each photo shows needs a look at the image."
+  },
+  {
+   "id": "commons:Even Yehuda - The water reservoir and Dongi well - 3.jpg",
+   "source": "commons",
+   "source_id": "101912851",
+   "title": "Even Yehuda - The water reservoir and Dongi well - 3.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_water_reservoir_and_Dongi_well_-_3.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Even_Yehuda_-_The_water_reservoir_and_Dongi_well_-_3.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.269722,
+    "lon": 34.884722,
+    "x": 444.9,
+    "y": 191.0,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 10:40:27",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "water reservoir / Dongi well area",
+   "shows": [
+    {
+     "building": "w1082901629",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "likely",
+     "how": "geotag nearest footprint; title names several structures"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": "Series covers reservoir, well and tower; which structure each photo shows needs a look at the image."
+  },
+  {
+   "id": "commons:Even Yehuda - The water reservoir and Dongi well - 4.jpg",
+   "source": "commons",
+   "source_id": "101912867",
+   "title": "Even Yehuda - The water reservoir and Dongi well - 4.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_water_reservoir_and_Dongi_well_-_4.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Even_Yehuda_-_The_water_reservoir_and_Dongi_well_-_4.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.27,
+    "lon": 34.884722,
+    "x": 444.9,
+    "y": 221.8,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 10:39:40",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "water reservoir / Dongi well area",
+   "shows": [
+    {
+     "building": "w1083704049",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "unsure",
+     "how": "geotag nearest footprint; title names several structures"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": "Series covers reservoir, well and tower; which structure each photo shows needs a look at the image."
+  },
+  {
+   "id": "commons:Even Yehuda - The water reservoir and Dongi well - 5.jpg",
+   "source": "commons",
+   "source_id": "101912875",
+   "title": "Even Yehuda - The water reservoir and Dongi well - 5.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_water_reservoir_and_Dongi_well_-_5.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Even_Yehuda_-_The_water_reservoir_and_Dongi_well_-_5.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.27,
+    "lon": 34.885,
+    "x": 471.1,
+    "y": 221.8,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 10:38:46",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "water reservoir / Dongi well area",
+   "shows": [
+    {
+     "building": "w1083704047",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "unsure",
+     "how": "geotag nearest footprint; title names several structures"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": "Series covers reservoir, well and tower; which structure each photo shows needs a look at the image."
+  },
+  {
+   "id": "commons:Even Yehuda - The water reservoir and Dongi well - 6.jpg",
+   "source": "commons",
+   "source_id": "101912873",
+   "title": "Even Yehuda - The water reservoir and Dongi well - 6.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_water_reservoir_and_Dongi_well_-_6.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Even_Yehuda_-_The_water_reservoir_and_Dongi_well_-_6.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.27,
+    "lon": 34.884722,
+    "x": 444.9,
+    "y": 221.8,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 10:38:32",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "water reservoir / Dongi well area",
+   "shows": [
+    {
+     "building": "w1083704049",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "unsure",
+     "how": "geotag nearest footprint; title names several structures"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": "Series covers reservoir, well and tower; which structure each photo shows needs a look at the image."
+  },
+  {
+   "id": "commons:Even Yehuda - The water reservoir and Dongi well - 7.jpg",
+   "source": "commons",
+   "source_id": "101912884",
+   "title": "Even Yehuda - The water reservoir and Dongi well - 7.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_water_reservoir_and_Dongi_well_-_7.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Even_Yehuda_-_The_water_reservoir_and_Dongi_well_-_7.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.27,
+    "lon": 34.884722,
+    "x": 444.9,
+    "y": 221.8,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 10:38:07",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "water reservoir / Dongi well area",
+   "shows": [
+    {
+     "building": "w1083704049",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "unsure",
+     "how": "geotag nearest footprint; title names several structures"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": "Series covers reservoir, well and tower; which structure each photo shows needs a look at the image."
+  },
+  {
+   "id": "commons:Even Yehuda - The water reservoir and Dongi well - 8.jpg",
+   "source": "commons",
+   "source_id": "101912895",
+   "title": "Even Yehuda - The water reservoir and Dongi well - 8.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_water_reservoir_and_Dongi_well_-_8.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Even_Yehuda_-_The_water_reservoir_and_Dongi_well_-_8.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.27,
+    "lon": 34.885278,
+    "x": 497.3,
+    "y": 221.8,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 10:37:55",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "water reservoir / Dongi well area",
+   "shows": [
+    {
+     "building": "w1083704044",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "unsure",
+     "how": "geotag nearest footprint; title names several structures"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": "Series covers reservoir, well and tower; which structure each photo shows needs a look at the image."
+  },
+  {
+   "id": "commons:Even Yehuda - The water reservoir and Dongi well - 9.jpg",
+   "source": "commons",
+   "source_id": "101912894",
+   "title": "Even Yehuda - The water reservoir and Dongi well - 9.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_water_reservoir_and_Dongi_well_-_9.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Even_Yehuda_-_The_water_reservoir_and_Dongi_well_-_9.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.270278,
+    "lon": 34.884444,
+    "x": 418.7,
+    "y": 252.6,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 10:37:36",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "water reservoir / Dongi well area",
+   "shows": [
+    {
+     "building": "w1082860942",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "unsure",
+     "how": "geotag nearest footprint; title names several structures"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": "Series covers reservoir, well and tower; which structure each photo shows needs a look at the image."
+  },
+  {
+   "id": "commons:Even Yehuda - Yechiel house - 1.jpg",
+   "source": "commons",
+   "source_id": "101909794",
+   "title": "Even Yehuda - Yechiel house - 1.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_Yechiel_house_-_1.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Even_Yehuda_-_Yechiel_house_-_1.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.27,
+    "lon": 34.886111,
+    "x": 575.7,
+    "y": 221.8,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 10:47:04",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "Yechiel house (Beit Yechiel, Rishonim museum compound)",
+   "shows": [
+    {
+     "building": "w1083704041",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "likely",
+     "how": "title + geotag"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": ""
+  },
+  {
+   "id": "commons:Even Yehuda - Yechiel house - 2.jpg",
+   "source": "commons",
+   "source_id": "101909795",
+   "title": "Even Yehuda - Yechiel house - 2.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_Yechiel_house_-_2.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Even_Yehuda_-_Yechiel_house_-_2.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.27,
+    "lon": 34.885556,
+    "x": 523.5,
+    "y": 221.8,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 10:34:07",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "Yechiel house (Beit Yechiel, Rishonim museum compound)",
+   "shows": [
+    {
+     "building": "w1083704041",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "likely",
+     "how": "title: Yechiel house = Rishonim museum building (per photo_facts)"
+    },
+    {
+     "building": "w1083704043",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "unsure",
+     "how": "nearest footprint to geotag"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": ""
+  },
+  {
+   "id": "commons:Even Yehuda - Yechiel house - 3.jpg",
+   "source": "commons",
+   "source_id": "101909790",
+   "title": "Even Yehuda - Yechiel house - 3.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_Yechiel_house_-_3.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Even_Yehuda_-_Yechiel_house_-_3.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.27,
+    "lon": 34.885556,
+    "x": 523.5,
+    "y": 221.8,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 10:33:53",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "Yechiel house (Beit Yechiel, Rishonim museum compound)",
+   "shows": [
+    {
+     "building": "w1083704041",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "likely",
+     "how": "title: Yechiel house = Rishonim museum building (per photo_facts)"
+    },
+    {
+     "building": "w1083704043",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "unsure",
+     "how": "nearest footprint to geotag"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": ""
+  },
+  {
+   "id": "commons:Even Yehuda - Yechiel house - 4.jpg",
+   "source": "commons",
+   "source_id": "101909802",
+   "title": "Even Yehuda - Yechiel house - 4.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_Yechiel_house_-_4.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Even_Yehuda_-_Yechiel_house_-_4.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "Danny Gershoni",
+   "credit": "Danny Gershoni, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.269722,
+    "lon": 34.885556,
+    "x": 523.5,
+    "y": 191.0,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-03-19 10:33:39",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-03-20"
+   },
+   "subject": "Yechiel house (Beit Yechiel, Rishonim museum compound)",
+   "shows": [
+    {
+     "building": "w1083704041",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "likely",
+     "how": "title: Yechiel house = Rishonim museum building (per photo_facts)"
+    },
+    {
+     "building": "w1083704043",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "unsure",
+     "how": "nearest footprint to geotag"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": ""
+  },
+  {
+   "id": "commons:IHM אולם ספורט רלף קלין.jpeg",
+   "source": "commons",
+   "source_id": "94487280",
+   "title": "IHM אולם ספורט רלף קלין.jpeg",
+   "url": "https://commons.wikimedia.org/wiki/File:IHM_אולם_ספורט_רלף_קלין.jpeg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/IHM_%D7%90%D7%95%D7%9C%D7%9D_%D7%A1%D7%A4%D7%95%D7%A8%D7%98_%D7%A8%D7%9C%D7%A3_%D7%A7%D7%9C%D7%99%D7%9F.jpeg",
+   "license": "CC BY-SA 4.0",
+   "author": "ramiguitar",
+   "credit": "ramiguitar, CC BY-SA 4.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.26624121,
+    "lon": 34.88133811,
+    "x": 126.1,
+    "y": -195.0,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2020-09-27",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2020-09-27"
+   },
+   "subject": "Sports hall (OSM image tag on the building)",
+   "shows": [
+    {
+     "building": "w176754935",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "sure",
+     "how": "geotag 0 m and the OSM way itself references this file"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": "Confidence sure by OSM tag, image not viewed."
+  },
+  {
+   "id": "commons:PikiWiki Israel 64015 even yehuda water tower.jpg",
+   "source": "commons",
+   "source_id": "88867599",
+   "title": "PikiWiki Israel 64015 even yehuda water tower.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_64015_even_yehuda_water_tower.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/PikiWiki_Israel_64015_even_yehuda_water_tower.jpg",
+   "license": "CC BY 2.5",
+   "author": "עודד פרגאי",
+   "credit": "עודד פרגאי, CC BY 2.5, via Wikimedia Commons",
+   "camera": {
+    "lat": null,
+    "lon": null,
+    "x": null,
+    "y": null,
+    "heading_deg": null,
+    "pos_src": "none (file has no geotag)",
+    "heading_src": "unknown",
+    "pos_conf": null
+   },
+   "date": {
+    "value": "2015",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2020-04-03"
+   },
+   "subject": "Even Yehuda water tower",
+   "shows": [
+    {
+     "building": "w1082901629",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "unsure",
+     "how": "title only, no geotag; may be this tower or another"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": ""
+  },
+  {
+   "id": "commons:PikiWiki Israel 78386 dongi blessing in even yehuda.jpg",
+   "source": "commons",
+   "source_id": "106342312",
+   "title": "PikiWiki Israel 78386 dongi blessing in even yehuda.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_78386_dongi_blessing_in_even_yehuda.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/PikiWiki_Israel_78386_dongi_blessing_in_even_yehuda.jpg",
+   "license": "CC BY 2.5",
+   "author": "israel zeller",
+   "credit": "israel zeller, CC BY 2.5, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.269648,
+    "lon": 34.884658,
+    "x": 438.9,
+    "y": 182.8,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-05-11",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-06-07"
+   },
+   "subject": "Dongi water tower exterior",
+   "shows": [
+    {
+     "building": "w1082901629",
+     "band": "A",
+     "side_seen": "whole tower",
+     "confidence": "likely",
+     "how": "geotag 10 m; earlier review: tower exterior"
+    }
+   ],
+   "viewed": true,
+   "downloaded": false,
+   "notes": "Earlier review: image shows only the tower."
+  },
+  {
+   "id": "commons:PikiWiki Israel 78400 beit yechiel museum rishonim even yehuda.jpg",
+   "source": "commons",
+   "source_id": "106342327",
+   "title": "PikiWiki Israel 78400 beit yechiel museum rishonim even yehuda.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_78400_beit_yechiel_museum_rishonim_even_yehuda.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/de/PikiWiki_Israel_78400_beit_yechiel_museum_rishonim_even_yehuda.jpg",
+   "license": "CC BY 2.5",
+   "author": "israel zeller",
+   "credit": "israel zeller, CC BY 2.5, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.269808,
+    "lon": 34.88573,
+    "x": 539.9,
+    "y": 200.5,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2021-05-11",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2021-06-07"
+   },
+   "subject": "Beit Yechiel hall exterior",
+   "shows": [
+    {
+     "building": "w1083704041",
+     "band": "A",
+     "side_seen": "exterior",
+     "confidence": "likely",
+     "how": "geotag 8 m + title; read by eye earlier (photo_review.json: used)"
+    }
+   ],
+   "viewed": true,
+   "downloaded": false,
+   "notes": "No faces/plates (earlier review)."
+  },
+  {
+   "id": "commons:בית הראשונים אבן יהודה.jpg",
+   "source": "commons",
+   "source_id": "28589420",
+   "title": "בית הראשונים אבן יהודה.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:בית_הראשונים_אבן_יהודה.jpg",
+   "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/%D7%91%D7%99%D7%AA_%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%9D_%D7%90%D7%91%D7%9F_%D7%99%D7%94%D7%95%D7%93%D7%94.jpg",
+   "license": "CC BY-SA 3.0",
+   "author": "Gzyaniv",
+   "credit": "Gzyaniv, CC BY-SA 3.0, via Wikimedia Commons",
+   "camera": {
+    "lat": 32.26992,
+    "lon": 34.88584,
+    "x": 550.2,
+    "y": 212.9,
+    "heading_deg": null,
+    "pos_src": "Commons geotag (may be camera or subject position)",
+    "heading_src": "unknown",
+    "pos_conf": "rough"
+   },
+   "date": {
+    "value": "2013-09-26 18:16:36",
+    "kind": "EXIF/Commons DateTimeOriginal",
+    "uploaded": "2013-09-26"
+   },
+   "subject": "Rishonim house (Rishonim museum)",
+   "shows": [
+    {
+     "building": "w1083704041",
+     "band": "A",
+     "side_seen": "not viewed",
+     "confidence": "likely",
+     "how": "geotag inside footprint + title"
+    }
+   ],
+   "viewed": false,
+   "downloaded": false,
+   "notes": ""
   }
  ]
 }
