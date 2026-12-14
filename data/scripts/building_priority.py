@@ -34,7 +34,7 @@ def main():
             area = poly.area; tier = b.get("tier", "rest")
             ph = len(r.get("photos", [])); facts = bool(F and (F.get("state") or F.get("name_en") or F.get("note")))
             info = (4 if F else 0) + min(6, 2 * ph) + (3 if facts else 0)
-            osm = [n for n, ok in (("height", b.get("height_src") == "osm"), ("levels", bool(b.get("levels")) and not F), ("colour", bool(b.get("color")) and not F), ("roof", b.get("roof_src") == "osm"), ("name", bool(b.get("name")))) if ok]
+            osm = [n for n, ok in (("height", b.get("height_src") == "osm"), ("levels", bool(b.get("levels")) and not F), ("colour", bool(b.get("color")) and not F and b.get("color_src") != "rule"), ("roof", b.get("roof_src") == "osm"), ("name", bool(b.get("name")))) if ok]
             info += sum({"height": 2, "levels": 1, "colour": 1, "roof": 1, "name": 2}[n] for n in osm)
             near = [pois[i][1] for i in pt.query(poly.buffer(3)) if poly.distance(pois[i][0]) <= 3]
             osm_named = [p for p in near if p.get("src") != "overture"]; ov = [p for p in near if p.get("src") == "overture"]
