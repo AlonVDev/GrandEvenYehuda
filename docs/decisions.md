@@ -79,3 +79,12 @@ Every answer from the owner, newest last. Read before starting work.
 ## 2026-12-13 — Street names, mini-map, debug mode (coder plan)
 - Approved, with one change: street names go on pole signs at intersections, not painted on the road.
 - Kept as planned: a north-up mini-map with a big map on M/tap; our data only, with a background slot for GovMap later; debug fly (F, 60–600 m/s) and teleport by clicking the big map, behind ?debug.
+
+## 2026-12-13: Realism research runs without questions (one-time)
+- The user said "go" to the realism research. It runs as a cloud researcher task and writes docs/research/realism-sources.md.
+- The user was going to sleep and told the researcher to make its own choices instead of asking. **This applies to this one task only.** The researcher lists its choices under "Decisions I made" so the user can review them. Later tasks go back to asking through the lead.
+
+## 2026-12-14: Google rule removed; GovMap aerial download check
+- The owner said they did not write the Google Maps/Street View rule and asked for it to be deleted. It is now gone from CLAUDE.md, prompts.md and .claude/agents/map.md. Google Open Buildings (open data, CC BY 4.0) can now be used.
+- Still in place: no downloading against a site's terms and no getting around bot blocks. That rule covers every site, Google's included.
+- The owner asked the researcher to check whether GovMap's aerial photos can be downloaded for our use. The researcher looks only for official or permitted ways to download them.

@@ -29,7 +29,7 @@ Finish each phase with a coverage report: how many buildings have real visual
 information, how many are guesses, and a list of places where I should take
 photos myself. I have no photos yet.
 
-Do not use Google Maps or Street View. Do not download from any site whose terms
+Do not download from any site whose terms
 forbid it. Write only in data/ and docs/sources.md.
 
 ## Working with the lead
