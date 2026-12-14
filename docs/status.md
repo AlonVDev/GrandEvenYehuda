@@ -49,3 +49,10 @@ Updated 2026-12-13 by the lead, after the first three performance fixes.
 - Done (local, not pushed): street-name pole signs at junctions (509a4b5); mini-map + big map with our data, a GovMap background slot, and debug fly/teleport behind ?debug (3bd174b). tsc OK, 12 tests pass, build OK.
 - Pending: GovMap API tokens for alonvdev.github.io and grandevenyehuda.test (owner's account, awaiting approval). Owner reports trees look inaccurate; waiting on details.
 - Next: push when the owner says go; then GovMap background once the token arrives; M3 still on hold.
+
+## Update 2026-12-14: new play area (local, not pushed)
+- Map trimmed to the owner's drawn play area (f758b24, f8655a2, 892591d; old data under local tag pre-trim). 212 tiles (was 296), 2,755 buildings (was 3,341), a 200 m ring with roads, sidewalks, signals, crossings, nature and terrain but no buildings. Chunk download about 1.37 MB (was 1.72 MB).
+- Lead checked: tsc, 12 tests and build pass. Not yet loaded in a browser.
+- Needed before pushing: a browser check (tester), then the coder's edge work: clamp the player at the play-area edge, ring tiles as decor only, grid with missing tiles, ring trees, cars off ring edges.
+- Known gaps: real trees exist only on built-up tiles, so ring fields have few; 3 new ring tiles have terrain only (an OSM fetch would fill them); phase3_coverage.md is stale (playarea_coverage.md is current).
+- Team: tester and assets agents added (572ae3a).
