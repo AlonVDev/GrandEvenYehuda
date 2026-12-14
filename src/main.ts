@@ -62,8 +62,9 @@ const [physics, index, manifest] = await Promise.all([
   createPhysics(), fetch(`${base}index.json`).then((r) => r.json() as Promise<TileIndex>),
   fetch(`${modelsUrl}manifest.json`).then((r) => r.json() as Promise<Manifest>).catch(() => null),
 ]);
-// Building generator (?gen=0 shows the old boxes). Texture set and material follow the graphics setting at load.
-const gen = params.get('gen') !== '0';
+// Building generator: off by default until the owner approves the pilot; ?gen=1 turns it on.
+// Texture set and material follow the graphics setting at load.
+const gen = params.get('gen') === '1';
 const startSettings = JSON.parse(localStorage.getItem('settings') ?? '{}') as Partial<Settings>;
 const highQuality = startSettings.quality === 'high' || ((startSettings.quality ?? 'auto') === 'auto' && !matchMedia('(pointer: coarse)').matches);
 const bmat = createBuildingMaterial(highQuality);

@@ -117,7 +117,8 @@ export function generate(b: Building, hAt: Height, mass: BSoup, ctx: GenContext 
   // --- plot walls, fences, gates, hedges (data plot outlines, owner decision D3) ---
   if (!detail) return R;
   // Plot walls are near-player detail: about 2/3 of a tile's triangles would otherwise be garden walls far away.
-  if (ctx.plot) plotWalls(detail, ctx.plot, hAt, R, wallCol, L, rand);
+  // A plot barely larger than the footprint (thin plot) has no garden to wall in.
+  if (ctx.plot && Math.abs(signedArea(ctx.plot.ring)) > area + 12) plotWalls(detail, ctx.plot, hAt, R, wallCol, L, rand);
   // --- detail: sills, shutter boxes, door, balconies, AC units, roof equipment ---
   const frame: Paint = { col: rgb('#e9e6df'), layer: L.flat };
   const shutter: Paint = { col: rgb('#d8d4cc'), layer: L.flat };
