@@ -54,3 +54,37 @@ No source was used, so nothing needs to be added now. If Option B goes ahead:
 - Checked: both 2023 UTM 36N manifests (all 17,472 tiles) against our box; the v3 bucket listing for S2 cell `151`; our own height statistics.
 - UNVERIFIED: licence text on Google's site (blocked, 403); the Earth Engine catalogue page; GlobalBuildingAtlas contents and coverage of Israel (hosts blocked); Google's stated height accuracy.
 - Blocked hosts, each tried once: `sites.research.google`, `github.com/google-research-datasets/open-buildings` (403), `huggingface.co`, `mediatum.ub.tum.de`.
+
+## Addendum 2026-12-14: GlobalBuildingAtlas (GBA) test
+
+Compared against: no comparison was possible (see blocked hosts), so no commit of data/ was used.
+
+### Where it is and what it covers
+- Official distribution (found via the mediaTUM record https://mediatum.ub.tum.de/1782307, DOI 10.14459/2025mp1782307, published 2025-09-02, data generated to 2025-04-30; built from PlanetScope imagery with machine learning; paper: Zhu et al., ESSD 17(12), 6647-6668, 2025, doi 10.5194/essd-17-6647-2025; docs https://github.com/zhu-xlab/GlobalBuildingAtlas, which returned 403 from here).
+- Three parts, 5 x 5 degree tiles named `e030_n35_e035_n30` (lon 30-35, lat 30-35):
+  - GBA.ODbLPolygon, Hugging Face `zhu-xlab/GBA.ODbLPolygon` (ODbL). Tile `africa/e030_n35_e035_n30.geojson`, 975 MB.
+  - GBA.Polygon and GBA.LoD1, Hugging Face `zhu-xlab/GBA.LoD1` (CC BY-NC 4.0). Tile `Polygon/africa/e030_n35_e035_n30.geojson` 5.6 GB and `LoD1/africa/e030_n35_e035_n30.json` 1.2 GB (the JSON holds heights and is joined to the polygon file by a script, `produce_lod1.py`). These polygons come from Google Open Buildings, CLSM or the authors' own derivation.
+  - GBA.Height (GeoTIFF, ~3 m): mediaTUM only, via rsync or FTP at dataserv.ub.tum.de (login in the record). A representative 8 GB sample exists.
+- Even Yehuda (32.27 N, 34.88 E) falls in tile `e030_n35_e035_n30`, so the dataset has a tile for it (the file exists in the repository listing). Whether it has actual building rows and heights in our box is UNVERIFIED: file contents could not be read.
+- The tile files are huge (975 MB to 5.6 GB) because the repository is not cropped by area. One tile is far over the "keep downloads small" rule; a crop needs the whole file first, or a tool that streams and filters it.
+
+### Blocked hosts (each tried once, not worked around)
+- File downloads (`huggingface.co/.../resolve/...`) redirect to `us.aws.cdn.hf.co`: HTTP 403, blocked. The listing API on huggingface.co and the mediaTUM record page work.
+- FTP/rsync `dataserv.ub.tum.de` (GBA.Height): no connection (the proxy passes HTTPS only).
+- `tubvsig-so2sat-vm1.srv.mwn.de` (terms of use) and `github.com/zhu-xlab/GlobalBuildingAtlas`: 403.
+- To unblock: allow `us.aws.cdn.hf.co` (and ideally `cdn-lfs*.hf.co`, `*.xethub.hf.co`, UNVERIFIED which hosts the other tiles use). By hand, the owner can download the tile in a browser.
+
+### Licence and credit
+- Heights and LoD1: CC BY-NC 4.0 (non-commercial; fine for a private game; do not make the game commercial). ODbL polygons: ODbL 1.0. Mixing may create licence effects (their README warns of this). The mediaTUM record states the terms of use at the blocked tubvsig site (UNVERIFIED).
+- Credit: "GlobalBuildingAtlas, Zhu et al., TUM, ESSD 2025, CC BY-NC 4.0" plus OpenStreetMap for the ODbL part.
+
+### Options (updated)
+- A (still the default now): keep and improve rule-based guesses.
+- B1: owner downloads the 1.2 GB LoD1 JSON and the 5.6 GB Polygon geojson in a browser (or the 975 MB ODbL file plus the GBA.Height tiles for Even Yehuda via FTP/rsync), into `data/raw/`; I crop to Even Yehuda and compare (about an hour). Needs ~7 GB of disk once; the crop is a few hundred KB.
+- B2: ask for `us.aws.cdn.hf.co` to be allowed so I can stream and crop in this session. Large (1.2 to 5.6 GB) transfer, so it may be slow or time out.
+- Recommendation: do A now. If real heights are wanted, B2 is the least effort for the owner; otherwise B1 with only the ODbL file (975 MB) plus the Height tile.
+
+### Pending for docs/sources.md (replaces the earlier row)
+| Source | Link | License | Date | Required credit | Used for |
+|---|---|---|---|---|---|
+| GlobalBuildingAtlas (GBA.Height, GBA.LoD1, GBA.ODbLPolygon) | https://mediatum.ub.tum.de/1782307 ; https://huggingface.co/datasets/zhu-xlab/GBA.LoD1 ; https://huggingface.co/datasets/zhu-xlab/GBA.ODbLPolygon | LoD1/Height CC BY-NC 4.0; ODbL polygons ODbL 1.0 | published 2025-09-02; PlanetScope imagery (year UNVERIFIED) | Zhu et al., ESSD 17, 6647-6668 (2025), doi 10.5194/essd-17-6647-2025 | NOT USED YET: candidate per-building heights |
