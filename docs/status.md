@@ -56,3 +56,10 @@ Updated 2026-12-13 by the lead, after the first three performance fixes.
 - Needed before pushing: a browser check (tester), then the coder's edge work: clamp the player at the play-area edge, ring tiles as decor only, grid with missing tiles, ring trees, cars off ring edges.
 - Known gaps: real trees exist only on built-up tiles, so ring fields have few; 3 new ring tiles have terrain only (an OSM fetch would fill them); phase3_coverage.md is stale (playarea_coverage.md is current).
 - Team: tester and assets agents added (572ae3a).
+
+## Update 2026-12-14 (evening): new play area live
+- Deployed bf5cc59 (deploy run succeeded; live index has 212 tiles and the play area). Lead's browser test on that state: 34/34 smoke checks pass; coder's run also 34/34.
+- Live now: owner's play area with a 200 m decor ring, soft edge push-back, fog wall, play-area outline on both maps, player 1.76 m, pitched roofs no longer eat walls, trees at real crown size and off roads, no placeholder trees on 152 canopy tiles, better heights (rules + 11 landmarks + a 94-building GBA nudge), local-style roof/colour defaults, 134 Overture shops (protected).
+- In progress: coder (camera distance setting Near/Far, first-person view, far-ground colours, English shop names); researcher (KartaView coverage).
+- Next (building plan, docs/plans/buildings.md): spec format confirmed by the coder, building generator using public/models (7 CC0 textures), pilot on the council street, then the surveyor on landmarks.
+- Waiting on the owner (no rush): canopy ZIP and Kenney/Quaternius packs via a GitHub release; photo walk later.
