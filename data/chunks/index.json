@@ -1382,21 +1382,21 @@
    "ix": -2,
    "iy": 11,
    "file": "c_-2_11.json",
-   "bytes": 5650,
-   "gzip_bytes": 1928,
-   "sha1": "7ab359368bf9",
+   "bytes": 5947,
+   "gzip_bytes": 2044,
+   "sha1": "7c6829196f7b",
    "counts": {
     "roads": 0,
     "sidewalks": 0,
     "buildings": 0,
-    "areas": 0,
+    "areas": 2,
     "pois": 0,
     "traffic": 0,
     "trees": 0
    },
    "in_town": false,
    "ring": true,
-   "empty": true
+   "empty": false
   },
   {
    "ix": -1,
@@ -4162,21 +4162,21 @@
    "ix": 6,
    "iy": -7,
    "file": "c_6_-7.json",
-   "bytes": 5651,
-   "gzip_bytes": 2265,
-   "sha1": "2ec046fd98ea",
+   "bytes": 6149,
+   "gzip_bytes": 2474,
+   "sha1": "b21cd203ffd7",
    "counts": {
-    "roads": 0,
+    "roads": 2,
     "sidewalks": 0,
     "buildings": 0,
-    "areas": 0,
+    "areas": 1,
     "pois": 0,
     "traffic": 0,
     "trees": 0
    },
    "in_town": false,
    "ring": true,
-   "empty": true
+   "empty": false
   },
   {
    "ix": 6,
@@ -4702,21 +4702,21 @@
    "ix": 8,
    "iy": 5,
    "file": "c_8_5.json",
-   "bytes": 5648,
-   "gzip_bytes": 1985,
-   "sha1": "681fa698ad10",
+   "bytes": 5788,
+   "gzip_bytes": 2076,
+   "sha1": "fec4869ad1ec",
    "counts": {
     "roads": 0,
     "sidewalks": 0,
     "buildings": 0,
-    "areas": 0,
+    "areas": 1,
     "pois": 0,
     "traffic": 0,
     "trees": 0
    },
    "in_town": false,
    "ring": true,
-   "empty": true
+   "empty": false
   },
   {
    "ix": 8,

@@ -78,3 +78,6 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 - `pois[]` gain records `{id "ov_...", kind "overture:<category>", x, y, name, name_en?, src:"overture", conf, protected:true, overture_id}` (129 inside the play area). Filters and counts: `reports/overture_places.md`. Same-name OSM POIs within 30 m, confidence < 0.7 and person-name-only places are left out.
 - `chunks/protected_ids.json` (listed in `index.json` as `protected_ids`): every id that no crime or fight may target (named POIs from OSM and Overture, named buildings, the buildings that hold a named POI) plus `overture_poi_ids`. It follows the rule of `protectedIds()` in the game, so the game's own list already includes the new POIs.
 - The owner wants the real shop-sign designs later; the signs today only show the name.
+
+## Ring tiles filled (2026-12-14; `fetch_ring_overture.py`, `fill_ring_tiles.py`)
+- Overpass is blocked here, so the 3 terrain-only ring tiles (-2,11), (6,-7), (8,5) got roads and land use from Overture's OSM-derived transportation and land_use layers, clipped to the 200 m ring zone (only slivers of (-2,11) and (8,5) lie in it; (6,-7) has 17,373 m2). Records: `src:"overture"`, roads `ring:true`, areas `ring_zone:true`. No buildings, POIs or graph edges. Real OSM can replace it later: fetch_osm.sh then rebuild.

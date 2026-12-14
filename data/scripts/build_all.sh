@@ -12,6 +12,7 @@ $PY scripts/trim_to_playarea.py
 $PY scripts/build_records.py --fill
 $PY scripts/improve_heights.py
 if [ -f raw/overture_places.json ]; then $PY scripts/add_overture_places.py; else echo "skip add_overture_places (run fetch_overture_places.py)"; fi
+if [ -f raw/ring_overture.json ]; then $PY scripts/fill_ring_tiles.py; else echo "skip fill_ring_tiles (run fetch_ring_overture.py)"; fi
 $PY scripts/build_skyline.py
 $PY scripts/make_sample.py
 $PY scripts/coverage_report.py
