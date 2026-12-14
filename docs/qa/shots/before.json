@@ -1,0 +1,1356 @@
+{
+ "baseUrl": "http://localhost:4174/GrandEvenYehuda/",
+ "label": "before",
+ "date": "2026-12-14T18:18:22.246Z",
+ "glArgs": [],
+ "results": [
+  {
+   "name": "1a webgl available",
+   "pass": true
+  },
+  {
+   "name": "1b start menu appears",
+   "pass": true,
+   "visible": true,
+   "text": "Grand Even Yehuda"
+  },
+  {
+   "name": "1c world ready (Play enabled)",
+   "pass": true
+  },
+  {
+   "name": "1d no console/page errors",
+   "pass": true,
+   "console": [],
+   "page": [],
+   "failed": [],
+   "http404": []
+  },
+  {
+   "name": "1e stats at start (info)",
+   "pass": true,
+   "debug": [
+    "fps 3  calls 99  tris 373k",
+    "tiles 28 (+2)  colliders 9",
+    "geo 75  tex 31  heap 10MB",
+    "pos 850, 195  elev 47.8  tile 3,0",
+    "protected ids 49  skyline …"
+   ]
+  },
+  {
+   "name": "2 walk fixed route: stays above ground",
+   "pass": true,
+   "start": {
+    "x": 850.03173828125,
+    "y": 195.3217010498047,
+    "z": 47.76640853881836
+   },
+   "end": {
+    "x": 845.6350708007812,
+    "y": 191.28468322753906,
+    "z": 48.167962646484376
+   },
+   "minHeight": 47.6,
+   "maxStep": 1.3,
+   "samples": 43
+  },
+  {
+   "name": "5a big map opens with M, pointer released, game not paused",
+   "pass": true,
+   "lockedBefore": true,
+   "open1": {
+    "big": true,
+    "locked": false,
+    "paused": false
+   }
+  },
+  {
+   "name": "5b big map closes with M (state)",
+   "pass": true,
+   "big": false,
+   "locked": true,
+   "paused": false
+  },
+  {
+   "name": "5c big map closes with Close button",
+   "pass": true,
+   "big": false,
+   "locked": true,
+   "paused": false
+  },
+  {
+   "name": "5d pointer lock back after closing (info, verify by hand)",
+   "pass": true,
+   "afterM": true,
+   "afterButton": true
+  },
+  {
+   "name": "6 OSM credit visible in game",
+   "pass": true,
+   "line": "© OpenStreetMap contributors · Copernicus DEM",
+   "vis": true
+  },
+  {
+   "name": "3 fly/teleport start",
+   "pass": true,
+   "at": [
+    850,
+    195
+   ],
+   "ready": true,
+   "spawn": {
+    "x": 850.03173828125,
+    "y": 195.32151794433594,
+    "z": 47.76653060913086
+   },
+   "fly": true,
+   "afterFly": {
+    "x": 597.2840576171875,
+    "y": -140.6016387939453,
+    "z": 116.6872039794922
+   },
+   "flownM": 420,
+   "landed": {
+    "x": 596.2015380859375,
+    "y": -136.9320526123047,
+    "z": 42.855691528320314
+   },
+   "stats": [
+    "fps 4  calls 116  tris 353k",
+    "tiles 48 (+2)  colliders 9",
+    "geo 113  tex 49  heap 10MB",
+    "pos 596, -137  elev 42.9  tile 2,-1"
+   ],
+   "errors": {
+    "console": [],
+    "page": [],
+    "failed": [],
+    "http": []
+   }
+  },
+  {
+   "name": "3 fly/teleport edge-west",
+   "pass": true,
+   "at": [
+    -600,
+    -300
+   ],
+   "ready": true,
+   "spawn": {
+    "x": -599.8192138671875,
+    "y": -316.7552185058594,
+    "z": 34.53463134765625
+   },
+   "fly": true,
+   "afterFly": {
+    "x": -890.47119140625,
+    "y": -694.517578125,
+    "z": 112.67720947265626
+   },
+   "flownM": 477,
+   "landed": {
+    "x": -882.2000122070312,
+    "y": -631.2000122070312,
+    "z": 29.887797927856443
+   },
+   "stats": [
+    "fps 14  calls 86  tris 221k",
+    "tiles 53 (+0)  colliders 9",
+    "geo 84  tex 41  heap 10MB",
+    "pos -882, -631  elev 29.9  tile -4,-3"
+   ],
+   "errors": {
+    "console": [],
+    "page": [],
+    "failed": [],
+    "http": []
+   }
+  },
+  {
+   "name": "3 fly/teleport ring-west",
+   "pass": true,
+   "at": [
+    -760,
+    -300
+   ],
+   "ready": true,
+   "spawn": {
+    "x": -760.0787353515625,
+    "y": -317.8349609375,
+    "z": 33.38938674926758
+   },
+   "fly": true,
+   "afterFly": {
+    "x": -1413.3323974609375,
+    "y": -265.56292724609375,
+    "z": -169.33185424804688
+   },
+   "flownM": 655,
+   "landed": {
+    "x": -1502.5,
+    "y": -218.8000030517578,
+    "z": 13.850470161437988
+   },
+   "stats": [
+    "fps 7  calls 51  tris 144k",
+    "tiles 46 (+0)  colliders 9",
+    "geo 63  tex 29  heap 10MB",
+    "pos -1503, -219  elev 13.9  tile -6,-1"
+   ],
+   "errors": {
+    "console": [],
+    "page": [],
+    "failed": [],
+    "http": []
+   }
+  },
+  {
+   "name": "3 fly/teleport dropped",
+   "pass": true,
+   "at": [
+    -1500,
+    -1000
+   ],
+   "ready": true,
+   "spawn": {
+    "x": -1433.9444580078125,
+    "y": -998.77880859375,
+    "z": 26.81693420410156
+   },
+   "fly": true,
+   "afterFly": {
+    "x": -1833.587158203125,
+    "y": -1526.766357421875,
+    "z": 135.3788848876953
+   },
+   "flownM": 662,
+   "landed": {
+    "x": -1833.587158203125,
+    "y": -1526.766357421875,
+    "z": 60.300000762939455
+   },
+   "stats": [
+    "fps 18  calls 22  tris 77k",
+    "tiles 23 (+0)  colliders 0",
+    "geo 31  tex 11  heap 10MB",
+    "pos -1834, -1527  elev 60.3  tile -8,-6"
+   ],
+   "errors": {
+    "console": [],
+    "page": [],
+    "failed": [],
+    "http": []
+   }
+  },
+  {
+   "name": "3 fly/teleport hadassim",
+   "pass": true,
+   "at": [
+    450,
+    2000
+   ],
+   "ready": true,
+   "spawn": {
+    "x": 431.14801025390625,
+    "y": 1974.864013671875,
+    "z": 44.516580200195314
+   },
+   "fly": true,
+   "afterFly": {
+    "x": 180.17315673828125,
+    "y": 1637.614013671875,
+    "z": 113.4374252319336
+   },
+   "flownM": 420,
+   "landed": {
+    "x": 185.3146209716797,
+    "y": 1649.0455322265625,
+    "z": 39.392572021484376
+   },
+   "stats": [
+    "fps 3  calls 106  tris 199k",
+    "tiles 49 (+2)  colliders 9",
+    "geo 100  tex 44  heap 10MB",
+    "pos 185, 1649  elev 39.3  tile 0,6"
+   ],
+   "errors": {
+    "console": [],
+    "page": [],
+    "failed": [],
+    "http": []
+   }
+  },
+  {
+   "name": "3 fly/teleport drorim-mall",
+   "pass": true,
+   "at": [
+    1300,
+    -810
+   ],
+   "ready": true,
+   "spawn": {
+    "x": 1291.199951171875,
+    "y": -809.5999755859375,
+    "z": 23.40057144165039
+   },
+   "fly": true,
+   "afterFly": {
+    "x": 799.7410888671875,
+    "y": -771.9814453125,
+    "z": -129.07002868652344
+   },
+   "flownM": 493,
+   "landed": {
+    "x": 794.9533081054688,
+    "y": -770.613525390625,
+    "z": 27.495784378051756
+   },
+   "stats": [
+    "fps 7  calls 103  tris 349k",
+    "tiles 50 (+0)  colliders 9",
+    "geo 108  tex 46  heap 10MB",
+    "pos 795, -771  elev 27.5  tile 3,-4"
+   ],
+   "errors": {
+    "console": [],
+    "page": [],
+    "failed": [],
+    "http": []
+   }
+  },
+  {
+   "name": "3 fly/teleport ne-business",
+   "pass": true,
+   "at": [
+    1300,
+    1800
+   ],
+   "ready": true,
+   "spawn": {
+    "x": 1297.804443359375,
+    "y": 1800.3685302734375,
+    "z": 47.182229614257814
+   },
+   "fly": true,
+   "afterFly": {
+    "x": 1043.999267578125,
+    "y": 1468.9652099609375,
+    "z": 115.6177459716797
+   },
+   "flownM": 417,
+   "landed": {
+    "x": 1041.144775390625,
+    "y": 1467.37939453125,
+    "z": 54.341268157958986
+   },
+   "stats": [
+    "fps 3  calls 115  tris 358k",
+    "tiles 55 (+0)  colliders 9",
+    "geo 118  tex 53  heap 10MB",
+    "pos 1041, 1467  elev 54.3  tile 4,5"
+   ],
+   "errors": {
+    "console": [],
+    "page": [],
+    "failed": [],
+    "http": []
+   }
+  },
+  {
+   "name": "3 fly session: edge -> ring -> dropped -> back, no crash/errors",
+   "pass": true,
+   "steps": [
+    {
+     "at": [
+      -600,
+      -300
+     ],
+     "pos": {
+      "x": -600,
+      "y": -300,
+      "z": 120.00000152587891
+     },
+     "stats": [
+      "fps 6  calls 26  tris 7k",
+      "tiles 7 (+2)  colliders 4"
+     ]
+    },
+    {
+     "at": [
+      -760,
+      -300
+     ],
+     "pos": {
+      "x": -760,
+      "y": -300,
+      "z": 120.00000152587891
+     },
+     "stats": [
+      "fps 1  calls 37  tris 13k",
+      "tiles 10 (+2)  colliders 7"
+     ]
+    },
+    {
+     "at": [
+      -900,
+      -300
+     ],
+     "pos": {
+      "x": -900,
+      "y": -300,
+      "z": 120.00000152587891
+     },
+     "stats": [
+      "fps 13  calls 46  tris 32k",
+      "tiles 15 (+2)  colliders 9"
+     ]
+    },
+    {
+     "at": [
+      -1500,
+      -1000
+     ],
+     "pos": {
+      "x": -1500,
+      "y": -1000,
+      "z": 120.00000152587891
+     },
+     "stats": [
+      "fps 12  calls 40  tris 65k",
+      "tiles 34 (+2)  colliders 7"
+     ]
+    },
+    {
+     "at": [
+      -300,
+      0
+     ],
+     "pos": {
+      "x": -300,
+      "y": 0,
+      "z": 120.00000152587891
+     },
+     "stats": [
+      "fps 9  calls 85  tris 116k",
+      "tiles 31 (+2)  colliders 9"
+     ]
+    }
+   ],
+   "console": [],
+   "page": []
+  },
+  {
+   "name": "4 phone he-portrait",
+   "pass": true,
+   "ready": true,
+   "coarse": true,
+   "overflowX": false,
+   "overlaps": [],
+   "offscreen": [],
+   "dir": "rtl",
+   "errors": 0
+  },
+  {
+   "name": "4 phone he-portrait-debug",
+   "pass": false,
+   "ready": true,
+   "coarse": true,
+   "overflowX": false,
+   "overlaps": [
+    "#help x #debug"
+   ],
+   "offscreen": [],
+   "dir": "rtl",
+   "errors": 0
+  },
+  {
+   "name": "4 phone he-landscape",
+   "pass": true,
+   "ready": true,
+   "coarse": true,
+   "overflowX": false,
+   "overlaps": [],
+   "offscreen": [],
+   "dir": "rtl",
+   "errors": 0
+  },
+  {
+   "name": "4 phone he-landscape-debug",
+   "pass": false,
+   "ready": true,
+   "coarse": true,
+   "overflowX": false,
+   "overlaps": [
+    "#btn-jump x #debug",
+    "#btn-zoom x #debug"
+   ],
+   "offscreen": [],
+   "dir": "rtl",
+   "errors": 0
+  },
+  {
+   "name": "4 phone he-small",
+   "pass": true,
+   "ready": true,
+   "coarse": true,
+   "overflowX": false,
+   "overlaps": [],
+   "offscreen": [],
+   "dir": "rtl",
+   "errors": 0
+  },
+  {
+   "name": "4 phone he-small-debug",
+   "pass": false,
+   "ready": true,
+   "coarse": true,
+   "overflowX": false,
+   "overlaps": [
+    "#help x #debug"
+   ],
+   "offscreen": [],
+   "dir": "rtl",
+   "errors": 0
+  },
+  {
+   "name": "4 phone en-portrait",
+   "pass": true,
+   "ready": true,
+   "coarse": true,
+   "overflowX": false,
+   "overlaps": [],
+   "offscreen": [],
+   "dir": "ltr",
+   "errors": 0
+  },
+  {
+   "name": "4 phone en-portrait-debug",
+   "pass": false,
+   "ready": true,
+   "coarse": true,
+   "overflowX": false,
+   "overlaps": [
+    "#help x #debug"
+   ],
+   "offscreen": [],
+   "dir": "ltr",
+   "errors": 0
+  },
+  {
+   "name": "4 phone en-landscape",
+   "pass": true,
+   "ready": true,
+   "coarse": true,
+   "overflowX": false,
+   "overlaps": [],
+   "offscreen": [],
+   "dir": "ltr",
+   "errors": 0
+  },
+  {
+   "name": "4 phone en-landscape-debug",
+   "pass": true,
+   "ready": true,
+   "coarse": true,
+   "overflowX": false,
+   "overlaps": [],
+   "offscreen": [],
+   "dir": "ltr",
+   "errors": 0
+  },
+  {
+   "name": "4 phone en-small",
+   "pass": true,
+   "ready": true,
+   "coarse": true,
+   "overflowX": false,
+   "overlaps": [],
+   "offscreen": [],
+   "dir": "ltr",
+   "errors": 0
+  },
+  {
+   "name": "4 phone en-small-debug",
+   "pass": false,
+   "ready": true,
+   "coarse": true,
+   "overflowX": false,
+   "overlaps": [
+    "#help x #debug"
+   ],
+   "offscreen": [],
+   "dir": "ltr",
+   "errors": 0
+  },
+  {
+   "name": "4 mirroring portrait",
+   "pass": true,
+   "jumpX": {
+    "he": 138,
+    "en": 252
+   },
+   "minimapX": {
+    "he": 302,
+    "en": 88
+   },
+   "width": 390
+  },
+  {
+   "name": "4 mirroring landscape",
+   "pass": true,
+   "jumpX": {
+    "he": 138,
+    "en": 706
+   },
+   "minimapX": {
+    "he": 756,
+    "en": 88
+   },
+   "width": 844
+  },
+  {
+   "name": "4 mirroring small",
+   "pass": true,
+   "jumpX": {
+    "he": 138,
+    "en": 222
+   },
+   "minimapX": {
+    "he": 272,
+    "en": 88
+   },
+   "width": 360
+  }
+ ],
+ "layouts": {
+  "he-portrait": {
+   "els": [
+    {
+     "s": "#minimap",
+     "x": 224,
+     "y": 10,
+     "w": 156,
+     "h": 156
+    },
+    {
+     "s": "#btn-menu",
+     "x": 10,
+     "y": 10,
+     "w": 76,
+     "h": 39
+    },
+    {
+     "s": "#btn-jump",
+     "x": 96,
+     "y": 732,
+     "w": 84,
+     "h": 84
+    },
+    {
+     "s": "#btn-zoom",
+     "x": 22,
+     "y": 756,
+     "w": 60,
+     "h": 60
+    },
+    {
+     "s": "#help",
+     "x": 10,
+     "y": 170,
+     "w": 370,
+     "h": 69
+    },
+    {
+     "s": "#credit-line",
+     "x": 116,
+     "y": 826,
+     "w": 274,
+     "h": 18
+    }
+   ],
+   "overlaps": [],
+   "offscreen": [],
+   "dir": "rtl",
+   "lang": "he",
+   "scrollW": 390,
+   "innerW": 390,
+   "bigMap": {
+    "big": true,
+    "credit": true,
+    "close": true
+   }
+  },
+  "he-portrait-debug": {
+   "els": [
+    {
+     "s": "#minimap",
+     "x": 224,
+     "y": 10,
+     "w": 156,
+     "h": 156
+    },
+    {
+     "s": "#btn-menu",
+     "x": 10,
+     "y": 10,
+     "w": 76,
+     "h": 39
+    },
+    {
+     "s": "#btn-jump",
+     "x": 96,
+     "y": 658,
+     "w": 84,
+     "h": 84
+    },
+    {
+     "s": "#btn-zoom",
+     "x": 22,
+     "y": 682,
+     "w": 60,
+     "h": 60
+    },
+    {
+     "s": "#btn-fly",
+     "x": 120,
+     "y": 756,
+     "w": 60,
+     "h": 60
+    },
+    {
+     "s": "#help",
+     "x": 10,
+     "y": 170,
+     "w": 370,
+     "h": 69
+    },
+    {
+     "s": "#credit-line",
+     "x": 116,
+     "y": 826,
+     "w": 274,
+     "h": 18
+    },
+    {
+     "s": "#debug",
+     "x": 8,
+     "y": 180,
+     "w": 254,
+     "h": 82
+    }
+   ],
+   "overlaps": [
+    "#help x #debug"
+   ],
+   "offscreen": [],
+   "dir": "rtl",
+   "lang": "he",
+   "scrollW": 390,
+   "innerW": 390
+  },
+  "he-landscape": {
+   "els": [
+    {
+     "s": "#minimap",
+     "x": 678,
+     "y": 10,
+     "w": 156,
+     "h": 156
+    },
+    {
+     "s": "#btn-menu",
+     "x": 10,
+     "y": 10,
+     "w": 76,
+     "h": 39
+    },
+    {
+     "s": "#btn-jump",
+     "x": 96,
+     "y": 278,
+     "w": 84,
+     "h": 84
+    },
+    {
+     "s": "#btn-zoom",
+     "x": 22,
+     "y": 302,
+     "w": 60,
+     "h": 60
+    },
+    {
+     "s": "#help",
+     "x": 178,
+     "y": 58,
+     "w": 488,
+     "h": 50
+    },
+    {
+     "s": "#credit-line",
+     "x": 570,
+     "y": 372,
+     "w": 274,
+     "h": 18
+    }
+   ],
+   "overlaps": [],
+   "offscreen": [],
+   "dir": "rtl",
+   "lang": "he",
+   "scrollW": 844,
+   "innerW": 844
+  },
+  "he-landscape-debug": {
+   "els": [
+    {
+     "s": "#minimap",
+     "x": 678,
+     "y": 10,
+     "w": 156,
+     "h": 156
+    },
+    {
+     "s": "#btn-menu",
+     "x": 10,
+     "y": 10,
+     "w": 76,
+     "h": 39
+    },
+    {
+     "s": "#btn-jump",
+     "x": 96,
+     "y": 204,
+     "w": 84,
+     "h": 84
+    },
+    {
+     "s": "#btn-zoom",
+     "x": 22,
+     "y": 228,
+     "w": 60,
+     "h": 60
+    },
+    {
+     "s": "#btn-fly",
+     "x": 120,
+     "y": 302,
+     "w": 60,
+     "h": 60
+    },
+    {
+     "s": "#help",
+     "x": 178,
+     "y": 58,
+     "w": 488,
+     "h": 50
+    },
+    {
+     "s": "#credit-line",
+     "x": 570,
+     "y": 372,
+     "w": 274,
+     "h": 18
+    },
+    {
+     "s": "#debug",
+     "x": 8,
+     "y": 180,
+     "w": 254,
+     "h": 82
+    }
+   ],
+   "overlaps": [
+    "#btn-jump x #debug",
+    "#btn-zoom x #debug"
+   ],
+   "offscreen": [],
+   "dir": "rtl",
+   "lang": "he",
+   "scrollW": 844,
+   "innerW": 844
+  },
+  "he-small": {
+   "els": [
+    {
+     "s": "#minimap",
+     "x": 194,
+     "y": 10,
+     "w": 156,
+     "h": 156
+    },
+    {
+     "s": "#btn-menu",
+     "x": 10,
+     "y": 10,
+     "w": 76,
+     "h": 39
+    },
+    {
+     "s": "#btn-jump",
+     "x": 96,
+     "y": 528,
+     "w": 84,
+     "h": 84
+    },
+    {
+     "s": "#btn-zoom",
+     "x": 22,
+     "y": 552,
+     "w": 60,
+     "h": 60
+    },
+    {
+     "s": "#help",
+     "x": 10,
+     "y": 170,
+     "w": 340,
+     "h": 69
+    },
+    {
+     "s": "#credit-line",
+     "x": 86,
+     "y": 622,
+     "w": 274,
+     "h": 18
+    }
+   ],
+   "overlaps": [],
+   "offscreen": [],
+   "dir": "rtl",
+   "lang": "he",
+   "scrollW": 360,
+   "innerW": 360
+  },
+  "he-small-debug": {
+   "els": [
+    {
+     "s": "#minimap",
+     "x": 194,
+     "y": 10,
+     "w": 156,
+     "h": 156
+    },
+    {
+     "s": "#btn-menu",
+     "x": 10,
+     "y": 10,
+     "w": 76,
+     "h": 39
+    },
+    {
+     "s": "#btn-jump",
+     "x": 96,
+     "y": 454,
+     "w": 84,
+     "h": 84
+    },
+    {
+     "s": "#btn-zoom",
+     "x": 22,
+     "y": 478,
+     "w": 60,
+     "h": 60
+    },
+    {
+     "s": "#btn-fly",
+     "x": 120,
+     "y": 552,
+     "w": 60,
+     "h": 60
+    },
+    {
+     "s": "#help",
+     "x": 10,
+     "y": 170,
+     "w": 340,
+     "h": 69
+    },
+    {
+     "s": "#credit-line",
+     "x": 86,
+     "y": 622,
+     "w": 274,
+     "h": 18
+    },
+    {
+     "s": "#debug",
+     "x": 8,
+     "y": 180,
+     "w": 254,
+     "h": 82
+    }
+   ],
+   "overlaps": [
+    "#help x #debug"
+   ],
+   "offscreen": [],
+   "dir": "rtl",
+   "lang": "he",
+   "scrollW": 360,
+   "innerW": 360
+  },
+  "en-portrait": {
+   "els": [
+    {
+     "s": "#minimap",
+     "x": 10,
+     "y": 10,
+     "w": 156,
+     "h": 156
+    },
+    {
+     "s": "#btn-menu",
+     "x": 306,
+     "y": 10,
+     "w": 74,
+     "h": 39
+    },
+    {
+     "s": "#btn-jump",
+     "x": 210,
+     "y": 732,
+     "w": 84,
+     "h": 84
+    },
+    {
+     "s": "#btn-zoom",
+     "x": 308,
+     "y": 756,
+     "w": 60,
+     "h": 60
+    },
+    {
+     "s": "#help",
+     "x": 10,
+     "y": 170,
+     "w": 370,
+     "h": 69
+    },
+    {
+     "s": "#credit-line",
+     "x": 0,
+     "y": 826,
+     "w": 274,
+     "h": 18
+    }
+   ],
+   "overlaps": [],
+   "offscreen": [],
+   "dir": "ltr",
+   "lang": "en",
+   "scrollW": 390,
+   "innerW": 390,
+   "bigMap": {
+    "big": true,
+    "credit": true,
+    "close": true
+   }
+  },
+  "en-portrait-debug": {
+   "els": [
+    {
+     "s": "#minimap",
+     "x": 10,
+     "y": 10,
+     "w": 156,
+     "h": 156
+    },
+    {
+     "s": "#btn-menu",
+     "x": 306,
+     "y": 10,
+     "w": 74,
+     "h": 39
+    },
+    {
+     "s": "#btn-jump",
+     "x": 210,
+     "y": 658,
+     "w": 84,
+     "h": 84
+    },
+    {
+     "s": "#btn-zoom",
+     "x": 308,
+     "y": 682,
+     "w": 60,
+     "h": 60
+    },
+    {
+     "s": "#btn-fly",
+     "x": 210,
+     "y": 756,
+     "w": 60,
+     "h": 60
+    },
+    {
+     "s": "#help",
+     "x": 10,
+     "y": 170,
+     "w": 370,
+     "h": 69
+    },
+    {
+     "s": "#credit-line",
+     "x": 0,
+     "y": 826,
+     "w": 274,
+     "h": 18
+    },
+    {
+     "s": "#debug",
+     "x": 8,
+     "y": 180,
+     "w": 254,
+     "h": 82
+    }
+   ],
+   "overlaps": [
+    "#help x #debug"
+   ],
+   "offscreen": [],
+   "dir": "ltr",
+   "lang": "en",
+   "scrollW": 390,
+   "innerW": 390
+  },
+  "en-landscape": {
+   "els": [
+    {
+     "s": "#minimap",
+     "x": 10,
+     "y": 10,
+     "w": 156,
+     "h": 156
+    },
+    {
+     "s": "#btn-menu",
+     "x": 760,
+     "y": 10,
+     "w": 74,
+     "h": 39
+    },
+    {
+     "s": "#btn-jump",
+     "x": 664,
+     "y": 278,
+     "w": 84,
+     "h": 84
+    },
+    {
+     "s": "#btn-zoom",
+     "x": 762,
+     "y": 302,
+     "w": 60,
+     "h": 60
+    },
+    {
+     "s": "#help",
+     "x": 178,
+     "y": 58,
+     "w": 488,
+     "h": 50
+    },
+    {
+     "s": "#credit-line",
+     "x": 0,
+     "y": 372,
+     "w": 274,
+     "h": 18
+    }
+   ],
+   "overlaps": [],
+   "offscreen": [],
+   "dir": "ltr",
+   "lang": "en",
+   "scrollW": 844,
+   "innerW": 844
+  },
+  "en-landscape-debug": {
+   "els": [
+    {
+     "s": "#minimap",
+     "x": 10,
+     "y": 10,
+     "w": 156,
+     "h": 156
+    },
+    {
+     "s": "#btn-menu",
+     "x": 760,
+     "y": 10,
+     "w": 74,
+     "h": 39
+    },
+    {
+     "s": "#btn-jump",
+     "x": 664,
+     "y": 204,
+     "w": 84,
+     "h": 84
+    },
+    {
+     "s": "#btn-zoom",
+     "x": 762,
+     "y": 228,
+     "w": 60,
+     "h": 60
+    },
+    {
+     "s": "#btn-fly",
+     "x": 664,
+     "y": 302,
+     "w": 60,
+     "h": 60
+    },
+    {
+     "s": "#help",
+     "x": 178,
+     "y": 58,
+     "w": 488,
+     "h": 50
+    },
+    {
+     "s": "#credit-line",
+     "x": 0,
+     "y": 372,
+     "w": 274,
+     "h": 18
+    },
+    {
+     "s": "#debug",
+     "x": 8,
+     "y": 180,
+     "w": 254,
+     "h": 82
+    }
+   ],
+   "overlaps": [],
+   "offscreen": [],
+   "dir": "ltr",
+   "lang": "en",
+   "scrollW": 844,
+   "innerW": 844
+  },
+  "en-small": {
+   "els": [
+    {
+     "s": "#minimap",
+     "x": 10,
+     "y": 10,
+     "w": 156,
+     "h": 156
+    },
+    {
+     "s": "#btn-menu",
+     "x": 276,
+     "y": 10,
+     "w": 74,
+     "h": 39
+    },
+    {
+     "s": "#btn-jump",
+     "x": 180,
+     "y": 528,
+     "w": 84,
+     "h": 84
+    },
+    {
+     "s": "#btn-zoom",
+     "x": 278,
+     "y": 552,
+     "w": 60,
+     "h": 60
+    },
+    {
+     "s": "#help",
+     "x": 10,
+     "y": 170,
+     "w": 340,
+     "h": 69
+    },
+    {
+     "s": "#credit-line",
+     "x": 0,
+     "y": 622,
+     "w": 274,
+     "h": 18
+    }
+   ],
+   "overlaps": [],
+   "offscreen": [],
+   "dir": "ltr",
+   "lang": "en",
+   "scrollW": 360,
+   "innerW": 360
+  },
+  "en-small-debug": {
+   "els": [
+    {
+     "s": "#minimap",
+     "x": 10,
+     "y": 10,
+     "w": 156,
+     "h": 156
+    },
+    {
+     "s": "#btn-menu",
+     "x": 276,
+     "y": 10,
+     "w": 74,
+     "h": 39
+    },
+    {
+     "s": "#btn-jump",
+     "x": 180,
+     "y": 454,
+     "w": 84,
+     "h": 84
+    },
+    {
+     "s": "#btn-zoom",
+     "x": 278,
+     "y": 478,
+     "w": 60,
+     "h": 60
+    },
+    {
+     "s": "#btn-fly",
+     "x": 180,
+     "y": 552,
+     "w": 60,
+     "h": 60
+    },
+    {
+     "s": "#help",
+     "x": 10,
+     "y": 170,
+     "w": 340,
+     "h": 69
+    },
+    {
+     "s": "#credit-line",
+     "x": 0,
+     "y": 622,
+     "w": 274,
+     "h": 18
+    },
+    {
+     "s": "#debug",
+     "x": 8,
+     "y": 180,
+     "w": 254,
+     "h": 82
+    }
+   ],
+   "overlaps": [
+    "#help x #debug"
+   ],
+   "offscreen": [],
+   "dir": "ltr",
+   "lang": "en",
+   "scrollW": 360,
+   "innerW": 360
+  }
+ }
+}
