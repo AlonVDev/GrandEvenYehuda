@@ -110,3 +110,10 @@ Every answer from the owner, newest last. Read before starting work.
 - Dropped: Beit Yehoshua, Tel Yitzhak, Kfar Neter, the old boundary's western bulge, the whole southern part (south of about y -1620 m, with the reservoirs), the Ilanot forest and the northern cemeteries.
 - The owner: "make it work as a map": the hand-drawn edge may be smoothed and moved to sensible lines (roads, field edges), and nothing may be cut in half.
 - The map teammate proposes the exact outline and the plan with a preview picture; the owner approves before any data changes.
+
+## 2026-12-14: Play-area plan approved
+- Approved: the map teammate's outline in data/config/playarea.geojson (preview data/review/playarea-preview.png), built by trimming the existing data with a repeatable script.
+- Bnei Dror's east housing block (option B) stays out, as drawn.
+- Download the Copernicus DEM GLO-30 tile again (open, already a logged source) for the 3 missing edge tiles; no guessed terrain.
+- The 200 m strip outside the edge: no buildings at all. Keep everything else there: all roads (every class, not only main roads), sidewalks, street lights, signals, crossings, signs and other road features, nature (fields, parks, woods, water, trees) and the terrain.
+- Inside the edge everything stays as before.
