@@ -68,3 +68,8 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 - In `roads_graph.json` a node that carries one gets an optional 4th element with its kind: `[id, x, y, "traffic_signals"]`.
 - Counts in the town plus margin: 25 nodes (traffic signals and crossings). OSM has no `stop` or `give_way` nodes here; all other vehicle control (priority at junctions) must be guessed by the game. Index `counts` has a new `traffic` field.
 - Source file: `raw/traffic.json`, fetched by `fetch_osm.sh` (Overpass).
+
+## Heights, better guesses (2026-12-14, additive; `scripts/improve_heights.py`, `scripts/tilelib.py`)
+- Runs on trimmed data after `build_records.py --fill`, re-runnable (output depends only on type, footprint, id, neighbours). OSM `height`/`building:levels` are kept (`height_src: osm`, 7 buildings left in the play area; no raw OSM on this machine to re-read tags). Hand-set landmark heights live in `config/photo_facts.json` (`height_m {v, conf, note}`) and give `height_src: "photo"`. All other buildings get `height_src: "guess"` with a new tile field `height_rule` (short text of the rule used). Photo-sourced buildings also get `height_conf`.
+- Records in `buildings/`: `height_m {v, src, conf, rule?}`; `floors` re-derived for guessed ones.
+- Rule classes: tiny, outbuilding, house1, house2, villa, villa_big, block, district_block, wide_low, big_public, by_type (see script header).

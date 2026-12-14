@@ -22,7 +22,12 @@
    "conf": "known",
    "note": "concrete slab with overhang and a parapet box on top; remains of an eave"
   },
-  "state": "derelict: windows without glass, peeling cream plaster"
+  "state": "derelict: windows without glass, peeling cream plaster",
+  "height_m": {
+   "v": 8.0,
+   "conf": "inferred",
+   "note": "2 storeys (known) plus a parapet box; ~3.5 m per storey, old building"
+  }
  },
  "w1082861005": {
   "name_en": "Founders' Square central drum",
@@ -37,6 +42,11 @@
    "v": "#E6D9C0",
    "conf": "inferred",
    "note": "seen only in a night aerial photo, colour uncertain"
+  },
+  "height_m": {
+   "v": 5.5,
+   "conf": "guess",
+   "note": "low drum seen only in a night photo; height not visible"
   }
  },
  "w1082901629": {
@@ -57,6 +67,11 @@
    "v": "flat",
    "conf": "inferred",
    "note": "open flat top with parapet"
+  },
+  "height_m": {
+   "v": 20.0,
+   "conf": "guess",
+   "note": "tall slender concrete tower (about 9 m across at ground); height is a hand estimate, not measured: check with a photo"
   }
  },
  "w1083704041": {
@@ -77,7 +92,12 @@
    "conf": "inferred",
    "note": "only a parapet line is visible"
   },
-  "sign_text_seen": "מוזיאון הראשונים (name only)"
+  "sign_text_seen": "מוזיאון הראשונים (name only)",
+  "height_m": {
+   "v": 5.5,
+   "conf": "inferred",
+   "note": "1 storey (known) with high ceilings"
+  }
  },
  "w1083704043": {
   "name_en": "Beit Yechiel hall",
@@ -99,7 +119,12 @@
    "conf": "known",
    "note": "wide beige fascia, colonnaded porch"
   },
-  "sign_text_seen": "בית יחיאל (name only)"
+  "sign_text_seen": "בית יחיאל (name only)",
+  "height_m": {
+   "v": 5.5,
+   "conf": "inferred",
+   "note": "1 storey hall (known) with high ceilings"
+  }
  },
  "w1083211542": {
   "name_en": "Local council building",
@@ -121,7 +146,12 @@
    "conf": "inferred",
    "note": "flat with parapet"
   },
-  "sign_text_seen": "המועצה המקומית אבן יהודה (name only)"
+  "sign_text_seen": "המועצה המקומית אבן יהודה (name only)",
+  "height_m": {
+   "v": 8.5,
+   "conf": "inferred",
+   "note": "2 storeys, public building"
+  }
  },
  "w1083704088": {
   "name_en": "Former Leumi bank building",
@@ -141,6 +171,11 @@
    "v": "flat",
    "conf": "inferred",
    "note": "flat with canopy awning at entrance"
+  },
+  "height_m": {
+   "v": 8.0,
+   "conf": "inferred",
+   "note": "2 storeys (known), old bank"
   }
  },
  "w1083704087": {
@@ -161,6 +196,11 @@
   "roof": {
    "v": "flat",
    "conf": "known"
+  },
+  "height_m": {
+   "v": 7.5,
+   "conf": "guess",
+   "note": "1 storey but a tall prayer hall"
   }
  },
  "w176754935": {
@@ -182,7 +222,12 @@
    "conf": "inferred",
    "note": "low-pitched dark grey roof, window band under the eave"
   },
-  "sign_text_seen": "מרכז פיס קהילתי (name only)"
+  "sign_text_seen": "מרכז פיס קהילתי (name only)",
+  "height_m": {
+   "v": 11.0,
+   "conf": "guess",
+   "note": "sports hall, 2 storeys inferred"
+  }
  },
  "w1083704044": {
   "name_en": "Dongi well pump house",
@@ -200,6 +245,11 @@
   "roof": {
    "v": "flat",
    "conf": "known"
+  },
+  "height_m": {
+   "v": 4.5,
+   "conf": "inferred",
+   "note": "1 storey pump house (known)"
   }
  },
  "w1082860942": {
@@ -218,6 +268,11 @@
   "roof": {
    "v": "flat",
    "conf": "known"
+  },
+  "height_m": {
+   "v": 4.5,
+   "conf": "inferred",
+   "note": "1 storey pump house (known)"
   }
  }
 }

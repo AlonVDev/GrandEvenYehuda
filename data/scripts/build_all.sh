@@ -4,4 +4,5 @@
 cd "$(dirname "$0")/.." || exit 1
 .venv/bin/python scripts/build_tiles.py chunks | tail -3 && .venv/bin/python scripts/build_records.py \
  && .venv/bin/python scripts/trim_to_playarea.py && .venv/bin/python scripts/build_records.py --fill \
+ && .venv/bin/python scripts/improve_heights.py \
  && .venv/bin/python scripts/build_skyline.py && .venv/bin/python scripts/make_sample.py && .venv/bin/python scripts/coverage_report.py
