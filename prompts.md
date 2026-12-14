@@ -57,7 +57,8 @@ teammate run:
 
 You are the one who asks me questions. Tell every teammate: do not guess on a
 design or big decision. Send the question to the lead with the options, and
-wait. Then ask me, save my answer in docs/decisions.md, and pass it back.
+wait. Then ask me with AskUserQuestion (the question form, never questions in
+plain text), save my answer in docs/decisions.md, and pass it back.
 
 Require each teammate to send you its plan and wait. Show me the plan and get
 my OK before you let it build.
