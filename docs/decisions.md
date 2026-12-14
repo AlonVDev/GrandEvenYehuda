@@ -171,3 +171,7 @@ Every answer from the owner, newest last. Read before starting work.
 
 ## 2026-12-14: Questions only through the question form
 - The owner: questions to the owner go through AskUserQuestion (the question form), never as questions in plain text; plain-text lists make the owner lose track. Restored in prompts.md (dropped by mistake in today's rewrite) and added to CLAUDE.md and docs/handoff.md.
+
+## 2026-12-14: Building generator plan; English shop names
+- The coder writes the building generator plan (confirm the spec format, build each house from its spec with the 7 textures, pilot on the council street). The owner approves the plan before any building.
+- The map teammate looks up English names for the 92 Hebrew-only Overture shops (request 8); signs without one stay in Hebrew.
