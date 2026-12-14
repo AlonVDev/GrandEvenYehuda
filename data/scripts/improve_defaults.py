@@ -56,11 +56,12 @@ def main():
             elif t in HOUSEY or hr.startswith(("house", "villa")):
                 pitched = u(bid, "p") < PITCHED_SHARE[key]
                 stone = u(bid, "s") < .10
-                wall, mat = (pick(STONE, bid, "w"), "stone_cladding") if stone else (pick(CREAM, bid, "w"), "plaster")
+                wall, mat = (pick(STONE, bid, "w"), "stone") if stone else (pick(CREAM, bid, "w"), "plaster")
                 if pitched: roof, rc, solar, why = "hipped", pick(TILE_ROOF, bid, "rc"), 1, f"{key} house: red-tile hipped roof ({int(PITCHED_SHARE[key]*100)}% local share)"
                 else: roof, rc, solar, why = "flat", pick(FLAT_ROOF, bid, "rc"), 1, f"{key} house: flat roof with parapet, solar heater and tank"
             else: continue   # named public types (school, synagogue...) keep their existing rule look
             b["roof"], b["roof_src"], b["roof_color"] = roof, "rule", rc
+            b["roof_material"] = "clay_tile" if roof == "hipped" else "concrete" if why.startswith("apartment") else "metal" if why.startswith(("wide", "outbuilding")) else "bitumen"
             b["color"], b["color_src"], b["wall_material"] = wall, "rule", mat
             if solar: b["solar_heaters"] = solar; b["equip_src"] = "rule"
             else: b.pop("solar_heaters", None); b.pop("equip_src", None)
@@ -75,6 +76,7 @@ def main():
             if not b: continue
             r["roof"] = {"v": b["roof"], "src": "rule", "conf": "guess", "color": b["roof_color"]}
             r["color"] = {"v": b["color"], "src": "rule", "conf": "guess", "material": b["wall_material"]}
+            r["roof"]["material"] = b["roof_material"]
             if b.get("solar_heaters"): r["solar_heaters"] = {"v": b["solar_heaters"], "src": "rule", "conf": "guess"}
             r["style_rule"] = b["style_rule"]; n += 1
         json.dump(R, open(f, "w"), ensure_ascii=False, separators=(",", ":"))

@@ -4,25 +4,168 @@
  "status": "default",
  "updated": "2026-12-14",
  "by": "map-defaults (example of a no-information apartment block, all values are rules; pilotis and balconies are the typical local pattern, to be checked on photos)",
- "kind": {"v": "apartment_block", "src": "rule", "conf": "guess", "note": "height_rule: block: 280-1500 m2, rectangular, similar neighbours (4 floors)"},
+ "kind": {
+  "v": "apartment_block",
+  "src": "rule",
+  "conf": "guess",
+  "note": "height_rule: block: 280-1500 m2, rectangular, similar neighbours (4 floors)"
+ },
  "parts": [
   {
    "id": "main",
    "area": "all",
-   "floors": {"v": 4, "src": "rule", "conf": "guess"},
-   "floor_height_m": {"v": 3.0, "src": "rule", "conf": "guess"},
-   "pilotis": {"present": {"v": true, "src": "rule", "conf": "guess", "note": "open ground floor on columns is common in 1970s-90s Israeli blocks; unconfirmed here"}, "height_m": {"v": 2.6, "src": "rule", "conf": "guess"}, "enclosed_core": {"v": true, "src": "rule", "conf": "guess"}},
+   "floors": {
+    "v": 4,
+    "src": "rule",
+    "conf": "guess"
+   },
+   "floor_height_m": {
+    "v": 3.0,
+    "src": "rule",
+    "conf": "guess"
+   },
+   "pilotis": {
+    "present": {
+     "v": true,
+     "src": "rule",
+     "conf": "guess",
+     "note": "open ground floor on columns is common in 1970s-90s Israeli blocks; unconfirmed here"
+    },
+    "height_m": {
+     "v": 2.6,
+     "src": "rule",
+     "conf": "guess"
+    },
+    "enclosed_core": {
+     "v": true,
+     "src": "rule",
+     "conf": "guess"
+    }
+   },
    "roof": {
-    "form": {"v": "flat", "src": "rule", "conf": "guess"},
-    "colour": {"v": "#CFCAC0", "src": "rule", "conf": "guess"},
-    "material": {"v": "concrete", "src": "rule", "conf": "guess"},
-    "parapet": {"present": {"v": true, "src": "rule", "conf": "guess"}, "height_m": {"v": 0.9, "src": "rule", "conf": "guess"}}
+    "form": {
+     "v": "flat",
+     "src": "rule",
+     "conf": "guess"
+    },
+    "colour": {
+     "v": "#CFCAC0",
+     "src": "rule",
+     "conf": "guess"
+    },
+    "material": {
+     "v": "bitumen",
+     "src": "rule",
+     "conf": "guess"
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "rule",
+      "conf": "guess"
+     },
+     "height_m": {
+      "v": 0.9,
+      "src": "rule",
+      "conf": "guess"
+     }
+    }
+   }
+  },
+  {
+   "id": "penthouse",
+   "on_part": "main",
+   "inset_m": {
+    "v": 1.5,
+    "src": "rule",
+    "conf": "guess",
+    "note": "illustration of on_part/inset_m; not a claim about this building"
+   },
+   "area": "all",
+   "floors": {
+    "v": 1,
+    "src": "rule",
+    "conf": "guess"
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "rule",
+     "conf": "guess"
+    },
+    "material": {
+     "v": "bitumen",
+     "src": "rule",
+     "conf": "guess"
+    }
    }
   }
  ],
- "walls": {"colour": {"v": "#EDE6D3", "src": "rule", "conf": "guess"}, "material": {"v": "plaster", "src": "rule", "conf": "guess"}},
- "windows": {"pattern": {"v": "grid", "src": "rule", "conf": "guess"}, "shutters": {"v": true, "src": "rule", "conf": "guess"}},
- "balconies": [{"facade": "street", "floors": [1, 2, 3], "count_per_floor": {"v": 2, "src": "rule", "conf": "guess"}, "width_m": {"v": 3.0, "src": "rule", "conf": "guess"}, "depth_m": {"v": 1.4, "src": "rule", "conf": "guess"}, "railing": "solid"}],
- "roof_equipment": {"solar_heaters": {"v": 4, "src": "rule", "conf": "guess"}, "water_tanks": {"v": 4, "src": "rule", "conf": "guess"}},
- "ac_units": {"v": 6, "src": "rule", "conf": "guess"}
+ "walls": {
+  "colour": {
+   "v": "#EDE6D3",
+   "src": "rule",
+   "conf": "guess"
+  },
+  "material": {
+   "v": "plaster",
+   "src": "rule",
+   "conf": "guess"
+  }
+ },
+ "windows": {
+  "pattern": {
+   "v": "grid",
+   "src": "rule",
+   "conf": "guess"
+  },
+  "shutters": {
+   "v": true,
+   "src": "rule",
+   "conf": "guess"
+  }
+ },
+ "balconies": [
+  {
+   "facade": "street",
+   "floors": [
+    1,
+    2,
+    3
+   ],
+   "count_per_floor": {
+    "v": 2,
+    "src": "rule",
+    "conf": "guess"
+   },
+   "width_m": {
+    "v": 3.0,
+    "src": "rule",
+    "conf": "guess"
+   },
+   "depth_m": {
+    "v": 1.4,
+    "src": "rule",
+    "conf": "guess"
+   },
+   "railing": "solid"
+  }
+ ],
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 4,
+   "src": "rule",
+   "conf": "guess"
+  },
+  "water_tanks": {
+   "v": 4,
+   "src": "rule",
+   "conf": "guess"
+  }
+ },
+ "ac_units": {
+  "v": 6,
+  "src": "rule",
+  "conf": "guess"
+ }
 }

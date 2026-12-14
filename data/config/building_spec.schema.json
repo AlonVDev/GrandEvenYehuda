@@ -2,7 +2,7 @@
  "$schema": "http://json-schema.org/draft-07/schema#",
  "$id": "building_spec.schema.json",
  "title": "Per-building spec (draft v0.1, 2026-12-14)",
- "description": "One spec per building id (same ids as chunks/ and buildings/). Every value is a `sourced` object {v, src, conf, ...} so the game and the surveyor always know where a number came from. Missing fields mean: use the default stated in each field's `default`/description (the generator decides the look; the spec never has to be complete). The footprint is NOT in the spec: it always comes from the tile (OSM). Never put faces, plates or residents' names in a spec.",
+ "description": "One spec per building id (same ids as chunks/ and buildings/). Every value is a `sourced` object {v, src, conf, ...} so the game and the surveyor always know where a number came from. Missing fields mean: use the default stated in each field's `default`/description (the generator decides the look; the spec never has to be complete). The footprint is NOT in the spec: it always comes from the tile (OSM). Never put faces, plates or residents' names in a spec. Material names: walls plaster|plaster_cool|stone|concrete|brick|metal|glass (default plaster); roofs clay_tile|bitumen|concrete|metal|none.",
  "type": "object",
  "required": [
   "spec_version",
@@ -299,17 +299,14 @@
   "material": {
    "enum": [
     "plaster",
-    "jerusalem_stone",
-    "stone_cladding",
-    "exposed_concrete",
+    "plaster_cool",
+    "stone",
+    "concrete",
     "brick",
-    "render_painted",
     "metal",
-    "wood",
-    "glass",
-    "tile",
-    "other"
-   ]
+    "glass"
+   ],
+   "description": "WALL material names, shared with public/models/manifest.json (wallMaterialMap keys). Default plaster. The texture is tinted by walls.colour except `stone` (untinted)."
   },
   "part": {
    "type": "object",
@@ -404,6 +401,14 @@
     },
     "windows": {
      "$ref": "#/$defs/windows"
+    },
+    "on_part": {
+     "type": "string",
+     "description": "id of the part this part stands on (a set-back penthouse floor, a rooftop stair tower). Its area is then clipped to the lower part's top and it starts at that part's roof level. Default: stands on the ground."
+    },
+    "inset_m": {
+     "$ref": "#/$defs/sourced_num",
+     "description": "set-back from the outline of the part it stands on (or from the footprint), in metres, e.g. 1.5 for a penthouse floor. Default 0."
     }
    }
   },
@@ -466,18 +471,16 @@
         "v": {
          "enum": [
           "clay_tile",
-          "concrete",
           "bitumen",
+          "concrete",
           "metal",
-          "stone",
-          "membrane",
-          "gravel",
-          "other"
+          "none"
          ]
         }
        }
       }
-     ]
+     ],
+     "description": "ROOF material names, shared with public/models/manifest.json (roofMaterialMap keys). Default: clay_tile on hipped/gabled roofs, bitumen on flat roofs. `none` = no roof texture (flat colour)."
     },
     "overhang_m": {
      "$ref": "#/$defs/sourced_num",

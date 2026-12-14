@@ -89,7 +89,7 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 - Trunks on car-road or sidewalk surfaces moved to 0.6 m beyond roads, sidewalks and buildings (2,234 moved; radius kept; arrays `trees`, `trees_v2`, `ring_trees(_v2)` stay parallel). `trees_complete: true` now on 152 of 164 play-area tiles; 12 tiles are only partly covered by the canopy extract (listed in the report) and keep the placeholder trees.
 
 ## Better look defaults (2026-12-14; `scripts/improve_defaults.py`)
-- Rule-based roof form/colour and wall colour/material by neighbourhood and type, only where there is no OSM/photo value. New tile building fields: `roof_src: "rule"` (was "guess"), `color` + `color_src: "rule"`, `wall_material` (plaster | stone_cladding), `solar_heaters` + `equip_src: "rule"`, `style_rule` (text). Records in `buildings/` get `roof`/`color` with `src: "rule"`, `solar_heaters`, `style_rule`. Heights untouched. All guesses; the pitched-roof shares per neighbourhood (old centre and Hadassim 85%, rest of Even Yehuda 65%, Bnei Dror 45%) are assumptions to check against photos.
+- Rule-based roof form/colour and wall colour/material by neighbourhood and type, only where there is no OSM/photo value. New tile building fields: `roof_src: "rule"` (was "guess"), `color` + `color_src: "rule"`, `wall_material` (plaster | stone; shared material names, see schema), `solar_heaters` + `equip_src: "rule"`, `style_rule` (text). Records in `buildings/` get `roof`/`color` with `src: "rule"`, `solar_heaters`, `style_rule`. Heights untouched. All guesses; the pitched-roof shares per neighbourhood (old centre and Hadassim 85%, rest of Even Yehuda 65%, Bnei Dror 45%) are assumptions to check against photos.
 ## Building priority (`scripts/building_priority.py`, `reports/building_priority.csv|md`)
 - Bands A-E by photos and visibility; only landmarks have photos today (A 29, D 442, E 2,284; B and C empty).
 
@@ -98,3 +98,7 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 
 ## Overture English names (`scripts/add_overture_english.py`)
 - Overture POIs get `name_en_src` (`overture_primary` for the Latin part of a bilingual name, `overture_rules_en`, `overture_common_en`, `overture_brand`, `osm_name_en`) when `name_en` is set from data. No translation or transliteration. 3 of 92 Hebrew-only POIs found; 89 stay Hebrew.
+
+## Spec materials, street edge (2026-12-14; `scripts/add_street_edges.py`)
+- Schema (`config/building_spec.schema.json`): parts may carry `on_part` and `inset_m`. One set of material names, shared with `public/models/manifest.json`: walls `plaster | plaster_cool | stone | concrete | brick | metal | glass` (default plaster); roofs `clay_tile | bitumen | concrete | metal | none`. Tile buildings carry `wall_material` and `roof_material` from these sets (rule defaults).
+- `buildings[].street_edge`: `{i, road, d}` or `null`. Edge `i` runs from `ring[i]` to `ring[(i+1) % n]`; it is the edge whose outward normal faces the nearest car road within 40 m (`d` = metres to the road centreline).
