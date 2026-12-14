@@ -1,82 +1,71 @@
 # Photo and fact sources for describing Even Yehuda's buildings
 
-Plan step 1 (docs/plans/buildings.md). Researcher, 2026-12-14. Read-only research: no code or data changed.
+Plan step 1 (docs/plans/buildings.md). Researcher, 2026-12-14, second pass with network access.
+Read-only research: no code or data changed. Test downloads and query results are in the scratchpad, not the repo.
 
-## Read this first: what I could and could not check
-This session's network blocked **every** outside host I tried once (HTTP 403 from the proxy, not a site refusal):
-commons.wikimedia.org, www.wikidata.org, he/en.wikipedia.org, graph.mapillary.com, images.mapillary.com, cdn.mapillary.com,
-www.mapillary.com, kartaview.org, api.openstreetcam.org, api.panoramax.xyz, api.flickr.com, www.openstreetmap.org,
-overpass-api.de, www.evenyehuda.muni.il, www.hadassim.org.il. I did not retry or work around any of them.
-So **nothing about Mapillary, KartaView, Wikidata, Wikipedia, Flickr, Panoramax or the council pages was tested on the real town.**
-Everything below that is not from the repo is from general knowledge of those services and is marked UNVERIFIED.
-What I did verify is the repo's own record of Commons (docs/sources.md, data/buildings/, data/config/photo_*.json, data/reports/phase3_coverage.md).
+**Decision from the owner (via the lead): Mapillary is dropped.** The owner checked by hand: no Mapillary imagery inside Even Yehuda, only on Route 4 and Route 553 outside the town. No token will be requested. The first draft of this file recommended Mapillary; that is withdrawn.
 
-## 1. Sources table
+Marks: MEASURED = I ran it this session. UNVERIFIED = not checked (reason given).
 
-| Source | Coverage of Even Yehuda | Dates | Licence | Credit | Access | Effort |
+## 1. Sources table (what actually covers the town)
+
+| Source | Coverage of the town | Dates | Licence | Credit | Access | Effort |
 |---|---|---|---|---|---|---|
-| Wikimedia Commons (geosearch 5 km, already logged) | 92 files in town, **about 12 buildings** really described (11 with facts in photo_facts.json, 18 more landmark records have a photo that is unusable, aerial or uninformative). Streets: none usable | 2014-2025; most files 2018-2021 | per file: CC BY-SA 4.0 (43), CC BY 2.5 (22), CC BY-SA 3.0 (12), public domain (8), CC0 (6), CC BY 3.0 (1) | author + licence + link, per file (logged) | `commons.wikimedia.org/w/api.php` (geosearch, categories, imageinfo), image host `upload.wikimedia.org`. No token. Blocked here | Done for 92; low to add more |
-| Commons, finding more | Only the 92 geosearch hits (radius 5 km from 32.268,34.880, so it includes Netanya/Kadima edge) are known. Not done: walk the categories (Category:Even Yehuda and sub-categories, Category:Hadassim, Wikidata-linked categories) and files with no geotag. UNVERIFIED how many extra exist; my guess is 20-60 more, mostly the same landmarks | - | same | same | same host | Low: one script pass over categories, then 1 hour of review |
-| Mapillary | UNVERIFIED. Israel is well covered in general, and an Israeli town of this size normally has car or phone sequences on the main roads and many side streets. Real coverage must be measured with the bbox query below | UNVERIFIED (typically 2015-2024, several passes on main roads) | CC BY-SA 4.0 on the images | "Imagery (c) Mapillary contributors, CC BY-SA 4.0" plus the contributor's name per image where kept | Graph API v4 `graph.mapillary.com` needs a free client token (see 2). Images come from Mapillary's image CDN (Meta CDN, host name from the `thumb_*_url` field; UNVERIFIED which exact names). Faces and plates are auto-blurred by Mapillary, but blur is imperfect | Medium: small script, a couple of hours for the survey; reading photos is the real work |
-| KartaView (ex OpenStreetCam) | UNVERIFIED; usually much thinner than Mapillary, often a few sequences per country area. Measure with a bbox query | UNVERIFIED | CC BY-SA 4.0 | "Imagery (c) KartaView contributors, CC BY-SA 4.0" | API `api.openstreetcam.org` (v2 `/2.0/photo`, `/2.0/sequence`), images on KartaView's storage hosts (names from the API response). Reads normally need no token; UNVERIFIED | Low to medium, same script as Mapillary |
-| Wikidata (SPARQL / API) | Landmarks only: town, council, Hadassim, museums, synagogues, schools. Typically sparse facts (inception, architect, floors rarely) and few have an image. UNVERIFIED | - | CC0 | none needed (credit as courtesy) | `www.wikidata.org` (wbgetentities, SPARQL at `query.wikidata.org`). No token | Low |
-| Wikipedia he / en | The Even Yehuda article and a few landmarks (founders' square, Rishonim museum, Dongi water tower, Hadassim). Gives history and dates, rarely floors or colours. UNVERIFIED | - | CC BY-SA 4.0 | article link | `he.wikipedia.org`, `en.wikipedia.org` REST/API. No token | Low |
-| OSM tags (`image`, `wikimedia_commons`, `wikidata`, `building:levels`, `building:colour`, `roof:*`, `building:material`) | The 7 buildings in the play area already carry OSM height or levels (docs `data/README.md`). `image=*` and `wikimedia_commons=*` tags: not counted, no raw OSM on this machine (overpass blocked). UNVERIFIED but expect very few | - | ODbL | OSM credit already in game | Overpass (blocked) or an Overture/Geofabrik extract | Low |
-| Council (evenyehuda.muni.il) and Hadassim (hadassim.org.il) public pages | Landmarks and institutions: council building, schools, Hadassim youth village buildings, event halls. Pages usually show official photos and build/opening dates. UNVERIFIED (blocked) | varies | Site copyright; no open licence assumed. Check terms page before use | "Photo: [site]" if ever used | Plain HTTP; hosts blocked here | Medium; reading only, no download unless terms allow |
-| Malls (Kanyon Even Yehuda, Drorim Mall), schools, synagogues, businesses | Their own sites and social pages. Facts (floors, opening year, shop lists) are fine to read. Images are copyrighted; not an open licence | varies | all rights reserved unless stated | none | blocked/UNVERIFIED | Low value: use as *facts* only, look at the picture, record only the spec |
-| Flickr (CC-licensed, geotagged) | UNVERIFIED. Israel has a few CC-BY photos of landmarks; unlikely to cover ordinary houses | any | per photo (use CC BY / BY-SA / CC0 filter) | per photo | `api.flickr.com` needs a free API key; blocked here | Low value |
-| Panoramax | UNVERIFIED. Very new in Israel; probably nothing in the town | - | CC BY-SA 4.0 | contributor | `api.panoramax.xyz`, no token for reads; blocked | Check once, low expectation |
-| Owner photo walk (later, optional) | Whatever the owner covers; the only way for most ordinary houses if street imagery is thin | - | owner's own | none | none | Owner's time |
-| Google Street View / Google Maps / GovMap | OUT by their terms and by the owner's answer | - | - | - | - | - |
+| Wikimedia Commons, category walk (Even Yehuda, all sub-categories, Hadassim, Hadassim water tower) | MEASURED: 309 files reached by categories, 113 of them are one category (American school, Kfar Shemaryahu campus, outside the town) so about 196 relevant. Plus 105 geotagged files in the play-area box (a 5 km geosearch hit its 500-file cap, so the box count may be slightly low). 53 files are in both. Union about 250 files, of which most are signs, museum interiors, aerials, events and portraits | 2014-2025, most 2018-2021 | per file: CC BY-SA 4.0, CC BY 2.5 (PikiWiki), CC BY-SA 3.0, public domain, CC0 (counts for the 92 logged files are in docs/sources.md) | author + licence + link per file | `commons.wikimedia.org/w/api.php`, images from `upload.wikimedia.org`. No token. Rate limit: HTTP 429 after a burst, so keep requests slow | Low |
+| Wikidata | MEASURED: 3 items located in Even Yehuda: Rishonim museum (Q20501921), American international school (Q7966873), Hadassim youth village (Q12408533). None has floors, architect or inception. 66 items within 4 km are mostly other towns, roads, prisons, malls in Netanya | - | CC0 | courtesy | `query.wikidata.org` (SPARQL), `www.wikidata.org` | Low, but gives almost no building facts |
+| Wikipedia he/en | MEASURED: he article "Even Yehuda" (8k characters) gives history and founding dates, no building specs. he geosearch within 3.5 km: the town, Rishonim museum, American school, Hadassim, Dror school, Bnei Dror, Hadassim reserve, no other buildings. Rishonim museum article is empty (0 characters) | - | CC BY-SA 4.0 | article link | `he.wikipedia.org`, `en.wikipedia.org` | Low, little value for floors/roofs |
+| OSM tags in the town box | MEASURED (api.openstreetmap.org, 2916 buildings): `building:levels` 6, `height` 1, `name` 16, `wikidata` 1 (Rishonim museum), `image` 1 on a building (sports hall, Commons file) and 3 `image` tags on other features (Commons "IHM" files, a Wikimedia Israel project). `building:colour`, `building:material`, `roof:shape`, `wikimedia_commons`, `mapillary`: 0 | - | ODbL | OSM credit (already in game) | api.openstreetmap.org map call (bbox under 0.25 square degrees). overpass-api.de refused here (see 4) | Done |
+| KartaView | NOT MEASURED. The API host is `api.kartaview.org` (read from the site's own JavaScript, `/2.0/photo/?lat=&lng=&radius=` with no token documented for public reads); it is refused here, as is `api.openstreetcam.org`. `kartaview.org` (web app) is reachable but is a map viewer | - | CC BY-SA 4.0 | contributors | needs `api.kartaview.org` (and the image host named in the response) | Low once allowed |
+| Panoramax | MEASURED: zero pictures in a 15 km by 17 km box around the town (api.panoramax.xyz search, bbox 34.80-34.95, 32.20-32.35). The same query returns pictures in Tel Aviv, so the service and query work | - | CC BY-SA 4.0 | contributors | `api.panoramax.xyz`, no token | Nothing to use |
+| Flickr (CC, geotagged) | NOT MEASURED. `api.flickr.com` answers but needs a free API key (the test call said "Invalid API Key") | - | per photo | per photo | a Flickr API key (free) | Low expected value: few photos in this town |
+| Council site (evenyehuda.muni.il) | NOT CHECKED. Both `www.evenyehuda.muni.il` and `evenyehuda.muni.il` are refused from here, so its pages and terms are unread | - | UNVERIFIED | - | host blocked | By hand, see section 5 |
+| Hadassim site (www.hadassim.org.il) | MEASURED: home page loads (30 kB); footer only says "(c) 2026"; I found no terms or privacy page link on the home page. Treat the images as all rights reserved. Use the site for facts only (what the buildings are), never download images | - | none stated | none | reachable | Low value |
+| Malls, schools, synagogues, businesses | NOT CHECKED (not in the allowed list). Their images are copyrighted; read as facts only | - | - | - | - | - |
+| Owner photo walk (later) | Only the owner's pictures; the only source that can reach ordinary houses | - | owner's | none | none | Owner's time |
+| Mapillary | DROPPED by the owner (no imagery in town) | - | - | - | - | - |
+| Google Street View / Maps, GovMap | OUT by their terms | - | - | - | - | - |
 
-## 2. Mapillary access: exactly what to request
-- **Token**: a Mapillary client access token (looks like `MLY|<app id>|<secret>`). Made free in a Mapillary account: Dashboard, Developers, Register application, copy the "Client Token" (the API calls it `access_token`). It is sent as `Authorization: OAuth <token>` or `?access_token=`. Read-only use is enough.
-- **Hosts to allow**: `graph.mapillary.com` (API). The image files come from Meta's image CDN; the host name is in each image's `thumb_2048_url` field and is UNVERIFIED (historically `scontent-*.xx.fbcdn.net` / `*.fbcdn.net`, previously `images.mapillary.com`). After the first API call the surveyor should read the real host from that field and the lead can request exactly it. I could not test any of these.
-- **How to fetch images near a facade** (UNVERIFIED, from the public API docs): `GET https://graph.mapillary.com/images?bbox=minLon,minLat,maxLon,maxLat&fields=id,captured_at,compass_angle,computed_compass_angle,geometry,thumb_2048_url,sequence,is_pano&limit=2000` with a bbox of about 40 m around the facade, then keep images whose camera is within 5-30 m of the building and whose `computed_compass_angle` points to the building (bearing from camera to the facade centre within about 40 degrees). Prefer the newest `captured_at`, drop `is_pano` unless nothing else. Coverage survey: same query over tile-sized bboxes, count by sequence and year (the API limits a bbox to a small area, so tile it).
-- **Licence and rules**: images CC BY-SA 4.0 (credit contributor + Mapillary). Mapillary's API terms also apply (UNVERIFIED: attribution; no bulk re-hosting). We do not re-host or ship images, which fits.
+## 2. What the Commons walk found that was not already logged
+Categories with building content: Yechiel house (34 files, same as before plus info signs), water reservoir and Dongi well (19), Founders' Square (13, PikiWiki series 97231-97242, probably not geotagged, so the geosearch missed them), guard house (13), Leumi bank (9), Itamar garden (9), council building (8), Gan HaBanim (6), main synagogue (5), Becher Garden (4), Gili Square (3), "Heritage sites in Even Yehuda" (4 PikiWiki photos 60811-60815), Even Yehuda water tower (PikiWiki 64015), Hadassim water tower (PikiWiki 59069-59071), American school (2 in town), Council for Conservation of Heritage Sites signs (20 info-sign photos, many with archival photos of people: low use, faces risk). Hadassim category: 11 files, mostly JNF/archival photos and architectural plans (ZKluger collection), one Hadassim photo. Not found: any photo of an ordinary street, apartment block or villa.
 
-## 3. KartaView access
-Hosts: `api.openstreetcam.org` (also seen as `kartaview.org`) and the storage host(s) named in the response (UNVERIFIED). Token: none expected for reads. Calls: list photos in a bbox, group by sequence, fetch the `lth`/`proc` image URL. Licence CC BY-SA 4.0. Same facade-selection method as above.
+Conclusion: Commons adds perhaps 3-6 new buildings (Founders' Square drum area, two water towers, Gan HaBanim/Becher garden structures, heritage-site photos) to the 11 already described. It will never describe ordinary houses.
 
-## 4. Estimate per tier (counts from data/buildings, 2755 buildings: 45 landmark, 439 main, 2271 rest)
+## 3. Estimate per tier (counts from data/buildings: 45 landmark, 439 main street, 2271 other)
 
-Today (verified from the repo): 11 landmarks have photo facts, 18 more have a Commons photo that was not usable, 16 landmarks have nothing; main 0 and rest 0 with photos.
+| Tier | Today with photo spec | Realistic with everything open and measured | How |
+|---|---|---|---|
+| Landmark (45) | 11 | 15-20 | Commons walk, two water towers, institution pages for facts, owner walk for the rest |
+| Main street (439) | 0 | 0-10 | no open street-level imagery in town (Mapillary none, Panoramax none, KartaView not measured but unlikely). Only the owner walk or KartaView, if it has anything, can change this |
+| Other (2271) | 0 | 0 | defaults by type and neighbourhood, plus OSM levels where tagged (6 buildings) |
 
-| Tier | Today with photo spec | With Commons completion | With Commons + Mapillary (+ KartaView) | Remaining |
-|---|---|---|---|---|
-| Landmark (45) | 11 | 15-25 (UNVERIFIED, depends on category walk) | 35-42 (council, schools, Hadassim, malls often visible from the street) | owner photos or facts-only |
-| Main street (439) | 0 | 0-5 | **220-350 (50-80%)** if Mapillary covers the main roads as expected | UNVERIFIED, measure first |
-| Other (2271) | 0 | 0 | **700-1400 (30-60%)** facades visible from a street sequence; many hidden by walls and hedges, villas set back | rest gets type/area defaults |
+So: **no open street-level source reaches the town streets that I could find**. The big lever is the owner's photo walk (section 6), and OSM `building:levels` plus the existing aerial/footprint rules for defaults. KartaView is the one unmeasured source; do not count on it.
 
-The main and rest ranges are my estimates for a typical Israeli town, **not measured**. The first task for the surveyor is the bbox coverage count that replaces them with numbers.
+## 4. Hosts: tried, result
+- Worked: commons.wikimedia.org, upload.wikimedia.org (redirects), www.wikidata.org, query.wikidata.org, he.wikipedia.org, en.wikipedia.org, api.panoramax.xyz, www.hadassim.org.il, api.openstreetmap.org, kartaview.org (web app only), api.flickr.com (needs key). graph.mapillary.com answers HTTP 500 without a token (moot now).
+- Refused (proxy 403, tried once each, not worked around): api.openstreetcam.org, **api.kartaview.org** (the real KartaView API host), evenyehuda.muni.il and www.evenyehuda.muni.il, overpass-api.de.
+- To request if the lead wants them measured: `api.kartaview.org` (plus the image host from its answer), `www.evenyehuda.muni.il` / `evenyehuda.muni.il`. No tokens are needed for any source that is left. A Flickr key is optional and low value.
 
-## 5. Rules (to put in the surveyor's prompt)
+## 5. Rules
 1. Photos describe, never become textures. Only the derived spec (floors, roof, colours, materials, balconies) is stored.
-2. Record no faces, no licence plates, no residents' names or house numbers tied to a person, no phone numbers. If a photo shows them, note the building from the rest of the image; do not write them down.
-3. Images stay in data/raw/photos/ (gitignored), never committed, never in public/ or the build. Keep only the image id and licence in the spec's source field.
-4. Every source goes in docs/sources.md (link, licence, date, credit) and the in-game credits add Mapillary / KartaView / Commons authors at "town" level ("Building descriptions derived from imagery (c) Mapillary contributors, CC BY-SA 4.0" and so on). CC BY-SA applies to the images; a spec with numbers and colours is a fact, but credit anyway.
-5. Respect each site's API terms and rate limits; use a generic User-Agent; no bulk scraping beyond the bbox queries needed; stop if a host refuses.
-6. Business and council/mall pages: read facts, do not download or republish images unless the terms say so.
-7. Shop and sign text: real business names are fine; never a resident's name.
-8. Google Street View, Google Maps, GovMap: not used, not even for a quick look.
-9. Mark each spec field `photo` (seen) or `fact` (written) with the image id and capture date; older than 2020 images get lower confidence.
+2. Record no faces, no licence plates, no residents' names or phone numbers. Heritage info signs often carry archival photos of people: use the building facts, not the people.
+3. Images stay in data/raw/photos/ (gitignored), never committed, never shipped. The spec keeps only the file title and licence.
+4. Every source goes in docs/sources.md and is credited in the game (Commons authors and licences by file; OSM already credited).
+5. Polite use: a generic User-Agent, slow requests (Commons returned 429 after a burst), nothing against a site's terms. Council and Hadassim pages: read facts only, no image downloads, unless their terms say otherwise. Terms of the council site are unread (host blocked): the owner can check its footer or "terms of use" page by hand.
+6. Real shop names on signs are fine; never resident names.
+7. Google Street View, Google Maps and GovMap are not used.
 
-## 6. Recommended workflow for the surveyor
-1. **Measure coverage first** (needs the Mapillary token and hosts): per tile, count images and sequences with year, per building count images within 30 m facing it. Write data/reports/photo_coverage.csv. Same for KartaView.
-2. **Finish Commons**: one script over Category:Even Yehuda (+ sub-categories), Hadassim, Wikidata-linked categories and all geotagged files within 1 km of the town edge; log new files in docs/sources.md.
-3. **Order**: the plan's priority list (landmark with photos, then main street with photos, then other with photos).
-4. **Per building**: choose the best 1-3 images by distance, angle and date, view them, write the spec with source ids, discard the images from the working set if they show faces or plates.
-5. **Facts**: Wikidata and Wikipedia first for landmarks (year, floors, architect), then council/institution pages for facts only.
-6. **Pilot**: the council street at the start point, as decided; show the owner before/after.
-7. **Gaps**: the unknowns list becomes the owner photo-walk list (data/reports/photo_wishlist.md already exists).
+## 6. Recommendation and surveyor workflow
+Options for the owner:
+- **A. Commons + facts + defaults only.** No new hosts. 15-20 landmarks get photo specs, everything else uses rules. Cheapest, honest.
+- **B (recommended). A plus the owner's photo walk** for the main streets, in the order of data/reports/photo_wishlist.md (council street first, as decided). This is the only way to reach the 439 main-street buildings. The surveyor reads each batch of the owner's photos and writes specs.
+- **C. B plus KartaView** if `api.kartaview.org` is allowed and a count shows real coverage. Small expected gain.
 
-## 7. Options (for the owner to choose)
-- **A. Commons only plus owner walk.** No new hosts or tokens. Nearly all ordinary houses stay default. Cheap, safe, limited: about 15-25 landmarks.
-- **B. Commons + Mapillary (recommended).** One free token and one or two hosts. Likely the only route to specs for hundreds of main-street and ordinary buildings. Licence CC BY-SA with credit, images stay in data/raw.
-- **C. B + KartaView + Flickr + Panoramax.** Small extra gain expected in this town, more hosts and more terms to read. Do it only if the Mapillary survey shows large gaps.
+Surveyor workflow:
+1. Finish the Commons set: fetch the roughly 25 building-relevant new files listed in section 2 (slowly), check faces and plates, log in docs/sources.md.
+2. Write landmark specs from photos plus Wikipedia/Wikidata facts; use OSM `building:levels` (6 buildings) as given.
+3. Pilot street with the owner's photos once available; show before/after.
+4. Rank everything else by the priority list; unknowns become the owner's walk list.
+5. If KartaView is allowed, run one bbox count first, then decide.
 
-## 8. To request (through the lead, before any survey work)
-- Hosts: `commons.wikimedia.org`, `upload.wikimedia.org`, `www.wikidata.org`, `query.wikidata.org`, `he.wikipedia.org`, `en.wikipedia.org`, `graph.mapillary.com`, the Mapillary image CDN host named in the API response (probably a `*.fbcdn.net` name), `api.openstreetcam.org`, `kartaview.org` (and its image storage host from the response).
-- Token: one free Mapillary client token (`MLY|...`), asked from the owner through a secure form. KartaView, Commons, Wikidata, Wikipedia need none.
-- Optional and later: `api.flickr.com` (free API key), `api.panoramax.xyz`, `www.evenyehuda.muni.il`, `www.hadassim.org.il` (by-hand check of their terms pages).
-- By-hand check the owner could do now: open Mapillary's map at Even Yehuda and see whether the green lines cover the main roads and side streets, and which years; same on kartaview.org; read the council site's terms page.
+## 7. Street-level views of Routes 4 and 553 (decor ring, low priority)
+Mapillary has imagery there (owner's check) but is dropped. No open alternative measured: Panoramax has nothing in the 15 km box; Commons has no street views; KartaView unmeasured (needs api.kartaview.org). For decor-ring roadsides the existing OSM and aerial rules are enough; if street views are ever wanted there, the owner's decision to re-allow Mapillary for Routes 4/553 only would be the cheapest route (a token would then be needed).
