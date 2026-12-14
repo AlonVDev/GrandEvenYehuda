@@ -133,3 +133,61 @@ Unchanged from addendum 1 (GlobalBuildingAtlas row), still "not used". Credit if
 
 ### UNVERIFIED
 Imagery year of the height model; licence terms page (host blocked); Google polygons for the area; whether the 10-14 m GBA buildings are really that tall; accuracy of the new teammate heights (compared only against GBA, not ground truth).
+
+## Addendum 3: using GBA realistically, and other height sources (2026-12-14)
+
+Compared against the map teammate's rule heights at commit `b93ebf7` (median 7.2 m, max 20 m); the GBA crop and our joined table are the same as in Addendum 2. Scratch scripts: `calib.py`, `nbhd.py` in `/tmp/claude-0/s/628374549565/scratchpad/scripts/` (not in the repo).
+
+### 1. How much can GBA be trusted? (needed before choosing a method)
+- Trusted heights are scarce: 18 of our buildings have `osm` or `photo` heights and overlap a GBA polygon (only 8 with IoU of 0.5 or more). The photo ones are hand estimates, so this is a weak test. Against those 18: GBA is 2.3 m low on average, mean error 2.7 m, correlation 0.19 (0.65 on the 8 with IoU 0.5 or more). Good matches: OSM `w744095186` 9.5 m vs GBA 9.2; `w805237687` 6.5 vs 7.4; pump houses 4.5 vs 4.4-4.9. Bad: water tower 20 vs 5.0; guard house 8.0 vs 2.8; synagogue 7.5 vs 3.3.
+- GBA does not tell 1, 2 and 3 floors apart. Median GBA height of buildings by rule floors (IoU 0.5 or more): 1 floor 4.9 m (74), 2 floors 5.1 (399), 3 floors 5.2 (183), 4 floors 6.0 (54), 5 floors 5.2 (17). So floors for houses cannot come from GBA.
+- Beyond footprint size it adds little: partial correlation with our rule height after removing footprint area is 0.11. Per-neighbourhood it is more useful: the correlation of cell medians (GBA vs rules) is 0.43 for 150 m cells, 0.33 for 250 m, 0.22 for 400 m (44 to 48 cells). GBA's cell medians span only 3.6-7.7 m while the rules span 7-13 m: it ranks areas somewhat, but with a compressed scale.
+- Conclusion: use GBA only as a weak relative nudge, never as a height.
+
+### 2. Three methods tested (727 matched buildings, IoU 0.5 or more)
+All keep the rule height as the base. "Locked" = `osm`/`photo` heights, apartments, schools, landmarks.
+
+| Method | What it does | Buildings changed by 1 m or more | Apartment blocks (rule 13.3-13.4, 10.0) | Council (8.5), water tower (20) | Small buildings under 250 m2 (394) |
+|---|---|---|---|---|---|
+| A. Calibrate by quantile mapping, raise only | map GBA to the rule distribution by rank; take max(rule, mapped) | 230 (all raised, median +3.3 m) | unchanged (13.3, 13.3, 13.4); OSM-tagged block 10.0 becomes 10.7 | unchanged | mean 7.7 to 9.0 m: houses inflated |
+| B. Relative nudge in the neighbourhood | compare GBA with the median of neighbours within 250 m (z-score with IQR); z over +1.2 gives +3 m (1 floor); z under -1.2 gives -3 m only if not locked, not 1 floor, not over 400 m2 | 35 (27 raised, 8 lowered, median 3 m) | three blocks unchanged; the OSM-tagged block 10.0 becomes 13.0 (z-score high) | unchanged | mean 7.68 to 7.69 |
+| C. Reorder within footprint band | keep the rule heights of each band (under 100, 100-250, 250-600, over 600 m2), but assign them in GBA rank order; locked ones fixed | 420 (212 up, 208 down, median 1.5 m) | unchanged | unchanged | mean unchanged; GBA-rank correlation 0.83 |
+
+- Linear fit GBA to trusted heights (n=8): 1.09 x GBA + 0.4, leave-one-out error 2.2 m, so no better than the rule. Not recommended, and with 8 points not stable.
+- A inflates houses, with no evidence for it. C moves 420 buildings by a lot using a signal with a 0.11 partial correlation: it swaps noise for noise. B changes only 35 buildings, keeps the scale from rules, never lowers locked buildings, and its changes are explainable ("noticeably taller than neighbours on GBA").
+- Result for the key cases: the three apartment blocks, the council and the water tower stay at their rule or photo values under all three methods.
+
+### 3. More height sources: coverage and status
+Network in this session reached only data.gov.il (pages and datastore API), raw.githubusercontent.com, huggingface.co plus its CDN, mediatum.ub.tum.de, storage.googleapis.com and AWS S3 buckets. Everything else below was tried once and refused (HTTP 403 from the proxy), not worked around.
+
+| Source | Even Yehuda coverage | Resolution / date | Licence | Effort | Verdict |
+|---|---|---|---|---|---|
+| Israel "green buildings" register (data.gov.il, `greenbuildings`, 8,089 rows with `floors_above_ground`, ITM X/Y, tested via datastore API) | None: the 59 records within 4 km are all in Netanya and nearby; no Even Yehuda municipality | per building, 2022-2023 | portal terms (open) | low | Not useful here. Useful pattern to know: floors of new towers in other cities. |
+| Other data.gov.il searches (buildings, floors, height, 3D, footprint, LiDAR, planning, mapi): about 20 queries in Hebrew and English | No national building-floors or height layer. Closest: modern cadastre parcels (`modern-cadaster`, 448 MB ZIP, parcels only), Housing Ministry GIS layers (no heights), Beersheba and Maale Adumim municipal building layers (other towns) | n/a | Other (Open) | n/a | Nothing. Survey of Israel's building layer is on GovMap, which is out by its terms. |
+| Planning Administration (iplan, `ags.iplan.gov.il`, xplan) building and plan data | Plans may state allowed floors per parcel; coverage of the town UNVERIFIED | per plan | UNVERIFIED | high (vector plans, free text) | Blocked: `iplan.gov.il`, `ags.iplan.gov.il`. Allowed floors are rules, not built floors anyway. |
+| Microsoft GlobalMLBuildingFootprints with heights | Israel footprints exist (GBA reuses them). Heights in the README are listed only for countries named in its release notes (US, Europe, India, Brazil, Sudan, Iran, Saudi Arabia, Turkey and others); Israel not named | 2019-2025 imagery | ODbL | low | Probably no Israel heights. UNVERIFIED: `dataset-links.csv` is on blocked hosts (`minedbuildings.z5.web.core.windows.net`, `minedbuildings.blob.core.windows.net`). |
+| OSM `height` / `building:levels` | Our own OSM snapshot: 14 heights and 22 levels (about 1%). A newer extract would add only recent edits. | n/a | ODbL | low | Reachable: `osm-pds.s3.amazonaws.com` (planet ORC, 131 GB, too big to filter here). Geofabrik, planet.openstreetmap.org, openstreetmap.org, overpass-api.de all blocked. The owner could fix OSM tags themselves: every level count added to OSM improves both OSM and our game. |
+| Overture buildings height / num_floors | Tested earlier: empty in town | n/a | various | n/a | Nothing. |
+| 3D-GloBFP (global building heights) | Hugging Face has only an India extract; the official release is on Zenodo (blocked: `zenodo.org`). Whether Israel is included is UNVERIFIED | about 2022-2023, 500 m? UNVERIFIED | CC BY-NC (HF copy) | medium | Blocked. By hand: check the Zenodo record and download the Israel tile if present. |
+| UT-GLOBUS, EUBUCCO, Frantz et al. | GLOBUS: UNVERIFIED (repo path not found, 404); EUBUCCO and Frantz are Europe or Germany only | n/a | n/a | n/a | Not applicable or unreachable. |
+| ALOS / Copernicus 30 m DSM minus a terrain model | Full cover, but our GLO-30 bumps are only 1-2 m (see realism-sources.md); no free bare-earth model for Israel found (FABDEM host blocked earlier) | 30 m | CC BY-NC (FABDEM) | n/a | Rejected: a 30 m grid cannot see 100 m2 houses. |
+| Wikidata / Wikipedia / Commons API for landmark floors | Likely a few landmarks (council, museum, synagogue) | n/a | CC0 / CC BY-SA | low | Blocked here: `www.wikidata.org`, `query.wikidata.org`, `en.wikipedia.org`, `he.wikipedia.org`, `commons.wikimedia.org`, `upload.wikimedia.org`. The Commons photo facts are already in `data/config/photo_facts.json` (12 buildings). |
+| Street-level photos: Mapillary, KartaView | Likely good coverage of streets; UNVERIFIED | per photo, dates vary | CC BY-SA | medium-high (count floors by eye or with a model) | Blocked here: `api.mapillary.com`, `graph.mapillary.com`, `www.mapillary.com`, `kartaview.org`, `api.openstreetcam.org`. Needs an API token for Mapillary. Best real gain for floor counts of apartment blocks and main streets, which the surveyor can do. |
+| Council GIS / municipal open data for Even Yehuda | UNVERIFIED: none found on data.gov.il | n/a | n/a | n/a | The owner could ask the council or find its GIS portal by hand (decisions.md says no data requests to the council for v1). |
+| Census (CBS) building and dwelling counts per statistical area | Statistical-area level only | 2022 census | open | medium | Blocked: `www.cbs.gov.il`. Area-level storeys, not per building. |
+
+Hosts the lead could ask the owner to allow if wanted: `api.mapillary.com`, `graph.mapillary.com` (plus a token), `kartaview.org`, `commons.wikimedia.org`, `www.wikidata.org`, `zenodo.org`, `minedbuildings.z5.web.core.windows.net`.
+
+### 4. Recommended combined method for the map teammate
+Order of trust: OSM tags and photo or surveyor facts, then landmark rules, then GBA nudge, then type/footprint/neighbourhood rules.
+1. Start from the current b93ebf7 rules for every building (`height_src: guess`). Do not touch buildings whose height came from OSM tags, photo facts or the surveyor's spec.
+2. Join GBA: read the 975 MB ODbL tile and the 1.2 GB LoD1 JSON by streaming (scripts to be added to `data/scripts/`: crop by lon/lat box, join `ms`+id+region to height and var), keep a small crop in `data/raw/gba_crop.json` (dev only, not shipped, about 7 MB). Match to our footprints by IoU; use a match only at IoU 0.5 or more (727 buildings, 26%).
+3. Compute, for each matched building, the GBA z-score against its matched neighbours within 250 m (median and IQR, at least 8 neighbours).
+4. Apply the nudge only where z is over 1.2 (raise one floor, +3 m) or under -1.2 (lower one floor, -3 m), with these locks: never lower apartments, schools, landmarks, 1-floor buildings, footprints over 400 m2, or anything not `guess`; never lower below the minimum floor count for the type; cap total change at one floor.
+5. Mark changed buildings `height_src: guess+gba` and store `gba_height` and `gba_iou` in the record (not used by the game) so the effect can be reviewed or turned off. Expected effect on the current data: about 35 changed buildings (27 up, 8 down).
+6. Floors = round((height - 0.5) / 3), minimum 1. Keep the floor count and height in step.
+7. Do not use GBA for single houses' floors, for water towers or other non-standard buildings.
+8. For real accuracy, the better investment is floor counts from photos for the apartment blocks and main street (surveyor, or the owner's photo walk), and entering levels into OSM. GBA stays a secondary, weak hint. If the lead wants to see the nudged buildings first, I can list the 35 with their positions.
+
+### Pending for docs/sources.md
+Unchanged: GlobalBuildingAtlas row (CC BY-NC 4.0 heights; ODbL footprints). If the nudge is built, mark it "used (weak nudge)" and credit "GlobalBuildingAtlas, Zhu et al. 2025".
