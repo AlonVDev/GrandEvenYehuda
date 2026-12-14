@@ -114,3 +114,38 @@ Lessons: Poly Haven models are realistic scan-like, not low-poly. Automatic simp
 Not found in Poly Haven: solar water heater, bus shelter, metal garden fence at low poly (modular_chainlink_fence is 89 k tris, large_iron_gate 38 k).
 Tooling verified: `npx`-installed @gltf-transform/cli works here (copy, resize, simplify, prune).
 Still unverified: Kenney and Quaternius pack contents/sizes, compressed-texture needs, vehicle sets.
+
+## Update 2 (2026-12-14): ambientCG verified, final material list, prop plan
+ambientCG licence: https://docs.ambientcg.com/license/ says "Creative Commons CC0 1.0 Universal License". VERIFIED. Downloads work through ambientcg.com/get -> acg-download.struffelproductions.com (allowed now). Thumbnails live on acg-media.struffelproductions.com (not needed, not allowed).
+Contact sheet of the chosen colour maps: /tmp/claude-0/s/628374549565/scratchpad/assets/tex/contact_final.png
+Shrunk files: /tmp/claude-0/s/628374549565/scratchpad/assets/tex/final/ (7 JPGs, 71 KB in total, colour maps only).
+Candidate sheets: contact_acg_256.png, contact_acg_candidates.png, contact_paving.png (same folder).
+
+### Final recommended materials (colour map only, JPG q75; 1K zips are 3.7-10 MB but only 0.3-1 MB of colour map is used)
+| id | source asset | shrunk | size | note |
+|---|---|---|---|---|
+| plaster_cream | ambientCG Plaster002 | 256 px | 5.8 KB | warm white; tint per building for cream/ochre |
+| plaster_cool | ambientCG PaintedPlaster017 | 256 px | 1.0 KB | almost flat light grey: the second tone, tint for white/pale blue |
+| stone_jerusalem | ambientCG Bricks084 (pale yellow-grey coursed stone) | 512x256 | 24 KB | best Jerusalem-stone match found; tile by world metres, slightly warm it in code |
+| concrete | ambientCG Concrete034 | 256 px | 2.3 KB | also usable for sidewalks (tinted) |
+| roof_tile_red | ambientCG RoofingTiles012A (terracotta) | 512 px | 13.8 KB | right colour; reads as flat red with faint tile grid, good for cartoon |
+| asphalt | ambientCG Asphalt031 | 256 px | 13 KB | |
+| paving (optional) | ambientCG PavingStones149 (crazy paving) | 256 px | 11 KB | busy; for plazas only. Sidewalks: tinted concrete |
+| flat roof | Poly Haven bitumen (to check) or flat dark grey colour | - | - | not downloaded |
+| grass, soil | flat colours from land-use data; no texture needed at phone budget | - | - | |
+| window glass | flat blue-grey colour, alpha 0.6 | - | 0 | |
+| metal fence | flat dark green/grey colour, no texture | - | 0 | |
+Rejected after looking: ambientCG Facade021A (it is a glass-tower facade), RoofingTiles013A (dark slate), PavingStones153 (olive rubble), Poly Haven rough plaster (peeling, dirty), Poly Haven clay_roof_tiles_02 (photo-real, noisy; fallback only). Total shipped ~0.1 MB. Colour maps are CC0 so the crediting line stays optional.
+
+### Prop plan
+1. Code-built simple shapes (coder; no download, about 10-80 triangles each, flat colours, instanced). Typical Israeli dimensions:
+   - Solar water heater (dud shemesh), roof: collector panel 1.2 x 1.9 m, 0.1 m thick, tilted about 30 degrees, dark blue-grey (#2b3a4a) with a thin white frame; storage tank on top: horizontal cylinder 0.5 m diameter x 1.2 m long, white (#f2f2f2) or light grey, resting on a small white stand. A block of flats usually has 1 set per flat, clustered on the roof.
+   - Water tank (flat roof): vertical cylinder 1.0 m diameter x 1.5 m high, black or dark grey (#222) or white, on a 0.3 m concrete base; optional steel frame stand 1 m high.
+   - AC unit (outdoor, wall-mounted or on a balcony rail): box 0.8 x 0.3 x 0.55 m, off-white (#e8e8e4) with a darker grille square on the front; mini-split indoor unit not needed.
+   - Garden wall: 1.2 to 1.8 m high, 0.2 m thick, plaster white/cream or Jerusalem-stone texture, 0.1 m darker concrete cap.
+   - Metal fence: 1.2 to 1.5 m high, vertical bars every 0.12 m, 0.03 m thick, dark green (#2f4a3a), grey (#555) or black; usually on a 0.4 to 0.6 m low stone/plaster base.
+   - Gate: pedestrian 1.0 m wide x 1.4 m; driveway slide/swing gate 3.5 to 4.5 m wide x 1.5 m; same colours as the fence, usually next to a 0.4 x 0.4 m post/pillar with a mailbox.
+   - Hedge: box 0.5-0.8 m thick x 1.0-1.8 m high, dark green (#2e6b34), slightly rounded top.
+   - Also simple: pergola (4 posts 0.15 m, beams every 0.4 m, 2.4 m high, wood brown or white metal), dish (0.6 m disc), bin (0.6 x 0.6 x 1.1 m green), bollard (0.15 m diameter x 0.8 m).
+2. Kenney and Quaternius packs (street props, bus stops, benches, lamps, signs, cars): the owner provides the zips by hand because kenney.nl and poly.pizza block scripts; I prepare them (merge, shrink, budget per prop) once they are in data/raw/. Pack suggestions: Kenney City Kit Suburban, Kenney Car Kit, Kenney City Kit Roads (props), Quaternius Ultimate Cars/Town packs.
+3. Poly Haven only for checked items: only when no CC0 low-poly alternative exists, and only after simplify plus a hand check (see the measured lamp/AC examples above, which still exceed 500 triangles).
