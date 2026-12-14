@@ -3,3 +3,4 @@ node_modules/
 dist/
 .claude/settings.local.json
 data/review/
+docs/qa/shots-tmp/
