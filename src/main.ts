@@ -6,6 +6,7 @@ import { Player } from './player.ts';
 import { lang } from './i18n.ts';
 import { MiniMap } from './minimap.ts';
 import { UI, type Settings } from './ui.ts';
+import { setEdgeField } from './world/edgefog.ts';
 import { GIVE, PlayArea } from './world/playarea.ts';
 import { World, tileOf } from './world/tiles.ts';
 import type { TileIndex } from './world/types.ts';
@@ -58,6 +59,7 @@ const base = new URL(`${import.meta.env.BASE_URL}chunks/`, location.href).href; 
 const [physics, index] = await Promise.all([createPhysics(), fetch(`${base}index.json`).then((r) => r.json() as Promise<TileIndex>)]);
 const world = new World(index, base, scene, physics, renderer);
 const area = new PlayArea(index.playarea.polygon);
+setEdgeField(area.distanceField(12, 480)); // covers the 200 m strip and the ring tiles' outer corners
 // Start at the council and shops (decisions.md, "After M1"). Data frame, meters from the map origin.
 const [sx, sy] = (params.get('at') ?? '850,195').split(',').map(Number);
 const player = new Player(physics, sx, 80, -sy);

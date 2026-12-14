@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { Physics } from '../physics.ts';
 import type { Collider } from '@dimforge/rapier3d';
+import { edgeFog } from './edgefog.ts';
 import { TILE } from './geom.ts';
 import type { FarMesh, TileEntry, TileIndex, TileMesh } from './types.ts';
 
@@ -11,7 +12,7 @@ export const tileOf = (x: number, y: number) => [Math.floor(x / TILE), Math.floo
 
 interface Loaded { group: THREE.Group; mesh: TileMesh; collider?: Collider; dispose: () => void }
 
-const flat = (o: THREE.MeshLambertMaterialParameters = {}) => new THREE.MeshLambertMaterial({ flatShading: true, ...o });
+const flat = (o: THREE.MeshLambertMaterialParameters = {}) => edgeFog(new THREE.MeshLambertMaterial({ flatShading: true, ...o }));
 const roadMat = flat({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
 const buildingMat = flat({ vertexColors: true });
 const treeMat = flat({ vertexColors: true });
@@ -155,7 +156,7 @@ export class World {
     if (m.roads.pos.length) add(new THREE.Mesh(geometry(m.roads.pos, { color: [m.roads.color, 3] }), roadMat));
     if (m.buildings.pos.length) add(new THREE.Mesh(geometry(m.buildings.pos, { color: [m.buildings.color, 3] }), buildingMat), true);
     if (m.signs) {
-      const stex = texture(m.signs.image, this.renderer), smat = new THREE.MeshLambertMaterial({ map: stex });
+      const stex = texture(m.signs.image, this.renderer), smat = edgeFog(new THREE.MeshLambertMaterial({ map: stex }));
       disposables.push(stex, smat, { dispose: () => m.signs!.image.close() });
       add(new THREE.Mesh(geometry(m.signs.pos, { uv: [m.signs.uv, 2] }), smat), true);
     }
@@ -199,12 +200,13 @@ export class World {
       const f: FarMesh = ev.data.far;
       this.overview = { image: ev.data.overview, x0: this.minIx * TILE, y1: (Math.max(...this.index.tiles.map((t) => t.iy)) + 1) * TILE };
       this.onMapChange();
-      const mat = flat({ vertexColors: true });
+      const mat = new THREE.MeshLambertMaterial({ flatShading: true, vertexColors: true });
       mat.onBeforeCompile = (sh) => {
         sh.uniforms.uMask = { value: this.mask };
         sh.vertexShader = 'uniform sampler2D uMask;\nattribute vec2 aTile;\n' + sh.vertexShader.replace('#include <project_vertex>',
           '#include <project_vertex>\nif (texelFetch(uMask, ivec2(aTile), 0).r > 0.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);');
       };
+      edgeFog(mat);
       const mesh = new THREE.Mesh(geometry(f.pos, { color: [f.color, 3], aTile: [f.tile, 2] }), mat);
       mesh.frustumCulled = false;
       this.scene.add(mesh);
