@@ -6,11 +6,28 @@ import * as THREE from 'three';
 import { edgeFog } from '../edgefog.ts';
 import { DEFAULT_LAYERS, type Layers } from './generate.ts';
 
-interface ManifestMat { layer: number; file: string; tileMeters?: number; tintable?: boolean }
+interface ManifestMat { layer: number; file: string; tileMeters?: number; tintable?: boolean; /** full path under models/, size-specific */ path?: (size: number) => string }
 export interface Manifest { textureSets: Record<string, string>; materials: Record<string, ManifestMat>; groundMaterials?: Record<string, ManifestMat>;
-  trees?: unknown; credits?: { line: string; url?: string; licence?: string }[] }
+  trees?: unknown; credits?: { line: string; url?: string; licence?: string }[];
+  ground?: { dir: string; textures: Record<string, { color?: string; normal?: string; alpha?: boolean }> } }
 
-const MAX_LAYERS = 12;
+/** Tile size (m) and tinting of the ground textures (public/models/ground). */
+const GROUND_TILE: Record<string, [number, boolean]> = {
+  grass: [2.5, false], dry_grass: [2.5, false], soil: [3, false], ploughed: [4, false], sand: [3, false], gravel: [2, false],
+  playground_rubber: [2, true], pool_tiles: [1, false], paving_behaton: [1.6, false], paving_slab: [2, false], cobble: [1.5, false],
+  curb_concrete: [1, false], asphalt_new: [4, false], asphalt_old: [4, true],
+};
+/** Ground textures as extra layers after the building/road ones, in name order (same on main thread and worker). */
+export function groundLayers(m: Manifest | null): (ManifestMat & { name: string })[] {
+  if (!m?.ground) return [];
+  const base = Math.max(...Object.values({ ...m.materials, ...(m.groundMaterials ?? {}) }).map((x) => x.layer), DEFAULT_LAYERS.bitumen) + 1;
+  const dir = m.ground.dir;
+  return Object.keys(m.ground.textures).filter((k) => m.ground!.textures[k].color && !m.ground!.textures[k].alpha && GROUND_TILE[k]).sort()
+    .map((name, i) => ({ name, layer: base + i, file: m.ground!.textures[name].color!, tileMeters: GROUND_TILE[name][0], tintable: GROUND_TILE[name][1],
+      path: (size: number) => `${dir}${size}/${m.ground!.textures[name].color}` }));
+}
+
+const MAX_LAYERS = 32;
 /** Texture contrast: 1 = as photographed; the owner chose clearly visible textures (D1). */
 const STRENGTH = 1.15;
 
@@ -18,6 +35,7 @@ const STRENGTH = 1.15;
 export function layersOf(m: Manifest | null): Layers {
   const out: Layers = { ...DEFAULT_LAYERS };
   if (m) for (const [k, v] of Object.entries({ ...m.materials, ...(m.groundMaterials ?? {}) })) out[k] = v.layer;
+  for (const g of groundLayers(m)) out[g.name] = g.layer;
   return out;
 }
 
@@ -104,11 +122,12 @@ export async function loadTextures(manifest: Manifest, modelsUrl: string, high: 
       for (const [name, layer, tileMeters, tintable] of [['clay_tile', DEFAULT_LAYERS.clay_tile, 2, true], ['bitumen', DEFAULT_LAYERS.bitumen, 3, true]] as const) {
         if (!byLayer.has(layer)) byLayer.set(layer, { layer, file: `${name}.jpg`, tileMeters, tintable });
       }
+      for (const gl of groundLayers(manifest)) byLayer.set(gl.layer, gl);
       const n = Math.max(...byLayer.keys()) + 1, data = new Uint8Array(size * size * 4 * n).fill(255);
       const cv = new OffscreenCanvas(size, size), g = cv.getContext('2d', { willReadFrequently: true })!;
       await Promise.all([...byLayer.values()].map(async (m) => {
         try {
-          const blob = await fetch(`${modelsUrl}${set}${m.file}`).then((r) => { if (!r.ok) throw new Error(`${r.status}`); return r.blob(); });
+          const blob = await fetch(`${modelsUrl}${m.path ? m.path(size) : set + m.file}`).then((r) => { if (!r.ok) throw new Error(`${r.status}`); return r.blob(); });
           const img = await createImageBitmap(blob, { resizeWidth: size, resizeHeight: size });
           return { m, img };
         } catch (e) { console.warn('texture', m.file, e); return null; }

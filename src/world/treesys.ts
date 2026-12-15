@@ -4,6 +4,7 @@
 // radius, height by species: mesher.trees()). Draw calls: one per species, band and model part that has trees.
 import * as THREE from 'three';
 import { GLTFLoader, type GLTFParser } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { edgeFog } from './edgefog.ts';
 import { SPECIES, TREE_STRIDE } from './mesher.ts';
 
@@ -82,9 +83,50 @@ export class TreeSystem {
     });
     const size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3()), h = size.y || 1;
     for (const p of parts) { p.geo.translate(-c.x, -box.min.y, -c.z); p.geo.scale(1 / h, 1 / h, 1 / h); p.geo.computeBoundingSphere(); }
-    // The light model: leave out tiny parts (dead stalks, flowers) when there are many, to save draw calls.
+    // The light model: leave out tiny parts (dead stalks, flowers) when there are many.
     const kept = light && parts.length > 5 ? parts.filter((p) => p.geo.attributes.position.count >= 40) : parts;
-    return { parts: kept.length ? kept : parts, rho: Math.max(size.x, size.z) / 2 / h };
+    return { parts: [this.merge(kept.length ? kept : parts)], rho: Math.max(size.x, size.z) / 2 / h };
+  }
+
+  /** All parts of a model in one geometry and one material: their colour maps packed into an atlas (the models'
+   * UVs all lie in 0..1), each part's colour baked in. One draw call per species and band instead of up to 15. */
+  private merge(parts: Part[]): Part {
+    if (parts.length === 1) return parts[0];
+    const cols = Math.ceil(Math.sqrt(parts.length)), rows = Math.ceil(parts.length / cols), size = this.high ? 1024 : 512;
+    const cw = Math.floor(size / cols), ch = Math.floor(size / rows);
+    const cv = document.createElement('canvas'); cv.width = cw * cols; cv.height = ch * rows;
+    const g = cv.getContext('2d', { willReadFrequently: true })!;
+    let alpha = false;
+    const geos = parts.map((p, i) => {
+      const m = p.mat as THREE.MeshStandardMaterial, cx = (i % cols) * cw, cy = Math.floor(i / cols) * ch;
+      const c = m.color.clone().convertLinearToSRGB();
+      const img = m.map?.image as CanvasImageSource | undefined;
+      if (img) {
+        g.drawImage(img, cx, cy, cw, ch);
+        const d = g.getImageData(cx, cy, cw, ch);
+        for (let k = 0; k < d.data.length; k += 4) { d.data[k] *= c.r; d.data[k + 1] *= c.g; d.data[k + 2] *= c.b; }
+        g.putImageData(d, cx, cy);
+      } else { g.fillStyle = `#${c.getHexString()}`; g.fillRect(cx, cy, cw, ch); }
+      if (m.alphaTest > 0) alpha = true;
+      const geo = p.geo.index ? p.geo.toNonIndexed() : p.geo.clone();
+      const n = geo.attributes.position.count;
+      if (!geo.attributes.normal) geo.computeVertexNormals();
+      const uv = geo.attributes.uv ?? new THREE.BufferAttribute(new Float32Array(n * 2).fill(0.5), 2);
+      const out = new Float32Array(n * 2);
+      for (let k = 0; k < n; k++) {
+        const u = Math.min(1, Math.max(0, uv.getX(k))), v = Math.min(1, Math.max(0, uv.getY(k)));
+        out[k * 2] = ((i % cols) + 0.015 + u * 0.97) / cols;
+        out[k * 2 + 1] = (Math.floor(i / cols) + 0.015 + v * 0.97) / rows;
+      }
+      geo.setAttribute('uv', new THREE.BufferAttribute(out, 2));
+      return geo;
+    });
+    const tex = new THREE.CanvasTexture(cv);
+    tex.flipY = false; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    const mat = new THREE.MeshStandardMaterial({ map: tex, alphaTest: alpha ? 0.4 : 0, side: THREE.DoubleSide, roughness: 0.85, metalness: 0 });
+    const geo = mergeGeometries(geos)!;
+    geo.computeBoundingSphere();
+    return { geo, mat: edgeFog(mat), mesh: null };
   }
 
   private prepare(mat: THREE.Material) {
