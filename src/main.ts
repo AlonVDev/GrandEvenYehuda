@@ -10,7 +10,7 @@ import { setEdgeField } from './world/edgefog.ts';
 import { GIVE, PlayArea } from './world/playarea.ts';
 import { World, tileOf } from './world/tiles.ts';
 import { NIGHT, type Manifest, createBuildingMaterial, layersOf } from './world/buildings/material.ts';
-import { createRoadMaterial } from './world/streets/material.ts';
+import { createRoadMaterial, createSurfaceMaterial, createWaterMaterial } from './world/streets/material.ts';
 import { Sky } from './sky.ts';
 import { type TreeManifest, TreeSystem } from './world/treesys.ts';
 import type { TileIndex } from './world/types.ts';
@@ -65,6 +65,9 @@ if (manifest) bmat.load(manifest, modelsUrl).catch((e) => console.warn('building
 const world = new World(index, base, scene, physics, renderer, { gen, layers: layersOf(manifest) });
 world.buildingMat = bmat.material;
 world.roadMat = createRoadMaterial(highQuality);
+world.surfMat = createSurfaceMaterial(highQuality);
+const water = createWaterMaterial(modelsUrl, highQuality);
+world.waterMat = water.material;
 // Trees: species models with impostors (treesys.ts); the old placeholders only without models or with ?gen=0.
 const treeSys = new TreeSystem(highQuality, highQuality);
 scene.add(treeSys.group);
@@ -163,6 +166,7 @@ renderer.setAnimationLoop((now) => {
   skyDome.position.copy(camera.position);
   sun.target.position.copy(player.model.position);
   sky.update(dt);
+  water.tick(dt);
   NIGHT.value = sky.night;
   sun.position.copy(player.model.position).addScaledVector(sky.lightDir(sunOffset), 220);
   renderer.render(scene, camera);

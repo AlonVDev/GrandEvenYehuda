@@ -63,3 +63,51 @@ float dash(float u, float period, float on) { float px = fwidth(u) + 1e-4; float
   edgeFog(mat);
   return mat;
 }
+
+/** S7 surfaces: texture-array layer tinted (tintable layers) or as is, plus sports lines from the pitch frame. */
+export function createSurfaceMaterial(high: boolean) {
+  const opts = { vertexColors: true, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 };
+  const mat = high ? new THREE.MeshStandardMaterial({ ...opts, roughness: 0.9, metalness: 0 }) : new THREE.MeshLambertMaterial(opts);
+  mat.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, TEX);
+    sh.vertexShader = 'attribute vec2 aUvm;\nattribute float aLayer;\nattribute vec4 aPitch;\nattribute float aSport;\nvarying vec2 vUvm;\nvarying float vLayer;\nvarying vec4 vPitch;\nvarying float vSport;\n' +
+      sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvUvm = aUvm; vLayer = aLayer; vPitch = aPitch; vSport = aSport;');
+    sh.fragmentShader = TEX_GLSL + `varying vec2 vUvm;\nvarying float vLayer;\nvarying vec4 vPitch;\nvarying float vSport;
+float ln(float x, float w) { float px = fwidth(x) * 0.75 + 1e-4; return 1.0 - smoothstep(w * 0.5 - px, w * 0.5 + px, abs(x)); }
+` + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+{
+  int li = int(vLayer + 0.5);
+  vec3 t = texture(uTex, vec3(vUvm / uTexInfo[li].x, vLayer)).rgb;
+  diffuseColor.rgb = uTexInfo[li].y > 0.5 ? diffuseColor.rgb * t / max(uTexAvg[li], vec3(0.02)) : t * diffuseColor.rgb;
+  int sp = int(vSport + 0.5);
+  if (sp > 0) {
+    float u = vPitch.x, v = vPitch.y, a = vPitch.z - 1.5, b = vPitch.w - 1.5, w = 0.1, m = 0.0;
+    if (sp == 3) { a = min(a, 11.9); b = min(b, 5.5); }
+    if (sp == 2) { a = min(a, 14.0); b = min(b, 7.5); }
+    // outline and halfway line
+    m += ln(abs(u) - a, w) * step(abs(v), b + w) + ln(abs(v) - b, w) * step(abs(u), a + w) + ln(u, w) * step(abs(v), b);
+    float r = length(vec2(u, v));
+    if (sp == 1) { m += ln(r - min(9.15, b * 0.3), w);
+      float pa = min(16.5, a * 0.3), pb = min(20.15, b * 0.6);
+      m += (ln(abs(u) - (a - pa), w) * step(abs(v), pb) + ln(abs(v) - pb, w) * step(a - pa, abs(u)) * step(abs(u), a)); }
+    if (sp == 2) { m += ln(r - 1.8, w); float d = length(vec2(abs(u) - (a - 1.6), v)); m += ln(d - 6.75, w) * step(abs(u), a) * step(a - 1.6 - 6.75, abs(u));
+      m += ln(abs(v) - 2.45, w) * step(a - 5.8, abs(u)) * step(abs(u), a) + ln(abs(u) - (a - 5.8), w) * step(abs(v), 2.45); }
+    if (sp == 3) { m += ln(abs(v) - 4.115, w) * step(abs(u), a) + ln(abs(u) - 6.4, w) * step(abs(v), 4.115) + ln(v, w) * step(abs(u), 6.4); }
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.92, 0.92, 0.9), clamp(m, 0.0, 1.0) * 0.9);
+  }
+}`);
+  };
+  edgeFog(mat);
+  return mat;
+}
+
+/** Water: dark green-blue, glossy, with a moving normal map (call tick each frame). */
+export function createWaterMaterial(modelsUrl: string, high: boolean) {
+  const mat = new THREE.MeshStandardMaterial({ color: '#2b5a66', roughness: 0.06, metalness: 0.1, side: THREE.DoubleSide });
+  new THREE.TextureLoader().load(`${modelsUrl}ground/${high ? 512 : 256}/water_n.jpg`, (t) => {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 6, 1 / 6);
+    mat.normalMap = t; mat.normalScale.set(0.5, 0.5); mat.needsUpdate = true;
+  });
+  edgeFog(mat);
+  return { material: mat, tick(dt: number) { if (mat.normalMap) { mat.normalMap.offset.x += dt * 0.004; mat.normalMap.offset.y += dt * 0.0025; } } };
+}

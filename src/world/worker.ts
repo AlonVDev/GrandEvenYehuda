@@ -6,6 +6,7 @@ import { type Lang, building, ground, junctions, mapLabels, nearestRoad, protect
 import type { Skyline, TileData, TileEntry, TileMesh } from './types.ts';
 import { BSoup, type BuildingArrays, buildingTransfer } from './buildings/bsoup.ts';
 import { roadRibbons, roadTransfer } from './streets/roads.ts';
+import { surfTransfer, surfaces } from './streets/surfaces.ts';
 import { DEFAULT_LAYERS, type Layers, generate } from './buildings/generate.ts';
 
 let base = '';
@@ -46,6 +47,7 @@ function genBuildings(t: TileData, hAt: ReturnType<typeof terrainFn>, detail: BS
 function meshTile(t: TileData): { mesh: TileMesh; transfer: Transferable[] } {
   const hAt = terrainFn(t);
   const rd = roadRibbons(t.roads, hAt);
+  const sf = surfaces(t, hAt, layers);
   const t0 = performance.now();
   const bld = gen ? genBuildings(t, hAt, null).out() : oldBuildings(t, hAt);
   const ms = performance.now() - t0;
@@ -56,10 +58,10 @@ function meshTile(t: TileData): { mesh: TileMesh; transfer: Transferable[] } {
   const mesh: TileMesh = {
     ix: t.ix, iy: t.iy,
     ground: { ...g, image: bakeGround(t) },
-    roads: rd, buildings: bld, buildMs: ms, trees: trees(t, hAt), signs: sign, protectedIds: protectedIds(t),
+    roads: rd, surfaces: sf, buildings: bld, buildMs: ms, trees: trees(t, hAt), signs: sign, protectedIds: protectedIds(t),
     map: { image: bakeMap(t), labels: mapLabels(t, lang) },
   };
-  const transfer: Transferable[] = [g.pos.buffer, g.uv.buffer, g.index.buffer, mesh.ground.image!, ...roadTransfer(rd),
+  const transfer: Transferable[] = [g.pos.buffer, g.uv.buffer, g.index.buffer, mesh.ground.image!, ...roadTransfer(rd), ...surfTransfer(sf),
     ...buildingTransfer(bld), mesh.trees.buffer, mesh.map.image];
   if (sign) transfer.push(sign.pos.buffer, sign.uv.buffer, sign.image);
   return { mesh, transfer };

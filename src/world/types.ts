@@ -50,6 +50,8 @@ export interface TileMesh {
   ix: number; iy: number;
   ground: { pos: Float32Array; uv: Float32Array; index: Uint32Array; image: ImageBitmap | null };
   roads: import('./streets/roads.ts').RoadArrays;
+  /** Pitches, playgrounds, pools and water (streets/surfaces.ts). */
+  surfaces: { surf: import('./streets/surfaces.ts').SurfArrays; water: import('./streets/surfaces.ts').WaterArrays };
   /** Generated building massing (also the collider); details come separately near the player. */
   buildings: import('./buildings/bsoup.ts').BuildingArrays;
   /** Worker time for the buildings of this tile, ms. */
