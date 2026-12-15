@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-14T23:01Z",
+ "generated": "2026-12-15T06:28Z",
  "frame": "local tmerc metres, origin lat 32.268 lon 34.88 (data/chunks/index.json)",
  "sources": {
   "kartaview": "api.kartaview.org 2.0/photo, grid scan radius 150 m step 200 m, 2026-12-14. 234 photos reached, 160 inside the play area, 20 with a building within 40 m in view. Image hosts storage13 (502 unreachable), storage7 and cdn.kartaview.org (403 refused) so no image was viewed.",
@@ -1168,19 +1168,11 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "Itamar garden (garden, structure unclear)",
-   "shows": [
-    {
-     "building": "w1083211453",
-     "band": "A",
-     "side_seen": "not viewed",
-     "confidence": "unsure",
-     "how": "geotag 12-16 m; subject may be the garden not the building"
-    }
-   ],
-   "viewed": false,
+   "subject": "steps and garden with an info sign (no building)",
+   "shows": [],
+   "viewed": true,
    "downloaded": false,
-   "notes": ""
+   "notes": "viewed (photo 1): garden steps, railings, trees, parked cars, an info sign. No building visible, so no pin to w1083211453. Photos 2-3 are in the same series and share the geotag, not viewed yet."
   },
   {
    "id": "commons:Even Yehuda - Itamar garden - 2.jpg",
@@ -1207,19 +1199,11 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "Itamar garden (garden, structure unclear)",
-   "shows": [
-    {
-     "building": "w1083211453",
-     "band": "A",
-     "side_seen": "not viewed",
-     "confidence": "unsure",
-     "how": "geotag 12-16 m; subject may be the garden not the building"
-    }
-   ],
+   "subject": "steps and garden with an info sign (no building)",
+   "shows": [],
    "viewed": false,
    "downloaded": false,
-   "notes": ""
+   "notes": "viewed (photo 1): garden steps, railings, trees, parked cars, an info sign. No building visible, so no pin to w1083211453. Photos 2-3 are in the same series and share the geotag, not viewed yet."
   },
   {
    "id": "commons:Even Yehuda - Itamar garden - 3.jpg",
@@ -1246,19 +1230,11 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "Itamar garden (garden, structure unclear)",
-   "shows": [
-    {
-     "building": "w1083211453",
-     "band": "A",
-     "side_seen": "not viewed",
-     "confidence": "unsure",
-     "how": "geotag 12-16 m; subject may be the garden not the building"
-    }
-   ],
+   "subject": "steps and garden with an info sign (no building)",
+   "shows": [],
    "viewed": false,
    "downloaded": false,
-   "notes": ""
+   "notes": "viewed (photo 1): garden steps, railings, trees, parked cars, an info sign. No building visible, so no pin to w1083211453. Photos 2-3 are in the same series and share the geotag, not viewed yet."
   },
   {
    "id": "commons:Even Yehuda - Leumi bank - 1.jpg",
@@ -1275,9 +1251,9 @@
     "lon": 34.888056,
     "x": 759.0,
     "y": 191.0,
-    "heading_deg": null,
+    "heading_deg": 36,
     "pos_src": "Commons geotag (may be camera or subject position)",
-    "heading_src": "unknown",
+    "heading_src": "derived: bearing from geotag to footprint centroid (+-30 deg), image viewed",
     "pos_conf": "rough"
    },
    "date": {
@@ -1285,19 +1261,19 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "Leumi bank branch",
+   "subject": "bank building, side wall (1) and ground-floor front with awning (2)",
    "shows": [
     {
      "building": "w1083704088",
      "band": "A",
-     "side_seen": "not viewed",
-     "confidence": "likely",
-     "how": "title + geotag 2 m"
+     "side_seen": "front: ground floor shopfront with awning; side: windows with bars",
+     "confidence": "sure",
+     "how": "viewed: geotag inside footprint, shape matches; sign names the old bank"
     }
    ],
-   "viewed": false,
+   "viewed": true,
    "downloaded": false,
-   "notes": "A bank branch building; real business name appears in title only."
+   "notes": "Pale yellow/ochre plaster, two storeys with a stepped, cubic flat-roof volume, barred windows, fabric awning over a glazed ground-floor shop front, air conditioners on the wall; now a shop (real shop name on a sign, fine)."
   },
   {
    "id": "commons:Even Yehuda - Leumi bank - 2.jpg",
@@ -1314,9 +1290,9 @@
     "lon": 34.888056,
     "x": 759.0,
     "y": 191.0,
-    "heading_deg": null,
+    "heading_deg": 36,
     "pos_src": "Commons geotag (may be camera or subject position)",
-    "heading_src": "unknown",
+    "heading_src": "derived: bearing from geotag to footprint centroid (+-30 deg), image viewed",
     "pos_conf": "rough"
    },
    "date": {
@@ -1324,19 +1300,19 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "Leumi bank branch",
+   "subject": "bank building, side wall (1) and ground-floor front with awning (2)",
    "shows": [
     {
      "building": "w1083704088",
      "band": "A",
-     "side_seen": "not viewed",
-     "confidence": "likely",
-     "how": "title + geotag 2 m"
+     "side_seen": "front: ground floor shopfront with awning; side: windows with bars",
+     "confidence": "sure",
+     "how": "viewed: geotag inside footprint, shape matches; sign names the old bank"
     }
    ],
-   "viewed": false,
+   "viewed": true,
    "downloaded": false,
-   "notes": "A bank branch building; real business name appears in title only."
+   "notes": "Pale yellow/ochre plaster, two storeys with a stepped, cubic flat-roof volume, barred windows, fabric awning over a glazed ground-floor shop front, air conditioners on the wall; now a shop (real shop name on a sign, fine)."
   },
   {
    "id": "commons:Even Yehuda - Leumi bank - 3.jpg",
@@ -1353,9 +1329,9 @@
     "lon": 34.888333,
     "x": 785.1,
     "y": 191.0,
-    "heading_deg": null,
+    "heading_deg": 293,
     "pos_src": "Commons geotag (may be camera or subject position)",
-    "heading_src": "unknown",
+    "heading_src": "derived: bearing from geotag to footprint centroid (+-30 deg), image viewed",
     "pos_conf": "rough"
    },
    "date": {
@@ -1363,19 +1339,19 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "Leumi bank branch",
+   "subject": "rear/side of the bank building with a to-let sign",
    "shows": [
     {
      "building": "w1083704088",
      "band": "A",
-     "side_seen": "not viewed",
-     "confidence": "likely",
-     "how": "title + geotag 12 m"
+     "side_seen": "side wall with barred windows and stepped upper volume",
+     "confidence": "sure",
+     "how": "viewed: same plaster, windows and cubic volume as photos 1-2"
     }
    ],
-   "viewed": false,
+   "viewed": true,
    "downloaded": false,
-   "notes": ""
+   "notes": "Barred upper windows, stepped flat roof, water-pipe fittings in the garden. The phone number on the to-let banner is not recorded."
   },
   {
    "id": "commons:Even Yehuda - Leumi bank - 4.jpg",
@@ -1392,9 +1368,9 @@
     "lon": 34.888333,
     "x": 785.1,
     "y": 191.0,
-    "heading_deg": null,
+    "heading_deg": 293,
     "pos_src": "Commons geotag (may be camera or subject position)",
-    "heading_src": "unknown",
+    "heading_src": "derived: bearing from geotag to footprint centroid (+-30 deg), image viewed",
     "pos_conf": "rough"
    },
    "date": {
@@ -1402,19 +1378,19 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "Leumi bank branch",
+   "subject": "heritage info sign about the old bank (sign only)",
    "shows": [
     {
      "building": "w1083704088",
      "band": "A",
-     "side_seen": "not viewed",
+     "side_seen": "sign in front of the building",
      "confidence": "likely",
-     "how": "title + geotag 12 m"
+     "how": "viewed: sign names the Leumi bank building; first used by the Hanotea company, later village committee office, post office"
     }
    ],
-   "viewed": false,
+   "viewed": true,
    "downloaded": false,
-   "notes": ""
+   "notes": "Sign-only subject; history text."
   },
   {
    "id": "commons:Even Yehuda - The guard house - 1.jpg",
@@ -1626,9 +1602,9 @@
     "lon": 34.888056,
     "x": 759.0,
     "y": 160.2,
-    "heading_deg": null,
+    "heading_deg": 163,
     "pos_src": "Commons geotag (may be camera or subject position)",
-    "heading_src": "unknown",
+    "heading_src": "derived: bearing from geotag to footprint centroid (+-30 deg), image viewed",
     "pos_conf": "rough"
    },
    "date": {
@@ -1636,26 +1612,26 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "local council building",
+   "subject": "council building, south-east corner and lower ramp side",
    "shows": [
     {
      "building": "w1083211542",
      "band": "A",
-     "side_seen": "not viewed",
-     "confidence": "likely",
-     "how": "title"
+     "side_seen": "south side and corner with the sign wall",
+     "confidence": "sure",
+     "how": "viewed: same wall sign as photos 2-3"
     },
     {
      "building": "w1083211544",
      "band": "A",
-     "side_seen": "not viewed",
+     "side_seen": "background, the annex/neighbour",
      "confidence": "unsure",
-     "how": "geotag is 1 m from this footprint"
+     "how": "geotag lies on this footprint"
     }
    ],
-   "viewed": false,
+   "viewed": true,
    "downloaded": false,
-   "notes": "Geotag lies on w1083211544 (1 m) and 7 m from w1083211542; title says council building."
+   "notes": "Wall with large green Hebrew sign, ramp with railings, shrubs, flat roof, the taller box on the roof. Geotag is on w1083211544 so the camera stood beside it."
   },
   {
    "id": "commons:Even Yehuda - The local council building - 2.jpg",
@@ -1672,9 +1648,9 @@
     "lon": 34.888333,
     "x": 785.1,
     "y": 160.2,
-    "heading_deg": null,
+    "heading_deg": 226,
     "pos_src": "Commons geotag (may be camera or subject position)",
-    "heading_src": "unknown",
+    "heading_src": "derived: bearing from geotag to footprint centroid (+-30 deg), image viewed",
     "pos_conf": "rough"
    },
    "date": {
@@ -1682,19 +1658,19 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "local council building",
+   "subject": "front (entrance) facade of the council building, with flags and Hasidim 53 street sign",
    "shows": [
     {
      "building": "w1083211542",
      "band": "A",
-     "side_seen": "not viewed",
-     "confidence": "likely",
-     "how": "title + geotag 12 m"
+     "side_seen": "east-south-east facade, entrance with steps and ramp",
+     "confidence": "sure",
+     "how": "viewed: Hebrew sign \"Local Council Even Yehuda\" on the wall; geotag agrees"
     }
    ],
-   "viewed": false,
+   "viewed": true,
    "downloaded": false,
-   "notes": ""
+   "notes": "Cream plaster, two storeys, flat roof with a taller stair/parapet box and flagpoles, entrance at ground floor with stone steps and rail, lower annex to the left, blue heritage sign on a pole. Pilot landmark."
   },
   {
    "id": "commons:Even Yehuda - The local council building - 3.jpg",
@@ -1711,9 +1687,9 @@
     "lon": 34.888333,
     "x": 785.1,
     "y": 160.2,
-    "heading_deg": null,
+    "heading_deg": 226,
     "pos_src": "Commons geotag (may be camera or subject position)",
-    "heading_src": "unknown",
+    "heading_src": "derived: bearing from geotag to footprint centroid (+-30 deg), image viewed",
     "pos_conf": "rough"
    },
    "date": {
@@ -1721,19 +1697,19 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "local council building",
+   "subject": "front (entrance) facade of the council building, with flags and Hasidim 53 street sign",
    "shows": [
     {
      "building": "w1083211542",
      "band": "A",
-     "side_seen": "not viewed",
-     "confidence": "likely",
-     "how": "title + geotag 12 m"
+     "side_seen": "east-south-east facade, entrance with steps and ramp",
+     "confidence": "sure",
+     "how": "viewed: Hebrew sign \"Local Council Even Yehuda\" on the wall; geotag agrees"
     }
    ],
-   "viewed": false,
+   "viewed": true,
    "downloaded": false,
-   "notes": ""
+   "notes": "Cream plaster, two storeys, flat roof with a taller stair/parapet box and flagpoles, entrance at ground floor with stone steps and rail, lower annex to the left, blue heritage sign on a pole. Pilot landmark."
   },
   {
    "id": "commons:Even Yehuda - The local council building - 4.jpg",
@@ -1750,9 +1726,9 @@
     "lon": 34.888333,
     "x": 785.1,
     "y": 160.2,
-    "heading_deg": null,
+    "heading_deg": 226,
     "pos_src": "Commons geotag (may be camera or subject position)",
-    "heading_src": "unknown",
+    "heading_src": "derived: bearing from geotag to footprint centroid (+-30 deg), image viewed",
     "pos_conf": "rough"
    },
    "date": {
@@ -1760,19 +1736,19 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "local council building",
+   "subject": "heritage info sign about the council building (sign only)",
    "shows": [
     {
      "building": "w1083211542",
      "band": "A",
-     "side_seen": "not viewed",
+     "side_seen": "not the facade: a sign in front of it",
      "confidence": "likely",
-     "how": "title + geotag 12 m"
+     "how": "viewed: sign text names the council building; contains an archival photo of the building (people not recorded)"
     }
    ],
-   "viewed": false,
+   "viewed": true,
    "downloaded": false,
-   "notes": ""
+   "notes": "Sign-only subject, kept for the history text: first public building of the colony, built 1933-1938, once the school."
   },
   {
    "id": "commons:Even Yehuda - The main synagogue - 1.jpg",
@@ -1789,9 +1765,9 @@
     "lon": 34.888333,
     "x": 785.1,
     "y": 191.0,
-    "heading_deg": null,
+    "heading_deg": 359,
     "pos_src": "Commons geotag (may be camera or subject position)",
-    "heading_src": "unknown",
+    "heading_src": "derived: bearing from geotag to footprint centroid (+-30 deg), image viewed",
     "pos_conf": "rough"
    },
    "date": {
@@ -1799,19 +1775,19 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "main synagogue",
+   "subject": "front arcade of the main synagogue",
    "shows": [
     {
      "building": "w1083704087",
      "band": "A",
-     "side_seen": "not viewed",
-     "confidence": "unsure",
-     "how": "title; geotag is 12 m from the neighbouring w1083704088 and 28 m from this one"
+     "side_seen": "north facade: arcade of 5-6 round arches on white brick piers, flat concrete canopy; taller white hall behind",
+     "confidence": "sure",
+     "how": "viewed: matches the sign in photo 3 and the footprint; photo 1 geotag is 28 m north of the building, consistent with a view south"
     }
    ],
-   "viewed": false,
+   "viewed": true,
    "downloaded": false,
-   "notes": ""
+   "notes": "White plaster, flat roofs, rooftop AC units, a large menorah statue left of the arcade, paved forecourt. Heading is about 180 deg (south) for photo 1."
   },
   {
    "id": "commons:Even Yehuda - The main synagogue - 2.jpg",
@@ -1828,9 +1804,9 @@
     "lon": 34.888333,
     "x": 785.1,
     "y": 221.8,
-    "heading_deg": null,
+    "heading_deg": 354,
     "pos_src": "Commons geotag (may be camera or subject position)",
-    "heading_src": "unknown",
+    "heading_src": "derived: bearing from geotag to footprint centroid (+-30 deg), image viewed",
     "pos_conf": "rough"
    },
    "date": {
@@ -1838,19 +1814,19 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "main synagogue",
+   "subject": "front arcade of the main synagogue",
    "shows": [
     {
      "building": "w1083704087",
      "band": "A",
-     "side_seen": "not viewed",
-     "confidence": "likely",
-     "how": "title + geotag inside footprint"
+     "side_seen": "north facade: arcade of 5-6 round arches on white brick piers, flat concrete canopy; taller white hall behind",
+     "confidence": "sure",
+     "how": "viewed: matches the sign in photo 3 and the footprint; photo 1 geotag is 28 m north of the building, consistent with a view south"
     }
    ],
-   "viewed": false,
+   "viewed": true,
    "downloaded": false,
-   "notes": ""
+   "notes": "White plaster, flat roofs, rooftop AC units, a large menorah statue left of the arcade, paved forecourt. Heading is about 180 deg (south) for photo 1."
   },
   {
    "id": "commons:Even Yehuda - The main synagogue - 3.jpg",
@@ -1867,9 +1843,9 @@
     "lon": 34.888333,
     "x": 785.1,
     "y": 221.8,
-    "heading_deg": null,
+    "heading_deg": 354,
     "pos_src": "Commons geotag (may be camera or subject position)",
-    "heading_src": "unknown",
+    "heading_src": "derived: bearing from geotag to footprint centroid (+-30 deg), image viewed",
     "pos_conf": "rough"
    },
    "date": {
@@ -1877,19 +1853,19 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "main synagogue",
+   "subject": "heritage info sign \"central synagogue\" (sign only)",
    "shows": [
     {
      "building": "w1083704087",
      "band": "A",
-     "side_seen": "not viewed",
+     "side_seen": "sign in front of the building",
      "confidence": "likely",
-     "how": "title + geotag inside footprint"
+     "how": "viewed: sign names the central synagogue, founded 1944"
     }
    ],
-   "viewed": false,
+   "viewed": true,
    "downloaded": false,
-   "notes": ""
+   "notes": "Sign-only subject; history text."
   },
   {
    "id": "commons:Even Yehuda - The water reservoir and Dongi well - 1.jpg",
@@ -1906,9 +1882,9 @@
     "lon": 34.884444,
     "x": 418.7,
     "y": 129.4,
-    "heading_deg": null,
+    "heading_deg": 221,
     "pos_src": "Commons geotag (may be camera or subject position)",
-    "heading_src": "unknown",
+    "heading_src": "derived: bearing from geotag to footprint centroid (+-30 deg), image viewed",
     "pos_conf": "rough"
    },
    "date": {
@@ -1916,19 +1892,19 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "water reservoir / Dongi well area",
+   "subject": "round concrete water reservoir tower",
    "shows": [
     {
      "building": "w1083211405",
      "band": "A",
-     "side_seen": "not viewed",
+     "side_seen": "cylindrical concrete tank",
      "confidence": "unsure",
-     "how": "geotag nearest footprint; title names several structures"
+     "how": "viewed: round board-marked concrete tank with a street lamp; footprints near the geotag are 9-10 m away, may be the Dongi tower w1082901629 (20 m high) or a lower tank"
     }
    ],
-   "viewed": false,
+   "viewed": true,
    "downloaded": false,
-   "notes": "Series covers reservoir, well and tower; which structure each photo shows needs a look at the image."
+   "notes": "Cylinder about 10 m across, concrete with a parapet lip."
   },
   {
    "id": "commons:Even Yehuda - The water reservoir and Dongi well - 2.jpg",
@@ -1945,9 +1921,9 @@
     "lon": 34.885,
     "x": 471.1,
     "y": 221.8,
-    "heading_deg": null,
+    "heading_deg": 221,
     "pos_src": "Commons geotag (may be camera or subject position)",
-    "heading_src": "unknown",
+    "heading_src": "derived: bearing from geotag to footprint centroid (+-30 deg), image viewed",
     "pos_conf": "rough"
    },
    "date": {
@@ -1955,19 +1931,19 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "water reservoir / Dongi well area",
+   "subject": "round concrete water tower behind agaves, with a ladder",
    "shows": [
     {
-     "building": "w1083704047",
+     "building": "w1082901629",
      "band": "A",
-     "side_seen": "not viewed",
-     "confidence": "unsure",
-     "how": "geotag nearest footprint; title names several structures"
+     "side_seen": "cylindrical tower with side ladder",
+     "confidence": "likely",
+     "how": "viewed: matches the Dongi water tower description (cylinder, concrete); geotag is 20 m from it in photos 3 but 1 m from w1083704047 here"
     }
    ],
-   "viewed": false,
+   "viewed": true,
    "downloaded": false,
-   "notes": "Series covers reservoir, well and tower; which structure each photo shows needs a look at the image."
+   "notes": "Cylinder, concrete, side ladder, info sign in the garden."
   },
   {
    "id": "commons:Even Yehuda - The water reservoir and Dongi well - 3.jpg",
@@ -2257,9 +2233,9 @@
     "lon": 34.886111,
     "x": 575.7,
     "y": 221.8,
-    "heading_deg": null,
+    "heading_deg": 256,
     "pos_src": "Commons geotag (may be camera or subject position)",
-    "heading_src": "unknown",
+    "heading_src": "derived: bearing from geotag to footprint centroid (+-30 deg), image viewed",
     "pos_conf": "rough"
    },
    "date": {
@@ -2267,19 +2243,19 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "Yechiel house (Beit Yechiel, Rishonim museum compound)",
+   "subject": "front facade of the Rishonim museum (Yechiel house), street side",
    "shows": [
     {
      "building": "w1083704041",
      "band": "A",
-     "side_seen": "not viewed",
-     "confidence": "likely",
-     "how": "title + geotag"
+     "side_seen": "street-facing facade with central entrance porch, sign \"Museum of the First Settlers\"",
+     "confidence": "sure",
+     "how": "viewed: Hebrew museum sign; info sign (photo 4) says the building is both the museum and Beit Yechiel"
     }
    ],
-   "viewed": false,
+   "viewed": true,
    "downloaded": false,
-   "notes": ""
+   "notes": "Cream plaster, two storeys, windows with shutters, flat/low roof hidden behind a parapet, central entrance with a small awning and a stone path, stone garden wall, red-white painted kerb in front (street feature)."
   },
   {
    "id": "commons:Even Yehuda - Yechiel house - 2.jpg",
@@ -2296,9 +2272,9 @@
     "lon": 34.885556,
     "x": 523.5,
     "y": 221.8,
-    "heading_deg": null,
+    "heading_deg": 100,
     "pos_src": "Commons geotag (may be camera or subject position)",
-    "heading_src": "unknown",
+    "heading_src": "derived: bearing from geotag to footprint centroid (+-30 deg), image viewed",
     "pos_conf": "rough"
    },
    "date": {
@@ -2306,26 +2282,26 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "Yechiel house (Beit Yechiel, Rishonim museum compound)",
+   "subject": "Beit Yechiel hall: single-storey open colonnade side of the museum building",
    "shows": [
     {
      "building": "w1083704041",
      "band": "A",
-     "side_seen": "not viewed",
+     "side_seen": "side hall with flat canopy roof on square columns, red-and-blue sign \"Beit Yechiel\"",
      "confidence": "likely",
-     "how": "title: Yechiel house = Rishonim museum building (per photo_facts)"
+     "how": "viewed: info sign (photo 4) says the same building has two parts, the museum and the Beit Yechiel hall; geotag is 5 m from w1083704043 though, so which footprint holds the hall is likely not certain"
     },
     {
      "building": "w1083704043",
      "band": "A",
-     "side_seen": "not viewed",
+     "side_seen": "nearest footprint to the geotag",
      "confidence": "unsure",
-     "how": "nearest footprint to geotag"
+     "how": ""
     }
    ],
-   "viewed": false,
+   "viewed": true,
    "downloaded": false,
-   "notes": ""
+   "notes": "Flat roof with deep overhang on square columns, beige plaster walls, doors and windows with shutters, blue-paved accessible parking, an old tractor on the lawn."
   },
   {
    "id": "commons:Even Yehuda - Yechiel house - 3.jpg",
@@ -2342,9 +2318,9 @@
     "lon": 34.885556,
     "x": 523.5,
     "y": 221.8,
-    "heading_deg": null,
+    "heading_deg": 100,
     "pos_src": "Commons geotag (may be camera or subject position)",
-    "heading_src": "unknown",
+    "heading_src": "derived: bearing from geotag to footprint centroid (+-30 deg), image viewed",
     "pos_conf": "rough"
    },
    "date": {
@@ -2352,26 +2328,26 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "Yechiel house (Beit Yechiel, Rishonim museum compound)",
+   "subject": "Beit Yechiel hall: single-storey open colonnade side of the museum building",
    "shows": [
     {
      "building": "w1083704041",
      "band": "A",
-     "side_seen": "not viewed",
+     "side_seen": "side hall with flat canopy roof on square columns, red-and-blue sign \"Beit Yechiel\"",
      "confidence": "likely",
-     "how": "title: Yechiel house = Rishonim museum building (per photo_facts)"
+     "how": "viewed: info sign (photo 4) says the same building has two parts, the museum and the Beit Yechiel hall; geotag is 5 m from w1083704043 though, so which footprint holds the hall is likely not certain"
     },
     {
      "building": "w1083704043",
      "band": "A",
-     "side_seen": "not viewed",
+     "side_seen": "nearest footprint to the geotag",
      "confidence": "unsure",
-     "how": "nearest footprint to geotag"
+     "how": ""
     }
    ],
-   "viewed": false,
+   "viewed": true,
    "downloaded": false,
-   "notes": ""
+   "notes": "Flat roof with deep overhang on square columns, beige plaster walls, doors and windows with shutters, blue-paved accessible parking, an old tractor on the lawn."
   },
   {
    "id": "commons:Even Yehuda - Yechiel house - 4.jpg",
@@ -2388,9 +2364,9 @@
     "lon": 34.885556,
     "x": 523.5,
     "y": 191.0,
-    "heading_deg": null,
+    "heading_deg": 50,
     "pos_src": "Commons geotag (may be camera or subject position)",
-    "heading_src": "unknown",
+    "heading_src": "derived: bearing from geotag to footprint centroid (+-30 deg), image viewed",
     "pos_conf": "rough"
    },
    "date": {
@@ -2398,26 +2374,19 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "Yechiel house (Beit Yechiel, Rishonim museum compound)",
+   "subject": "heritage info sign about Yechiel house (sign only)",
    "shows": [
     {
      "building": "w1083704041",
      "band": "A",
-     "side_seen": "not viewed",
+     "side_seen": "sign",
      "confidence": "likely",
-     "how": "title: Yechiel house = Rishonim museum building (per photo_facts)"
-    },
-    {
-     "building": "w1083704043",
-     "band": "A",
-     "side_seen": "not viewed",
-     "confidence": "unsure",
-     "how": "nearest footprint to geotag"
+     "how": "viewed: text says the building was built in 1964 for the Hakalai association, now the museum plus the Beit Yechiel hall"
     }
    ],
-   "viewed": false,
+   "viewed": true,
    "downloaded": false,
-   "notes": ""
+   "notes": "Sign-only subject; history text."
   },
   {
    "id": "commons:IHM אולם ספורט רלף קלין.jpeg",
