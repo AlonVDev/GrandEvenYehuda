@@ -149,3 +149,32 @@ Rejected after looking: ambientCG Facade021A (it is a glass-tower facade), Roofi
    - Also simple: pergola (4 posts 0.15 m, beams every 0.4 m, 2.4 m high, wood brown or white metal), dish (0.6 m disc), bin (0.6 x 0.6 x 1.1 m green), bollard (0.15 m diameter x 0.8 m).
 2. Kenney and Quaternius packs (street props, bus stops, benches, lamps, signs, cars): the owner provides the zips by hand because kenney.nl and poly.pizza block scripts; I prepare them (merge, shrink, budget per prop) once they are in data/raw/. Pack suggestions: Kenney City Kit Suburban, Kenney Car Kit, Kenney City Kit Roads (props), Quaternius Ultimate Cars/Town packs.
 3. Poly Haven only for checked items: only when no CC0 low-poly alternative exists, and only after simplify plus a hand check (see the measured lamp/AC examples above, which still exceed 500 triangles).
+
+## Trees (proposal, 2026-12-15; realistic look)
+Samples: /tmp/claude-0/s/628374549565/scratchpad/assets/trees/ (originals in subfolders, shrunk GLBs in out/, previews preview_near.png and preview_far.png; previews are untextured grey silhouettes, camera angle rough).
+
+### What exists (Poly Haven, CC0 confirmed at polyhaven.com/license; ambientCG has no tree models)
+Poly Haven "trees" are generated with geometry nodes: very high poly and every leaf is real geometry. None is a street tree of Israel; there is no palm, olive, ficus, citrus, eucalyptus or cypress. Closest: jacaranda_tree, pine_sapling_small/medium + pine_tree_01 (a pine, genus shape of Aleppo pine, the common Israeli pine, but pine_tree_01 is 17 M tris), island_tree_01-03 (broadleaf, coastal), tree_small_02 (wild syringa).
+
+### Measured samples (1K textures, glTF-Transform: resize, simplify, prune, webp)
+| model | original | near version | far version |
+|---|---|---|---|
+| pine_sapling_small | 21.9 MB, 398 k tris | 7.6 k tris, 763 KB (512 px tex) | 783 tris, 80 KB (128 px tex) |
+| island_tree_02 (broadleaf) | 46 MB, 1.76 M tris | 21 k tris, 1.9 MB | 2.3 k tris, 239 KB |
+| jacaranda_tree | 215 MB, 312 k tris in file (leaves are 2.6 M vertices of loose quads) | 302 k tris, 13.8 MB: simplify cannot merge the loose leaf quads | still 246 k tris, 9.4 MB |
+Verdict: simplify works on pine and island_tree_02 (crude but tree-shaped), fails on the jacaranda. None is shippable per tree at 19,000 trees without LODs, and the near versions are still over a phone budget.
+
+### Recommended approach (instancing + 3 LODs, shared by all tree species)
+- **Species set (≈6 asset families, 2-3 variants each, tinted/scaled per instance):** broadleaf round-crown (ficus/carob/sycamore type), pine (Aleppo/umbrella), palm (Washingtonia/date), eucalyptus/cypress (tall narrow), olive/citrus (small garden), jacaranda (flowering accent). Which are really common in Even Yehuda I cannot confirm from sources here; from general knowledge of Israeli suburbs: ficus, pine, eucalyptus, olive, palms and cypress dominate streets and gardens, citrus is common in gardens. The owner's canopy/tree data and the map teammate's species tags (if any) should decide the mix. UNVERIFIED.
+- **Where models come from:** (a) use Poly Haven trunk/branches (simplified) with the foliage replaced by alpha-tested leaf-card clusters (the coder or I build the crown from cards; one 512 px leaf-cluster atlas per species, cut from Poly Haven leaf textures or rendered from the high-poly model); (b) palms and cypress are not in any CC0 source reached so far, so build them from cards or ask the owner to fetch Quaternius/Kenney nature packs by hand (stylised, would clash with the realistic look). Decision for the owner.
+- **LOD0 (within ~25 m, max ~25 trees visible):** desktop 3-5 k tris, phone 1.5-2.5 k; 512 px bark + leaf-card atlas, alpha test (not blend).
+- **LOD1 (25-90 m):** 400-800 tris, trunk + 3-6 crossed crown cards, 256 px atlas.
+- **LOD2 (beyond 90 m up to draw distance):** one billboard/impostor quad (2 tris), a pre-rendered 8-view atlas (128-256 px per view) per species, chosen by view angle. Baking needs a headless render of the high-poly tree (three.js in the browser or Blender; not available here, so the coder's or my next step with a browser).
+- **Budget (draw-calls and tris):** all instanced (InstancedMesh per species per LOD), so about 6 species x 3 LODs = 18 draw calls. Tree triangles on screen: desktop under 300 k, phone under 80 k. File budget: all tree GLBs plus atlases under 3 MB total (phone download), textures webp/JPG; with KTX2 only if the loader already has it.
+- Per-instance variation: random yaw, scale 0.8-1.2, hue tint, 2-3 variants per species; wind sway in the vertex shader on cards only.
+- Real tree positions/sizes come from the map data (trunk and crown radius), so scale each instance to its data radius.
+
+### Realistic human figure for the player (proposal only, player stays low-poly for now)
+- Poly Haven has no human character models (the listing contains none).
+- CC0 candidates (not downloaded; hosts blocked or hand download): Quaternius "Universal Base Characters" and animation library (CC0, rigged, stylised rather than realistic, hand download needed); MakeHuman (the exported models can be used as CC0, realistic, needs the tool and a rig, not tested); Mixamo characters are NOT CC0 (Adobe terms), do not use.
+- A realistic rigged human plus walk/run/drive animations in CC0 is hard to find; a semi-realistic Quaternius character is the practical option. Generic faces are fine (no identifiable people).
