@@ -200,3 +200,6 @@ Every answer from the owner, newest last. Read before starting work.
 ## 2026-12-15: Trees and player figure
 - Trees: the owner wants more realistic tree models found (not stylised packs, not building our own yet). The assets teammate searches wider free sources (licences are not a blocker for this private game, but terms and logins are respected; each source logged and credited), for the common Even Yehuda species with sensible triangle counts.
 - Player figure: Quaternius "Universal Base Characters" (CC0, semi-realistic, rigged). The owner downloads the pack by hand (the site blocks scripts) and attaches it to a GitHub release.
+
+## 2026-12-15: Realistic everything, by generators
+- The owner: make everything else realistic too (roads, ground, sidewalks and the rest), using scripts/generators that work town-wide from the data and rules, not hand work per place. The coder writes a plan (generators for roads and markings, sidewalks and curbs, ground cover, street furniture, lighting and sky), with what the map and assets teammates must provide; the owner approves it before building.
