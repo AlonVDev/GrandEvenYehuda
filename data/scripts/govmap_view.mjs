@@ -17,7 +17,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const log = []; let nNet = 0, nCache = 0, stop = null, last = Date.now(), lastEnd = 0; const t0 = Date.now();
 const expected401 = []; const skipped = []; const hosts = {}; const tileRecs = [];
 const browser = await chromium.launch({ proxy: process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-const ctx = await browser.newContext({ viewport: { width: 1000, height: 800 }, deviceScaleFactor: 1, userAgent: 'GrandEvenYehudaMapBuilder/0.1 (private game; permitted by Survey of Israel) Chrome' });
+const ctx = await browser.newContext({ viewport: { width: +(process.env.VW || 1000), height: +(process.env.VH || 800) }, deviceScaleFactor: 1, userAgent: 'GrandEvenYehudaMapBuilder/0.1 (private game; permitted by Survey of Israel) Chrome' });
 const page = await ctx.newPage();
 let chain = Promise.resolve(); let inflight = null;
 const done = new Map(); // request -> resolve
@@ -58,7 +58,24 @@ await page.route('**/*', (route) => {
 const url = `https://www.govmap.gov.il/?c=${X},${Y}&z=${Z}&b=${B}`;
 console.error('open', url);
 page.goto(url, { waitUntil: 'commit', timeout: 60000 }).catch((e) => { stop ||= 'goto: ' + e.message; });
-while (!stop && Date.now() - t0 < CAP_MS) { await sleep(1000); if (Date.now() - last > QUIET && nNet > 0 && Date.now() - lastEnd > QUIET) break; }
+while (!stop && Date.now() - t0 < CAP_MS) { await sleep(1000); if (Date.now() - last > (nNet > 0 ? QUIET : 25000) && Date.now() - lastEnd > (nNet > 0 ? QUIET : 25000)) break; }
+const WHEEL = +(process.env.WHEEL || 0); // zoom-in notches after the first load, one at a time, each waiting for the queue to go quiet
+for (let i = 0; i < WHEEL && !stop; i++) {
+  await page.mouse.move(+(process.env.VW || 1000) / 2, +(process.env.VH || 800) / 2); await page.mouse.wheel(0, -100);
+  const w0 = nNet; await sleep(4000); while (!stop && (Date.now() - lastEnd < 6000 || Date.now() - last < 6000) && Date.now() - t0 < CAP_MS) await sleep(1000);
+  console.error('wheel', i + 1, 'requests so far', nNet);
+}
+// PANS="dx,dy;dx,dy": move the view centre by (dx, dy) screen pixels (drag the map the other way), one pan at a time, waiting for the queue to go quiet after each.
+for (const pan of (process.env.PANS || '').split(';').filter(Boolean)) {
+  if (stop) break; const [dx, dy] = pan.split(',').map(Number); const cx = (+(process.env.VW || 1000)) / 2, cy = (+(process.env.VH || 800)) / 2;
+  await page.mouse.move(cx + dx / 2, cy + dy / 2); await page.mouse.down(); await page.mouse.move(cx - dx / 2, cy - dy / 2, { steps: 12 }); await sleep(700); await page.mouse.up(); // pause before release: no inertia glide
+  await sleep(3000); while (!stop && (Date.now() - lastEnd < 5000 || Date.now() - last < 5000) && Date.now() - t0 < CAP_MS) await sleep(1000);
+  console.error('pan', pan, 'requests so far', nNet);
+}
+if (process.env.RW && !stop) { // resize the window once zoomed: the viewer then loads only the extra tiles at the current zoom
+  await page.setViewportSize({ width: +process.env.RW, height: +process.env.RH }); await sleep(4000);
+  while (!stop && (Date.now() - lastEnd < 6000 || Date.now() - last < 6000) && Date.now() - t0 < CAP_MS) await sleep(1000);
+}
 await sleep(3000);
 await page.screenshot({ path: ROOT + `view_${LABEL}.png` }).catch(() => {});
 writeFileSync(idxPath, JSON.stringify(cacheIdx));
