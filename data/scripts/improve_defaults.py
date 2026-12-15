@@ -7,7 +7,7 @@ Sets, only where roof_src is guess/rule (not osm/photo) and colour is not from O
 Local style assumptions (to be checked against photos):
   - walls: white/cream/sand plaster; ~10% Jerusalem-stone cladding on villas; light grey on industrial/commercial sheds.
   - apartment blocks (height_rule block/district_block, type apartments/residential): flat roof, solar heaters + tanks, light concrete roof.
-  - houses and villas: red-tile hipped roof where that is the local pattern: old centre (<500 m from the start point, Even Yehuda) and
+  - houses and villas: red-tile hipped roof where that is the local pattern: old centre (<500 m from the start point; 45% after the GovMap pilot, was 85%) and
     Hadassim 85%, rest of Even Yehuda 65%, Bnei Dror (newer) 45%; otherwise flat roof with parapet, solar heater and tank.
   - sheds/outbuildings: flat metal/concrete roof, no heaters. Industrial/commercial wide sheds: grey walls, grey flat roof.
 Neighbourhood comes from the named residential landuse areas (אבן יהודה, בני דרור, הדסים); anything else counts as Even Yehuda."""
@@ -24,7 +24,7 @@ SHED_WALL = [("#D8D5CD", .4), ("#C9C6BE", .3), ("#BFC5C8", .2), ("#E4E0D6", .1)]
 TILE_ROOF = [("#B5523B", .45), ("#A84B35", .2), ("#C05F42", .2), ("#9E4A38", .1), ("#8A5A44", .05)]
 FLAT_ROOF = [("#CFCAC0", .4), ("#C2BDB2", .3), ("#D8D3C9", .2), ("#B3AEA4", .1)]
 SHED_ROOF = [("#A9A59C", .5), ("#9A9A96", .3), ("#B9B5AC", .2)]
-PITCHED_SHARE = {"core": .85, "hadassim": .85, "main": .65, "bnei_dror": .45}
+PITCHED_SHARE = {"core": .45, "hadassim": .85, "main": .65, "bnei_dror": .45}
 HOUSEY = ("yes", "house", "detached", "semidetached_house", "villa")
 
 def u(s, salt): return int(hashlib.md5((str(s) + salt).encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
