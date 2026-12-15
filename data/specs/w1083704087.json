@@ -1,0 +1,421 @@
+{
+ "spec_version": 1,
+ "id": "w1083704087",
+ "status": "partial",
+ "updated": "2026-12-15",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "p1",
+   "kind": "commons",
+   "title": "Even Yehuda - The main synagogue - 1",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_main_synagogue_-_1.jpg",
+   "license": "CC BY-SA 4.0",
+   "date": "2021-03-19",
+   "facade": "north (NNE) arcade, head-on"
+  },
+  {
+   "key": "p2",
+   "kind": "commons",
+   "title": "Even Yehuda - The main synagogue - 2",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_main_synagogue_-_2.jpg",
+   "license": "CC BY-SA 4.0",
+   "date": "2021-03-19",
+   "facade": "north arcade from the east-north-east corner"
+  },
+  {
+   "key": "p3",
+   "kind": "commons",
+   "title": "Even Yehuda - The main synagogue - 3",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_main_synagogue_-_3.jpg",
+   "license": "CC BY-SA 4.0",
+   "date": "2021-03-19",
+   "facade": "heritage sign \"central synagogue\" (name only)"
+  },
+  {
+   "key": "o1",
+   "kind": "osm",
+   "title": "OSM footprint 11.8 x 16.4 m"
+  }
+ ],
+ "kind": {
+  "v": "religious",
+  "src": "photo",
+  "conf": "known",
+  "refs": [
+   "p1"
+  ]
+ },
+ "parts": [
+  {
+   "id": "arcade",
+   "area": {
+    "ring": [
+     [
+      794.5,
+      228.8
+     ],
+     [
+      780.6,
+      237.5
+     ],
+     [
+      778.2,
+      233.7
+     ],
+     [
+      792.1,
+      225.0
+     ]
+    ]
+   },
+   "floors": {
+    "v": 1,
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p1",
+     "p2"
+    ]
+   },
+   "floor_height_m": {
+    "v": 4.3,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1",
+     "p2"
+    ],
+    "note": "piers about 2.8 m, arch crown about 3.8 m, thick canopy slab above"
+   },
+   "pilotis": {
+    "present": {
+     "v": true,
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1",
+      "p2"
+     ],
+     "note": "open arcade of round arches on piers"
+    },
+    "height_m": {
+     "v": 3.8,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p1",
+      "p2"
+     ]
+    },
+    "columns": {
+     "v": 6,
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1"
+     ],
+     "note": "6 piers, 5 round arches in the front row"
+    },
+    "enclosed_core": {
+     "v": false,
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1"
+     ]
+    }
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1",
+      "p2"
+     ]
+    },
+    "material": {
+     "v": "concrete",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p1"
+     ],
+     "note": "flat concrete canopy slab with a thick profiled fascia"
+    },
+    "colour": {
+     "v": "#F3F1EA",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1"
+     ]
+    },
+    "overhang_m": {
+     "v": 0.5,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p1"
+     ]
+    },
+    "parapet": {
+     "present": {
+      "v": false,
+      "src": "photo",
+      "conf": "known",
+      "refs": [
+       "p1"
+      ]
+     }
+    }
+   },
+   "walls": {
+    "colour": {
+     "v": "#F3F1EA",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1",
+      "p2"
+     ]
+    },
+    "material": {
+     "v": "plaster",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1"
+     ]
+    },
+    "accent_colour": {
+     "v": "#E6E3DA",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1",
+      "p2"
+     ],
+     "note": "white-painted brick piers with visible mortar joints"
+    },
+    "accent_where": "the piers (brick, 0.6 m square)"
+   }
+  },
+  {
+   "id": "hall",
+   "area": {
+    "ring": [
+     [
+      792.1,
+      225.0
+     ],
+     [
+      778.2,
+      233.7
+     ],
+     [
+      774.3,
+      227.5
+     ],
+     [
+      788.2,
+      218.8
+     ]
+    ]
+   },
+   "floors": {
+    "v": 1,
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p1",
+     "p2"
+    ]
+   },
+   "floor_height_m": {
+    "v": 7.0,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "p1",
+     "p2"
+    ],
+    "note": "prayer hall about 1.6 times the canopy height; photo_facts gave 7.5 m overall as a hand estimate"
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1",
+      "p2"
+     ]
+    },
+    "material": {
+     "v": "bitumen",
+     "src": "rule",
+     "conf": "guess"
+    },
+    "colour": {
+     "v": "#E3E0D8",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p1"
+     ]
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "photo",
+      "conf": "known",
+      "refs": [
+       "p1",
+       "p2"
+      ],
+      "note": "thick cornice line at the top of the hall wall"
+     },
+     "height_m": {
+      "v": 0.5,
+      "src": "photo",
+      "conf": "inferred",
+      "refs": [
+       "p1"
+      ]
+     },
+     "colour": {
+      "v": "#F3F1EA",
+      "src": "photo",
+      "conf": "known",
+      "refs": [
+       "p1"
+      ]
+     }
+    }
+   },
+   "windows": {
+    "pattern": {
+     "v": "sparse",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1",
+      "p2"
+     ],
+     "note": "4 small square windows high under the cornice on the north wall"
+    },
+    "per_floor": {
+     "N": {
+      "v": 4,
+      "src": "photo",
+      "conf": "known",
+      "refs": [
+       "p1"
+      ]
+     }
+    },
+    "glass_ratio": {
+     "v": 0.03,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p1"
+     ]
+    },
+    "frame_colour": {
+     "v": "#6E6A64",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p1"
+     ]
+    }
+   }
+  }
+ ],
+ "walls": {
+  "colour": {
+   "v": "#F3F1EA",
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p1",
+    "p2"
+   ]
+  },
+  "material": {
+   "v": "plaster",
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p1",
+    "p2"
+   ],
+   "note": "smooth white plaster, clean"
+  },
+  "state": "freshly painted white"
+ },
+ "windows": {
+  "pattern": {
+   "v": "sparse",
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p1",
+    "p2"
+   ]
+  },
+  "shutters": {
+   "v": false,
+   "src": "photo",
+   "conf": "inferred",
+   "refs": [
+    "p1"
+   ]
+  }
+ },
+ "roof_equipment": {
+  "antennas": {
+   "v": 0,
+   "src": "photo",
+   "conf": "guess"
+  },
+  "pv_panels": {
+   "v": true,
+   "src": "photo",
+   "conf": "guess",
+   "refs": [
+    "p1",
+    "p2"
+   ],
+   "note": "a flat black panel at the north-east roof edge, could be a skylight or PV panel"
+  }
+ },
+ "ac_units": {
+  "v": 2,
+  "src": "photo",
+  "conf": "known",
+  "refs": [
+   "p1",
+   "p2"
+  ],
+  "note": "two large white louvred units / cabinets on the hall roof (north-west end)"
+ },
+ "signs": [
+  {
+   "text": "בית הכנסת המרכזי",
+   "text_en": "The Central Synagogue",
+   "src": "fact",
+   "kind": "plaque",
+   "facade": "N",
+   "refs": [
+    "p3"
+   ],
+   "conf": "inferred"
+  }
+ ],
+ "notes": "The arcade is on the NNE face = tile ring edge 3 (16.4 m), which is NOT the tile street_edge (i=2, the 11.8 m ESE edge, road w1571343142). Facade is therefore given as compass \"N\". Depth of the arcade (4.5 m) and of the hall behind are estimates from the 11.8 m footprint depth. Round arches have no field: the arcade is encoded as pilotis (6 columns), the arches would need a new field. Not in schema: a large metal menorah statue (about 4 m) west of the arcade, striped grey and cream paving in the forecourt, a lower white side block east of the arcade (see p1 right edge; probably outside the footprint). Hall roof ridge height above canopy and the south and west faces are unseen. Photos 2021-03-19, heading about 180 deg in p1 (catalogue)."
+}
