@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { TEX, TEX_GLSL } from './buildings/material.ts';
 import { edgeFog } from './edgefog.ts';
+import { LAMPS, LAMP_GLSL } from './propsys.ts';
 import { GROUND_CLASSES } from './groundcls.ts';
 import type { Layers } from './buildings/generate.ts';
 
@@ -22,9 +23,9 @@ export function createGroundMaterial(cls: Uint8Array, x0: number, y0: number, hi
   const mat = high ? new THREE.MeshStandardMaterial({ roughness: 0.95, metalness: 0 }) : new THREE.MeshLambertMaterial();
   const own = { uCls: { value: tex }, uOrigin: { value: new THREE.Vector2(x0, y0) } };
   mat.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, TEX, CLASS, own);
+    Object.assign(sh.uniforms, TEX, CLASS, own, LAMPS);
     sh.vertexShader = 'varying vec2 vGxy;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvGxy = vec2(position.x, -position.z);');
-    sh.fragmentShader = TEX_GLSL + `uniform sampler2D uCls;\nuniform vec2 uOrigin;\nuniform float uClassLayer[${N}];\nuniform vec3 uClassTint[${N}];\nvarying vec2 vGxy;
+    sh.fragmentShader = TEX_GLSL + LAMP_GLSL + `uniform sampler2D uCls;\nuniform vec2 uOrigin;\nuniform float uClassLayer[${N}];\nuniform vec3 uClassTint[${N}];\nvarying vec2 vGxy;
 float gh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float gnoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(gh(i), gh(i + vec2(1, 0)), f.x), mix(gh(i + vec2(0, 1)), gh(i + vec2(1, 1)), f.x), f.y); }
@@ -42,7 +43,7 @@ vec3 classColor(ivec2 c, vec2 w) {
   vec3 col = mix(mix(a, b, f.x), mix(d, e, f.x), f.y);
   float macro = 0.9 + 0.2 * gnoise(vGxy * 0.02) + 0.06 * gnoise(vGxy * 0.15);
   diffuseColor.rgb *= col * macro;
-}`);
+}`).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * lampLight(vGxy);');
   };
   mat.customProgramCacheKey = () => 'ground-v1';
   edgeFog(mat);

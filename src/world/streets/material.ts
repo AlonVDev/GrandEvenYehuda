@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { TEX, TEX_GLSL } from '../buildings/material.ts';
 import { edgeFog } from '../edgefog.ts';
+import { LAMPS, LAMP_GLSL } from '../propsys.ts';
 
 const ASPHALT_LAYER = 6;
 
@@ -11,12 +12,12 @@ export function createRoadMaterial(high: boolean) {
   const opts = { vertexColors: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 };
   const mat = high ? new THREE.MeshStandardMaterial({ ...opts, roughness: 0.92, metalness: 0 }) : new THREE.MeshLambertMaterial(opts);
   mat.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, TEX);
+    Object.assign(sh.uniforms, TEX, LAMPS);
     sh.vertexShader = `attribute vec2 aRUv;\nattribute vec4 aRoad;\nattribute vec2 aRoad2;\nvarying vec2 vRUv;\nvarying vec4 vRoad;\nvarying vec2 vRoad2;\nvarying vec2 vWxy;\n` +
       sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
 vRUv = aRUv; vRoad = aRoad; vRoad2 = aRoad2;
 vWxy = (modelMatrix * vec4(position, 1.0)).xz * vec2(1.0, -1.0);`);
-    sh.fragmentShader = TEX_GLSL + `varying vec2 vRUv;\nvarying vec4 vRoad;\nvarying vec2 vRoad2;\nvarying vec2 vWxy;
+    sh.fragmentShader = TEX_GLSL + LAMP_GLSL + `varying vec2 vRUv;\nvarying vec4 vRoad;\nvarying vec2 vRoad2;\nvarying vec2 vWxy;
 float hash2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float vnoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(hash2(i), hash2(i + vec2(1, 0)), f.x), mix(hash2(i + vec2(0, 1)), hash2(i + vec2(1, 1)), f.x), f.y); }
@@ -58,7 +59,7 @@ float dash(float u, float period, float on) { float px = fwidth(u) + 1e-4; float
     float grate = step(abs(dg.x), 0.3) * step(abs(dg.y), 0.18) * far;
     diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.12) * (0.7 + 0.6 * step(0.5, fract(dg.x * 8.0))), grate);
   }
-}`);
+}`).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * lampLight(vWxy);');
   };
   edgeFog(mat);
   return mat;
@@ -69,10 +70,10 @@ export function createSurfaceMaterial(high: boolean) {
   const opts = { vertexColors: true, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, side: THREE.DoubleSide };
   const mat = high ? new THREE.MeshStandardMaterial({ ...opts, roughness: 0.9, metalness: 0 }) : new THREE.MeshLambertMaterial(opts);
   mat.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, TEX);
+    Object.assign(sh.uniforms, TEX, LAMPS);
     sh.vertexShader = 'attribute vec2 aUvm;\nattribute float aLayer;\nattribute vec4 aPitch;\nattribute float aSport;\nvarying vec2 vUvm;\nvarying float vLayer;\nvarying vec4 vPitch;\nvarying float vSport;\n' +
       sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvUvm = aUvm; vLayer = aLayer; vPitch = aPitch; vSport = aSport;');
-    sh.fragmentShader = TEX_GLSL + `varying vec2 vUvm;\nvarying float vLayer;\nvarying vec4 vPitch;\nvarying float vSport;
+    sh.fragmentShader = TEX_GLSL + LAMP_GLSL + `varying vec2 vUvm;\nvarying float vLayer;\nvarying vec4 vPitch;\nvarying float vSport;
 float ln(float x, float w) { float px = fwidth(x) * 0.75 + 1e-4; return 1.0 - smoothstep(w * 0.5 - px, w * 0.5 + px, abs(x)); }
 ` + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
 {
@@ -104,7 +105,7 @@ float ln(float x, float w) { float px = fwidth(x) * 0.75 + 1e-4; return 1.0 - sm
     if (sp == 3) { m += ln(abs(v) - 4.115, w) * step(abs(u), a) + ln(abs(u) - 6.4, w) * step(abs(v), 4.115) + ln(v, w) * step(abs(u), 6.4); }
     diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.92, 0.92, 0.9), clamp(m, 0.0, 1.0) * 0.9);
   }
-}`);
+}`).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * lampLight(vUvm);');
   };
   edgeFog(mat);
   return mat;

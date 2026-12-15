@@ -1,0 +1,183 @@
+// S6 street furniture drawing: CC models from public/models/props (manifest `props`) plus two built in code
+// (double-arm street light, bus stop pole), instanced per type and distance band; lamp heads glow at night and
+// the nearest lamps light the ground, roads and surfaces (LAMPS uniforms used by those shaders).
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { edgeFog } from './edgefog.ts';
+import { PROP_STRIDE, PROP_TYPES } from './props.ts';
+import { NIGHT } from './buildings/material.ts';
+
+const NLAMPS = 24;
+/** Nearest street lamps to the camera (x, data y, radius, on 0/1) for the ground, road and surface shaders. */
+export const LAMPS = { uLamps: { value: Array.from({ length: NLAMPS }, () => new THREE.Vector4(1e9, 1e9, 1, 0)) }, uNight: NIGHT };
+/** GLSL: warm light from the nearest lamps at data-frame point p (multiply by the surface colour). */
+export const LAMP_GLSL = `uniform vec4 uLamps[${NLAMPS}];\nuniform float uNight;
+vec3 lampLight(vec2 p) { float s = 0.0; for (int i = 0; i < ${NLAMPS}; i++) { vec4 l = uLamps[i]; float d = distance(p, l.xy); s += l.w * (1.0 - smoothstep(0.0, l.z, d)) * (1.0 - smoothstep(0.0, l.z, d)); }
+  return vec3(1.0, 0.78, 0.5) * min(s, 1.5) * 1.6 * uNight; }
+`;
+
+interface Model { geo: THREE.BufferGeometry; mat: THREE.Material; height: number; heads: THREE.Vector3[]; front: number }
+interface Kind { near: Model | null; far: Model | null; meshes: Map<Model, THREE.InstancedMesh> }
+
+export class PropSystem {
+  readonly group = new THREE.Group();
+  ready = false;
+  nearDist = 70; farDist = 320;
+  private kinds: (Kind | null)[] = PROP_TYPES.map(() => null);
+  private glow: THREE.InstancedMesh;
+  private since = 1; private last = new THREE.Vector3(1e9, 0, 0);
+  private m = new THREE.Matrix4(); private q = new THREE.Quaternion(); private s = new THREE.Vector3(); private p = new THREE.Vector3();
+  private up = new THREE.Vector3(0, 1, 0);
+  private high: boolean;
+
+  constructor(high: boolean) {
+    this.high = high;
+    if (!high) { this.nearDist = 40; this.farDist = 200; }
+    const gm = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.0, 0.8, 0.55).multiplyScalar(3), toneMapped: true });
+    this.glow = new THREE.InstancedMesh(new THREE.SphereGeometry(0.22, 8, 6).scale(1.4, 0.5, 1.4), gm, 2000);
+    this.glow.count = 0; this.glow.frustumCulled = false;
+    this.group.add(this.glow);
+  }
+
+  async load(manifest: { props?: Record<string, unknown> }, modelsUrl: string) {
+    const loader = new GLTFLoader();
+    await Promise.all(PROP_TYPES.map(async (type, i) => {
+      if (type === 'street_light_double') { this.kinds[i] = { near: doubleLight(), far: doubleLight(), meshes: new Map() }; return; }
+      if (type === 'bus_pole') { this.kinds[i] = { near: busPole(), far: busPole(), meshes: new Map() }; return; }
+      const e = manifest.props?.[type] as { lods: Record<string, { file: string }> } | undefined;
+      if (!e?.lods) return;
+      try {
+        const [n, f] = await Promise.all([this.high ? 'near' : 'phone', 'far'].map((l) => loader.loadAsync(modelsUrl + e.lods[l].file)));
+        this.kinds[i] = { near: model(n.scene, this.high), far: model(f.scene, this.high), meshes: new Map() };
+      } catch (err) { console.warn('prop', type, err); }
+    }));
+    this.ready = true; this.since = 1;
+  }
+
+  update(dt: number, camera: THREE.Vector3, tiles: Iterable<Float32Array>) {
+    if (!this.ready) return;
+    this.glow.visible = NIGHT.value > 0.02;
+    this.since += dt;
+    if (this.since < 0.3 && camera.distanceToSquared(this.last) < 9) return;
+    this.since = 0; this.last.copy(camera);
+    const n2 = this.nearDist ** 2, f2 = this.farDist ** 2;
+    const lists = this.kinds.map(() => ({ near: [] as number[], far: [] as number[] }));
+    const src: Float32Array[] = [], lamps: { d: number; x: number; y: number; r: number }[] = [];
+    for (const arr of tiles) {
+      const a = src.push(arr) - 1;
+      for (let i = 0; i < arr.length; i += PROP_STRIDE) {
+        const k = arr[i] | 0, dx = arr[i + 1] - camera.x, dz = arr[i + 3] - camera.z, d2 = dx * dx + dz * dz;
+        if (!this.kinds[k] || d2 > f2) continue;
+        (d2 < n2 ? lists[k].near : lists[k].far).push(a, i);
+        if (k <= 1) lamps.push({ d: d2, x: arr[i + 1], y: -arr[i + 3], r: arr[i + 5] * 1.6 });
+      }
+    }
+    let glows = 0;
+    this.kinds.forEach((kind, k) => {
+      if (!kind) return;
+      for (const [band, model] of [['near', kind.near], ['far', kind.far]] as const) {
+        if (!model) continue;
+        const list = lists[k][band], n = list.length / 2;
+        let mesh = kind.meshes.get(model);
+        if (!mesh || mesh.instanceMatrix.count < n) {
+          if (mesh) { this.group.remove(mesh); mesh.dispose(); }
+          mesh = new THREE.InstancedMesh(model.geo, model.mat, Math.max(8, Math.ceil(n * 1.5)));
+          mesh.frustumCulled = false; mesh.castShadow = this.high && band === 'near'; mesh.receiveShadow = true;
+          kind.meshes.set(model, mesh); this.group.add(mesh);
+        }
+        mesh.count = n; mesh.visible = n > 0;
+        for (let j = 0; j < n; j++) {
+          const arr = src[list[j * 2]], i = list[j * 2 + 1], sc = arr[i + 5] / model.height;
+          this.p.set(arr[i + 1], arr[i + 2], arr[i + 3]); this.q.setFromAxisAngle(this.up, arr[i + 4] - model.front); this.s.setScalar(sc);
+          this.m.compose(this.p, this.q, this.s); mesh.setMatrixAt(j, this.m);
+          if (band === 'near' && k <= 1) for (const h of model.heads) {
+            if (glows >= this.glow.instanceMatrix.count) break;
+            const hp = h.clone().multiplyScalar(sc).applyQuaternion(this.q).add(this.p);
+            this.m.makeTranslation(hp.x, hp.y, hp.z); this.glow.setMatrixAt(glows++, this.m);
+          }
+        }
+        mesh.instanceMatrix.needsUpdate = true;
+      }
+    });
+    this.glow.count = glows; this.glow.instanceMatrix.needsUpdate = true;
+    lamps.sort((a, b) => a.d - b.d);
+    LAMPS.uLamps.value.forEach((v, i) => { const l = lamps[i]; if (l) v.set(l.x, l.y, l.r, 1); else v.set(1e9, 1e9, 1, 0); });
+  }
+}
+
+/** A glTF prop as one part: parts merged, colour maps in an atlas, base at the origin (centred on its lowest
+ * vertices, e.g. a pole's foot), front = +Z unless it is a lamp (front = the arm's direction). */
+function model(root: THREE.Object3D, high: boolean): Model {
+  root.updateMatrixWorld(true);
+  const parts: { geo: THREE.BufferGeometry; mat: THREE.MeshStandardMaterial }[] = [];
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const geo = (mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry.clone()).applyMatrix4(mesh.matrixWorld);
+    for (const k of Object.keys(geo.attributes)) if (!['position', 'normal', 'uv'].includes(k)) geo.deleteAttribute(k);
+    if (!geo.attributes.normal) geo.computeVertexNormals();
+    if (!geo.attributes.uv) geo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count * 2).fill(0.5), 2));
+    const mat = (Array.isArray(mesh.material) ? mesh.material[0] : mesh.material) as THREE.MeshStandardMaterial;
+    parts.push({ geo, mat });
+  });
+  // Atlas of the parts' colour maps (wrapping UVs are clamped; props are small enough for that).
+  const cols = Math.ceil(Math.sqrt(parts.length)), rows = Math.ceil(parts.length / cols), size = high ? 512 : 256;
+  const cv = document.createElement('canvas'); cv.width = cv.height = size;
+  const g = cv.getContext('2d', { willReadFrequently: true })!, cw = size / cols, ch = size / rows;
+  const geos = parts.map((p, i) => {
+    const cx = (i % cols) * cw, cy = Math.floor(i / cols) * ch, c = p.mat.color.clone().convertLinearToSRGB();
+    const img = p.mat.map?.image as CanvasImageSource | undefined;
+    if (img) {
+      g.drawImage(img, cx, cy, cw, ch);
+      const d = g.getImageData(cx, cy, cw, ch);
+      for (let k = 0; k < d.data.length; k += 4) { d.data[k] *= c.r; d.data[k + 1] *= c.g; d.data[k + 2] *= c.b; }
+      g.putImageData(d, cx, cy);
+    } else { g.fillStyle = `#${c.getHexString()}`; g.fillRect(cx, cy, cw, ch); }
+    const uv = p.geo.attributes.uv, out = new Float32Array(uv.count * 2);
+    for (let k = 0; k < uv.count; k++) {
+      const u = THREE.MathUtils.clamp(uv.getX(k) - Math.floor(uv.getX(k) === 1 ? 0 : uv.getX(k)), 0, 1), v = THREE.MathUtils.clamp(uv.getY(k) - Math.floor(uv.getY(k) === 1 ? 0 : uv.getY(k)), 0, 1);
+      out[k * 2] = ((i % cols) + 0.02 + u * 0.96) / cols; out[k * 2 + 1] = (Math.floor(i / cols) + 0.02 + v * 0.96) / rows;
+    }
+    p.geo.setAttribute('uv', new THREE.BufferAttribute(out, 2));
+    return p.geo;
+  });
+  const geo = mergeGeometries(geos)!;
+  geo.computeBoundingBox();
+  const bb = geo.boundingBox!, h = bb.max.y - bb.min.y || 1, pos = geo.attributes.position;
+  let bx = 0, bz = 0, bn = 0;
+  for (let k = 0; k < pos.count; k++) if (pos.getY(k) < bb.min.y + h * 0.03) { bx += pos.getX(k); bz += pos.getZ(k); bn++; }
+  geo.translate(-(bx / Math.max(1, bn)), -bb.min.y, -(bz / Math.max(1, bn)));
+  // Lamp arm: from the pole axis to the highest far-out vertices.
+  let ax = 0, az = 0, an = 0;
+  for (let k = 0; k < pos.count; k++) if (pos.getY(k) > h * 0.85) { ax += pos.getX(k); az += pos.getZ(k); an++; }
+  const armLen = Math.hypot(ax / Math.max(1, an), az / Math.max(1, an));
+  const front = armLen > h * 0.05 ? Math.atan2(ax, az) : 0;
+  const heads = armLen > h * 0.05 ? [new THREE.Vector3(ax / an, h * 0.96, az / an)] : [];
+  geo.computeBoundingSphere();
+  const tex = new THREE.CanvasTexture(cv); tex.flipY = false; tex.colorSpace = THREE.SRGBColorSpace;
+  const mat = edgeFog(new THREE.MeshStandardMaterial({ map: tex, roughness: 0.6, metalness: 0.3, side: THREE.DoubleSide }));
+  return { geo, mat, height: h, heads, front };
+}
+
+/** Galvanised 12 m pole with two arms and lamp heads (median lights), built in code. */
+function doubleLight(): Model {
+  const parts: THREE.BufferGeometry[] = [];
+  parts.push(new THREE.CylinderGeometry(0.09, 0.14, 12, 10).translate(0, 6, 0));
+  for (const s of [-1, 1]) {
+    parts.push(new THREE.CylinderGeometry(0.05, 0.05, 2.2, 6).rotateZ(Math.PI / 2 - s * 0.12).translate(s * 1.1, 11.9, 0));
+    parts.push(new THREE.BoxGeometry(0.7, 0.14, 0.32).translate(s * 2.25, 12.0, 0));
+  }
+  const geo = mergeGeometries(parts.map((p) => p.toNonIndexed()))!;
+  return { geo, mat: edgeFog(new THREE.MeshStandardMaterial({ color: '#9aa0a3', roughness: 0.45, metalness: 0.6 })), height: 12, heads: [new THREE.Vector3(-2.25, 11.88, 0), new THREE.Vector3(2.25, 11.88, 0)], front: Math.PI / 2 };
+}
+
+/** Bus stop pole with the sign plate (Israeli style: white plate with a blue band), built in code. */
+function busPole(): Model {
+  const pole = new THREE.CylinderGeometry(0.04, 0.04, 2.8, 8).translate(0, 1.4, 0).toNonIndexed();
+  const plate = new THREE.BoxGeometry(0.5, 0.65, 0.03).translate(0, 2.4, 0).toNonIndexed();
+  const band = new THREE.BoxGeometry(0.52, 0.14, 0.035).translate(0, 2.62, 0).toNonIndexed();
+  const col = (g: THREE.BufferGeometry, c: string) => { const k = new THREE.Color(c); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3).map((_, i) => [k.r, k.g, k.b][i % 3]), 3)); return g; };
+  const geo = mergeGeometries([col(pole, '#8a8f93'), col(plate, '#f2f2ee'), col(band, '#1f4e9c')])!;
+  return { geo, mat: edgeFog(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.2 })), height: 2.8, heads: [], front: 0 };
+}

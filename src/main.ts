@@ -14,6 +14,7 @@ import { createRoadMaterial, createSurfaceMaterial, createWaterMaterial } from '
 import { Sky } from './sky.ts';
 import { type TreeManifest, TreeSystem } from './world/treesys.ts';
 import { GrassSystem } from './world/grass.ts';
+import { PropSystem } from './world/propsys.ts';
 import { setGroundLayers } from './world/groundmat.ts';
 import type { TileIndex } from './world/types.ts';
 
@@ -75,6 +76,9 @@ world.waterMat = water.material;
 // Trees: species models with impostors (treesys.ts); the old placeholders only without models or with ?gen=0.
 const treeSys = new TreeSystem(highQuality, highQuality);
 scene.add(treeSys.group);
+const propSys = new PropSystem(highQuality);
+scene.add(propSys.group);
+if (manifest) propSys.load(manifest as never, modelsUrl).catch((e) => console.warn('props', e));
 // Grass near the player (S8): phones get fewer clumps and a shorter radius (owner, 2026-12-15).
 const grass = new GrassSystem(highQuality ? 35 : 15, highQuality ? 1 : 0.45);
 scene.add(grass.mesh);
@@ -170,6 +174,7 @@ renderer.setAnimationLoop((now) => {
   follow.update(dt, a, player.model.position);
   treeSys.update(dt, camera.position, world.treeArrays());
   grass.update(dt, camera.position, world.grassArrays());
+  propSys.update(dt, camera.position, world.propArrays());
   player.model.visible = !follow.firstPerson; // first person: no body in the way
   skyDome.position.copy(camera.position);
   sun.target.position.copy(player.model.position);

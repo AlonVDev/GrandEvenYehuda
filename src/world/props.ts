@@ -1,0 +1,67 @@
+// S6 street furniture placement (worker; pure): street lights (data lights[], rule positions from the map),
+// traffic lights at signalised junctions, pedestrian signals at signalised crossings, bus shelters and stop
+// poles (data bus_stops[]), benches and bins, football goals, basketball hoops and pool ladders.
+import { orientedBox } from './geom.ts';
+import type { TileData, XY } from './types.ts';
+
+export const PROP_TYPES = ['street_light_single', 'street_light_double', 'traffic_light', 'ped_light', 'bus_shelter', 'bus_pole', 'bench', 'bin_green', 'football_goal', 'basketball_hoop', 'pool_ladder'] as const;
+export type PropType = (typeof PROP_TYPES)[number];
+/** Floats per prop: type index, x, elevation, z (Three.js frame), yaw (Three.js rotation.y for the model's front), height m. */
+export const PROP_STRIDE = 6;
+
+type Height = (x: number, y: number) => number;
+interface Light { x: number; y: number; h: number; arms: number; facing: number; kind: string; ring?: boolean }
+interface Junction { x: number; y: number; signal?: boolean; legs: { dir: XY; width: number; drive: boolean }[]; ring_zone?: boolean }
+interface BusStop { x: number; y: number; facing: number; shelter?: boolean; bench?: boolean; ring_zone?: boolean }
+interface Crossing { x: number; y: number; ang: number; road_w: number; kind: string }
+
+/** Three.js yaw that turns a model's front (+Z) to face data-frame direction (dx, dy). */
+export const yawFor = (dx: number, dy: number) => Math.atan2(dx, -dy);
+
+export function propList(t: TileData & { lights?: Light[]; junctions?: Junction[]; bus_stops?: BusStop[]; crossings?: Crossing[] }, hAt: Height): Float32Array {
+  const out: number[] = [];
+  const put = (type: PropType, x: number, y: number, dx: number, dy: number, h: number) => out.push(PROP_TYPES.indexOf(type), x, hAt(x, y), -y, yawFor(dx, dy), h);
+  const deg = (a: number): XY => [Math.cos((a * Math.PI) / 180), Math.sin((a * Math.PI) / 180)];
+  for (const l of t.lights ?? []) {
+    if (l.ring) continue;
+    const [dx, dy] = deg(l.facing);
+    put(l.arms >= 2 || l.kind === 'median' ? 'street_light_double' : 'street_light_single', l.x, l.y, dx, dy, l.h);
+  }
+  // Traffic lights: on each driven leg of a signalised junction, on the kerb to the right of incoming traffic.
+  for (const j of t.junctions ?? []) {
+    if (!j.signal || j.ring_zone) continue;
+    for (const leg of j.legs) {
+      if (!leg.drive) continue;
+      const [ux, uy] = leg.dir, d = leg.width / 2 + 4, side = leg.width / 2 + 0.8;
+      const x = j.x + ux * d - uy * side, y = j.y + uy * d + ux * side;
+      put('traffic_light', x, y, ux, uy, 4.5); // faces incoming traffic (which drives towards the junction)
+    }
+  }
+  for (const c of t.crossings ?? []) {
+    if (c.kind !== 'signal') continue;
+    const [ux, uy] = deg(c.ang), vx = -uy, vy = ux, off = c.road_w / 2 + 0.6;
+    put('ped_light', c.x + vx * off, c.y + vy * off, -vx, -vy, 2.8);
+    put('ped_light', c.x - vx * off, c.y - vy * off, vx, vy, 2.8);
+  }
+  for (const b of t.bus_stops ?? []) {
+    if (b.ring_zone) continue;
+    const [fx, fy] = deg(b.facing); // from the stop towards the road
+    if (b.shelter) put('bus_shelter', b.x - fx * 1.2, b.y - fy * 1.2, fx, fy, 2.6);
+    put('bus_pole', b.x + fx * 0.6 - fy * 2.2, b.y + fy * 0.6 + fx * 2.2, fx, fy, 2.8);
+    if (b.bench && !b.shelter) put('bench', b.x - fx * 0.6, b.y - fy * 0.6, fx, fy, 0.85);
+    put('bin_green', b.x - fy * 3.2 - fx * 0.2, b.y + fx * 3.2 - fy * 0.2, fx, fy, 1.05);
+  }
+  // Sports: goals at the ends of football pitches, hoops at the ends of basketball courts, ladders in pools.
+  for (const a of t.areas as (TileData['areas'][number] & { sport_guess?: string })[]) {
+    if (a.ring_zone) continue;
+    const ob = orientedBox(a.ring), [ux, uy] = ob.u;
+    if (a.kind === 'pitch' && (a.sport_guess === 'football' || a.sport_guess === 'basketball')) {
+      const type: PropType = a.sport_guess === 'football' ? 'football_goal' : 'basketball_hoop', e = ob.a - (type === 'football_goal' ? 1.6 : 1.2);
+      for (const s of [-1, 1]) put(type, ob.c[0] + ux * e * s, ob.c[1] + uy * e * s, -ux * s, -uy * s, type === 'football_goal' ? 2 : 3.5);
+    } else if (a.kind === 'pool') {
+      const e = ob.a - 0.7;
+      put('pool_ladder', ob.c[0] + ux * e, ob.c[1] + uy * e, -ux, -uy, 1.2);
+    }
+  }
+  return new Float32Array(out);
+}

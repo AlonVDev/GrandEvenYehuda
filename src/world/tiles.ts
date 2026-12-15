@@ -78,6 +78,8 @@ export class World {
   /** Tree arrays of the tiles in view (for treesys.ts). */
   /** Grass clumps of the tiles next to the player (grass.ts). */
   *grassArrays() { for (const t of this.loaded.values()) if (t.grass && t.group.visible) yield t.grass; }
+  /** Street furniture of the tiles in view (propsys.ts). */
+  *propArrays() { for (const t of this.loaded.values()) if (t.group.visible && t.mesh.props?.length) yield t.mesh.props; }
   *treeArrays() { for (const t of this.loaded.values()) if (t.group.visible && t.mesh.trees.length) yield t.mesh.trees; }
   /** Tiles within this distance get the near-player building details (generator L0). */
   detailRadius = 1;
