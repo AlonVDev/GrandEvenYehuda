@@ -7,7 +7,8 @@ import { edgeFog } from '../edgefog.ts';
 import { DEFAULT_LAYERS, type Layers } from './generate.ts';
 
 interface ManifestMat { layer: number; file: string; tileMeters?: number; tintable?: boolean }
-export interface Manifest { textureSets: Record<string, string>; materials: Record<string, ManifestMat>; groundMaterials?: Record<string, ManifestMat> }
+export interface Manifest { textureSets: Record<string, string>; materials: Record<string, ManifestMat>; groundMaterials?: Record<string, ManifestMat>;
+  trees?: unknown; credits?: { line: string; url?: string; licence?: string }[] }
 
 const MAX_LAYERS = 12;
 /** Texture contrast: 1 = as photographed; the owner chose clearly visible textures (D1). */

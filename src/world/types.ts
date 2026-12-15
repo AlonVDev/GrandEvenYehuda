@@ -30,6 +30,8 @@ export interface TileData {
   /** Trees outside the play area (decor). */
   ring_trees?: XY[]; ring_trees_v2?: [number, number, number][]; ring?: boolean;
   plots?: Plot[];
+  /** Species per tree, parallel to trees_v2 / ring_trees_v2 (data/README.md "Tree species"). */
+  trees_sp?: string[]; ring_trees_sp?: string[];
 }
 /** in_town: the tile touches the play area. ring: it lies wholly in the 200 m decor strip outside it. */
 export interface TileEntry { ix: number; iy: number; file: string; sha1: string; empty: boolean; in_town: boolean; ring?: boolean }
@@ -52,7 +54,7 @@ export interface TileMesh {
   buildings: import('./buildings/bsoup.ts').BuildingArrays;
   /** Worker time for the buildings of this tile, ms. */
   buildMs?: number;
-  trees: Float32Array; // x, y, z, crown scale, height scale, rotation per tree (TREE_STRIDE)
+  trees: Float32Array; // x, elevation, z, crown radius, height, rotation, species per tree (TREE_STRIDE)
   signs: { pos: Float32Array; uv: Float32Array; image: ImageBitmap } | null;
   /** Named buildings and POIs: never targets of crime or fights (decisions.md). */
   protectedIds: string[];

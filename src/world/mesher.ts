@@ -153,26 +153,41 @@ export function ground(t: TileData) {
 
 const TREE_DENSITY: Record<string, number> = { forest: 1 / 60, park: 1 / 220, cemetery: 1 / 200, playground: 1 / 300, nature: 1 / 350, scrub: 1 / 400, residential: 1 / 450, grass: 1 / 600, education: 1 / 500, religious: 1 / 400 };
 
-/** Floats per tree in trees(): x, y (elevation), z, crown scale, height scale, rotation (Three.js frame). */
-export const TREE_STRIDE = 6;
-/** The shared tree mesh (tiles.ts): crown radius 1.6 m, total height 4.76 m at scale 1. */
-export const TREE_MODEL = { crown: 1.6, height: 4.76 };
+/** Floats per tree in trees(): x, elevation, z (Three.js frame), crown radius m, height m, rotation, species index. */
+export const TREE_STRIDE = 7;
+/** Species codes (data `trees_sp`, data/README.md "Tree species") in index order. */
+export const SPECIES = ['ficus', 'washingtonia', 'canary', 'olive', 'cypress', 'citrus', 'jacaranda'] as const;
+export type Species = (typeof SPECIES)[number];
 
-/** Height from crown radius (a 3.5 m crown gives about 7.8 m), with a deterministic spread so rows don't look cloned. */
-export function treeSize(x: number, y: number, r: number): [number, number] {
-  const h1 = (Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1, h2 = (Math.sin(x * 39.346 + y * 11.135) * 24634.6345) % 1;
-  const a = Math.abs(h1), b = Math.abs(h2);
+const hash = (x: number, y: number, k: number) => Math.abs((Math.sin(x * 12.9898 + y * 78.233 + k * 37.719) * 43758.5453) % 1);
+
+/** Crown radius and height (m) for a tree of a species with the data's canopy radius, with a fixed spread so
+ * neighbours differ. Broadleaf trees: height from the crown (3.5 m crown -> about 7.8 m); palms and cypresses
+ * keep their own shape whatever the canopy blob says. */
+export function treeSize(x: number, y: number, r: number, sp: Species = 'ficus'): [number, number] {
+  const a = hash(x, y, 1), b = hash(x, y, 2);
+  if (sp === 'washingtonia') return [1.8 * (0.85 + 0.3 * b), 12 * (0.7 + 0.6 * a)];
+  if (sp === 'canary') return [Math.min(3.2, Math.max(2, r * 0.8)) * (0.9 + 0.2 * b), 6 * (0.7 + 0.6 * a)];
+  if (sp === 'cypress') return [Math.min(1.3, Math.max(0.7, r * 0.3)) * (0.9 + 0.2 * b), Math.min(15, 6 + r * 1.6) * (0.85 + 0.3 * a)];
   const height = Math.min(14, Math.max(3.5, 2.5 + 1.5 * r)) * (0.88 + 0.24 * a);
-  return [(r / TREE_MODEL.crown) * (0.92 + 0.16 * b), height / TREE_MODEL.height];
+  return [r * (0.92 + 0.16 * b), sp === 'olive' || sp === 'citrus' ? Math.min(height, 2 + r * 1.3) : height];
 }
 
-/** Real trees (trees_v2 with crown radius, plus ring trees outside the edge as decor) and, only on tiles without
- * full canopy data (`trees_complete`), placeholders scattered by area kind (seeded, so stable). */
+const PLACEHOLDER: Record<string, Species[]> = { forest: ['cypress', 'olive', 'ficus'], park: ['ficus', 'jacaranda', 'olive'], cemetery: ['cypress'], nature: ['olive'], scrub: ['olive'] };
+
+/** Real trees (trees_v2 with crown radius and trees_sp species, plus ring trees outside the edge as decor) and,
+ * only on tiles without full canopy data (`trees_complete`), placeholders scattered by area kind (seeded). */
 export function trees(t: TileData, hAt: Height): Float32Array {
   const out: number[] = [];
-  const add = (x: number, y: number, s: number, sy: number, r: number) => out.push(x, hAt(x, y), -y, s, sy, r);
+  const add = (x: number, y: number, r: number, sp: Species) => {
+    const [cr, h] = treeSize(x, y, r, sp);
+    out.push(x, hAt(x, y), -y, cr, h, (x * 7 + y) % 6.28, Math.max(0, SPECIES.indexOf(sp)));
+  };
   const real = (v2?: [number, number, number][], v1?: XY[]) => v2 ?? (v1 ?? []).map(([x, y]) => [x, y, 1.8] as [number, number, number]);
-  for (const [x, y, r] of [...real(t.trees_v2, t.trees), ...real(t.ring_trees_v2, t.ring_trees)]) add(x, y, ...treeSize(x, y, r), (x * 7 + y) % 6.28);
+  const spOf = (list: string[] | undefined, i: number, x: number, y: number): Species =>
+    (SPECIES as readonly string[]).includes(list?.[i] ?? '') ? (list![i] as Species) : hash(x, y, 3) < 0.6 ? 'ficus' : 'olive';
+  real(t.trees_v2, t.trees).forEach(([x, y, r], i) => add(x, y, r, spOf(t.trees_sp, i, x, y)));
+  real(t.ring_trees_v2, t.ring_trees).forEach(([x, y, r], i) => add(x, y, r, spOf(t.ring_trees_sp, i, x, y)));
   if (t.trees_complete) return new Float32Array(out); // canopy data covers this tile: real trees only
   const rand = rng(`trees${t.ix},${t.iy}`);
   const segs: { a: XY; b: XY; r: number }[] = [];
@@ -183,14 +198,14 @@ export function trees(t: TileData, hAt: Height): Float32Array {
   for (const a of t.areas) {
     const dens = TREE_DENSITY[a.kind];
     if (!dens) continue;
+    const pool = PLACEHOLDER[a.kind] ?? ['olive', 'ficus', 'citrus'];
     const xs = a.ring.map((p) => p[0]), ys = a.ring.map((p) => p[1]);
     const minX = Math.min(...xs), minY = Math.min(...ys), w = Math.max(...xs) - minX, h = Math.max(...ys) - minY;
     const tries = Math.min(Math.round(Math.abs(signedArea(a.ring)) * dens * 1.3), budget * 3);
     for (let i = 0; i < tries && budget > 0; i++) {
       const x = minX + rand() * w, y = minY + rand() * h;
       if (!inPolygon(x, y, a.ring, a.holes) || blocked(x, y)) continue;
-      const s = 0.7 + rand() * 0.7;
-      add(x, y, s, s, rand() * 6.28);
+      add(x, y, 1.5 + rand() * 2.5, pool[Math.floor(rand() * pool.length)]);
       budget--;
     }
   }

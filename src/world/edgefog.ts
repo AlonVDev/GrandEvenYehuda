@@ -24,6 +24,8 @@ export function setEdgeField(f: { data: Uint8Array; w: number; h: number; x0: nu
 
 /** Add the edge fog to a fogged material (keeps any onBeforeCompile it already has). */
 export function edgeFog<M extends THREE.Material>(mat: M): M {
+  if (mat.userData.edgeFog) return mat; // shared materials (glTF parts) must be patched once
+  mat.userData.edgeFog = true;
   const prev = mat.onBeforeCompile, prevKey = mat.customProgramCacheKey();
   mat.onBeforeCompile = (sh, r) => {
     prev.call(mat, sh, r);

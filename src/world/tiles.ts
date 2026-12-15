@@ -72,6 +72,10 @@ export class World {
   /** Called when tiles or the overview change, so the mini-map redraws. */
   onMapChange = () => {};
   radius = 3;
+  /** Old placeholder trees (no tree models: ?gen=0 or the manifest failed); else treesys.ts draws them. */
+  oldTrees = false;
+  /** Tree arrays of the tiles in view (for treesys.ts). */
+  *treeArrays() { for (const t of this.loaded.values()) if (t.group.visible && t.mesh.trees.length) yield t.mesh.trees; }
   /** Tiles within this distance get the near-player building details (generator L0). */
   detailRadius = 1;
   /** Building material (buildings/material.ts), set by main before tiles arrive. */
@@ -197,13 +201,13 @@ export class World {
       disposables.push(stex, smat, { dispose: () => m.signs!.image.close() });
       add(new THREE.Mesh(geometry(m.signs.pos, { uv: [m.signs.uv, 2] }), smat), true);
     }
-    const n = m.trees.length / TREE_STRIDE;
+    const n = this.oldTrees ? m.trees.length / TREE_STRIDE : 0;
     if (n) {
       const trees = new THREE.InstancedMesh(treeGeo, treeMat, n);
       const o = new THREE.Object3D(), c = new THREE.Color();
       for (let i = 0; i < n; i++) {
-        const [x, y, z, s, sy, r] = m.trees.subarray(i * TREE_STRIDE, (i + 1) * TREE_STRIDE);
-        o.position.set(x, y, z); o.scale.set(s, sy, s); o.rotation.set(0, r, 0); o.updateMatrix();
+        const [x, y, z, cr, h, r] = m.trees.subarray(i * TREE_STRIDE, (i + 1) * TREE_STRIDE);
+        o.position.set(x, y, z); o.scale.set(cr / 1.6, h / 4.76, cr / 1.6); // the old placeholder: crown 1.6 m, 4.76 m tall o.rotation.set(0, r, 0); o.updateMatrix();
         trees.setMatrixAt(i, o.matrix);
         const v = (i * 0.618) % 1; // per-tree tint so the crowns are not all one green
         trees.setColorAt(i, c.setRGB(0.75 + v * 0.35, 0.85 + ((i * 0.37) % 1) * 0.25, 0.7 + v * 0.2));

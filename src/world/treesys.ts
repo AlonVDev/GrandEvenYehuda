@@ -1,0 +1,199 @@
+// Realistic trees: instanced species models (public/models/trees, manifest `trees`) in three distance bands —
+// the detailed model near the player, the light model further out, and a camera-facing impostor (a picture of
+// the light model rendered once in the browser at load) for everything else. Sizes come from the data (crown
+// radius, height by species: mesher.trees()). Draw calls: one per species, band and model part that has trees.
+import * as THREE from 'three';
+import { GLTFLoader, type GLTFParser } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { edgeFog } from './edgefog.ts';
+import { SPECIES, TREE_STRIDE } from './mesher.ts';
+
+/** Data species code -> manifest key. */
+const MODEL_KEY: Record<string, string> = { ficus: 'ficus', washingtonia: 'washingtonia', canary: 'canary_palm', olive: 'olive', cypress: 'cypress', citrus: 'sour_orange', jacaranda: 'jacaranda' };
+
+interface Part { geo: THREE.BufferGeometry; mat: THREE.Material; mesh: THREE.InstancedMesh | null }
+interface Band { parts: Part[]; count: number }
+interface Kind { rho: number; near: Band; mid: Band; imp: Band; impSize: number }
+export interface TreeManifest { trees: Record<string, { lods: Record<string, { file: string }> } | string> }
+
+/** GLTFLoader has no spec-gloss support any more; the ficus model uses it. Take its diffuse map and colour. */
+class SpecGlossFallback {
+  name = 'KHR_materials_pbrSpecularGlossiness';
+  constructor(private parser: GLTFParser) {}
+  extendMaterialParams(index: number, params: Record<string, unknown>) {
+    const def = this.parser.json.materials[index], ext = def.extensions?.[this.name];
+    if (!ext) return Promise.resolve();
+    if (ext.diffuseFactor) params.color = new THREE.Color().setRGB(ext.diffuseFactor[0], ext.diffuseFactor[1], ext.diffuseFactor[2], THREE.LinearSRGBColorSpace);
+    const out: Promise<unknown>[] = [];
+    if (ext.diffuseTexture) out.push(this.parser.assignTexture(params, 'map', ext.diffuseTexture, THREE.SRGBColorSpace));
+    return Promise.all(out);
+  }
+}
+
+export class TreeSystem {
+  readonly group = new THREE.Group();
+  ready = false;
+  /** Band limits in metres from the camera. */
+  nearDist = 22;
+  midDist = 90;
+  private kinds: (Kind | null)[] = SPECIES.map(() => null);
+  private since = 1;
+  private last = new THREE.Vector3(1e9, 0, 0);
+  private m = new THREE.Matrix4(); private q = new THREE.Quaternion(); private s = new THREE.Vector3(); private p = new THREE.Vector3();
+  private up = new THREE.Vector3(0, 1, 0);
+  private src: Float32Array[] = [];
+
+  constructor(private high: boolean, private shadows: boolean) {
+    this.group.name = 'trees';
+    if (!high) { this.nearDist = 15; this.midDist = 55; }
+  }
+
+  async load(manifest: TreeManifest, modelsUrl: string, renderer: THREE.WebGLRenderer) {
+    const loader = new GLTFLoader().register((p) => new SpecGlossFallback(p));
+    const nearLod = this.high ? 'near' : 'phone';
+    await Promise.all(SPECIES.map(async (sp, i) => {
+      const entry = manifest.trees[MODEL_KEY[sp]];
+      if (!entry || typeof entry === 'string') return;
+      try {
+        const [near, mid] = await Promise.all([nearLod, 'far'].map((l) => loader.loadAsync(modelsUrl + entry.lods[l].file)));
+        const n = this.normalize(near.scene, false), f = this.normalize(mid.scene, true);
+        const imp = this.bakeImpostor(f.parts, f.rho, renderer);
+        this.kinds[i] = { rho: f.rho, near: { parts: n.parts, count: 0 }, mid: { parts: f.parts, count: 0 }, imp: { parts: [imp.part], count: 0 }, impSize: imp.size };
+      } catch (e) { console.warn('tree model', sp, e); }
+    }));
+    this.ready = true;
+    this.since = 1;
+  }
+
+  /** Model parts in one frame: trunk base at the origin, height 1. rho = crown radius in heights. */
+  private normalize(root: THREE.Object3D, light: boolean) {
+    root.updateMatrixWorld(true);
+    const parts: Part[] = [], box = new THREE.Box3();
+    root.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const geo = mesh.geometry.clone().applyMatrix4(mesh.matrixWorld);
+      for (const k of Object.keys(geo.attributes)) if (!['position', 'normal', 'uv'].includes(k)) geo.deleteAttribute(k);
+      // Vertex colours are dropped above (instancing keeps it lean), so the material must not expect them:
+      // the ficus model has them, and missing colours read as black.
+      for (const mm of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) mm.vertexColors = false;
+      geo.computeBoundingBox(); box.union(geo.boundingBox!);
+      const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      parts.push({ geo, mat: this.prepare(mats[0]), mesh: null });
+    });
+    const size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3()), h = size.y || 1;
+    for (const p of parts) { p.geo.translate(-c.x, -box.min.y, -c.z); p.geo.scale(1 / h, 1 / h, 1 / h); p.geo.computeBoundingSphere(); }
+    // The light model: leave out tiny parts (dead stalks, flowers) when there are many, to save draw calls.
+    const kept = light && parts.length > 5 ? parts.filter((p) => p.geo.attributes.position.count >= 40) : parts;
+    return { parts: kept.length ? kept : parts, rho: Math.max(size.x, size.z) / 2 / h };
+  }
+
+  private prepare(mat: THREE.Material) {
+    const m = mat as THREE.MeshStandardMaterial;
+    if (m.alphaTest > 0 || m.transparent) { m.alphaTest = Math.max(m.alphaTest, 0.4); m.transparent = false; m.side = THREE.DoubleSide; }
+    m.metalness = 0; m.roughness = Math.max(m.roughness ?? 1, 0.8);
+    // Some models ship very dark colour maps (the ficus leaves average about 15% grey); lift them to a
+    // plausible foliage brightness so they don't read as black silhouettes under our lighting.
+    const img = m.map?.image as CanvasImageSource & { width: number; height: number } | undefined;
+    if (img && !m.userData.lifted && img.width) {
+      m.userData.lifted = true;
+      try {
+        const cv = new OffscreenCanvas(32, 32), g = cv.getContext('2d', { willReadFrequently: true })!;
+        g.drawImage(img, 0, 0, 32, 32);
+        const d = g.getImageData(0, 0, 32, 32).data;
+        let sum = 0, n = 0;
+        for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 128) { sum += (d[i] + d[i + 1] + d[i + 2]) / 3; n++; }
+        const mean = n ? sum / n : 128;
+        if (mean < 80) m.color.multiplyScalar(Math.min(3, (80 / Math.max(10, mean)) ** 2.2));
+      } catch { /* image not readable: leave it */ }
+    }
+    return edgeFog(m);
+  }
+
+  /** Render the light model once from the side into a texture, for a camera-facing card far away. */
+  private bakeImpostor(parts: Part[], rho: number, renderer: THREE.WebGLRenderer) {
+    const size = Math.max(2 * rho, 1), px = this.high ? 256 : 128;
+    const rt = new THREE.WebGLRenderTarget(px, px, { colorSpace: THREE.LinearSRGBColorSpace, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+    const scene = new THREE.Scene();
+    scene.add(new THREE.HemisphereLight('#ffffff', '#8a8070', 2.2));
+    const sun = new THREE.DirectionalLight('#fff4e0', 1.6); sun.position.set(0.4, 1, 1); scene.add(sun);
+    for (const p of parts) scene.add(new THREE.Mesh(p.geo, p.mat));
+    const cam = new THREE.OrthographicCamera(-size / 2, size / 2, size, 0, -10, 10);
+    cam.position.set(0, 0, 5); cam.lookAt(0, 0, 0);
+    const prevTarget = renderer.getRenderTarget(), prevClear = renderer.getClearColor(new THREE.Color()), prevAlpha = renderer.getClearAlpha(), prevShadow = renderer.shadowMap.autoUpdate;
+    renderer.shadowMap.autoUpdate = false;
+    renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 0); renderer.clear();
+    renderer.render(scene, cam);
+    renderer.setRenderTarget(prevTarget); renderer.setClearColor(prevClear, prevAlpha); renderer.shadowMap.autoUpdate = prevShadow;
+    const geo = new THREE.PlaneGeometry(size, size).translate(0, size / 2, 0);
+    const mat = new THREE.MeshLambertMaterial({ map: rt.texture, alphaTest: 0.45, side: THREE.DoubleSide });
+    // Cylindrical billboard: the card turns about its vertical axis to face the camera.
+    mat.onBeforeCompile = (sh) => {
+      sh.vertexShader = 'vec3 bbCenter; vec3 bbRight; vec3 bbToCam; float bbSx; float bbSy;\n' + sh.vertexShader
+        .replace('#include <defaultnormal_vertex>', `
+bbCenter = (modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+bbSx = length(instanceMatrix[0].xyz); bbSy = length(instanceMatrix[1].xyz);
+bbToCam = cameraPosition - bbCenter; bbToCam.y = 0.0; bbToCam = normalize(bbToCam + vec3(1e-5));
+bbRight = normalize(cross(vec3(0.0, 1.0, 0.0), bbToCam));
+vec3 transformedNormal = normalize(mat3(viewMatrix) * normalize(bbToCam + vec3(0.0, 0.6, 0.0)));`)
+        .replace('#include <project_vertex>', `
+vec3 bbWorld = bbCenter + bbRight * position.x * bbSx + vec3(0.0, position.y * bbSy, 0.0);
+vec4 mvPosition = viewMatrix * vec4(bbWorld, 1.0);
+gl_Position = projectionMatrix * mvPosition;`);
+    };
+    return { part: { geo, mat: edgeFog(mat), mesh: null } as Part, size };
+  }
+
+  /** Re-sort trees into bands around the camera (a few times a second, or after a jump). */
+  update(dt: number, camera: THREE.Vector3, tiles: Iterable<Float32Array>) {
+    if (!this.ready) return;
+    this.since += dt;
+    if (this.since < 0.25 && camera.distanceToSquared(this.last) < 16) return;
+    this.since = 0; this.last.copy(camera);
+    const near2 = this.nearDist ** 2, mid2 = this.midDist ** 2;
+    const lists = this.kinds.map(() => ({ near: [] as number[], mid: [] as number[], imp: [] as number[] }));
+    const src: Float32Array[] = [];
+    for (const arr of tiles) {
+      const a = src.push(arr) - 1;
+      for (let i = 0; i < arr.length; i += TREE_STRIDE) {
+        const k = arr[i + 6] | 0;
+        if (!this.kinds[k]) continue;
+        const dx = arr[i] - camera.x, dz = arr[i + 2] - camera.z, d2 = dx * dx + dz * dz;
+        (d2 < near2 ? lists[k].near : d2 < mid2 ? lists[k].mid : lists[k].imp).push(a, i);
+      }
+    }
+    this.src = src;
+    this.kinds.forEach((kind, k) => {
+      if (!kind) return;
+      this.fill(kind.near, kind, lists[k].near, false);
+      this.fill(kind.mid, kind, lists[k].mid, false);
+      this.fill(kind.imp, kind, lists[k].imp, true);
+    });
+  }
+
+  private fill(band: Band, kind: Kind, list: number[], impostor: boolean) {
+    const n = list.length / 2;
+    band.count = n;
+    for (const part of band.parts) {
+      if (!part.mesh || part.mesh.instanceMatrix.count < n) {
+        if (part.mesh) { this.group.remove(part.mesh); part.mesh.dispose(); }
+        part.mesh = new THREE.InstancedMesh(part.geo, part.mat, Math.max(16, Math.ceil(n * 1.5)));
+        part.mesh.frustumCulled = false; // instances spread over the whole loaded area
+        part.mesh.castShadow = this.shadows && !impostor; part.mesh.receiveShadow = !impostor;
+        this.group.add(part.mesh);
+      }
+      part.mesh.count = n;
+      part.mesh.visible = n > 0;
+    }
+    if (!n) return;
+    for (let j = 0; j < n; j++) {
+      const arr = this.src[list[j * 2]], i = list[j * 2 + 1];
+      const r = arr[i + 3], h = arr[i + 4], hs = r / Math.max(0.05, kind.rho);
+      this.p.set(arr[i], arr[i + 1] - 0.1, arr[i + 2]);
+      this.q.setFromAxisAngle(this.up, arr[i + 5]);
+      this.s.set(hs, h, hs); // the impostor card is drawn in the same units, so the same scale fits it
+      this.m.compose(this.p, this.q, this.s);
+      for (const part of band.parts) part.mesh!.setMatrixAt(j, this.m);
+    }
+    for (const part of band.parts) part.mesh!.instanceMatrix.needsUpdate = true;
+  }
+}

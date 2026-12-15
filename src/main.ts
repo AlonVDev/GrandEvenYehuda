@@ -12,6 +12,7 @@ import { World, tileOf } from './world/tiles.ts';
 import { NIGHT, type Manifest, createBuildingMaterial, layersOf } from './world/buildings/material.ts';
 import { createRoadMaterial } from './world/streets/material.ts';
 import { Sky } from './sky.ts';
+import { type TreeManifest, TreeSystem } from './world/treesys.ts';
 import type { TileIndex } from './world/types.ts';
 
 const params = new URLSearchParams(location.search);
@@ -64,6 +65,11 @@ if (manifest) bmat.load(manifest, modelsUrl).catch((e) => console.warn('building
 const world = new World(index, base, scene, physics, renderer, { gen, layers: layersOf(manifest) });
 world.buildingMat = bmat.material;
 world.roadMat = createRoadMaterial(highQuality);
+// Trees: species models with impostors (treesys.ts); the old placeholders only without models or with ?gen=0.
+const treeSys = new TreeSystem(highQuality, highQuality);
+scene.add(treeSys.group);
+world.oldTrees = !gen || !manifest?.trees;
+if (!world.oldTrees) treeSys.load(manifest as unknown as TreeManifest, modelsUrl, renderer).catch((e) => console.warn('trees', e));
 const area = new PlayArea(index.playarea.polygon);
 setEdgeField(area.distanceField(12, 480)); // covers the 200 m strip and the ring tiles' outer corners
 // Start at the council and shops (decisions.md, "After M1"). Data frame, meters from the map origin.
@@ -74,7 +80,7 @@ scene.add(player.model);
 const input = new Input(canvas, document.querySelector('#touch')!);
 const follow = new FollowCamera(camera, physics, player.collider);
 follow.yaw = Math.PI / 2; // start looking west along the street by the council
-const ui = new UI(input, index.attribution, `${base}index.json`);
+const ui = new UI(input, [...index.attribution, ...(manifest?.credits ?? []).map((c) => c.line + (c.url ? ` (${c.url})` : ''))], `${base}index.json`);
 
 let cameraSetting: Settings['camera'] | null = null;
 function applySettings(s: Settings) {
@@ -125,7 +131,7 @@ const debugEl = document.querySelector<HTMLElement>('#debug')!;
 let frames = 0, fpsTime = 0, fps = 0;
 if (debug) {
   debugEl.hidden = false;
-  Object.assign(window, { game: { teleport, world, area, sky, player, renderer, follow, ui, input, minimap, get pos() { const p = player.position; return { x: p.x, y: -p.z, z: p.y }; } } });
+  Object.assign(window, { game: { teleport, world, area, sky, treeSys, player, renderer, follow, ui, input, minimap, get pos() { const p = player.position; return { x: p.x, y: -p.z, z: p.y }; } } });
 }
 
 let last = performance.now();
@@ -152,6 +158,7 @@ renderer.setAnimationLoop((now) => {
   edgeHint.hidden = !(playing && !player.fly && player.edgeDist > 1);
   if (!playing) { a.lookX = 0.03 * dt; a.lookY = a.zoom = 0; a.zoomStep = false; } // slow orbit behind the menus
   follow.update(dt, a, player.model.position);
+  treeSys.update(dt, camera.position, world.treeArrays());
   player.model.visible = !follow.firstPerson; // first person: no body in the way
   skyDome.position.copy(camera.position);
   sun.target.position.copy(player.model.position);

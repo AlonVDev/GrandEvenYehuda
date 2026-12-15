@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { Soup, heightAt, orientedBox, pointInRing } from './geom.ts';
-import { TREE_MODEL, TREE_STRIDE, building, ground, junctions, mapLabels, nearestRoad, protectedIds, roads, signPois, signs, terrainFn, treeSize, trees } from './mesher.ts';
+import { SPECIES, TREE_STRIDE, building, ground, junctions, mapLabels, nearestRoad, protectedIds, roads, signPois, signs, terrainFn, treeSize, trees } from './mesher.ts';
 import type { TileData } from './types.ts';
 
 const tile: TileData = JSON.parse(readFileSync(new URL('../../data/sample/c_0_0.json', import.meta.url), 'utf8'));
@@ -124,11 +124,14 @@ test('canopy tiles: real trees only, sized from their crown radius with a little
   assert.ok(t.trees_complete && t.trees_v2?.length);
   const out = trees(t, terrainFn(t));
   assert.equal(out.length / TREE_STRIDE, t.trees_v2!.length + (t.ring_trees_v2 ?? t.ring_trees ?? []).length, 'no placeholders');
-  const [, , r] = t.trees_v2![0], s = out[3], sy = out[4];
-  assert.ok(Math.abs(s * TREE_MODEL.crown - r) <= r * 0.09, `crown ${s * TREE_MODEL.crown} vs ${r}`);
-  const h = sy * TREE_MODEL.height;
-  assert.ok(h > 5 && h < 11, `height ${h}`);
+  // Broadleaf trees keep their data crown radius (small spread); species come from trees_sp.
+  for (let i = 0; i < t.trees_v2!.length; i++) {
+    const sp = SPECIES[out[i * TREE_STRIDE + 6]], r: number = t.trees_v2![i][2], cr = out[i * TREE_STRIDE + 3], h = out[i * TREE_STRIDE + 4];
+    if (t.trees_sp) assert.equal(sp, t.trees_sp[i]);
+    if (sp === 'ficus' || sp === 'jacaranda') assert.ok(Math.abs(cr - r) <= r * 0.09, `crown ${cr} vs ${r}`);
+    assert.ok(h > 2 && h < 16, `${sp} height ${h}`);
+  }
   const hs = new Set(Array.from({ length: 50 }, (_, i) => treeSize(i * 7.3, i * 3.1, 3.5)[1].toFixed(3)));
   assert.ok(hs.size > 30, 'heights vary');
-  for (const [x, y] of [[0, 0], [1e4, -1e4]]) for (const r of [0.5, 3.5, 12]) for (const v of treeSize(x, y, r)) assert.ok(Number.isFinite(v) && v > 0);
+  for (const [x, y] of [[0, 0], [1e4, -1e4]]) for (const r of [0.5, 3.5, 12]) for (const sp of SPECIES) for (const v of treeSize(x, y, r, sp)) assert.ok(Number.isFinite(v) && v > 0);
 });
