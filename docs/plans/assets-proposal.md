@@ -194,3 +194,39 @@ Not tried: poly.pizza, kenney.nl, opengameart.org (known to block scripts or ref
 Filter: downloadable, licence CC0 / CC BY / CC BY-SA, sorted by likes, under about 10k tris preferred (or with LODs), glTF available, textures included. Per species, pick the best one by: realism, triangle count, whether leaves are alpha cards (good) or loose geometry (heavy), texture size, licence.
 Species queries: ficus (Ficus microcarpa / benjamina), jacaranda, washingtonia palm and date palm (Phoenix), Aleppo pine / stone pine, cypress (Cupressus sempervirens), olive, citrus (orange/lemon tree), eucalyptus, carob, bougainvillea shrub.
 Each pick is recorded with: link, author, licence and required credit, triangle count, texture sizes, format, a thumbnail path, and a row for docs/sources.md. Then the same prep as above: simplify to LOD0/LOD1, impostor atlas, webp textures, budget per the tree plan.
+
+### Trees: Sketchfab shortlist (2026-12-15, official API, all CC Attribution unless noted)
+Access verified: api.sketchfab.com search and download endpoints work with the proxy-injected token; the signed download URL is on sketchfab-prod-media.s3.amazonaws.com (allowed). Thumbnails are on media.sketchfab.com, BLOCKED (tried once), so there are no site thumbnails; ask to allow media.sketchfab.com if wanted. The search `license` field is only a label; I filtered to CC0 / CC BY / CC BY-SA.
+Samples (original GLBs, shrunk GLBs near/far, previews): /tmp/claude-0/s/628374549565/scratchpad/assets/sf/ and .../sf/out/.
+Previews (untextured grey, rough angle): /tmp/claude-0/s/628374549565/scratchpad/assets/sf/prev_near.png (ficus, jacaranda, washingtonia, canary date palm), prev_near2.png (pine pack, cypress, olive, lemon), prev_far.png (far versions).
+Shrink = glTF-Transform resize 512, simplify to about 8 k tris (near), second pass toward 900 tris (far), prune, webp. "far" often stays above target because leaf cards cannot be merged; the real far LOD is the impostor (see the plan above).
+
+| species | model (author, link) | orig tris / GLB | after shrink (near) | verdict |
+|---|---|---|---|---|
+| Ficus (microcarpa, the common Israeli street ficus) | Chinese Banyan (Ficus Microcarpa), Valery.Li, https://sketchfab.com/3d-models/chinese-banyan-ficus-microcarpa-2a0dbcdf8f5d48f5ad79987c7a8170ce | 111 k / 13.2 MB | 8.3 k tris, 1.3 MB; far 1.7 k, 0.7 MB | BEST ficus; right species; crown holds up after simplify |
+| Washingtonia palm | Washingtonia Robusta Palm_03, Andre Murrugarra, https://sketchfab.com/3d-models/washingtonia-robusta-palm-03-d63d13e51e1d4925b9eb6b984431762b | 190 k / 24.5 MB | 8.3 k, 1.2 MB; far 1.9 k, 0.7 MB | BEST; looks like the real street palm after simplify. Alternates: Washingtonia _01, _02 (same author), PlantCatalog Mexican fan palm 8/10 |
+| Date palm | Realistic HD Canary Island date palm (31/40), PlantCatalog, https://sketchfab.com/3d-models/realistic-hd-canary-island-date-palm-3140-622ffb9dc2904166a1b6f58de6cee854 | 54.6 k / 6.4 MB | 8 k, 0.77 MB; far 0.24 MB | GOOD stand-in; Israel has Phoenix dactylifera (PlantCatalog "Realistic HD Date palm" 13/78, 55/78, 251-373 k tris, not downloaded) and Canary palms |
+| Olive | Old olive tree, massive-graphisme, https://sketchfab.com/3d-models/old-olive-tree-6328df8a0f214143a880a72b86db2ab4 | 67 k / 6.2 MB | 14.7 k (does not simplify further), 1.4 MB | OK; crown and old trunk read as olive; heavier than budget, impostor for far |
+| Cypress | Cypress tree, ElectroNick, https://sketchfab.com/3d-models/cypress-tree-249d8cb553a8469e9d645713f8e96ed1 | 29 k / 9.1 MB | 13.5 k, 1.5 MB | OK shape (tall narrow); cards do not merge; fine at 29 k source for few instances |
+| Jacaranda | JACARANDA_TREE, Uncanny Bingchilling, https://sketchfab.com/3d-models/jacaranda-tree-380a2c4bfa6d4ac5b73dc6b001651b4c | 32 k / 130 MB (huge textures) | simplify destroyed the crown (floating leaf clumps), 48 MB | REJECT as downloaded; alternate: PlantCatalog "Realistic HD Blue jacaranda" 9/40 (282 k, https://sketchfab.com/3d-models/realistic-hd-blue-jacaranda-940-e40bd12a6a1a4eb7a71bf2e8c2e671af), 7/40 (79 k) not tested |
+| Pine | Pine trees pack (lowpoly, game ready, LODs), LOLIPOP, https://sketchfab.com/3d-models/pine-trees-pack-lowpoly-game-ready-lods-e1e9c07b8e2e445c943fec660beefba2 | 128 k / 32 MB (a pack of several trees and LODs in one file) | simplify garbled it | NOT USABLE as one file; needs the individual trees extracted (it ships LODs, which is what we want). Not an Aleppo pine specifically (Aleppo pine searches found nothing). Alternates: "Realistic Pine" adriansheremet 477 k, "pine" local.yany 136 k |
+| Citrus / lemon | Lemon Tree, ieie, https://sketchfab.com/3d-models/lemon-tree-a4206b70d13e44b88222e522e8f1d1e7 | 85.6 k / 6.4 MB | simplified result is a thin sliver (probably the fruit/leaf parts dropped) | NOT OK untouched; alternates PlantCatalog "Sour orange" (4/30 340 k, 11/30 169 k, 16/30 105 k) and "Lemon tree 20/30" 279 k; need a different shrink method (lower simplify error, per-mesh) |
+| Eucalyptus | none usable: scans/stumps, River Red Gum 1.5 M tris (s-iprojects) | | | open |
+| Carob | none found | | | open |
+| Bougainvillea | Bougainvillea, BenisonS, 164 k; Bougainvillea [Day 26] keithito 860 k | | not tested | open, low priority; a shrub, can be cards |
+Pattern: PlantCatalog ("Realistic HD ...") has dozens of numbered individual trees per species (date palm 78, fan palms, jacaranda 40, sour orange 30, fig). It is the most consistent realistic set, license CC BY.
+
+Lessons for the pipeline: palms and trunk-and-crown models simplify fine; models made of loose leaf cards (jacaranda, citrus, olive, cypress) do not, so for those the plan stays: simplified trunk plus new leaf cards, or direct impostor. Textures at source can be 100 MB+, resize to 512 first.
+
+### What the owner needs to provide
+Nothing required: the token works. Optional: allow media.sketchfab.com for thumbnails. Decisions: accept CC BY credits for these authors (listed below); OK to proceed with ficus, washingtonia, date palm, olive, cypress first, and test PlantCatalog models for jacaranda, citrus, pine.
+
+### docs/sources.md rows (date 2026-12-15, licence CC Attribution 4.0, all samples; add to the map teammate's file only for models that ship)
+| Model | Author | Link | Credit line |
+|---|---|---|---|
+| Chinese Banyan (Ficus Microcarpa) | Valery.Li | sketchfab.com/3d-models/chinese-banyan-ficus-microcarpa-2a0dbcdf8f5d48f5ad79987c7a8170ce | "Chinese Banyan" by Valery.Li, CC BY |
+| Washingtonia Robusta Palm_03 | Andre Murrugarra (andre.arq.89) | sketchfab.com/3d-models/washingtonia-robusta-palm-03-d63d13e51e1d4925b9eb6b984431762b | "Washingtonia Robusta Palm_03" by Andre Murrugarra, CC BY |
+| Realistic HD Canary Island date palm (31/40) | PlantCatalog | sketchfab.com/3d-models/realistic-hd-canary-island-date-palm-3140-622ffb9dc2904166a1b6f58de6cee854 | "Realistic HD Canary Island date palm" by PlantCatalog, CC BY |
+| Old olive tree | massive-graphisme (greg-l) | sketchfab.com/3d-models/old-olive-tree-6328df8a0f214143a880a72b86db2ab4 | "Old olive tree" by massive-graphisme, CC BY |
+| Cypress tree | ElectroNick | sketchfab.com/3d-models/cypress-tree-249d8cb553a8469e9d645713f8e96ed1 | "Cypress tree" by ElectroNick, CC BY |
+(Samples only so far; jacaranda, pine and lemon samples were rejected and need no row.)
