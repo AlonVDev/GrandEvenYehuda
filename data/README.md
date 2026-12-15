@@ -129,3 +129,6 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 ## Land cover details (2026-12-15; `fetch_landcover.py`, `add_landcover.py`)
 - New area kinds (laid on top of the OSM land use, so the game paints them after farmland): `orchard` (5; dense tree clusters inside farmland, `row_dir`, `row_share`, `row_spacing`, `trees`; `src: "rule_orchard"`), `ploughed` (28; WorldCover crop, `row_dir`), `bare_soil` (45; WorldCover barren, outside mapped open areas); both `src: "worldcover"` (ESA WorldCover 2021 via Overture, CC BY 4.0, from `raw/landcover.json`). No sand exists in the sources.
 - Pitch/sports areas get `sport_guess` (football 3, basketball 4, tennis 4, pumptrack 2, other 32) and `sport_src: "rule"`; OSM `sport` tags were not kept.
+
+## Plazas, pedestrian areas, surfaces (2026-12-15; `add_plazas.py`)
+- Areas get `surface` + `surface_src: "rule"`: parking `asphalt` (+ `bays`, `bay_dir` for lots of 120 m2 or more; 80 lots), playground `rubber` (27), pitches by `sport_guess` (45). New derived area kinds `pedestrian` (10 pieces, paving_stones, `road`) and `plaza` (1, the closed pedestrian loop of the central square), `src: "derived"`, rebuilt each run.
