@@ -1,0 +1,306 @@
+{
+ "spec_version": 1,
+ "id": "w1083704088",
+ "status": "partial",
+ "updated": "2026-12-15",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "p1",
+   "kind": "commons",
+   "title": "Even Yehuda - Leumi bank - 1",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_Leumi_bank_-_1.jpg",
+   "license": "CC BY-SA 4.0",
+   "date": "2021-03-19",
+   "facade": "west and south-west corner: barred ground-floor windows, upper stepped volume, awning"
+  },
+  {
+   "key": "p2",
+   "kind": "commons",
+   "title": "Even Yehuda - Leumi bank - 2",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_Leumi_bank_-_2.jpg",
+   "license": "CC BY-SA 4.0",
+   "date": "2021-03-19",
+   "facade": "south-west facade head-on: glazed shop front with fabric awning"
+  },
+  {
+   "key": "p3",
+   "kind": "commons",
+   "title": "Even Yehuda - Leumi bank - 3",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_Leumi_bank_-_3.jpg",
+   "license": "CC BY-SA 4.0",
+   "date": "2021-03-19",
+   "facade": "rear/side with barred upper windows and stepped upper volume"
+  },
+  {
+   "key": "o1",
+   "kind": "other",
+   "title": "photo_facts.json (Leumi bank colour, floors)"
+  }
+ ],
+ "kind": {
+  "v": "shop",
+  "src": "photo",
+  "conf": "inferred",
+  "refs": [
+   "p2"
+  ],
+  "note": "former Bank Leumi branch, now a shop / to let"
+ },
+ "parts": [
+  {
+   "id": "ground",
+   "area": "all",
+   "floors": {
+    "v": 1,
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p1",
+     "p2"
+    ]
+   },
+   "floor_height_m": {
+    "v": 3.5,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p2"
+    ],
+    "note": "shop front about 3 m clear plus slab"
+   },
+   "base_m": {
+    "v": 0.5,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p2"
+    ],
+    "note": "two to three steps up to the shop door with a handrail"
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1"
+     ]
+    },
+    "parapet": {
+     "present": {
+      "v": false,
+      "src": "photo",
+      "conf": "inferred",
+      "refs": [
+       "p1"
+      ],
+      "note": "ground slab edge projects as a plain cornice band at the foot of the upper volume"
+     }
+    }
+   },
+   "windows": {
+    "pattern": {
+     "v": "sparse",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1",
+      "p2"
+     ]
+    },
+    "glass_ratio": {
+     "v": 0.3,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p2"
+     ],
+     "note": "glazed shop front on the entrance facade; barred small windows on the sides"
+    }
+   }
+  },
+  {
+   "id": "upper",
+   "on_part": "ground",
+   "inset_m": {
+    "v": 0.8,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "p1",
+     "p3"
+    ],
+    "note": "upper volume sits slightly back from the ground floor and steps up in cubes"
+   },
+   "floors": {
+    "v": 1,
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p1",
+     "p3"
+    ]
+   },
+   "floor_height_m": {
+    "v": 3.2,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ]
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1",
+      "p3"
+     ]
+    },
+    "material": {
+     "v": "bitumen",
+     "src": "rule",
+     "conf": "guess"
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "photo",
+      "conf": "inferred",
+      "refs": [
+       "p1",
+       "p2"
+      ],
+      "note": "low raised edge, plain"
+     },
+     "height_m": {
+      "v": 0.5,
+      "src": "photo",
+      "conf": "guess",
+      "refs": [
+       "p2"
+      ]
+     }
+    }
+   },
+   "windows": {
+    "pattern": {
+     "v": "ribbon",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1",
+      "p3"
+     ],
+     "note": "band of 3 to 4 barred windows under a deep lintel, side facades"
+    },
+    "glass_ratio": {
+     "v": 0.12,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p1",
+      "p3"
+     ]
+    }
+   }
+  }
+ ],
+ "walls": {
+  "colour": {
+   "v": "#DDCB8E",
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "note": "warm ochre / mustard rough plaster"
+  },
+  "material": {
+   "v": "plaster",
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p1",
+    "p3"
+   ],
+   "note": "rough textured plaster"
+  },
+  "accent_colour": {
+   "v": "#D5BC7E",
+   "src": "photo",
+   "conf": "inferred",
+   "refs": [
+    "p1"
+   ],
+   "note": "darker band (cornice and lintels), same family"
+  },
+  "accent_where": "projecting cornice band above the ground floor and lintel boxes of the upper windows",
+  "state": "weathered, stained below the cornice"
+ },
+ "windows": {
+  "pattern": {
+   "v": "sparse",
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p1",
+    "p3"
+   ]
+  },
+  "frame_colour": {
+   "v": "#E8E6E0",
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p2"
+   ],
+   "note": "white metal bars and aluminium frames"
+  },
+  "shutters": {
+   "v": false,
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p1"
+   ]
+  }
+ },
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 0,
+   "src": "photo",
+   "conf": "guess",
+   "refs": [
+    "p1",
+    "p3"
+   ],
+   "note": "none seen, roof not visible"
+  },
+  "antennas": {
+   "v": 0,
+   "src": "photo",
+   "conf": "guess",
+   "refs": [
+    "p1"
+   ]
+  }
+ },
+ "ac_units": {
+  "v": 4,
+  "src": "photo",
+  "conf": "known",
+  "refs": [
+   "p1",
+   "p2"
+  ],
+  "note": "at least four wall units (one in the upper ribbon window, three on the ground floor sides); count may be higher"
+ },
+ "signs": [],
+ "notes": "Entrance facade is on the WSW face (tile ring edge 3, 10.8 m, compass about 237 deg, so \"W\"), not on the tile street_edge (i=6, a 3.4 m chamfer facing NNW): the street_edge for this building looks wrong for the entrance; map teammate please check which road the shop front faces. The white fabric awning (about 8 m wide, 1.8 m deep, #F2EEE0) over the shop door has no field in the schema. Three steps and two handrails at the entrance; stone-clad low garden wall; a palm and shrubs in front. Tenant shop signs change between photos (blue \"dig\" panel in p2, to-let banners in p1 and p3), so no sign recorded; no bank sign is left. Upper floor windows and the stepped cube shapes are approximate: the stepped parts on the right in p1 are one more cube volume, not modelled. Not seen: the north and east faces. Photos 2021-03-19."
+}

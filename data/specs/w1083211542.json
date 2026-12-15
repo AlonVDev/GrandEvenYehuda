@@ -1,0 +1,475 @@
+{
+ "spec_version": 1,
+ "id": "w1083211542",
+ "status": "partial",
+ "updated": "2026-12-15",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "p1",
+   "kind": "commons",
+   "title": "Even Yehuda - The local council building - 2",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_local_council_building_-_2.jpg",
+   "license": "CC BY-SA 4.0",
+   "date": "2021-03-19",
+   "facade": "south facade (entrance) seen from the south-east, with steps, annex to the left"
+  },
+  {
+   "key": "p2",
+   "kind": "commons",
+   "title": "Even Yehuda - The local council building - 3",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_local_council_building_-_3.jpg",
+   "license": "CC BY-SA 4.0",
+   "date": "2021-03-19",
+   "facade": "south facade (entrance) head-on"
+  },
+  {
+   "key": "p3",
+   "kind": "commons",
+   "title": "Even Yehuda - The local council building - 1",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_local_council_building_-_1.jpg",
+   "license": "CC BY-SA 4.0",
+   "date": "2021-03-19",
+   "facade": "south-east corner: long east wall, side windows, lower brick-coloured side volume"
+  },
+  {
+   "key": "o1",
+   "kind": "osm",
+   "title": "OSM name and amenity=townhall"
+  }
+ ],
+ "kind": {
+  "v": "public",
+  "src": "osm",
+  "conf": "known",
+  "refs": [
+   "o1"
+  ]
+ },
+ "parts": [
+  {
+   "id": "front",
+   "area": {
+    "ring": [
+     [
+      753.7,
+      128.2
+     ],
+     [
+      763.1,
+      124.4
+     ],
+     [
+      768.3,
+      137.4
+     ],
+     [
+      758.9,
+      141.2
+     ]
+    ]
+   },
+   "floors": {
+    "v": 2,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1",
+     "p2"
+    ],
+    "note": "two tall storeys read from the blank upper facade above the ground-floor door; no upper windows on the south facade"
+   },
+   "floor_height_m": {
+    "v": 3.5,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p2"
+    ],
+    "note": "door about 2.6 m high is 38 percent of the wall height to the parapet base: about 7 m of wall"
+   },
+   "base_m": {
+    "v": 0.8,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1",
+     "p2"
+    ],
+    "note": "entrance landing raised on 5 stone steps"
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p2"
+     ]
+    },
+    "material": {
+     "v": "bitumen",
+     "src": "rule",
+     "conf": "guess"
+    },
+    "colour": {
+     "v": "#CFCAC0",
+     "src": "rule",
+     "conf": "guess"
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "photo",
+      "conf": "known",
+      "refs": [
+       "p2",
+       "p3"
+      ]
+     },
+     "height_m": {
+      "v": 0.7,
+      "src": "photo",
+      "conf": "inferred",
+      "refs": [
+       "p2"
+      ]
+     },
+     "colour": {
+      "v": "#D8D4C8",
+      "src": "photo",
+      "conf": "inferred",
+      "refs": [
+       "p2"
+      ],
+      "note": "light grey metal capping on a plastered parapet"
+     }
+    }
+   }
+  },
+  {
+   "id": "rear_wing",
+   "area": {
+    "ring": [
+     [
+      758.9,
+      141.2
+     ],
+     [
+      768.3,
+      137.4
+     ],
+     [
+      771.9,
+      146.4
+     ],
+     [
+      775.1,
+      145.1
+     ],
+     [
+      777.6,
+      151.3
+     ],
+     [
+      765.1,
+      156.4
+     ]
+    ]
+   },
+   "floors": {
+    "v": 2,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "p1",
+     "p2"
+    ],
+    "note": "annex to the left in p1 is lower than the front block, with a band of tall narrow windows"
+   },
+   "floor_height_m": {
+    "v": 3.0,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "p1"
+    ]
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p1"
+     ]
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "photo",
+      "conf": "inferred",
+      "refs": [
+       "p1"
+      ]
+     },
+     "height_m": {
+      "v": 0.5,
+      "src": "rule",
+      "conf": "guess"
+     }
+    }
+   },
+   "windows": {
+    "pattern": {
+     "v": "ribbon",
+     "src": "photo",
+     "conf": "guess",
+     "refs": [
+      "p1"
+     ],
+     "note": "tall narrow windows seen only at a steep angle"
+    },
+    "glass_ratio": {
+     "v": 0.15,
+     "src": "photo",
+     "conf": "guess",
+     "refs": [
+      "p1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "roof_box",
+   "on_part": "front",
+   "area": {
+    "ring": [
+     [
+      758.8,
+      131.5
+     ],
+     [
+      762.5,
+      130.0
+     ],
+     [
+      763.8,
+      133.3
+     ],
+     [
+      760.1,
+      134.8
+     ]
+    ]
+   },
+   "floors": {
+    "v": 1,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "p3"
+    ],
+    "note": "a taller box with antennas and the council crest on the roof"
+   },
+   "floor_height_m": {
+    "v": 1.8,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "p3"
+    ]
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "photo",
+     "conf": "guess",
+     "refs": [
+      "p3"
+     ]
+    }
+   }
+  }
+ ],
+ "walls": {
+  "colour": {
+   "v": "#E6E0A8",
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p1",
+    "p2"
+   ],
+   "note": "cream yellow plaster; the rear annex is lighter, near white, in p1"
+  },
+  "material": {
+   "v": "plaster",
+   "src": "photo",
+   "conf": "inferred",
+   "refs": [
+    "p2"
+   ],
+   "note": "smooth painted plaster, stained and patched near the ground"
+  },
+  "accent_colour": {
+   "v": "#C9B48A",
+   "src": "photo",
+   "conf": "inferred",
+   "refs": [
+    "p2"
+   ],
+   "note": "darker beige base and ramp wall"
+  },
+  "accent_where": "entrance steps and ramp wall (plastered base ~1 m high, light stone steps)"
+ },
+ "windows": {
+  "pattern": {
+   "v": "sparse",
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p1",
+    "p2",
+    "p3"
+   ]
+  },
+  "per_floor": {
+   "street": {
+    "v": 2,
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p2"
+    ],
+    "note": "ground floor only: a small window next to the glazed double door and one small square window to its right; none on the upper floor"
+   },
+   "E": {
+    "v": 1,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ],
+    "note": "one small window per floor visible on the long east wall; the rest is blank"
+   }
+  },
+  "frame_colour": {
+   "v": "#E8E6E0",
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p2"
+   ]
+  },
+  "glass_ratio": {
+   "v": 0.06,
+   "src": "photo",
+   "conf": "inferred",
+   "refs": [
+    "p2",
+    "p3"
+   ],
+   "note": "mostly blank wall; glazed entrance only"
+  },
+  "shutters": {
+   "v": false,
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p2"
+   ]
+  }
+ },
+ "roof_equipment": {
+  "antennas": {
+   "v": 3,
+   "src": "photo",
+   "conf": "inferred",
+   "refs": [
+    "p1",
+    "p3"
+   ],
+   "note": "several slim masts and flagpoles on the roof edge (flagpoles are not counted)"
+  }
+ },
+ "ac_units": {
+  "v": 2,
+  "src": "photo",
+  "conf": "inferred",
+  "refs": [
+   "p2"
+  ],
+  "note": "two wall units on the annex, one on the front block side"
+ },
+ "plot": {
+  "fence": {
+   "type": {
+    "v": "metal_fence",
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p2",
+     "p3"
+    ]
+   },
+   "height_m": {
+    "v": 1.0,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p2"
+    ]
+   },
+   "colour": {
+    "v": "#4A5A4F",
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p2"
+    ],
+    "note": "dark green tubular railings along the ramp and steps"
+   },
+   "sides": [
+    "street"
+   ]
+  }
+ },
+ "signs": [
+  {
+   "text": "המועצה המקומית אבן-יהודה",
+   "text_en": "Even Yehuda Local Council",
+   "src": "photo",
+   "kind": "painted",
+   "facade": "street",
+   "floor": 1,
+   "colours": {
+    "background": "#E6E0A8",
+    "text": "#2F6F5C"
+   },
+   "refs": [
+    "p1",
+    "p2"
+   ],
+   "conf": "known",
+   "poi_id": "see tile pois"
+  },
+  {
+   "text": "53 הפסיידים",
+   "text_en": "53 Hasidim (street address)",
+   "src": "photo",
+   "kind": "painted",
+   "facade": "street",
+   "floor": 1,
+   "colours": {
+    "background": "#E6E0A8",
+    "text": "#2F6F5C"
+   },
+   "refs": [
+    "p2"
+   ],
+   "conf": "known"
+  }
+ ],
+ "notes": "Street facade = south, short edge index 1 of the tile ring (10.1 m): matches the tile street_edge (i=1, road w1083211579). Part rings are in local metres, built from the tile ring (u along edge 1, v into the building). The split between the tall front block (14 m deep) and the lower rear wing is a guess; the roof box position is a guess. Council crest, a flame-shaped emblem, an Israeli flag and an orange council flag on masts at the south roof edge are not in the schema (props). Catalogue camera heading for p1/p2 is not consistent with the facade it shows; the facade was matched by its sign and shape. Entrance: glazed double door, 5 stone steps, ramp with railings to the east side. Not seen: north, west and most of the east wall. Photos 2021-03-19."
+}
