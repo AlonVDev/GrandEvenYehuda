@@ -92,6 +92,36 @@
       "url": "https://ambientcg.com",
       "licence": "CC0 1.0",
       "line": "Textures: ambientCG.com (CC0)"
+    },
+    {
+      "pack": "ficus",
+      "line": "\"Chinese Banyan (Ficus Microcarpa)\" by Valery.Li, CC BY",
+      "url": "https://sketchfab.com/3d-models/chinese-banyan-ficus-microcarpa-2a0dbcdf8f5d48f5ad79987c7a8170ce",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "pack": "washingtonia",
+      "line": "\"Washingtonia Robusta Palm_03\" by Andre Murrugarra, CC BY",
+      "url": "https://sketchfab.com/3d-models/washingtonia-robusta-palm-03-d63d13e51e1d4925b9eb6b984431762b",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "pack": "canary_palm",
+      "line": "\"Realistic HD Canary Island date palm (31/40)\" by PlantCatalog, CC BY",
+      "url": "https://sketchfab.com/3d-models/realistic-hd-canary-island-date-palm-3140-622ffb9dc2904166a1b6f58de6cee854",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "pack": "olive",
+      "line": "\"Old olive tree\" by massive-graphisme, CC BY",
+      "url": "https://sketchfab.com/3d-models/old-olive-tree-6328df8a0f214143a880a72b86db2ab4",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "pack": "cypress",
+      "line": "\"Cypress tree\" by ElectroNick, CC BY",
+      "url": "https://sketchfab.com/3d-models/cypress-tree-249d8cb553a8469e9d645713f8e96ed1",
+      "licence": "CC BY 4.0"
     }
   ],
   "roofMaterials": {
@@ -118,5 +148,143 @@
       "roughness": 0.9,
       "note": "crazy paving, plazas only"
     }
+  },
+  "trees": {
+    "ficus": {
+      "species": "Ficus microcarpa (Chinese banyan)",
+      "lods": {
+        "near": {
+          "file": "trees/ficus_near.glb",
+          "tris": 8344,
+          "kb": 1246
+        },
+        "phone": {
+          "file": "trees/ficus_phone.glb",
+          "tris": 3706,
+          "kb": 603
+        },
+        "far": {
+          "file": "trees/ficus_far.glb",
+          "tris": 1930,
+          "kb": 346
+        }
+      },
+      "modelHeightM": 20.3,
+      "defaultHeightM": 12,
+      "crownRadiusM": 6.0,
+      "scaleToDefault": 0.59,
+      "credit": "\"Chinese Banyan (Ficus Microcarpa)\" by Valery.Li, CC BY",
+      "source": "https://sketchfab.com/3d-models/chinese-banyan-ficus-microcarpa-2a0dbcdf8f5d48f5ad79987c7a8170ce",
+      "licence": "CC BY 4.0"
+    },
+    "washingtonia": {
+      "species": "Washingtonia robusta (Mexican fan palm)",
+      "lods": {
+        "near": {
+          "file": "trees/washingtonia_near.glb",
+          "tris": 8293,
+          "kb": 1204
+        },
+        "phone": {
+          "file": "trees/washingtonia_phone.glb",
+          "tris": 3551,
+          "kb": 487
+        },
+        "far": {
+          "file": "trees/washingtonia_far.glb",
+          "tris": 2114,
+          "kb": 240
+        }
+      },
+      "modelHeightM": 5.3,
+      "defaultHeightM": 12,
+      "crownRadiusM": 1.8,
+      "scaleToDefault": 2.26,
+      "credit": "\"Washingtonia Robusta Palm_03\" by Andre Murrugarra, CC BY",
+      "source": "https://sketchfab.com/3d-models/washingtonia-robusta-palm-03-d63d13e51e1d4925b9eb6b984431762b",
+      "licence": "CC BY 4.0"
+    },
+    "canary_palm": {
+      "species": "Phoenix canariensis (Canary Island date palm)",
+      "lods": {
+        "near": {
+          "file": "trees/canary_palm_near.glb",
+          "tris": 8016,
+          "kb": 755
+        },
+        "phone": {
+          "file": "trees/canary_palm_phone.glb",
+          "tris": 3020,
+          "kb": 357
+        },
+        "far": {
+          "file": "trees/canary_palm_far.glb",
+          "tris": 1215,
+          "kb": 194
+        }
+      },
+      "modelHeightM": 2.1,
+      "defaultHeightM": 5,
+      "crownRadiusM": 2.5,
+      "scaleToDefault": 2.38,
+      "credit": "\"Realistic HD Canary Island date palm (31/40)\" by PlantCatalog, CC BY",
+      "source": "https://sketchfab.com/3d-models/realistic-hd-canary-island-date-palm-3140-622ffb9dc2904166a1b6f58de6cee854",
+      "licence": "CC BY 4.0"
+    },
+    "olive": {
+      "species": "Olea europaea (olive)",
+      "lods": {
+        "near": {
+          "file": "trees/olive_near.glb",
+          "tris": 10368,
+          "kb": 820
+        },
+        "phone": {
+          "file": "trees/olive_phone.glb",
+          "tris": 3910,
+          "kb": 325
+        },
+        "far": {
+          "file": "trees/olive_far.glb",
+          "tris": 1489,
+          "kb": 127
+        }
+      },
+      "modelHeightM": 4.8,
+      "defaultHeightM": 5,
+      "crownRadiusM": 2.7,
+      "scaleToDefault": 1.04,
+      "credit": "\"Old olive tree\" by massive-graphisme, CC BY",
+      "source": "https://sketchfab.com/3d-models/old-olive-tree-6328df8a0f214143a880a72b86db2ab4",
+      "licence": "CC BY 4.0"
+    },
+    "cypress": {
+      "species": "Cupressus sempervirens (Mediterranean cypress)",
+      "lods": {
+        "near": {
+          "file": "trees/cypress_near.glb",
+          "tris": 8124,
+          "kb": 893
+        },
+        "phone": {
+          "file": "trees/cypress_phone.glb",
+          "tris": 4721,
+          "kb": 471
+        },
+        "far": {
+          "file": "trees/cypress_far.glb",
+          "tris": 4159,
+          "kb": 369
+        }
+      },
+      "modelHeightM": 5.4,
+      "defaultHeightM": 9,
+      "crownRadiusM": 0.9,
+      "scaleToDefault": 1.67,
+      "credit": "\"Cypress tree\" by ElectroNick, CC BY",
+      "source": "https://sketchfab.com/3d-models/cypress-tree-249d8cb553a8469e9d645713f8e96ed1",
+      "licence": "CC BY 4.0"
+    },
+    "_note": "near = desktop LOD0 (<~25 m), phone = phone LOD0, far = LOD1. Beyond ~90 m use an impostor/billboard (not baked yet). Foliage alphaMode MASK cutoff 0.4, textures webp (near 512, phone 256, far 128). Foliage cards were thinned/enlarged for olive and cypress. Cypress far is still 4.2 k tris (big card strips); use impostor earlier. Units metres, Y up. Credits must appear on the credits page."
   }
 }

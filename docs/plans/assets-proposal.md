@@ -230,3 +230,34 @@ Nothing required: the token works. Optional: allow media.sketchfab.com for thumb
 | Old olive tree | massive-graphisme (greg-l) | sketchfab.com/3d-models/old-olive-tree-6328df8a0f214143a880a72b86db2ab4 | "Old olive tree" by massive-graphisme, CC BY |
 | Cypress tree | ElectroNick | sketchfab.com/3d-models/cypress-tree-249d8cb553a8469e9d645713f8e96ed1 | "Cypress tree" by ElectroNick, CC BY |
 (Samples only so far; jacaranda, pine and lemon samples were rejected and need no row.)
+
+### Trees: approved set prepared (2026-12-15), public/models/trees/
+Owner approved: ficus, washingtonia, Canary date palm, olive, cypress (CC BY, credited "Model" by Author). Files: public/models/trees/<species>_{near,phone,far}.glb, listed in manifest.json under `trees` with tris, KB, default height, crown radius, credit. Previews (untextured grey): /tmp/claude-0/s/628374549565/scratchpad/assets/sf/prev_final_a.png (near, if rendered), prev_final_far.png (far), prev_thin.png (leaf-thinning before/after).
+Tool: /tmp/claude-0/s/628374549565/scratchpad/gt/prep.mjs (glTF-Transform API): "leaf-aware" step finds each foliage card (connected component of MASK/BLEND primitives), keeps a random fraction and enlarges the kept cards up to 2.4x about their centre, then meshopt-simplifies the wood, sets alpha to MASK (cutoff 0.4, no sorting cost), resizes textures to webp.
+| species | near (tris, KB, tex) | phone (tris, KB, tex) | far (tris, KB, tex) | game height / crown radius |
+|---|---|---|---|---|
+| ficus | 8.3 k, 1245, 512 | 3.7 k, 603, 256 | 1.9 k, 346, 128 | 12 m / 6 m (model 20 m) |
+| washingtonia | 8.3 k, 1204, 512 | 3.6 k, 487, 256 | 2.1 k, 240, 128 | 12 m / 1.8 m (model 5.3 m) |
+| Canary date palm | 8.0 k, 755, 512 | 3.0 k, 357, 256 | 1.2 k, 194, 128 | 5 m / 2.5 m (model 2.1 m, low crown, no tall trunk) |
+| olive | 10.4 k, 820, 512 | 3.9 k, 325, 256 | 1.5 k, 127, 128 | 5 m / 2.7 m |
+| cypress | 8.1 k, 893, 512 | 4.7 k, 471, 256 | 4.2 k, 369, 128 | 9 m / 0.9 m (model 5.4 m) |
+Totals: near set 4.9 MB, phone set 2.2 MB, far set 1.3 MB (public/models/trees is 8.4 MB for everything; load per LOD).
+Notes and limits: (1) no impostor/billboard could be baked here (no GL renderer); the far LODs above are simplified geometry, and an impostor beyond about 90 m is still needed (coder or a browser bake). (2) Cypress far stays 4.2 k tris because its foliage is a few large card strips; use the phone LOD or an impostor earlier. (3) Olive near is 10.4 k, over the 8 k target. (4) Previews are untextured; textures were not visually checked in a lit render. (5) Canary palm model is a short crown, not the tall trunked palm; a taller date palm (PlantCatalog "Date palm") may be better. (6) Heights/crown radii are my estimates, scale per instance from the map's tree data.
+
+### docs/sources.md rows (date 2026-12-15, licence CC BY 4.0, via Sketchfab download API)
+| Model | Author | Link | Credit line |
+|---|---|---|---|
+| Chinese Banyan (Ficus Microcarpa) | Valery.Li | https://sketchfab.com/3d-models/chinese-banyan-ficus-microcarpa-2a0dbcdf8f5d48f5ad79987c7a8170ce | "Chinese Banyan (Ficus Microcarpa)" by Valery.Li, CC BY |
+| Washingtonia Robusta Palm_03 | Andre Murrugarra | https://sketchfab.com/3d-models/washingtonia-robusta-palm-03-d63d13e51e1d4925b9eb6b984431762b | "Washingtonia Robusta Palm_03" by Andre Murrugarra, CC BY |
+| Realistic HD Canary Island date palm (31/40) | PlantCatalog | https://sketchfab.com/3d-models/realistic-hd-canary-island-date-palm-3140-622ffb9dc2904166a1b6f58de6cee854 | "Realistic HD Canary Island date palm (31/40)" by PlantCatalog, CC BY |
+| Old olive tree | massive-graphisme | https://sketchfab.com/3d-models/old-olive-tree-6328df8a0f214143a880a72b86db2ab4 | "Old olive tree" by massive-graphisme, CC BY |
+| Cypress tree | ElectroNick | https://sketchfab.com/3d-models/cypress-tree-249d8cb553a8469e9d645713f8e96ed1 | "Cypress tree" by ElectroNick, CC BY |
+
+### Alternatives tested with the leaf-aware method (not in public/models yet)
+Previews: /tmp/claude-0/s/628374549565/scratchpad/assets/sf/prev_alt.png and prev_alt2.png; files /tmp/claude-0/s/628374549565/scratchpad/assets/sf/alt/.
+| species | model | result |
+|---|---|---|
+| Citrus (sour orange) | PlantCatalog "Realistic HD Sour orange (16/30)" https://sketchfab.com/3d-models/realistic-hd-sour-orange-1630-9c8ef236b6934ad293cfb00593398f06 | WORKS: 7.6 k tris, 0.77 MB (512 webp) after dropping the fruit meshes (33 k tris of oranges; keep them as a small separate prop if wanted). 11/30 is heavier (21 k with fruit), not needed. |
+| Jacaranda | PlantCatalog "Realistic HD Blue jacaranda (7/40)" https://sketchfab.com/3d-models/realistic-hd-blue-jacaranda-740-0a92761615b24e0c90217cb039aa284f | PARTLY: 15.8 k tris, 1.5 MB; leaves + blue flower cards thin well, but wood (bark, twigs, stalks, ~50 k tris) does not simplify below that. Usable as near LOD for a few trees; phone/far LOD needs another pass or impostor. 9/40: 50.8 k, rejected. |
+| Pine | local.yany "pine" https://sketchfab.com/3d-models/pine-4f322c60a8074877879f1dcf5b1ca134 | NO: 28.8 k tris after removing rocks/moss/weeds (needles are opaque geometry, wood 88 k tris won't simplify), scene is a pine on a rock. "Realistic Pine" (adriansheremet, 477 k tris): leaf thinning leaves a sparse skeleton (7.2 k tris), rejected. Still no Aleppo pine; open. |
+Credits if shipped: "Realistic HD Sour orange (16/30)" by PlantCatalog, CC BY; "Realistic HD Blue jacaranda (7/40)" by PlantCatalog, CC BY.

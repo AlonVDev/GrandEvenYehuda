@@ -5,3 +5,4 @@ CC0 materials and props for the generated buildings and street props. Low-poly c
 - Props: simple shapes are built in code; Kenney/Quaternius packs will be added as GLB when provided.
 Sources and credits: docs/sources.md and the manifest credits list. Do not add files with faces, brand logos or license plates.
 - Manifest keys follow data/config/building_spec.schema.json: wall = plaster, plaster_cool, stone, concrete, brick, metal, glass; roof = clay_tile, bitumen, concrete, metal, none. metal and glass use the flat layer 0 with a default colour; plaster_cool shares the plaster layer. asphalt and paving are under groundMaterials. brick is ambientCG Bricks103 (CC0).
+- trees/: 5 CC BY tree models from Sketchfab, three LODs each (near, phone, far), see manifest `trees` (tris, KB, default height, crown radius, credit). Credit lines are in manifest credits.
