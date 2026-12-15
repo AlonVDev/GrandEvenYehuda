@@ -261,3 +261,37 @@ Previews: /tmp/claude-0/s/628374549565/scratchpad/assets/sf/prev_alt.png and pre
 | Jacaranda | PlantCatalog "Realistic HD Blue jacaranda (7/40)" https://sketchfab.com/3d-models/realistic-hd-blue-jacaranda-740-0a92761615b24e0c90217cb039aa284f | PARTLY: 15.8 k tris, 1.5 MB; leaves + blue flower cards thin well, but wood (bark, twigs, stalks, ~50 k tris) does not simplify below that. Usable as near LOD for a few trees; phone/far LOD needs another pass or impostor. 9/40: 50.8 k, rejected. |
 | Pine | local.yany "pine" https://sketchfab.com/3d-models/pine-4f322c60a8074877879f1dcf5b1ca134 | NO: 28.8 k tris after removing rocks/moss/weeds (needles are opaque geometry, wood 88 k tris won't simplify), scene is a pine on a rock. "Realistic Pine" (adriansheremet, 477 k tris): leaf thinning leaves a sparse skeleton (7.2 k tris), rejected. Still no Aleppo pine; open. |
 Credits if shipped: "Realistic HD Sour orange (16/30)" by PlantCatalog, CC BY; "Realistic HD Blue jacaranda (7/40)" by PlantCatalog, CC BY.
+
+## World pack (2026-12-15): ground textures, street props, extra trees
+Previews (untextured grey for props): /tmp/claude-0/s/628374549565/scratchpad/assets/world/contact_world_tex.png (ground colour maps, 512), contact_world_normals.png, prev_props_a.png, prev_props_b.png, prev_props_c.png, prev_jac.png.
+### Ground textures (public/models/ground/256 and 512; 512 set 2.3 MB, 256 set 0.5 MB)
+Colour JPG for all, `_n.jpg` normal maps (High only), square and tileable. Sources: ambientCG (Asphalt031 new asphalt, Road012B old asphalt, Concrete047A curb concrete, PavingStones071 behaton, PavingStones108 slabs, PavingStones070 cobble, Gravel023 gravel, Grass005 grass, Rubber002 playground rubber (greyscaled to tint), Tiles132A pool tiles, decals ManholeCover009 round manhole, ManholeCover011 square manhole, Grate002 drain grate), Poly Haven (brown_mud_dry soil, coast_sand_01 sand). Derived by me: dry_grass (Grass004 hue-shifted to straw), ploughed (soil with procedural furrows, period 1/8 tile), water_n (procedural tileable noise normal, own work). Weak spots: no true large-slab texture (slab = light small pavers), dry grass reads as sandy straw, asphalt_old is very dark (tint up in the shader), playground rubber has no red/green version (tint).
+### Props (public/models/props, near ~600 / phone ~300 / far ~120 tris where possible, webp 256/128/64 px; 2.4 MB total)
+Units are mixed (some in cm): multiply by `scaleToMeters` in the manifest. Real sizes after scaling in the manifest `targetHeightM`. Trees and props are CC BY unless noted; the football goal is CC BY-SA.
+Did not reach the phone/far target: guardrail, ped_light, football_goal, basketball_hoop (about 1 k tris at every LOD). Models were checked only as grey silhouettes plus the Sketchfab thumbnails.
+Not found / not made, build in code (dimensions typical in Israel):
+- Double-arm street light: galvanised round tapered pole 8-10 m, base diameter 0.20 m tapering to 0.10 m, two arms 1.5-2.0 m long rising 15 degrees at the top, each carrying a flat luminaire 0.8 x 0.35 x 0.15 m facing down, grey galvanised (#9aa0a6); single arm the same with one arm (the downloaded model is a plain pole with a head).
+- Bus stop pole: galvanised pipe 3.0 m x 0.08 m diameter, flat sign plate 0.4 x 0.6 m at 2.6-3.2 m in blue/white, concrete footing 0.4 m; the shelter model covers shelters.
+- Bin: green bin is a 1.1 m wheelie bin (included); a square street bin can be a 0.5 x 0.5 x 0.9 m box in dark green.
+### Extra trees (public/models/trees)
+Sour orange (stand-in for citrus): near 7.6 k tris / 750 KB, phone 4.2 k / 433 KB, far 3.5 k / 368 KB; fruit meshes removed. Jacaranda 7/40 (leaf stalks and twigs dropped for the near LOD to reach this): near 11.8 k / 1.1 MB, phone 4.4 k / 432 KB, far 2.0 k / 184 KB (far is sparse; use an impostor). Heights/radius estimated in the manifest.
+### docs/sources.md rows (date 2026-12-15)
+| Source | Link | Licence | Credit |
+|---|---|---|---|
+| ambientCG ground textures (list above) | https://ambientcg.com | CC0 1.0 | Textures: ambientCG.com (CC0) |
+| Poly Haven brown_mud_dry, coast_sand_01 | https://polyhaven.com | CC0 | Poly Haven (CC0) |
+| Lamp post light | https://sketchfab.com/3d-models/lamp-post-light-ff5e3bc99dd146d986cb662813ec988e | CC BY 4.0 | "Lamp post light" by Sousinho |
+| Traffic Lights [Street Assets Vol. 02] | https://sketchfab.com/3d-models/traffic-lights-street-assets-vol-02-ab3efdd259a54d4aba5f878eacbe3f20 | CC BY 4.0 | by Alt (whisper.alt) |
+| Pedestrian Traffic Light | https://sketchfab.com/3d-models/pedestrian-traffic-light-2f720ea69cb2407ba8598c02305ce524 | CC BY 4.0 | by ASA21 |
+| Bus Stop Shelter | https://sketchfab.com/3d-models/bus-stop-shelter-bca23ba2d6794c4aab20c9a3d6e01b6a | CC BY 4.0 | by R3indeer |
+| Wooden Park Bench | https://sketchfab.com/3d-models/wooden-park-bench-e53ad46c604c44e59a98bad27041cb19 | CC BY 4.0 | by TheMadraver |
+| Garbage Bin | https://sketchfab.com/3d-models/garbage-bin-fba6b5a8afdd4eb0a43be29aabceb3d6 | CC BY 4.0 | by Rob Ortiz |
+| Street Bollard | https://sketchfab.com/3d-models/street-bollard-9b9db79ae21c4e118423efae658e7fb7 | CC BY 4.0 | by Faheem Yusuf |
+| GuardRail and Terminal | https://sketchfab.com/3d-models/guardrail-and-terminal-693dee3dc6a1495f90ab0ba1f8237cb4 | CC BY 4.0 | by xplanepilot |
+| Chainlink Fence - Low Poly | https://sketchfab.com/3d-models/chainlink-fence-low-poly-50901b0cc91b4e04a18ecd13bc379a90 | CC BY 4.0 | by Gamedirection |
+| Fence / Wire mesh fence | https://sketchfab.com/3d-models/fence-wire-mesh-fence-e5f5f7a619134a5f9143dcd52818a17f | CC BY 4.0 | by Every 3D |
+| Football goal | https://sketchfab.com/3d-models/football-goal-09dbacab2f5349649bdcd8bb916ffd05 | CC BY-SA 4.0 | by 1-3D.com |
+| Basketball Hoop | https://sketchfab.com/3d-models/basketball-hoop-1dd4866650fa4aa18927e0834af132b1 | CC BY 4.0 | by s4shko |
+| CC0 - Pool Ladder 3 | https://sketchfab.com/3d-models/cc0-pool-ladder-3-43cbe4e6e68140e1ad202cf8a3e53650 | CC BY 4.0 (label on the site) | by plaggy |
+| Realistic HD Sour orange (16/30) | https://sketchfab.com/3d-models/realistic-hd-sour-orange-1630-9c8ef236b6934ad293cfb00593398f06 | CC BY 4.0 | by PlantCatalog |
+| Realistic HD Blue jacaranda (7/40) | https://sketchfab.com/3d-models/realistic-hd-blue-jacaranda-740-0a92761615b24e0c90217cb039aa284f | CC BY 4.0 | by PlantCatalog |

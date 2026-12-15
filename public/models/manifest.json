@@ -85,7 +85,321 @@
     "sidewalk": "concrete",
     "plaza": "paving"
   },
-  "props": {},
+  "props": {
+    "street_light_single": {
+      "label": "Israeli-style single-arm street light (galvanised pole, plain)",
+      "lods": {
+        "near": {
+          "file": "props/street_light_single_near.glb",
+          "tris": 619,
+          "kb": 57
+        },
+        "phone": {
+          "file": "props/street_light_single_phone.glb",
+          "tris": 372,
+          "kb": 36
+        },
+        "far": {
+          "file": "props/street_light_single_far.glb",
+          "tris": 226,
+          "kb": 24
+        }
+      },
+      "scaleToMeters": 0.0087,
+      "targetHeightM": 8.0,
+      "credit": "\"Lamp post light\" by Sousinho, CC BY",
+      "source": "https://sketchfab.com/3d-models/lamp-post-light-ff5e3bc99dd146d986cb662813ec988e"
+    },
+    "traffic_light": {
+      "label": "Traffic light, pole + arm + vehicle head + pedestrian head",
+      "lods": {
+        "near": {
+          "file": "props/traffic_light_near.glb",
+          "tris": 841,
+          "kb": 125
+        },
+        "phone": {
+          "file": "props/traffic_light_phone.glb",
+          "tris": 666,
+          "kb": 93
+        },
+        "far": {
+          "file": "props/traffic_light_far.glb",
+          "tris": 601,
+          "kb": 77
+        }
+      },
+      "scaleToMeters": 1.2,
+      "targetHeightM": 4.2,
+      "credit": "\"Traffic Lights [Street Assets Vol. 02]\" by Alt (whisper.alt), CC BY",
+      "source": "https://sketchfab.com/3d-models/traffic-lights-street-assets-vol-02-ab3efdd259a54d4aba5f878eacbe3f20"
+    },
+    "ped_light": {
+      "label": "Pedestrian signal pole",
+      "lods": {
+        "near": {
+          "file": "props/ped_light_near.glb",
+          "tris": 880,
+          "kb": 68
+        },
+        "phone": {
+          "file": "props/ped_light_phone.glb",
+          "tris": 876,
+          "kb": 64
+        },
+        "far": {
+          "file": "props/ped_light_far.glb",
+          "tris": 876,
+          "kb": 63
+        }
+      },
+      "scaleToMeters": 0.007,
+      "targetHeightM": 2.8,
+      "credit": "\"Pedestrian Traffic Light\" by ASA21, CC BY",
+      "source": "https://sketchfab.com/3d-models/pedestrian-traffic-light-2f720ea69cb2407ba8598c02305ce524"
+    },
+    "bus_shelter": {
+      "label": "Bus shelter",
+      "lods": {
+        "near": {
+          "file": "props/bus_shelter_near.glb",
+          "tris": 600,
+          "kb": 63
+        },
+        "phone": {
+          "file": "props/bus_shelter_phone.glb",
+          "tris": 299,
+          "kb": 37
+        },
+        "far": {
+          "file": "props/bus_shelter_far.glb",
+          "tris": 273,
+          "kb": 31
+        }
+      },
+      "scaleToMeters": 0.78,
+      "targetHeightM": 2.5,
+      "credit": "\"Bus Stop Shelter\" by R3indeer, CC BY",
+      "source": "https://sketchfab.com/3d-models/bus-stop-shelter-bca23ba2d6794c4aab20c9a3d6e01b6a"
+    },
+    "bench": {
+      "label": "Wooden park bench",
+      "lods": {
+        "near": {
+          "file": "props/bench_near.glb",
+          "tris": 600,
+          "kb": 80
+        },
+        "phone": {
+          "file": "props/bench_phone.glb",
+          "tris": 442,
+          "kb": 59
+        },
+        "far": {
+          "file": "props/bench_far.glb",
+          "tris": 442,
+          "kb": 55
+        }
+      },
+      "scaleToMeters": 0.68,
+      "targetHeightM": 0.85,
+      "credit": "\"Wooden Park Bench\" by TheMadraver, CC BY",
+      "source": "https://sketchfab.com/3d-models/wooden-park-bench-e53ad46c604c44e59a98bad27041cb19"
+    },
+    "bin_green": {
+      "label": "Green municipal wheelie bin (one bin cut from a 3-bin model)",
+      "lods": {
+        "near": {
+          "file": "props/bin_green_near.glb",
+          "tris": 596,
+          "kb": 59
+        },
+        "phone": {
+          "file": "props/bin_green_phone.glb",
+          "tris": 297,
+          "kb": 30
+        },
+        "far": {
+          "file": "props/bin_green_far.glb",
+          "tris": 149,
+          "kb": 19
+        }
+      },
+      "scaleToMeters": 0.0078,
+      "targetHeightM": 1.1,
+      "credit": "\"Garbage Bin\" by Rob Ortiz, CC BY",
+      "source": "https://sketchfab.com/3d-models/garbage-bin-fba6b5a8afdd4eb0a43be29aabceb3d6"
+    },
+    "bollard": {
+      "label": "Black street bollard",
+      "lods": {
+        "near": {
+          "file": "props/bollard_near.glb",
+          "tris": 600,
+          "kb": 67
+        },
+        "phone": {
+          "file": "props/bollard_phone.glb",
+          "tris": 300,
+          "kb": 32
+        },
+        "far": {
+          "file": "props/bollard_far.glb",
+          "tris": 214,
+          "kb": 20
+        }
+      },
+      "scaleToMeters": 0.45,
+      "targetHeightM": 0.9,
+      "credit": "\"Street Bollard\" by Faheem Yusuf, CC BY",
+      "source": "https://sketchfab.com/3d-models/street-bollard-9b9db79ae21c4e118423efae658e7fb7"
+    },
+    "guardrail": {
+      "label": "W-beam steel guardrail section with end terminal",
+      "lods": {
+        "near": {
+          "file": "props/guardrail_near.glb",
+          "tris": 1034,
+          "kb": 104
+        },
+        "phone": {
+          "file": "props/guardrail_phone.glb",
+          "tris": 1062,
+          "kb": 90
+        },
+        "far": {
+          "file": "props/guardrail_far.glb",
+          "tris": 1038,
+          "kb": 84
+        }
+      },
+      "scaleToMeters": 0.8,
+      "targetHeightM": 0.85,
+      "credit": "\"GuardRail and Terminal\" by xplanepilot, CC BY",
+      "source": "https://sketchfab.com/3d-models/guardrail-and-terminal-693dee3dc6a1495f90ab0ba1f8237cb4"
+    },
+    "fence_chainlink": {
+      "label": "Chain-link fence panel with posts",
+      "lods": {
+        "near": {
+          "file": "props/fence_chainlink_near.glb",
+          "tris": 324,
+          "kb": 55
+        },
+        "phone": {
+          "file": "props/fence_chainlink_phone.glb",
+          "tris": 294,
+          "kb": 34
+        },
+        "far": {
+          "file": "props/fence_chainlink_far.glb",
+          "tris": 280,
+          "kb": 22
+        }
+      },
+      "scaleToMeters": 0.125,
+      "targetHeightM": 2.0,
+      "credit": "\"Chainlink Fence - Low Poly\" by Gamedirection, CC BY",
+      "source": "https://sketchfab.com/3d-models/chainlink-fence-low-poly-50901b0cc91b4e04a18ecd13bc379a90"
+    },
+    "fence_wire": {
+      "label": "Wire mesh field fence section",
+      "lods": {
+        "near": {
+          "file": "props/fence_wire_near.glb",
+          "tris": 594,
+          "kb": 99
+        },
+        "phone": {
+          "file": "props/fence_wire_phone.glb",
+          "tris": 295,
+          "kb": 43
+        },
+        "far": {
+          "file": "props/fence_wire_far.glb",
+          "tris": 125,
+          "kb": 22
+        }
+      },
+      "scaleToMeters": 0.6,
+      "targetHeightM": 1.4,
+      "credit": "\"Fence | Wire mesh fence\" by Every 3D, CC BY",
+      "source": "https://sketchfab.com/3d-models/fence-wire-mesh-fence-e5f5f7a619134a5f9143dcd52818a17f"
+    },
+    "football_goal": {
+      "label": "Football goal with net (small-sided)",
+      "lods": {
+        "near": {
+          "file": "props/football_goal_near.glb",
+          "tris": 1160,
+          "kb": 86
+        },
+        "phone": {
+          "file": "props/football_goal_phone.glb",
+          "tris": 1160,
+          "kb": 74
+        },
+        "far": {
+          "file": "props/football_goal_far.glb",
+          "tris": 1160,
+          "kb": 68
+        }
+      },
+      "scaleToMeters": 0.0167,
+      "targetHeightM": 2.0,
+      "credit": "\"Football goal\" by 1-3D.com, CC BY-SA",
+      "source": "https://sketchfab.com/3d-models/football-goal-09dbacab2f5349649bdcd8bb916ffd05"
+    },
+    "basketball_hoop": {
+      "label": "Basketball hoop on pole",
+      "lods": {
+        "near": {
+          "file": "props/basketball_hoop_near.glb",
+          "tris": 1046,
+          "kb": 124
+        },
+        "phone": {
+          "file": "props/basketball_hoop_phone.glb",
+          "tris": 1046,
+          "kb": 113
+        },
+        "far": {
+          "file": "props/basketball_hoop_far.glb",
+          "tris": 1046,
+          "kb": 109
+        }
+      },
+      "scaleToMeters": 0.0083,
+      "targetHeightM": 3.8,
+      "credit": "\"Basketball Hoop\" by s4shko, CC BY",
+      "source": "https://sketchfab.com/3d-models/basketball-hoop-1dd4866650fa4aa18927e0834af132b1"
+    },
+    "pool_ladder": {
+      "label": "Pool ladder (steel)",
+      "lods": {
+        "near": {
+          "file": "props/pool_ladder_near.glb",
+          "tris": 600,
+          "kb": 42
+        },
+        "phone": {
+          "file": "props/pool_ladder_phone.glb",
+          "tris": 300,
+          "kb": 26
+        },
+        "far": {
+          "file": "props/pool_ladder_far.glb",
+          "tris": 156,
+          "kb": 17
+        }
+      },
+      "scaleToMeters": 1.07,
+      "targetHeightM": 1.2,
+      "credit": "\"CC0 - Pool Ladder 3\" by plaggy, CC BY",
+      "source": "https://sketchfab.com/3d-models/cc0-pool-ladder-3-43cbe4e6e68140e1ad202cf8a3e53650"
+    },
+    "_notes": "Models come in mixed units (some cm); multiply by scaleToMeters. Axes not normalised (check bbox in code). far/phone LOD counts are approximate: guardrail, ped_light, football_goal, basketball_hoop did not simplify below ~1k tris. Textures are webp 256/128/64 px. Not built (code, dimensions in docs/plans/assets-proposal.md): double-arm street light, bus stop pole, galvanised pole variant."
+  },
   "credits": [
     {
       "pack": "ambientCG",
@@ -130,6 +444,83 @@
     {
       "pack": "Poly Haven ground textures",
       "line": "Poly Haven (CC0)"
+    },
+    {
+      "pack": "street_light_single",
+      "line": "\"Lamp post light\" by Sousinho, CC BY",
+      "url": "https://sketchfab.com/3d-models/lamp-post-light-ff5e3bc99dd146d986cb662813ec988e"
+    },
+    {
+      "pack": "traffic_light",
+      "line": "\"Traffic Lights [Street Assets Vol. 02]\" by Alt (whisper.alt), CC BY",
+      "url": "https://sketchfab.com/3d-models/traffic-lights-street-assets-vol-02-ab3efdd259a54d4aba5f878eacbe3f20"
+    },
+    {
+      "pack": "ped_light",
+      "line": "\"Pedestrian Traffic Light\" by ASA21, CC BY",
+      "url": "https://sketchfab.com/3d-models/pedestrian-traffic-light-2f720ea69cb2407ba8598c02305ce524"
+    },
+    {
+      "pack": "bus_shelter",
+      "line": "\"Bus Stop Shelter\" by R3indeer, CC BY",
+      "url": "https://sketchfab.com/3d-models/bus-stop-shelter-bca23ba2d6794c4aab20c9a3d6e01b6a"
+    },
+    {
+      "pack": "bench",
+      "line": "\"Wooden Park Bench\" by TheMadraver, CC BY",
+      "url": "https://sketchfab.com/3d-models/wooden-park-bench-e53ad46c604c44e59a98bad27041cb19"
+    },
+    {
+      "pack": "bin_green",
+      "line": "\"Garbage Bin\" by Rob Ortiz, CC BY",
+      "url": "https://sketchfab.com/3d-models/garbage-bin-fba6b5a8afdd4eb0a43be29aabceb3d6"
+    },
+    {
+      "pack": "bollard",
+      "line": "\"Street Bollard\" by Faheem Yusuf, CC BY",
+      "url": "https://sketchfab.com/3d-models/street-bollard-9b9db79ae21c4e118423efae658e7fb7"
+    },
+    {
+      "pack": "guardrail",
+      "line": "\"GuardRail and Terminal\" by xplanepilot, CC BY",
+      "url": "https://sketchfab.com/3d-models/guardrail-and-terminal-693dee3dc6a1495f90ab0ba1f8237cb4"
+    },
+    {
+      "pack": "fence_chainlink",
+      "line": "\"Chainlink Fence - Low Poly\" by Gamedirection, CC BY",
+      "url": "https://sketchfab.com/3d-models/chainlink-fence-low-poly-50901b0cc91b4e04a18ecd13bc379a90"
+    },
+    {
+      "pack": "fence_wire",
+      "line": "\"Fence | Wire mesh fence\" by Every 3D, CC BY",
+      "url": "https://sketchfab.com/3d-models/fence-wire-mesh-fence-e5f5f7a619134a5f9143dcd52818a17f"
+    },
+    {
+      "pack": "football_goal",
+      "line": "\"Football goal\" by 1-3D.com, CC BY-SA",
+      "url": "https://sketchfab.com/3d-models/football-goal-09dbacab2f5349649bdcd8bb916ffd05"
+    },
+    {
+      "pack": "basketball_hoop",
+      "line": "\"Basketball Hoop\" by s4shko, CC BY",
+      "url": "https://sketchfab.com/3d-models/basketball-hoop-1dd4866650fa4aa18927e0834af132b1"
+    },
+    {
+      "pack": "pool_ladder",
+      "line": "\"CC0 - Pool Ladder 3\" by plaggy, CC BY",
+      "url": "https://sketchfab.com/3d-models/cc0-pool-ladder-3-43cbe4e6e68140e1ad202cf8a3e53650"
+    },
+    {
+      "pack": "sour_orange",
+      "line": "\"Realistic HD Sour orange (16/30)\" by PlantCatalog, CC BY",
+      "url": "https://sketchfab.com/3d-models/realistic-hd-sour-orange-1630-9c8ef236b6934ad293cfb00593398f06",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "pack": "jacaranda",
+      "line": "\"Realistic HD Blue jacaranda (7/40)\" by PlantCatalog, CC BY",
+      "url": "https://sketchfab.com/3d-models/realistic-hd-blue-jacaranda-740-0a92761615b24e0c90217cb039aa284f",
+      "licence": "CC BY 4.0"
     }
   ],
   "roofMaterials": {
@@ -293,7 +684,61 @@
       "source": "https://sketchfab.com/3d-models/cypress-tree-249d8cb553a8469e9d645713f8e96ed1",
       "licence": "CC BY 4.0"
     },
-    "_note": "near = desktop LOD0 (<~25 m), phone = phone LOD0, far = LOD1. Beyond ~90 m use an impostor/billboard (not baked yet). Foliage alphaMode MASK cutoff 0.4, textures webp (near 512, phone 256, far 128). Foliage cards were thinned/enlarged for olive and cypress. Cypress far is still 4.2 k tris (big card strips); use impostor earlier. Units metres, Y up. Credits must appear on the credits page."
+    "_note": "near = desktop LOD0 (<~25 m), phone = phone LOD0, far = LOD1. Beyond ~90 m use an impostor/billboard (not baked yet). Foliage alphaMode MASK cutoff 0.4, textures webp (near 512, phone 256, far 128). Foliage cards were thinned/enlarged for olive and cypress. Cypress far is still 4.2 k tris (big card strips); use impostor earlier. Units metres, Y up. Credits must appear on the credits page.",
+    "sour_orange": {
+      "species": "Citrus x aurantium (sour orange, stand-in for citrus)",
+      "lods": {
+        "near": {
+          "file": "trees/sour_orange_near.glb",
+          "tris": 7625,
+          "kb": 750
+        },
+        "phone": {
+          "file": "trees/sour_orange_phone.glb",
+          "tris": 4168,
+          "kb": 433
+        },
+        "far": {
+          "file": "trees/sour_orange_far.glb",
+          "tris": 3453,
+          "kb": 368
+        }
+      },
+      "modelHeightM": 2.6,
+      "defaultHeightM": 3.5,
+      "crownRadiusM": 1.7,
+      "scaleToDefault": 1.35,
+      "credit": "\"Realistic HD Sour orange (16/30)\" by PlantCatalog, CC BY",
+      "source": "https://sketchfab.com/3d-models/realistic-hd-sour-orange-1630-9c8ef236b6934ad293cfb00593398f06",
+      "licence": "CC BY 4.0"
+    },
+    "jacaranda": {
+      "species": "Jacaranda mimosifolia",
+      "lods": {
+        "near": {
+          "file": "trees/jacaranda_near.glb",
+          "tris": 11773,
+          "kb": 1103
+        },
+        "phone": {
+          "file": "trees/jacaranda_phone.glb",
+          "tris": 4381,
+          "kb": 432
+        },
+        "far": {
+          "file": "trees/jacaranda_far.glb",
+          "tris": 1971,
+          "kb": 184
+        }
+      },
+      "modelHeightM": 4.3,
+      "defaultHeightM": 8,
+      "crownRadiusM": 4.0,
+      "scaleToDefault": 1.86,
+      "credit": "\"Realistic HD Blue jacaranda (7/40)\" by PlantCatalog, CC BY",
+      "source": "https://sketchfab.com/3d-models/realistic-hd-blue-jacaranda-740-0a92761615b24e0c90217cb039aa284f",
+      "licence": "CC BY 4.0"
+    }
   },
   "ground": {
     "dir": "ground/",
