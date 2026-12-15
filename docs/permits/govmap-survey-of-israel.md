@@ -4,7 +4,8 @@
 - From: Survey of Israel (המרכז למיפוי ישראל)
 - What: explicit permission to use GovMap for the Grand Even Yehuda game.
 - Guidance from the Survey (as relayed by the owner): use it in a smart way, because it is a strong tool.
-- Exact scope, conditions, reference number and any credit wording: to be added by the owner (paste the approval text or its key terms here).
+- Scope (owner, 2026-12-15): full: agents may read GovMap aerials and layers by program for Even Yehuda and extract details into the game data.
+- Exact wording, conditions, reference number and credit wording: to be added by the owner if available.
 
 How the team uses it (lead's working rules until the exact terms are added):
 - Only what the game needs: Even Yehuda and the play area, not the whole country.
