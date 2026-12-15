@@ -196,3 +196,7 @@ Every answer from the owner, newest last. Read before starting work.
 - Trees: get realistic CC0 tree models (assets teammate proposes 2-3 species with simpler far versions; the coder swaps them in).
 - Phones (Low graphics): everything on, near-player details included, accepting a lower frame rate (the coder's recommendation was to keep them off).
 - Photo hosts allowed: thumb.wikimedia.org, storage7.openstreetcam.org, storage13.openstreetcam.org, cdn.kartaview.org. The geographer confirms photos by looking at them; the surveyor then describes the pilot landmarks.
+
+## 2026-12-15: Trees and player figure
+- Trees: the owner wants more realistic tree models found (not stylised packs, not building our own yet). The assets teammate searches wider free sources (licences are not a blocker for this private game, but terms and logins are respected; each source logged and credited), for the common Even Yehuda species with sensible triangle counts.
+- Player figure: Quaternius "Universal Base Characters" (CC0, semi-realistic, rigged). The owner downloads the pack by hand (the site blocks scripts) and attaches it to a GitHub release.
