@@ -848,7 +848,7 @@
     }
    ],
    "viewed": false,
-   "downloaded": false,
+   "downloaded": true,
    "notes": "Researcher read these 4 by eye earlier (docs: data/config/photo_review.json): no faces/plates; 104459 is a close-up of the info sign."
   },
   {
@@ -887,7 +887,7 @@
     }
    ],
    "viewed": false,
-   "downloaded": false,
+   "downloaded": true,
    "notes": "Researcher read these 4 by eye earlier (docs: data/config/photo_review.json): no faces/plates; 104459 is a close-up of the info sign."
   },
   {
@@ -926,7 +926,7 @@
     }
    ],
    "viewed": false,
-   "downloaded": false,
+   "downloaded": true,
    "notes": "Researcher read these 4 by eye earlier (docs: data/config/photo_review.json): no faces/plates; 104459 is a close-up of the info sign."
   },
   {
@@ -965,7 +965,7 @@
     }
    ],
    "viewed": false,
-   "downloaded": false,
+   "downloaded": true,
    "notes": "Researcher read these 4 by eye earlier (docs: data/config/photo_review.json): no faces/plates; 104459 is a close-up of the info sign."
   },
   {
@@ -1004,7 +1004,7 @@
     }
    ],
    "viewed": true,
-   "downloaded": false,
+   "downloaded": true,
    "notes": "Night aerial; style only."
   },
   {
@@ -1191,7 +1191,7 @@
    "subject": "steps and garden with an info sign (no building)",
    "shows": [],
    "viewed": true,
-   "downloaded": false,
+   "downloaded": true,
    "notes": "viewed (photo 1): garden steps, railings, trees, parked cars, an info sign. No building visible, so no pin to w1083211453. Photos 2-3 are in the same series and share the geotag, not viewed yet."
   },
   {
@@ -1222,7 +1222,7 @@
    "subject": "steps and garden with an info sign (no building)",
    "shows": [],
    "viewed": false,
-   "downloaded": false,
+   "downloaded": true,
    "notes": "viewed (photo 1): garden steps, railings, trees, parked cars, an info sign. No building visible, so no pin to w1083211453. Photos 2-3 are in the same series and share the geotag, not viewed yet."
   },
   {
@@ -1253,7 +1253,7 @@
    "subject": "steps and garden with an info sign (no building)",
    "shows": [],
    "viewed": false,
-   "downloaded": false,
+   "downloaded": true,
    "notes": "viewed (photo 1): garden steps, railings, trees, parked cars, an info sign. No building visible, so no pin to w1083211453. Photos 2-3 are in the same series and share the geotag, not viewed yet."
   },
   {
@@ -1292,7 +1292,7 @@
     }
    ],
    "viewed": true,
-   "downloaded": false,
+   "downloaded": true,
    "notes": "Pale yellow/ochre plaster, two storeys with a stepped, cubic flat-roof volume, barred windows, fabric awning over a glazed ground-floor shop front, air conditioners on the wall; now a shop (real shop name on a sign, fine)."
   },
   {
@@ -1331,7 +1331,7 @@
     }
    ],
    "viewed": true,
-   "downloaded": false,
+   "downloaded": true,
    "notes": "Pale yellow/ochre plaster, two storeys with a stepped, cubic flat-roof volume, barred windows, fabric awning over a glazed ground-floor shop front, air conditioners on the wall; now a shop (real shop name on a sign, fine)."
   },
   {
@@ -1370,7 +1370,7 @@
     }
    ],
    "viewed": true,
-   "downloaded": false,
+   "downloaded": true,
    "notes": "Barred upper windows, stepped flat roof, water-pipe fittings in the garden. The phone number on the to-let banner is not recorded."
   },
   {
@@ -1409,7 +1409,7 @@
     }
    ],
    "viewed": true,
-   "downloaded": false,
+   "downloaded": true,
    "notes": "Sign-only subject; history text."
   },
   {
@@ -1427,9 +1427,9 @@
     "lon": 34.881667,
     "x": 157.1,
     "y": 406.6,
-    "heading_deg": null,
+    "heading_deg": 247,
     "pos_src": "Commons geotag (may be camera or subject position)",
-    "heading_src": "unknown",
+    "heading_src": "derived: bearing from geotag to footprint centroid (+-30 deg), image viewed",
     "pos_conf": "rough"
    },
    "date": {
@@ -1437,19 +1437,19 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "guard house exterior (PikiWiki series 2018)",
+   "subject": "guard house, two-storey cube with a balcony box, seen from the street corner",
    "shows": [
     {
      "building": "w1087141032",
      "band": "A",
-     "side_seen": "not viewed",
-     "confidence": "likely",
-     "how": "title + geotag"
+     "side_seen": "two storeys: roughly square block, projecting balcony box on the upper floor, window openings without glass, flat roof with a parapet box",
+     "confidence": "sure",
+     "how": "viewed: matches the Beit HaShomer description in photo_facts"
     }
    ],
-   "viewed": false,
-   "downloaded": false,
-   "notes": ""
+   "viewed": true,
+   "downloaded": true,
+   "notes": "White peeling plaster, flat roof, lower attached wing right; red-white kerb and a yellow line on the road (street features)."
   },
   {
    "id": "commons:Even Yehuda - The guard house - 2.jpg",
@@ -1487,7 +1487,7 @@
     }
    ],
    "viewed": false,
-   "downloaded": false,
+   "downloaded": true,
    "notes": ""
   },
   {
@@ -1526,7 +1526,7 @@
     }
    ],
    "viewed": false,
-   "downloaded": false,
+   "downloaded": true,
    "notes": ""
   },
   {
@@ -1565,7 +1565,7 @@
     }
    ],
    "viewed": false,
-   "downloaded": false,
+   "downloaded": true,
    "notes": ""
   },
   {
@@ -1604,7 +1604,7 @@
     }
    ],
    "viewed": false,
-   "downloaded": false,
+   "downloaded": true,
    "notes": ""
   },
   {
@@ -1650,7 +1650,7 @@
     }
    ],
    "viewed": true,
-   "downloaded": false,
+   "downloaded": true,
    "notes": "Wall with large green Hebrew sign, ramp with railings, shrubs, flat roof, the taller box on the roof. Geotag is on w1083211544 so the camera stood beside it."
   },
   {
@@ -1689,7 +1689,7 @@
     }
    ],
    "viewed": true,
-   "downloaded": false,
+   "downloaded": true,
    "notes": "Cream plaster, two storeys, flat roof with a taller stair/parapet box and flagpoles, entrance at ground floor with stone steps and rail, lower annex to the left, blue heritage sign on a pole. Pilot landmark."
   },
   {
@@ -1728,7 +1728,7 @@
     }
    ],
    "viewed": true,
-   "downloaded": false,
+   "downloaded": true,
    "notes": "Cream plaster, two storeys, flat roof with a taller stair/parapet box and flagpoles, entrance at ground floor with stone steps and rail, lower annex to the left, blue heritage sign on a pole. Pilot landmark."
   },
   {
@@ -1767,7 +1767,7 @@
     }
    ],
    "viewed": true,
-   "downloaded": false,
+   "downloaded": true,
    "notes": "Sign-only subject, kept for the history text: first public building of the colony, built 1933-1938, once the school."
   },
   {
@@ -1806,7 +1806,7 @@
     }
    ],
    "viewed": true,
-   "downloaded": false,
+   "downloaded": true,
    "notes": "White plaster, flat roofs, rooftop AC units, a large menorah statue left of the arcade, paved forecourt. Heading is about 180 deg (south) for photo 1."
   },
   {
@@ -1845,7 +1845,7 @@
     }
    ],
    "viewed": true,
-   "downloaded": false,
+   "downloaded": true,
    "notes": "White plaster, flat roofs, rooftop AC units, a large menorah statue left of the arcade, paved forecourt. Heading is about 180 deg (south) for photo 1."
   },
   {
@@ -1884,7 +1884,7 @@
     }
    ],
    "viewed": true,
-   "downloaded": false,
+   "downloaded": true,
    "notes": "Sign-only subject; history text."
   },
   {
@@ -1912,19 +1912,19 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "round concrete water reservoir tower",
+   "subject": "round concrete water reservoir (squat cylinder, about 12 m across)",
    "shows": [
     {
      "building": "w1083211405",
      "band": "A",
-     "side_seen": "cylindrical concrete tank",
-     "confidence": "unsure",
-     "how": "viewed: round board-marked concrete tank with a street lamp; footprints near the geotag are 9-10 m away, may be the Dongi tower w1082901629 (20 m high) or a lower tank"
+     "side_seen": "cylindrical concrete tank with parapet lip, street lamp and railing",
+     "confidence": "likely",
+     "how": "viewed: footprint 12x11 m fits the visible tank; geotag 9 m away"
     }
    ],
    "viewed": true,
-   "downloaded": false,
-   "notes": "Cylinder about 10 m across, concrete with a parapet lip."
+   "downloaded": true,
+   "notes": "Board-marked bare concrete, vertical cracks, no windows."
   },
   {
    "id": "commons:Even Yehuda - The water reservoir and Dongi well - 2.jpg",
@@ -1941,7 +1941,7 @@
     "lon": 34.885,
     "x": 471.1,
     "y": 221.8,
-    "heading_deg": 221,
+    "heading_deg": 211,
     "pos_src": "Commons geotag (may be camera or subject position)",
     "heading_src": "derived: bearing from geotag to footprint centroid (+-30 deg), image viewed",
     "pos_conf": "rough"
@@ -1951,19 +1951,26 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "round concrete water tower behind agaves, with a ladder",
+   "subject": "round concrete water reservoir with side ladder, behind agaves",
    "shows": [
+    {
+     "building": "w1083211405",
+     "band": "A",
+     "side_seen": "same tank seen from another side, ladder and info sign",
+     "confidence": "likely",
+     "how": "viewed: same tank as photo 1; geotag of this file (471,222) is 90 m away and not trusted"
+    },
     {
      "building": "w1082901629",
      "band": "A",
-     "side_seen": "cylindrical tower with side ladder",
-     "confidence": "likely",
-     "how": "viewed: matches the Dongi water tower description (cylinder, concrete); geotag is 20 m from it in photos 3 but 1 m from w1083704047 here"
+     "side_seen": "may be the Dongi water tower (20 m) if the tank is the tall one",
+     "confidence": "unsure",
+     "how": ""
     }
    ],
    "viewed": true,
-   "downloaded": false,
-   "notes": "Cylinder, concrete, side ladder, info sign in the garden."
+   "downloaded": true,
+   "notes": "The Dongi tower height (20 m guess) cannot be told from this photo."
   },
   {
    "id": "commons:Even Yehuda - The water reservoir and Dongi well - 3.jpg",
@@ -1980,9 +1987,9 @@
     "lon": 34.884722,
     "x": 444.9,
     "y": 191.0,
-    "heading_deg": null,
+    "heading_deg": 223,
     "pos_src": "Commons geotag (may be camera or subject position)",
-    "heading_src": "unknown",
+    "heading_src": "derived: bearing from geotag to footprint centroid (+-30 deg), image viewed",
     "pos_conf": "rough"
    },
    "date": {
@@ -1990,19 +1997,19 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "water reservoir / Dongi well area",
+   "subject": "heritage info sign \"water pool and Dongi well\" (sign only)",
    "shows": [
     {
      "building": "w1082901629",
      "band": "A",
-     "side_seen": "not viewed",
-     "confidence": "likely",
-     "how": "geotag nearest footprint; title names several structures"
+     "side_seen": "sign",
+     "confidence": "unsure",
+     "how": "viewed: text about the water pool and the well named for Dongi, built 1936"
     }
    ],
-   "viewed": false,
-   "downloaded": false,
-   "notes": "Series covers reservoir, well and tower; which structure each photo shows needs a look at the image."
+   "viewed": true,
+   "downloaded": true,
+   "notes": "Sign-only subject."
   },
   {
    "id": "commons:Even Yehuda - The water reservoir and Dongi well - 4.jpg",
@@ -2029,19 +2036,26 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "water reservoir / Dongi well area",
+   "subject": "Dongi well house: small white flat-roofed pump house on a concrete plinth at a roundabout, seen from the roundabout",
    "shows": [
     {
      "building": "w1083704049",
      "band": "A",
-     "side_seen": "not viewed",
+     "side_seen": "small box about 6x6 m on a plinth; footprints near the geotags are 12x10 m (049), 18x10 m (047), 14x13 m (044)",
      "confidence": "unsure",
-     "how": "geotag nearest footprint; title names several structures"
+     "how": "viewed: building is clear but which footprint it is cannot be settled from the geotags"
+    },
+    {
+     "building": "w1083704047",
+     "band": "A",
+     "side_seen": "alternative",
+     "confidence": "unsure",
+     "how": ""
     }
    ],
-   "viewed": false,
-   "downloaded": false,
-   "notes": "Series covers reservoir, well and tower; which structure each photo shows needs a look at the image."
+   "viewed": true,
+   "downloaded": true,
+   "notes": "White plaster, flat roof with overhang, one barred window, a steel door, memorial plaques, a pipe with a valve on the plinth, a portrait mural, red-white kerb (street feature) and a roundabout sign."
   },
   {
    "id": "commons:Even Yehuda - The water reservoir and Dongi well - 5.jpg",
@@ -2068,19 +2082,19 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "water reservoir / Dongi well area",
+   "subject": "close-up of a memorial plaque on the Dongi well house (plaque only)",
    "shows": [
     {
-     "building": "w1083704047",
+     "building": "w1083704049",
      "band": "A",
-     "side_seen": "not viewed",
+     "side_seen": "wall with plaque",
      "confidence": "unsure",
-     "how": "geotag nearest footprint; title names several structures"
+     "how": "viewed"
     }
    ],
-   "viewed": false,
-   "downloaded": false,
-   "notes": "Series covers reservoir, well and tower; which structure each photo shows needs a look at the image."
+   "viewed": true,
+   "downloaded": true,
+   "notes": "Plaque close-up; text names the well and a man who fell in 1936. Sign-only subject, no building info beyond the white plastered wall."
   },
   {
    "id": "commons:Even Yehuda - The water reservoir and Dongi well - 6.jpg",
@@ -2107,19 +2121,26 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "water reservoir / Dongi well area",
+   "subject": "Dongi well house: small white flat-roofed pump house on a concrete plinth at a roundabout, rear corner with the mural portrait",
    "shows": [
     {
      "building": "w1083704049",
      "band": "A",
-     "side_seen": "not viewed",
+     "side_seen": "small box about 6x6 m on a plinth; footprints near the geotags are 12x10 m (049), 18x10 m (047), 14x13 m (044)",
      "confidence": "unsure",
-     "how": "geotag nearest footprint; title names several structures"
+     "how": "viewed: building is clear but which footprint it is cannot be settled from the geotags"
+    },
+    {
+     "building": "w1083704047",
+     "band": "A",
+     "side_seen": "alternative",
+     "confidence": "unsure",
+     "how": ""
     }
    ],
-   "viewed": false,
-   "downloaded": false,
-   "notes": "Series covers reservoir, well and tower; which structure each photo shows needs a look at the image."
+   "viewed": true,
+   "downloaded": true,
+   "notes": "White plaster, flat roof with overhang, one barred window, a steel door, memorial plaques, a pipe with a valve on the plinth, a portrait mural, red-white kerb (street feature) and a roundabout sign."
   },
   {
    "id": "commons:Even Yehuda - The water reservoir and Dongi well - 7.jpg",
@@ -2146,19 +2167,19 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "water reservoir / Dongi well area",
+   "subject": "close-up of a memorial plaque on the Dongi well house (plaque only)",
    "shows": [
     {
      "building": "w1083704049",
      "band": "A",
-     "side_seen": "not viewed",
+     "side_seen": "wall with plaque",
      "confidence": "unsure",
-     "how": "geotag nearest footprint; title names several structures"
+     "how": "viewed"
     }
    ],
-   "viewed": false,
-   "downloaded": false,
-   "notes": "Series covers reservoir, well and tower; which structure each photo shows needs a look at the image."
+   "viewed": true,
+   "downloaded": true,
+   "notes": "Plaque close-up; text names the well and a man who fell in 1936. Sign-only subject, no building info beyond the white plastered wall."
   },
   {
    "id": "commons:Even Yehuda - The water reservoir and Dongi well - 8.jpg",
@@ -2185,19 +2206,26 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "water reservoir / Dongi well area",
+   "subject": "Dongi well house: small white flat-roofed pump house on a concrete plinth at a roundabout, door side with steps",
    "shows": [
     {
-     "building": "w1083704044",
+     "building": "w1083704049",
      "band": "A",
-     "side_seen": "not viewed",
+     "side_seen": "small box about 6x6 m on a plinth; footprints near the geotags are 12x10 m (049), 18x10 m (047), 14x13 m (044)",
      "confidence": "unsure",
-     "how": "geotag nearest footprint; title names several structures"
+     "how": "viewed: building is clear but which footprint it is cannot be settled from the geotags"
+    },
+    {
+     "building": "w1083704047",
+     "band": "A",
+     "side_seen": "alternative",
+     "confidence": "unsure",
+     "how": ""
     }
    ],
-   "viewed": false,
-   "downloaded": false,
-   "notes": "Series covers reservoir, well and tower; which structure each photo shows needs a look at the image."
+   "viewed": true,
+   "downloaded": true,
+   "notes": "White plaster, flat roof with overhang, one barred window, a steel door, memorial plaques, a pipe with a valve on the plinth, a portrait mural, red-white kerb (street feature) and a roundabout sign."
   },
   {
    "id": "commons:Even Yehuda - The water reservoir and Dongi well - 9.jpg",
@@ -2224,19 +2252,26 @@
     "kind": "EXIF/Commons DateTimeOriginal",
     "uploaded": "2021-03-20"
    },
-   "subject": "water reservoir / Dongi well area",
+   "subject": "Dongi well house: small white flat-roofed pump house on a concrete plinth at a roundabout, side with a utility cabinet and a pipe on the plinth",
    "shows": [
     {
-     "building": "w1082860942",
+     "building": "w1083704049",
      "band": "A",
-     "side_seen": "not viewed",
+     "side_seen": "small box about 6x6 m on a plinth; footprints near the geotags are 12x10 m (049), 18x10 m (047), 14x13 m (044)",
      "confidence": "unsure",
-     "how": "geotag nearest footprint; title names several structures"
+     "how": "viewed: building is clear but which footprint it is cannot be settled from the geotags"
+    },
+    {
+     "building": "w1083704047",
+     "band": "A",
+     "side_seen": "alternative",
+     "confidence": "unsure",
+     "how": ""
     }
    ],
-   "viewed": false,
-   "downloaded": false,
-   "notes": "Series covers reservoir, well and tower; which structure each photo shows needs a look at the image."
+   "viewed": true,
+   "downloaded": true,
+   "notes": "White plaster, flat roof with overhang, one barred window, a steel door, memorial plaques, a pipe with a valve on the plinth, a portrait mural, red-white kerb (street feature) and a roundabout sign."
   },
   {
    "id": "commons:Even Yehuda - Yechiel house - 1.jpg",
@@ -2274,7 +2309,7 @@
     }
    ],
    "viewed": true,
-   "downloaded": false,
+   "downloaded": true,
    "notes": "Cream plaster, two storeys, windows with shutters, flat/low roof hidden behind a parapet, central entrance with a small awning and a stone path, stone garden wall, red-white painted kerb in front (street feature)."
   },
   {
@@ -2320,7 +2355,7 @@
     }
    ],
    "viewed": true,
-   "downloaded": false,
+   "downloaded": true,
    "notes": "Flat roof with deep overhang on square columns, beige plaster walls, doors and windows with shutters, blue-paved accessible parking, an old tractor on the lawn."
   },
   {
@@ -2366,7 +2401,7 @@
     }
    ],
    "viewed": true,
-   "downloaded": false,
+   "downloaded": true,
    "notes": "Flat roof with deep overhang on square columns, beige plaster walls, doors and windows with shutters, blue-paved accessible parking, an old tractor on the lawn."
   },
   {
@@ -2405,7 +2440,7 @@
     }
    ],
    "viewed": true,
-   "downloaded": false,
+   "downloaded": true,
    "notes": "Sign-only subject; history text."
   },
   {
