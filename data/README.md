@@ -122,3 +122,6 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 
 ## Tree species (2026-12-15; `add_tree_species.py`)
 - `trees_sp[]` parallel to `trees_v2` (and `ring_trees_sp[]` to `ring_trees_v2`), codes `ficus | washingtonia | canary | olive | cypress | citrus`, `trees_sp_src: "rule"`. By context (avenue, street, park, cemetery, wild, farm, garden, other) and crown radius; see the script header. Counts: ficus 7,921, olive 4,889, cypress 2,704, citrus 1,573, canary 1,274, washingtonia 692. Re-run it after anything that changes tree order (fix_tree_positions.py).
+
+## Bus stops (2026-12-15; `add_bus_stops.py`)
+- `bus_stops[]`: `{id, poi, x, y, name?, road, side left|right, facing (deg, from the stop toward the road), shelter, bench, shelter_src: "rule", moved?, ring_zone?}`; 82 stops (81 next to a road), 44 with a rule-guessed shelter+bench (tertiary or larger roads).
