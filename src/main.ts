@@ -10,6 +10,7 @@ import { setEdgeField } from './world/edgefog.ts';
 import { GIVE, PlayArea } from './world/playarea.ts';
 import { World, tileOf } from './world/tiles.ts';
 import { type Manifest, createBuildingMaterial, layersOf } from './world/buildings/material.ts';
+import { createRoadMaterial } from './world/streets/material.ts';
 import type { TileIndex } from './world/types.ts';
 
 const params = new URLSearchParams(location.search);
@@ -68,9 +69,10 @@ const gen = params.get('gen') !== '0';
 const startSettings = JSON.parse(localStorage.getItem('settings') ?? '{}') as Partial<Settings>;
 const highQuality = startSettings.quality === 'high' || ((startSettings.quality ?? 'auto') === 'auto' && !matchMedia('(pointer: coarse)').matches);
 const bmat = createBuildingMaterial(highQuality);
-if (gen && manifest) bmat.load(manifest, modelsUrl).catch((e) => console.warn('building textures', e));
+if (manifest) bmat.load(manifest, modelsUrl).catch((e) => console.warn('building textures', e));
 const world = new World(index, base, scene, physics, renderer, { gen, layers: layersOf(manifest) });
 world.buildingMat = bmat.material;
+world.roadMat = createRoadMaterial(highQuality);
 const area = new PlayArea(index.playarea.polygon);
 setEdgeField(area.distanceField(12, 480)); // covers the 200 m strip and the ring tiles' outer corners
 // Start at the council and shops (decisions.md, "After M1"). Data frame, meters from the map origin.

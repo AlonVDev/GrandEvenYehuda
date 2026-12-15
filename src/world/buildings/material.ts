@@ -20,12 +20,19 @@ export function layersOf(m: Manifest | null): Layers {
   return out;
 }
 
+/** The shared texture array (buildings, roads, ground): uniforms any material can add to its shader. */
+export const TEX = {
+  uTex: { value: placeholder() as THREE.Texture },
+  uTexInfo: { value: Array.from({ length: MAX_LAYERS }, () => new THREE.Vector4(1, 1, 0, 0)) },
+  uTexAvg: { value: Array.from({ length: MAX_LAYERS }, () => new THREE.Vector3(1, 1, 1)) },
+};
+/** GLSL declarations for TEX, and a helper: texel and its tint-ratio for a layer at uv in metres. */
+export const TEX_GLSL = `precision highp sampler2DArray;\nuniform sampler2DArray uTex;\nuniform vec4 uTexInfo[${MAX_LAYERS}];\nuniform vec3 uTexAvg[${MAX_LAYERS}];
+vec3 texRatio(float layer, vec2 uvm) { int li = int(layer + 0.5); vec3 t = texture(uTex, vec3(uvm / uTexInfo[li].x, layer)).rgb; return t / max(uTexAvg[li], vec3(0.02)); }
+`;
+
 export function createBuildingMaterial(high: boolean) {
-  const uniforms = {
-    uTex: { value: placeholder() },
-    uTexInfo: { value: Array.from({ length: MAX_LAYERS }, () => new THREE.Vector4(1, 1, 0, 0)) },
-    uTexAvg: { value: Array.from({ length: MAX_LAYERS }, () => new THREE.Vector3(1, 1, 1)) },
-  };
+  const uniforms = TEX;
   const mat = high
     ? new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0 })
     : new THREE.MeshLambertMaterial({ vertexColors: true });
@@ -34,8 +41,7 @@ export function createBuildingMaterial(high: boolean) {
     sh.vertexShader = `attribute vec2 aUvm;\nattribute float aLayer;\nattribute vec4 aWin;\nattribute vec2 aWin2;
 varying vec2 vUvm;\nvarying float vLayer;\nvarying vec4 vWin;\nvarying vec2 vWin2;\n` +
       sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvUvm = aUvm; vLayer = aLayer; vWin = aWin; vWin2 = aWin2;');
-    sh.fragmentShader = `precision highp sampler2DArray;\nuniform sampler2DArray uTex;\nuniform vec4 uTexInfo[${MAX_LAYERS}];\nuniform vec3 uTexAvg[${MAX_LAYERS}];
-varying vec2 vUvm;\nvarying float vLayer;\nvarying vec4 vWin;\nvarying vec2 vWin2;\n` +
+    sh.fragmentShader = TEX_GLSL + `varying vec2 vUvm;\nvarying float vLayer;\nvarying vec4 vWin;\nvarying vec2 vWin2;\n` +
       sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
 {
   int li = int(vLayer + 0.5);
@@ -72,7 +78,15 @@ varying vec2 vUvm;\nvarying float vLayer;\nvarying vec4 vWin;\nvarying vec2 vWin
   return {
     material: mat,
     /** Load the texture set into the array; the material works (untextured) until then. */
-    async load(manifest: Manifest, modelsUrl: string) {
+    load: (manifest: Manifest, modelsUrl: string) => loadTextures(manifest, modelsUrl, high),
+  };
+}
+
+/** Load the texture set into the shared array; materials work (untextured) until then. */
+export async function loadTextures(manifest: Manifest, modelsUrl: string, high: boolean) {
+  const uniforms = TEX;
+  {
+    {
       const size = high ? 512 : 256, set = manifest.textureSets[String(size)] ?? 'tex/';
       const mats = { ...manifest.materials, ...(manifest.groundMaterials ?? {}) };
       const byLayer = new Map<number, ManifestMat>();
@@ -114,8 +128,8 @@ varying vec2 vUvm;\nvarying float vLayer;\nvarying vec4 vWin;\nvarying vec2 vWin
       tex.anisotropy = 4;
       tex.needsUpdate = true;
       uniforms.uTex.value = tex;
-    },
-  };
+    }
+  }
 }
 
 function placeholder() {

@@ -5,7 +5,9 @@ export interface Road { id: string; kind: string; w: number; pts: XY[]; name?: s
   /** OSM node id per point, null where the tile edge cut the road. */
   nodes?: (number | null)[];
   /** Outside the play area: decor only (no signs, spawns or targets). */
-  ring?: boolean }
+  ring?: boolean;
+  /** 1 forward, -1 reverse; lanes when OSM has them; surface tag; deck for bridges. */
+  oneway?: number; lanes?: number; surface?: string; layer?: number }
 export interface Building {
   id: string; type: string; ring: XY[]; holes?: XY[][]; h: number; roof: string;
   color?: string; roof_color?: string; name?: string; name_en?: string; tier?: string; addr?: string;
@@ -45,7 +47,7 @@ export interface Skyline {
 export interface TileMesh {
   ix: number; iy: number;
   ground: { pos: Float32Array; uv: Float32Array; index: Uint32Array; image: ImageBitmap | null };
-  roads: { pos: Float32Array; color: Float32Array };
+  roads: import('./streets/roads.ts').RoadArrays;
   /** Generated building massing (also the collider); details come separately near the player. */
   buildings: import('./buildings/bsoup.ts').BuildingArrays;
   /** Worker time for the buildings of this tile, ms. */

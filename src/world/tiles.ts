@@ -15,7 +15,6 @@ export const tileOf = (x: number, y: number) => [Math.floor(x / TILE), Math.floo
 interface Loaded { group: THREE.Group; mesh: TileMesh; collider?: Collider; detail?: THREE.Mesh; detailCollider?: Collider; dispose: () => void }
 
 const flat = (o: THREE.MeshLambertMaterialParameters = {}) => edgeFog(new THREE.MeshLambertMaterial({ flatShading: true, ...o }));
-const roadMat = flat({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
 /** Generated-building geometry: BSoup attributes (generator) or the old boxes padded to them (?gen=0). */
 function buildingGeometry(b: BuildingArrays) {
   return geometry(b.pos, { normal: [b.normal, 3], color: [b.color, 3], aUvm: [b.uv, 2], aLayer: [b.layer, 1], aWin: [b.win, 4], aWin2: [b.win2, 2] });
@@ -77,6 +76,8 @@ export class World {
   detailRadius = 1;
   /** Building material (buildings/material.ts), set by main before tiles arrive. */
   buildingMat: THREE.Material = new THREE.MeshLambertMaterial({ vertexColors: true });
+  /** Road material (streets/material.ts), set by main. */
+  roadMat: THREE.Material = new THREE.MeshLambertMaterial({ vertexColors: true });
   /** Worker ms for buildings, last tile and last detail pass (?debug). */
   workerMs = { tile: 0, detail: 0 };
   private detailInflight = new Set<string>();
@@ -188,7 +189,7 @@ export class World {
     const gmat = flat({ map: gtex });
     disposables.push(gtex, gmat, { dispose: () => m.ground.image!.close() });
     add(new THREE.Mesh(geometry(m.ground.pos, { uv: [m.ground.uv, 2] }, m.ground.index), gmat));
-    if (m.roads.pos.length) add(new THREE.Mesh(geometry(m.roads.pos, { color: [m.roads.color, 3] }), roadMat));
+    if (m.roads.pos.length) add(new THREE.Mesh(geometry(m.roads.pos, { normal: [m.roads.normal, 3], color: [m.roads.color, 3], aRUv: [m.roads.uv, 2], aRoad: [m.roads.road, 4], aRoad2: [m.roads.road2, 2] }), this.roadMat));
     if (m.buildings.pos.length) add(new THREE.Mesh(buildingGeometry(m.buildings), this.buildingMat), true);
     if (m.buildMs != null) this.workerMs.tile = m.buildMs;
     if (m.signs) {
