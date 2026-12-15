@@ -46,6 +46,8 @@ Ask with the question form (AskUserQuestion), never as questions in plain text.
   names on signs are fine (see docs/decisions.md).
 - Folders: map data in data/, game code in src/, research in docs/.
   Ask before editing another agent's folder.
+- Consult README.md when working on the project. Keep it current whenever changes
+  affect documented behavior, setup, deployment, or data sources and credits.
 - Commit small, working changes.
 
 ## Permits
