@@ -66,7 +66,7 @@ float dash(float u, float period, float on) { float px = fwidth(u) + 1e-4; float
 
 /** S7 surfaces: texture-array layer tinted (tintable layers) or as is, plus sports lines from the pitch frame. */
 export function createSurfaceMaterial(high: boolean) {
-  const opts = { vertexColors: true, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 };
+  const opts = { vertexColors: true, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, side: THREE.DoubleSide };
   const mat = high ? new THREE.MeshStandardMaterial({ ...opts, roughness: 0.9, metalness: 0 }) : new THREE.MeshLambertMaterial(opts);
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, TEX);

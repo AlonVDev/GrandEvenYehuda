@@ -12,12 +12,13 @@ export async function createPhysics() {
     RAPIER, world,
     /** One fixed trimesh per tile: terrain grid plus every building triangle. */
     addTile(m: TileMesh) {
-      const g = m.ground.pos, b = m.buildings.pos;
-      const verts = new Float32Array(g.length + b.length);
-      verts.set(g); verts.set(b, g.length);
-      const idx = new Uint32Array(m.ground.index.length + b.length / 3);
+      // Ground grid, building massing and the raised surfaces (sidewalks, kerbs, pitches) as one trimesh.
+      const g = m.ground.pos, b = m.buildings.pos, s = m.surfaces?.surf.pos ?? new Float32Array(0);
+      const verts = new Float32Array(g.length + b.length + s.length);
+      verts.set(g); verts.set(b, g.length); verts.set(s, g.length + b.length);
+      const idx = new Uint32Array(m.ground.index.length + (b.length + s.length) / 3);
       idx.set(m.ground.index);
-      for (let i = 0, base = g.length / 3; i < b.length / 3; i++) idx[m.ground.index.length + i] = base + i;
+      for (let i = 0, base = g.length / 3; i < (b.length + s.length) / 3; i++) idx[m.ground.index.length + i] = base + i;
       return world.createCollider(RAPIER.ColliderDesc.trimesh(verts, idx));
     },
     /** Extra static triangles (near-player building details: garden walls, balconies). */

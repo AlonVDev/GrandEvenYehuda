@@ -107,9 +107,77 @@ export function surfaces(t: TileData, hAt: Height, layers: Layers = DEFAULT_LAYE
       for (const [p, q, r] of triangulate(ring, a.holes)) for (const s of [p, q, r]) { wpos.push(s[0], z, -s[1]); wuv.push(s[0], s[1]); }
     }
   }
+  sidewalksAndKerbs(o, t, hAt, L);
   void centroid;
   return { surf: o.out(), water: { pos: new Float32Array(wpos), uv: new Float32Array(wuv) } };
 }
 
 export const surfTransfer = (s: { surf: SurfArrays; water: WaterArrays }) =>
   [...Object.values(s.surf).map((a) => a.buffer), s.water.pos.buffer, s.water.uv.buffer];
+
+/** Points every <= 3 m along a polyline, with the distance along it. */
+function resample(pts: XY[], step = 3) {
+  const out: { p: XY; s: number }[] = [];
+  let s = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(l / step));
+    for (let k = 0; k < n; k++) out.push({ p: [a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n], s: s + (l * k) / n });
+    s += l;
+  }
+  out.push({ p: pts[pts.length - 1], s });
+  return out;
+}
+
+/** Offsets (left/right normals) along resampled points. */
+function normals(pts: { p: XY }[]) {
+  return pts.map((q, i) => {
+    const a = pts[Math.max(0, i - 1)].p, b = pts[Math.min(pts.length - 1, i + 1)].p, l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l] as XY;
+  });
+}
+
+/** S4: raised sidewalks (paving on top, concrete edges) and kerb stones along the roads, lowered at
+ * crossings and driveways (data kerbs[].drops). Sidewalks stand 0.15 m above the ground. */
+function sidewalksAndKerbs(o: Out, t: TileData & { kerbs?: { pts: XY[]; side?: string; drops?: [number, number, string][]; ring?: boolean }[] }, hAt: Height, L: (k: string) => number) {
+  const H = 0.15, pave: [number, number, number] = [1, 1, 1], edge = rgb('#c9c5bc');
+  for (const sw of t.sidewalks) {
+    if (sw.pts.length < 2 || (sw as { ring?: boolean }).ring) continue;
+    const P = resample(sw.pts), N = normals(P), hw = Math.max(0.8, sw.w / 2);
+    const L1 = P.map((q, i): V3 => { const x = q.p[0] + N[i][0] * hw, y = q.p[1] + N[i][1] * hw; return [x, y, hAt(x, y) + H]; });
+    const R1 = P.map((q, i): V3 => { const x = q.p[0] - N[i][0] * hw, y = q.p[1] - N[i][1] * hw; return [x, y, hAt(x, y) + H]; });
+    for (let i = 0; i < P.length - 1; i++) {
+      o.tri(R1[i], R1[i + 1], L1[i + 1], pave, L('paving_behaton')); o.tri(R1[i], L1[i + 1], L1[i], pave, L('paving_behaton'));
+      // edges down to the ground (left edge faces left, right edge faces right)
+      const dn = (p: V3): V3 => [p[0], p[1], p[2] - H - 0.12];
+      o.tri(dn(L1[i]), L1[i + 1], dn(L1[i + 1]), edge, L('curb_concrete')); o.tri(dn(L1[i]), L1[i], L1[i + 1], edge, L('curb_concrete'));
+      o.tri(dn(R1[i]), dn(R1[i + 1]), R1[i + 1], edge, L('curb_concrete')); o.tri(dn(R1[i]), R1[i + 1], R1[i], edge, L('curb_concrete'));
+    }
+  }
+  // Kerb stones: 0.22 m wide, top 0.17 m above the road edge; dropped to 0.03 m with short ramps at drops.
+  const kerbCol = rgb('#d6d2ca');
+  for (const k of t.kerbs ?? []) {
+    if (k.ring || k.pts.length < 2) continue;
+    const P = resample(k.pts, 3), N = normals(P), drops = k.drops ?? [];
+    const top = (s: number) => {
+      let h = 0.17;
+      for (const [s0, s1] of drops) { const d = Math.max(s0 - s, s - s1); h = Math.min(h, d <= 0 ? 0.03 : d < 1 ? 0.03 + 0.14 * d : 0.17); }
+      return h;
+    };
+    // The kerb sits on the road edge; its face looks towards the road (right of the line for a left kerb).
+    const toRoad = k.side === 'left' ? -1 : 1;
+    for (let i = 0; i < P.length - 1; i++) {
+      const pt = (j: number, off: number, up: boolean): V3 => {
+        const x = P[j].p[0] + N[j][0] * off * toRoad * -1, y = P[j].p[1] + N[j][1] * off * toRoad * -1;
+        return [x, y, hAt(x, y) + (up ? top(P[j].s) : -0.1)];
+      };
+      const fa = pt(i, 0, true), fb = pt(i + 1, 0, true), ba = pt(i, 0.22, true), bb = pt(i + 1, 0.22, true);
+      const fa0 = pt(i, 0, false), fb0 = pt(i + 1, 0, false);
+      const up = (a: V3, b: V3, c: V3) => { const cr = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); if (cr >= 0) o.tri(a, b, c, kerbCol, L('curb_concrete')); else o.tri(a, c, b, kerbCol, L('curb_concrete')); };
+      up(fa, fb, bb); up(fa, bb, ba);
+      // face towards the road: pick the winding whose normal points away from the back edge
+      const n1x = (fb[1] - fa[1]), n1y = -(fb[0] - fa[0]), away = (n1x * (fa[0] - ba[0]) + n1y * (fa[1] - ba[1])) > 0;
+      if (away) { o.tri(fa0, fb0, fb, shade(kerbCol, 0.9), L('curb_concrete')); o.tri(fa0, fb, fa, shade(kerbCol, 0.9), L('curb_concrete')); }
+      else { o.tri(fb0, fa0, fa, shade(kerbCol, 0.9), L('curb_concrete')); o.tri(fb0, fa, fb, shade(kerbCol, 0.9), L('curb_concrete')); }
+    }
+  }
+}
