@@ -48,7 +48,7 @@ export interface Skyline {
 /** What the worker sends back for one tile. Positions are in Three.js frame (x, elevation, -y). */
 export interface TileMesh {
   ix: number; iy: number;
-  ground: { pos: Float32Array; uv: Float32Array; index: Uint32Array; image: ImageBitmap | null };
+  ground: { pos: Float32Array; uv: Float32Array; index: Uint32Array; image: ImageBitmap | null; /** 256x256 land-cover classes (groundcls.ts) */ cls?: Uint8Array };
   roads: import('./streets/roads.ts').RoadArrays;
   /** Pitches, playgrounds, pools and water (streets/surfaces.ts). */
   surfaces: { surf: import('./streets/surfaces.ts').SurfArrays; water: import('./streets/surfaces.ts').WaterArrays };

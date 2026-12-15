@@ -14,6 +14,7 @@ import { createRoadMaterial, createSurfaceMaterial, createWaterMaterial } from '
 import { Sky } from './sky.ts';
 import { type TreeManifest, TreeSystem } from './world/treesys.ts';
 import { GrassSystem } from './world/grass.ts';
+import { setGroundLayers } from './world/groundmat.ts';
 import type { TileIndex } from './world/types.ts';
 
 const params = new URLSearchParams(location.search);
@@ -66,6 +67,8 @@ if (manifest) bmat.load(manifest, modelsUrl).catch((e) => console.warn('building
 const world = new World(index, base, scene, physics, renderer, { gen, layers: layersOf(manifest) });
 world.buildingMat = bmat.material;
 world.roadMat = createRoadMaterial(highQuality);
+world.highQuality = highQuality;
+setGroundLayers(layersOf(manifest));
 world.surfMat = createSurfaceMaterial(highQuality);
 const water = createWaterMaterial(modelsUrl, highQuality);
 world.waterMat = water.material;

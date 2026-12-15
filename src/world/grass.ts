@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { CAR_ROADS } from './mesher.ts';
 import type { TileData, XY } from './types.ts';
 import { edgeFog } from './edgefog.ts';
+import { Raster } from './raster.ts';
 
 /** Floats per clump: x, elevation, z (Three.js frame), dry (0/1). */
 export const GRASS_STRIDE = 4;
@@ -13,39 +14,9 @@ const DRY = new Set(['nature', 'scrub', 'meadow']);
 
 /** Clumps for one tile: a 1 m mask rasterised in plain JS (fast in a worker), then scattered. density = per m2. */
 export function grassPoints(t: TileData, hAt: (x: number, y: number) => number, density = 1): Float32Array {
-  const S = 256, [x0, y0] = t.bounds, mask = new Uint8Array(S * S); // row j = y0 + j (south up)
-  // Even-odd scanline fill of a polygon (with holes) with value v.
-  const fill = (rings: XY[][], v: number) => {
-    let minY = Infinity, maxY = -Infinity;
-    for (const r of rings) for (const p of r) { minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]); }
-    const j0 = Math.max(0, Math.floor(minY - y0)), j1 = Math.min(S - 1, Math.ceil(maxY - y0));
-    const xs: number[] = [];
-    for (let j = j0; j <= j1; j++) {
-      const y = y0 + j + 0.5; xs.length = 0;
-      for (const r of rings) for (let i = 0, k = r.length - 1; i < r.length; k = i++) {
-        const a = r[k], b = r[i];
-        if ((a[1] > y) !== (b[1] > y)) xs.push(a[0] + ((y - a[1]) * (b[0] - a[0])) / (b[1] - a[1]));
-      }
-      xs.sort((p, q) => p - q);
-      for (let m = 0; m + 1 < xs.length; m += 2) {
-        const i0 = Math.max(0, Math.ceil(xs[m] - x0 - 0.5)), i1 = Math.min(S - 1, Math.floor(xs[m + 1] - x0 - 0.5));
-        for (let i = i0; i <= i1; i++) mask[j * S + i] = v;
-      }
-    }
-  };
-  // Thick polyline: clear cells within half width of each segment.
-  const stroke = (pts: XY[], hw: number) => {
-    for (let n = 0; n < pts.length - 1; n++) {
-      const a = pts[n], b = pts[n + 1], dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy || 1;
-      const i0 = Math.max(0, Math.floor(Math.min(a[0], b[0]) - hw - x0)), i1 = Math.min(S - 1, Math.ceil(Math.max(a[0], b[0]) + hw - x0));
-      const j0 = Math.max(0, Math.floor(Math.min(a[1], b[1]) - hw - y0)), j1 = Math.min(S - 1, Math.ceil(Math.max(a[1], b[1]) + hw - y0));
-      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
-        const px = x0 + i + 0.5, py = y0 + j + 0.5, u = Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / l2));
-        const ex = px - a[0] - u * dx, ey = py - a[1] - u * dy;
-        if (ex * ex + ey * ey <= hw * hw) mask[j * S + i] = 0;
-      }
-    }
-  };
+  const S = 256, [x0, y0] = t.bounds, R = new Raster(x0, y0, S), mask = R.data;
+  const fill = (rings: XY[][], v: number) => R.fill(rings, v);
+  const stroke = (pts: XY[], hw: number) => R.stroke(pts, hw, 0);
   for (const a of t.areas) if (!a.ring_zone && (LUSH.has(a.kind) || DRY.has(a.kind))) fill([a.ring, ...(a.holes ?? [])], DRY.has(a.kind) ? 1 : 2);
   for (const p of t.plots ?? []) fill([p.ring, ...(p.holes ?? [])], 2);
   // Not on hard or wet ground: pitches, playgrounds, pools, water, parking, squares; buildings; roads and paths.

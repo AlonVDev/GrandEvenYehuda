@@ -7,6 +7,7 @@ import { edgeFog } from './edgefog.ts';
 import { TILE } from './geom.ts';
 import type { BuildingArrays } from './buildings/bsoup.ts';
 import { TREE_STRIDE } from './mesher.ts';
+import { createGroundMaterial } from './groundmat.ts';
 import type { FarMesh, TileEntry, TileIndex, TileMesh } from './types.ts';
 
 const key = (ix: number, iy: number) => `${ix},${iy}`;
@@ -82,6 +83,8 @@ export class World {
   detailRadius = 1;
   /** Building material (buildings/material.ts), set by main before tiles arrive. */
   buildingMat: THREE.Material = new THREE.MeshLambertMaterial({ vertexColors: true });
+  /** High graphics (Standard materials, 512 px textures). */
+  highQuality = true;
   /** Road material (streets/material.ts), set by main. */
   roadMat: THREE.Material = new THREE.MeshLambertMaterial({ vertexColors: true });
   surfMat: THREE.Material = new THREE.MeshLambertMaterial({ vertexColors: true });
@@ -194,10 +197,11 @@ export class World {
       disposables.push(o.geometry);
       return o;
     };
-    const gtex = texture(m.ground.image!, this.renderer);
-    const gmat = flat({ map: gtex });
-    disposables.push(gtex, gmat, { dispose: () => m.ground.image!.close() });
-    add(new THREE.Mesh(geometry(m.ground.pos, { uv: [m.ground.uv, 2] }, m.ground.index), gmat));
+    // Ground: real textures from the land-cover class map (S3), smooth normals from the terrain grid.
+    const gm = createGroundMaterial(m.ground.cls!, m.ix * TILE, m.iy * TILE, this.highQuality);
+    disposables.push(gm);
+    const gg = geometry(m.ground.pos, { uv: [m.ground.uv, 2] }, m.ground.index); gg.computeVertexNormals();
+    add(new THREE.Mesh(gg, gm.material));
     if (m.roads.pos.length) add(new THREE.Mesh(geometry(m.roads.pos, { normal: [m.roads.normal, 3], color: [m.roads.color, 3], aRUv: [m.roads.uv, 2], aRoad: [m.roads.road, 4], aRoad2: [m.roads.road2, 2] }), this.roadMat));
     const sf = m.surfaces.surf, wt = m.surfaces.water;
     if (sf.pos.length) add(new THREE.Mesh(geometry(sf.pos, { normal: [sf.normal, 3], color: [sf.color, 3], aUvm: [sf.uv, 2], aLayer: [sf.layer, 1], aPitch: [sf.pitch, 4], aSport: [sf.sport, 1] }), this.surfMat));

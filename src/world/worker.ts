@@ -8,6 +8,7 @@ import { BSoup, type BuildingArrays, buildingTransfer } from './buildings/bsoup.
 import { roadRibbons, roadTransfer } from './streets/roads.ts';
 import { surfTransfer, surfaces } from './streets/surfaces.ts';
 import { grassPoints } from './grass.ts';
+import { groundClasses } from './groundcls.ts';
 import { DEFAULT_LAYERS, type Layers, generate } from './buildings/generate.ts';
 
 let base = '';
@@ -20,7 +21,11 @@ const cache = new Map<string, Promise<TileData>>();
 const load = (e: TileEntry): Promise<TileData> => {
   const k = `${e.file}?v=${e.sha1}`;
   let p = cache.get(k);
-  if (!p) { p = fetch(`${base}${k}`).then((r) => r.json()); cache.set(k, p); if (cache.size > 16) cache.delete(cache.keys().next().value!); }
+  if (!p) {
+    p = fetch(`${base}${k}`).then((r) => r.json());
+    p.catch(() => cache.delete(k)); // a failed or cut-off download is retried next time, not cached
+    cache.set(k, p); if (cache.size > 16) cache.delete(cache.keys().next().value!);
+  }
   return p;
 };
 
@@ -58,11 +63,11 @@ function meshTile(t: TileData): { mesh: TileMesh; transfer: Transferable[] } {
   const g = ground(t);
   const mesh: TileMesh = {
     ix: t.ix, iy: t.iy,
-    ground: { ...g, image: bakeGround(t) },
+    ground: { ...g, image: null, cls: groundClasses(t) },
     roads: rd, surfaces: sf, buildings: bld, buildMs: ms, trees: trees(t, hAt), signs: sign, protectedIds: protectedIds(t),
     map: { image: bakeMap(t), labels: mapLabels(t, lang) },
   };
-  const transfer: Transferable[] = [g.pos.buffer, g.uv.buffer, g.index.buffer, mesh.ground.image!, ...roadTransfer(rd), ...surfTransfer(sf),
+  const transfer: Transferable[] = [g.pos.buffer, g.uv.buffer, g.index.buffer, mesh.ground.cls!.buffer, ...roadTransfer(rd), ...surfTransfer(sf),
     ...buildingTransfer(bld), mesh.trees.buffer, mesh.map.image];
   if (sign) transfer.push(sign.pos.buffer, sign.uv.buffer, sign.image);
   return { mesh, transfer };
