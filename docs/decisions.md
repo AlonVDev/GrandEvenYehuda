@@ -215,3 +215,6 @@ Every answer from the owner, newest last. Read before starting work.
 - O4 Phones: grass at lower density within 15 m.
 - O5 Street lights: rule positions in the map data, reviewable, reused for driving.
 - O1 fallback (owner): crossings confirmed from allowed photos where possible; elsewhere rule-made crossings (signals, main junctions, schools, bus stops), marked as guesses and replaced when the owner's photo walk confirms them.
+
+## 2026-12-15: Contacting the Survey of Israel
+- The owner wants to ask the Survey of Israel (MAPI) for permission to use GovMap imagery (reverses "no requests to the Survey" for v1). Draft letter in docs/outreach/mapi-request.md (Hebrew, with an English summary): private non-commercial game, derived information only, credit, asks about newer imagery and any cost (zero budget). Not sent; the owner confirms the address and text first.
