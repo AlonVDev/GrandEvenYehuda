@@ -203,3 +203,6 @@ Every answer from the owner, newest last. Read before starting work.
 
 ## 2026-12-15: Realistic everything, by generators
 - The owner: make everything else realistic too (roads, ground, sidewalks and the rest), using scripts/generators that work town-wide from the data and rules, not hand work per place. The coder writes a plan (generators for roads and markings, sidewalks and curbs, ground cover, street furniture, lighting and sky), with what the map and assets teammates must provide; the owner approves it before building.
+
+## 2026-12-15: Trees go ahead
+- The owner approved the 5 Sketchfab trees (ficus, washingtonia palm, Canary date palm, olive, cypress; CC BY, credited "Model" by Author), with simpler far versions; then the assets teammate tests bigger alternatives for jacaranda, citrus and pine.
