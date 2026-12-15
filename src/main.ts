@@ -9,45 +9,36 @@ import { UI, type Settings } from './ui.ts';
 import { setEdgeField } from './world/edgefog.ts';
 import { GIVE, PlayArea } from './world/playarea.ts';
 import { World, tileOf } from './world/tiles.ts';
-import { type Manifest, createBuildingMaterial, layersOf } from './world/buildings/material.ts';
+import { NIGHT, type Manifest, createBuildingMaterial, layersOf } from './world/buildings/material.ts';
 import { createRoadMaterial } from './world/streets/material.ts';
+import { Sky } from './sky.ts';
 import type { TileIndex } from './world/types.ts';
 
 const params = new URLSearchParams(location.search);
 const debug = params.has('debug');
-const HORIZON = new THREE.Color('#cfe3ee');
 
 const canvas = document.querySelector<HTMLCanvasElement>('#game')!;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.25;
 
 const scene = new THREE.Scene();
-scene.background = HORIZON;
-scene.fog = new THREE.Fog(HORIZON, 250, 2800);
+scene.background = new THREE.Color('#cfe3ee');
+scene.fog = new THREE.Fog('#cfe3ee', 250, 2800);
 const camera = new THREE.PerspectiveCamera(60, 1, 0.2, 8000);
 
-// Sky dome: vertex-coloured gradient that follows the camera.
-const skyGeo = new THREE.SphereGeometry(5000, 24, 12);
-const zenith = new THREE.Color('#5d9bd6'), sky = skyGeo.attributes.position;
-skyGeo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(sky.count * 3).map((_, i) => {
-  const t = Math.max(0, sky.getY(Math.floor(i / 3)) / 5000) ** 0.6;
-  return HORIZON.clone().lerp(zenith, t).toArray()[i % 3];
-}), 3));
-const skyDome = new THREE.Mesh(skyGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false }));
-skyDome.renderOrder = -1;
-scene.add(skyDome);
-
-scene.add(new THREE.HemisphereLight('#d6e9ff', '#a89a72', 1.6));
-const sun = new THREE.DirectionalLight('#fff1d6', 2.4);
-const SUN_OFFSET = new THREE.Vector3(-100, 160, 90); // afternoon sun from the south-west
+// Sky, sun, ambient and fog colour by time of day (sky.ts); the time setting picks cycle or a fixed hour.
+const sky = new Sky(scene);
+const skyDome = sky.dome, sun = sky.sun;
+const sunOffset = new THREE.Vector3();
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -90, right: 90, top: 90, bottom: -90, near: 1, far: 500 });
 sun.shadow.bias = -0.0005;
 sun.shadow.normalBias = 0.05;
-scene.add(sun, sun.target);
 
 function resize() {
   renderer.setSize(innerWidth, innerHeight, false);
@@ -95,6 +86,7 @@ function applySettings(s: Settings) {
   (scene.fog as THREE.Fog).far = low ? 1800 : 2800;
   input.sensitivity = s.sensitivity;
   input.invertY = s.invertY;
+  sky.setting = s.time;
   if (s.camera !== cameraSetting) { cameraSetting = s.camera; follow.setDistance(s.camera); }
   resize();
 }
@@ -133,7 +125,7 @@ const debugEl = document.querySelector<HTMLElement>('#debug')!;
 let frames = 0, fpsTime = 0, fps = 0;
 if (debug) {
   debugEl.hidden = false;
-  Object.assign(window, { game: { teleport, world, area, player, renderer, follow, ui, input, minimap, get pos() { const p = player.position; return { x: p.x, y: -p.z, z: p.y }; } } });
+  Object.assign(window, { game: { teleport, world, area, sky, player, renderer, follow, ui, input, minimap, get pos() { const p = player.position; return { x: p.x, y: -p.z, z: p.y }; } } });
 }
 
 let last = performance.now();
@@ -163,7 +155,9 @@ renderer.setAnimationLoop((now) => {
   player.model.visible = !follow.firstPerson; // first person: no body in the way
   skyDome.position.copy(camera.position);
   sun.target.position.copy(player.model.position);
-  sun.position.copy(player.model.position).add(SUN_OFFSET);
+  sky.update(dt);
+  NIGHT.value = sky.night;
+  sun.position.copy(player.model.position).addScaledVector(sky.lightDir(sunOffset), 220);
   renderer.render(scene, camera);
   const q = player.position;
   minimapEl.hidden = !playing;

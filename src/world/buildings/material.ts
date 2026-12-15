@@ -31,17 +31,20 @@ export const TEX_GLSL = `precision highp sampler2DArray;\nuniform sampler2DArray
 vec3 texRatio(float layer, vec2 uvm) { int li = int(layer + 0.5); vec3 t = texture(uTex, vec3(uvm / uTexInfo[li].x, layer)).rgb; return t / max(uTexAvg[li], vec3(0.02)); }
 `;
 
+/** Night factor 0..1 (sky.ts), shared by every material that lights up at night. */
+export const NIGHT = { value: 0 };
+
 export function createBuildingMaterial(high: boolean) {
-  const uniforms = TEX;
+  const uniforms = { ...TEX, uNight: NIGHT };
   const mat = high
     ? new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0 })
     : new THREE.MeshLambertMaterial({ vertexColors: true });
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, uniforms);
     sh.vertexShader = `attribute vec2 aUvm;\nattribute float aLayer;\nattribute vec4 aWin;\nattribute vec2 aWin2;
-varying vec2 vUvm;\nvarying float vLayer;\nvarying vec4 vWin;\nvarying vec2 vWin2;\n` +
-      sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvUvm = aUvm; vLayer = aLayer; vWin = aWin; vWin2 = aWin2;');
-    sh.fragmentShader = TEX_GLSL + `varying vec2 vUvm;\nvarying float vLayer;\nvarying vec4 vWin;\nvarying vec2 vWin2;\n` +
+varying vec2 vUvm;\nvarying float vLayer;\nvarying vec4 vWin;\nvarying vec2 vWin2;\nvarying float vWall;\n` +
+      sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvUvm = aUvm; vLayer = aLayer; vWin = aWin; vWin2 = aWin2; vWall = 1.0 - abs(normal.y);');
+    sh.fragmentShader = TEX_GLSL + `uniform float uNight;\nvec3 gLit = vec3(0.0);\nvarying float vWall;\nvarying vec2 vUvm;\nvarying float vLayer;\nvarying vec4 vWin;\nvarying vec2 vWin2;\n` +
       sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
 {
   int li = int(vLayer + 0.5);
@@ -67,12 +70,17 @@ varying vec2 vUvm;\nvarying float vLayer;\nvarying vec4 vWin;\nvarying vec2 vWin
         bool reveal = !frame && (fy > top - fr - rv || abs(bx) > hw - fr - rv * 0.6);
         vec3 w = frame ? frameC : reveal ? glass * 0.55 : glass;
         diffuseColor.rgb = mix(diffuseColor.rgb * 0.8, w, aa);
+        // At night about 45% of windows are lit, warm, a few cool (TV); fixed per window.
+        float wid = fract(sin(dot(vec3(floor(vUvm.x / bay), fi, floor(vWin.y * 97.0 + vUvm.y * 0.0)), vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+        if (!frame && wid < 0.45 * uNight) gLit = (wid < 0.06 ? vec3(0.25, 0.32, 0.5) : vec3(0.75, 0.48, 0.22)) * (0.8 + gy * 0.3) * uNight;
       } else if (aa < 1.0) {
         diffuseColor.rgb *= mix(0.86, 1.0, aa);
       }
     }
   }
-}`);
+  // Cheap ambient occlusion: walls darken towards the ground.
+  diffuseColor.rgb *= mix(1.0, mix(0.72, 1.0, smoothstep(-0.3, 1.6, vUvm.y)), step(0.5, vWall));
+}`).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += gLit;');
   };
   edgeFog(mat);
   return {
