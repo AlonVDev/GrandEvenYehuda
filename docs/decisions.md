@@ -190,3 +190,9 @@ Every answer from the owner, newest last. Read before starting work.
 ## 2026-12-14 (night): Realistic look; questions wait until 8:00
 - The owner: the game is not low-poly; the look is realistic / semi-realistic. CLAUDE.md and prompts.md updated (the owner's own CLAUDE.md edit was not on GitHub; the lead applied the same change). The generator plan's "keep the low-poly look" is replaced: aim for semi-realistic buildings and materials within the performance targets. Earlier choices (visible textures, shader windows, plot outlines, rule details) stand.
 - The owner is asleep: no questions until 8:00 (Israel time) on 2026-12-15. Teammates finish everything that doesn't need an answer, write their questions in their report, and stop. The lead asks all questions at 8:00 through the question form.
+
+## 2026-12-15 (8:00): Pilot approved, realistic trees, phones, photo hosts
+- Pilot approved: the building generator becomes the default for everyone.
+- Trees: get realistic CC0 tree models (assets teammate proposes 2-3 species with simpler far versions; the coder swaps them in).
+- Phones (Low graphics): everything on, near-player details included, accepting a lower frame rate (the coder's recommendation was to keep them off).
+- Photo hosts allowed: thumb.wikimedia.org, storage7.openstreetcam.org, storage13.openstreetcam.org, cdn.kartaview.org. The geographer confirms photos by looking at them; the surveyor then describes the pilot landmarks.
