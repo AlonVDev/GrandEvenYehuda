@@ -14,3 +14,5 @@ How the team uses it (lead's working rules until the exact terms are added):
 - Every use logged in docs/sources.md; the Survey of Israel credited in the game's credits.
 
 Load rule (Survey of Israel, relayed by the owner): GovMap is a fragile website; don't send many requests at once. One request at a time, at least 1-2 s apart, back off and stop on errors or slow answers, fetch once and cache in data/raw/, big jobs in small batches. Too much load could cost the permission.
+
+Owner, 2026-12-15: the permission covers everything, screenshots included. Method chosen for aerials: the GovMap viewer in a headless browser at 1 screen pixel = 1 image pixel, saving the aerial tiles it loads at full quality, with every tile request queued one at a time (1.5-2 s apart) under the load rule. API token: not issued yet as far as the owner knows.
