@@ -35,7 +35,7 @@
 | Survey of Israel orthophoto 2026 (captured 2026-11-11), via the public GovMap viewer (tile host basemaps.govmap.gov.il, layer `tms/orto2026me`, zoom 20, about 0.13 m per pixel); captured by `data/scripts/govmap_view.mjs` (one request at a time, 1.5 s or more apart, cached) | https://www.govmap.gov.il | permission from the Survey of Israel (docs/permits/govmap-survey-of-israel.md); raw tiles only in gitignored data/raw/govmap/, never shipped | imagery 2026-11-11; fetched 2026-12-15 | "Aerial imagery: Survey of Israel (המרכז למיפוי ישראל), GovMap" (to be shown in the game credits) | pilot area only so far (council street, about 300 m square, 100 tiles): checking footprints, later roof form and colour and street details; derived data only |
 | Wikimedia Commons | https://commons.wikimedia.org | per file, logged individually | Phase 3 | per file | landmark photos (none downloaded yet) |
 
-Not used (owner decision): Overture, Mapillary.
+Not used (owner decision): Mapillary.
 
 Notes
 - Overpass is a shared public service; fetches use a descriptive User-Agent, retry with delays, run rarely and results are cached in the gitignored `data/raw/`.
