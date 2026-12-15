@@ -34,7 +34,7 @@
 | ESA WorldCover 2021 land cover, via Overture base land_cover release 2026-11-18.0 (`data/scripts/fetch_landcover.py`, S3 anonymous) | https://esa-worldcover.org ; https://docs.overturemaps.org | CC BY 4.0 | 2021 imagery; fetched 2026-12-15 | "(c) ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium" | ploughed and bare-soil patches (add_landcover.py); gitignored raw/landcover.json |
 | Wikimedia Commons | https://commons.wikimedia.org | per file, logged individually | Phase 3 | per file | landmark photos (none downloaded yet) |
 
-Not used (owner decision): Overture, Mapillary, GovMap/Survey of Israel, council data, Google.
+Not used (owner decision): Overture, Mapillary.
 
 Notes
 - Overpass is a shared public service; fetches use a descriptive User-Agent, retry with delays, run rarely and results are cached in the gitignored `data/raw/`.
