@@ -106,3 +106,6 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 ## Compact spec merge and plots (2026-12-14; `scripts/merge_specs.py`, `scripts/add_plots.py`)
 - `buildings[].spec`: compact spec from `data/specs/<id>.json` (examples/ not read): values only (`{v,src,conf}` becomes `v`), only fields that differ from the rule values already in the tile, a part gets `trusted: true` when its heights come from photo/fact/owner/osm, status `default` is not shipped. None shipped yet (no specs besides examples; `--dir specs/examples --dry` shows the format).
 - `plots[]` in tiles (by the building centroid's tile): `{id (building), ring, holes?, edges[] ("street"|"side"|"back" for edge ring[i] -> ring[i+1]), area_m2}`. Approximate plot outlines: Voronoi split between buildings, clipped by road/sidewalk surfaces and 25 m from the footprint. Not parcels.
+
+## Road attributes (2026-12-15; `scripts/road_attrs.py`)
+- Road records: `lanes` (+`lanes_src: "rule"`), `roundabout` + `roundabout_c [cx, cy, r]` + `roundabout_src` (34 circles, rule: closed car way of 20-250 m joined by 3+ other ways), `sidewalk_sides {left, right}` (left/right along `pts`), `surface` always set (`surface_src: osm|rule`).

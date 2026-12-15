@@ -16,6 +16,7 @@ $PY scripts/improve_defaults.py
 if [ -f raw/overture_places.json ]; then $PY scripts/add_overture_places.py && $PY scripts/add_overture_english.py; else echo "skip add_overture_places (run fetch_overture_places.py)"; fi
 if [ -f raw/ring_overture.json ]; then $PY scripts/fill_ring_tiles.py; else echo "skip fill_ring_tiles (run fetch_ring_overture.py)"; fi
 $PY scripts/add_street_edges.py
+$PY scripts/road_attrs.py
 $PY scripts/merge_specs.py
 $PY scripts/add_plots.py
 $PY scripts/fix_tree_positions.py
