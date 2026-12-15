@@ -62,9 +62,9 @@ const [physics, index, manifest] = await Promise.all([
   createPhysics(), fetch(`${base}index.json`).then((r) => r.json() as Promise<TileIndex>),
   fetch(`${modelsUrl}manifest.json`).then((r) => r.json() as Promise<Manifest>).catch(() => null),
 ]);
-// Building generator: off by default until the owner approves the pilot; ?gen=1 turns it on.
-// Texture set and material follow the graphics setting at load.
-const gen = params.get('gen') === '1';
+// Building generator: on for everyone (owner approved the pilot, 2026-12-15); ?gen=0 shows the old boxes.
+// Texture set and material follow the graphics setting at load (Low: 256 px, Lambert).
+const gen = params.get('gen') !== '0';
 const startSettings = JSON.parse(localStorage.getItem('settings') ?? '{}') as Partial<Settings>;
 const highQuality = startSettings.quality === 'high' || ((startSettings.quality ?? 'auto') === 'auto' && !matchMedia('(pointer: coarse)').matches);
 const bmat = createBuildingMaterial(highQuality);
@@ -88,7 +88,7 @@ function applySettings(s: Settings) {
   const low = s.quality === 'low' || (s.quality === 'auto' && matchMedia('(pointer: coarse)').matches);
   renderer.setPixelRatio(low ? 1 : Math.min(devicePixelRatio, 2));
   world.radius = low ? 2 : 3;
-  world.detailRadius = low ? 0 : 1;
+  world.detailRadius = 1; // near-player details on every device, phones too (owner, 2026-12-15)
   sun.castShadow = !low;
   (scene.fog as THREE.Fog).far = low ? 1800 : 2800;
   input.sensitivity = s.sensitivity;
