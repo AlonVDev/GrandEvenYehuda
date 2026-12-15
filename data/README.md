@@ -109,3 +109,8 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 
 ## Road attributes (2026-12-15; `scripts/road_attrs.py`)
 - Road records: `lanes` (+`lanes_src: "rule"`), `roundabout` + `roundabout_c [cx, cy, r]` + `roundabout_src` (34 circles, rule: closed car way of 20-250 m joined by 3+ other ways), `sidewalk_sides {left, right}` (left/right along `pts`), `surface` always set (`surface_src: osm|rule`).
+
+## Junctions and crossings (2026-12-15; `add_junctions.py`, `add_crossings.py`)
+- `junctions[]`: `{node, x, y, ring, legs[{road (graph edge id), way, dir, width, kind, drive}], signal?, ring_zone?}`; 991 (3+ car legs), ring = corner points of the legs sorted by angle.
+- `crossings[]`: `{id, x, y, ang, road, road_w, kind zebra|signal, src osm|osm_footway|rule|photo, conf, why}`; 393 (10 OSM, 13 footway, 370 rule guesses). Rules: signalised legs, main-road junction legs, near schools and bus stops.
+- Photo hook for the geographer: `data/photos/crossings.json` = `{"v":1,"crossings":[{"x","y" (or "lat","lon"),"kind":"zebra|signal|none","photo":"<catalogue id>","conf":"sure|likely","note"}]}`. They become `src: "photo"` and drop rule crossings within 14 m; kind `none` (a photo shows no crossing) removes rule crossings within 20 m. Re-run `add_crossings.py` after editing the file.
