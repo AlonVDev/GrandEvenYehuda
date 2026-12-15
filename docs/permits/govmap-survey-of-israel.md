@@ -12,3 +12,5 @@ How the team uses it (lead's working rules until the exact terms are added):
 - Polite access: official GovMap interfaces, low request rate, no bulk mirroring.
 - Raw imagery and layers stay in data/raw/ (gitignored): never committed or shipped; only derived data (roof shapes and colours, crossings, markings, lights, trees, footprints checks) goes into the game.
 - Every use logged in docs/sources.md; the Survey of Israel credited in the game's credits.
+
+Load rule (Survey of Israel, relayed by the owner): GovMap is a fragile website; don't send many requests at once. One request at a time, at least 1-2 s apart, back off and stop on errors or slow answers, fetch once and cache in data/raw/, big jobs in small batches. Too much load could cost the permission.

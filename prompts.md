@@ -140,6 +140,11 @@ restrictions in docs/ and in agent prompts.
   keep raw imagery in data/raw/ (never committed or shipped), ship only the
   derived data, log it in docs/sources.md and credit the Survey of Israel in
   the game. Record the permit's exact scope and conditions in docs/permits/.
+  GovMap is fragile (the Survey said so): never send many requests at once.
+  One request at a time, with a pause between requests (at least 1-2 s),
+  back off and stop on any error or slow answer, fetch each tile or item once
+  and reuse the cached copy in data/raw/, and run big fetches in small
+  batches. Overloading their servers could cost us the permission.
 ```
 
 ---
