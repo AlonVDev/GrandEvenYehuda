@@ -80,7 +80,16 @@ float ln(float x, float w) { float px = fwidth(x) * 0.75 + 1e-4; return 1.0 - sm
   vec3 t = texture(uTex, vec3(vUvm / uTexInfo[li].x, vLayer)).rgb;
   diffuseColor.rgb = uTexInfo[li].y > 0.5 ? diffuseColor.rgb * t / max(uTexAvg[li], vec3(0.02)) : t * diffuseColor.rgb;
   int sp = int(vSport + 0.5);
-  if (sp > 0) {
+  if (sp >= 5) {
+    // Crossing: road asphalt underneath (darkened to match the ribbon), white bars across, stop lines if signalised.
+    diffuseColor.rgb *= vec3(0.34, 0.34, 0.36);
+    float u = vPitch.x, v = vPitch.y, hl = vPitch.z, hw = vPitch.w;
+    float zl = sp == 6 ? 1.6 : hl;
+    float bars = step(abs(u), zl) * step(0.5, fract(v / 1.0 + 0.25)) * step(abs(v), hw - 0.4);
+    float stop = sp == 6 ? ln(abs(u) - (hl - 0.5), 0.4) * step(abs(v), hw - 0.3) * step(0.0, u * v) : 0.0;
+    float wear = 0.8 + 0.2 * fract(sin(dot(floor(vUvm * 3.0), vec2(12.9898, 78.233))) * 43758.5453);
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.9, 0.9, 0.87), clamp(bars + stop, 0.0, 1.0) * wear);
+  } else if (sp > 0) {
     float u = vPitch.x, v = vPitch.y, a = vPitch.z - 1.5, b = vPitch.w - 1.5, w = 0.1, m = 0.0;
     if (sp == 3) { a = min(a, 11.9); b = min(b, 5.5); }
     if (sp == 2) { a = min(a, 14.0); b = min(b, 7.5); }

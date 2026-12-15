@@ -108,6 +108,7 @@ export function surfaces(t: TileData, hAt: Height, layers: Layers = DEFAULT_LAYE
     }
   }
   sidewalksAndKerbs(o, t, hAt, L);
+  crossingsAndIslands(o, t, hAt, L);
   void centroid;
   return { surf: o.out(), water: { pos: new Float32Array(wpos), uv: new Float32Array(wuv) } };
 }
@@ -179,5 +180,34 @@ function sidewalksAndKerbs(o: Out, t: TileData & { kerbs?: { pts: XY[]; side?: s
       if (away) { o.tri(fa0, fb0, fb, shade(kerbCol, 0.9), L('curb_concrete')); o.tri(fa0, fb, fa, shade(kerbCol, 0.9), L('curb_concrete')); }
       else { o.tri(fb0, fa0, fa, shade(kerbCol, 0.9), L('curb_concrete')); o.tri(fb0, fa, fb, shade(kerbCol, 0.9), L('curb_concrete')); }
     }
+  }
+}
+
+/** S5: zebra crossings (data crossings[]: OSM, footway, photo and rule ones) with stop lines at signalised ones,
+ * painted in the shader (sport 5/6); roundabout islands as raised lawns with a kerb. */
+function crossingsAndIslands(o: Out, t: TileData & { crossings?: { x: number; y: number; ang: number; road_w: number; kind: string }[] }, hAt: Height, L: (k: string) => number) {
+  const white: [number, number, number] = [1, 1, 1];
+  for (const c of t.crossings ?? []) {
+    const a = (c.ang * Math.PI) / 180, u: XY = [Math.cos(a), Math.sin(a)], v: XY = [-u[1], u[0]];
+    const hl = c.kind === 'signal' ? 3.4 : 1.6, hw = c.road_w / 2;
+    const P = (su: number, sv: number): V3 => { const x = c.x + u[0] * su + v[0] * sv, y = c.y + u[1] * su + v[1] * sv; return [x, y, hAt(x, y) + 0.135]; };
+    const local = (p: V3): [number, number] => [(p[0] - c.x) * u[0] + (p[1] - c.y) * u[1], (p[0] - c.x) * v[0] + (p[1] - c.y) * v[1]];
+    // Paint only: white bars across the road (0.5 m wide, 0.5 m gaps), and stop lines 1 m before signalised ones.
+    const paint: [number, number, number] = [0.85, 0.85, 0.82], zl = Math.min(hl, 1.6);
+    const quad = (u0: number, u1: number, v0: number, v1: number) => { const a = P(u0, v0), b = P(u1, v0), cc = P(u1, v1), d = P(u0, v1); o.tri(a, b, cc, paint, L('flat'), local); o.tri(a, cc, d, paint, L('flat'), local); };
+    for (let vv = -hw + 0.4; vv + 0.5 <= hw - 0.3; vv += 1) quad(-zl, zl, vv, vv + 0.5);
+    if (c.kind === 'signal') { quad(zl + 1, zl + 1.4, 0, hw - 0.3); quad(-zl - 1.4, -zl - 1, -hw + 0.3, 0); }
+  }
+  const seen = new Set<string>();
+  for (const r of t.roads as (typeof t.roads[number] & { roundabout_c?: [number, number, number] })[]) {
+    const rc = r.roundabout_c;
+    if (!rc) continue;
+    const k = `${rc[0].toFixed(1)},${rc[1].toFixed(1)}`;
+    if (seen.has(k)) continue;
+    seen.add(k);
+    const ri = rc[2] - r.w / 2 - 0.3;
+    if (ri < 1.5) continue;
+    const ring: XY[] = Array.from({ length: 24 }, (_, i) => [rc[0] + ri * Math.cos((i / 24) * Math.PI * 2), rc[1] + ri * Math.sin((i / 24) * Math.PI * 2)]);
+    slab(o, { id: `rb${k}`, kind: 'island', ring } as Area, hAt, 0.18, [1, 1, 1], L('grass'));
   }
 }
