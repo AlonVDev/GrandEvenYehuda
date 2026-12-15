@@ -25,6 +25,7 @@ $PY scripts/fix_tree_positions.py
 $PY scripts/add_gates.py
 $PY scripts/add_kerbs.py
 $PY scripts/add_lights.py
+$PY scripts/add_tree_species.py
 $PY scripts/build_skyline.py
 $PY scripts/make_sample.py
 $PY scripts/coverage_report.py

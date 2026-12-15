@@ -119,3 +119,6 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 - `plots[].gate {x, y, w, edge, src: rule, conf: guess}` (1,657 car gates on house/villa plots, on the longest street edge).
 - `kerbs[]`: `{id, road, side left|right, pts, drops[[s0, s1, "crossing"|"driveway"]] (metres along pts), ring?}`; cut where other car roads cross, so side-street mouths are gaps; 3,674 lines, 752 crossing drops, 1,645 driveway drops.
 - `lights[]`: `{id, x, y, h, arms, facing, kind pole|median, road, src: rule, conf: guess}`; 2,119: 8 m one side on residential, 10 m both sides staggered on tertiary and up, 93 double-arm 12 m on carriageway-pair medians. No OSM street lamps exist in the data. Review picture: `scripts/diag/render_street.py` to data/review/street-1.png.
+
+## Tree species (2026-12-15; `add_tree_species.py`)
+- `trees_sp[]` parallel to `trees_v2` (and `ring_trees_sp[]` to `ring_trees_v2`), codes `ficus | washingtonia | canary | olive | cypress | citrus`, `trees_sp_src: "rule"`. By context (avenue, street, park, cemetery, wild, farm, garden, other) and crown radius; see the script header. Counts: ficus 7,921, olive 4,889, cypress 2,704, citrus 1,573, canary 1,274, washingtonia 692. Re-run it after anything that changes tree order (fix_tree_positions.py).
