@@ -6,19 +6,31 @@ import type { Building, Poi, XY } from '../types.ts';
 import { pointInRing } from '../geom.ts';
 
 export type Kind = 'house' | 'villa' | 'terrace' | 'apartment_block' | 'public' | 'shop' | 'industrial' | 'religious' | 'school' | 'utility' | 'shed' | 'other';
-export type RoofForm = 'flat' | 'hipped' | 'gabled' | 'shed' | 'pyramid';
+export type RoofForm = 'flat' | 'hipped' | 'gabled' | 'shed' | 'pyramid' | 'dome';
 export type Facade = 'street' | 'back' | 'left' | 'right';
+export type Compass = 'N' | 'NE' | 'E' | 'SE' | 'S' | 'SW' | 'W' | 'NW';
+/** A facade key in a spec: relative to the street, a compass point, or all sides. */
+export type FacadeKey = Facade | Compass | 'all';
+export interface Arcade { facade?: FacadeKey; count?: number; span_m?: number; height_m?: number; form?: 'round' | 'pointed' | 'flat' | 'posts'; depth_m?: number; pier_width_m?: number; column_shape?: string; colour?: string; present?: boolean }
+export interface Awning { facade?: FacadeKey; width_m?: number; depth_m?: number; height_m?: number; drop_m?: number; colour?: string; material?: string; floor?: number }
+export interface Entrance { facade?: FacadeKey; offset_m?: number; door?: { width_m?: number; height_m?: number; type?: string; colour?: string };
+  steps?: { count?: number; rise_m?: number; width_m?: number; handrails?: boolean; material?: string }; ramp?: { length_m?: number; width_m?: number; railing?: boolean } }
+export interface FloorWindows { floor: number; pattern?: string; per_floor?: Record<string, number>; glass_ratio?: number; shutters?: boolean; bars?: boolean; glazed?: boolean }
 
 /** Compact spec as merged into the tile (values only). Loosely typed: every field optional. */
 export interface CompactSpec {
   status?: string; kind?: string;
-  parts?: { id?: string; area?: unknown; floors?: number; floor_height_m?: number; base_m?: number; trusted?: boolean;
+  main_facade?: { edge?: number };
+  awnings?: Awning[]; entrances?: Entrance[];
+  parts?: { id?: string; area?: unknown; floors?: number; arcade?: Arcade; awnings?: Awning[]; floor_height_m?: number; base_m?: number; trusted?: boolean;
     on_part?: string; inset_m?: number;
     pilotis?: { present?: boolean; height_m?: number };
     roof?: { form?: string; height_m?: number; pitch_deg?: number; colour?: string; material?: string; overhang_m?: number; parapet?: { present?: boolean; height_m?: number; colour?: string } };
-    walls?: { colour?: string; material?: string } }[];
+    walls?: { colour?: string; material?: string };
+    windows?: { pattern?: string; per_floor?: Record<string, number>; glass_ratio?: number; shutters?: boolean; bars?: boolean } }[];
   walls?: { colour?: string; material?: string; accent_colour?: string };
-  windows?: { pattern?: string; per_floor?: Record<string, number>; shutters?: boolean; glass_ratio?: number; frame_colour?: string };
+  windows?: { pattern?: string; per_floor?: Record<string, number>; shutters?: boolean; glass_ratio?: number; frame_colour?: string;
+    floors?: FloorWindows[]; glass_ratio_by_facade?: Record<string, number>; bars?: boolean };
   balconies?: { facade?: string; floors?: number[]; count_per_floor?: number; width_m?: number; depth_m?: number; railing?: string; colour?: string }[];
   roof_equipment?: { solar_heaters?: number; water_tanks?: number };
   ac_units?: number;
@@ -33,7 +45,9 @@ export interface Resolved {
   wallTop: number;
   roof: { form: RoofForm; height: number; colour: string; material: string; overhang: number; parapet: number };
   wall: { colour: string; material: string };
-  windows: { pattern: 'grid' | 'sparse' | 'ribbon' | 'none'; perFacade: Partial<Record<Facade, number>>; shutters: boolean; width: number };
+  windows: { pattern: 'grid' | 'sparse' | 'ribbon' | 'none'; perFacade: Partial<Record<FacadeKey, number>>; shutters: boolean; width: number;
+    widthByFacade: Partial<Record<FacadeKey, number>>; floors: FloorWindows[]; bars: boolean };
+  arcade: Arcade | null; awnings: Awning[]; entrances: Entrance[];
   balconies: { facades: Facade[]; floors: number[]; depth: number; width: number; railing: string; colour: string; every: number }[];
   solar: number; tanks: number; ac: number;
   shopGround: boolean;
@@ -58,8 +72,8 @@ function kindOf(b: Building, area: number): Kind {
 }
 
 /** `area` = footprint m2; `pois` = POIs of the tile (a named shop inside gives a shop front on the ground floor). */
-export function resolve(b: Building & { spec?: CompactSpec }, area: number, pois: Poi[] = []): Resolved {
-  const sp = b.spec ?? {}, part = sp.parts?.[0] ?? {}, rand = rng(`gen${b.id}`);
+export function resolve(b: Building & { spec?: CompactSpec }, area: number, pois: Poi[] = [], partIndex = 0): Resolved {
+  const sp = b.spec ?? {}, part = sp.parts?.[partIndex] ?? {}, rand = rng(`gen${b.id}${partIndex || ''}`);
   const kind = (sp.kind as Kind) ?? kindOf(b, area);
   const shopGround = kind === 'shop' || pois.some((p) => p.name && !/^(public_transport|highway):/.test(p.kind) && pointInRing(p.x, p.y, b.ring));
   // Heights: the record's h is floors x 3.1 m + 1 m roof allowance (improve_heights.py).
@@ -79,7 +93,7 @@ export function resolve(b: Building & { spec?: CompactSpec }, area: number, pois
 
   const r = part.roof ?? {};
   const formRaw = r.form ?? b.roof;
-  const form: RoofForm = formRaw === 'hipped' || formRaw === 'gabled' || formRaw === 'shed' || formRaw === 'pyramid' ? formRaw : formRaw === 'pyramidal' ? 'pyramid' : formRaw === 'skillion' ? 'shed' : 'flat';
+  const form: RoofForm = formRaw === 'dome' ? 'dome' : formRaw === 'cylinder_flat' ? 'flat' : formRaw === 'hipped' || formRaw === 'gabled' || formRaw === 'shed' || formRaw === 'pyramid' ? formRaw : formRaw === 'pyramidal' ? 'pyramid' : formRaw === 'skillion' ? 'shed' : 'flat';
   const pitched = form !== 'flat';
   const material = r.material ?? b.roof_material ?? (pitched ? 'clay_tile' : 'bitumen');
   const roof = {
@@ -93,13 +107,17 @@ export function resolve(b: Building & { spec?: CompactSpec }, area: number, pois
     colour: part.walls?.colour ?? sp.walls?.colour ?? b.color ?? WALLS[Math.floor(rand() * WALLS.length)],
     material: part.walls?.material ?? sp.walls?.material ?? b.wall_material ?? 'plaster',
   };
-  const w = sp.windows ?? {};
+  const w = { ...(sp.windows ?? {}), ...(part.windows ?? {}) };
   const pattern = (w.pattern as Resolved['windows']['pattern']) ?? (kind === 'shed' ? 'none' : kind === 'industrial' ? 'sparse' : 'grid');
   const windows = {
     pattern, perFacade: (w.per_floor ?? {}) as Partial<Record<Facade, number>>,
     shutters: w.shutters ?? (kind === 'house' || kind === 'villa' || kind === 'apartment_block' || kind === 'terrace'),
     width: Math.min(0.85, Math.max(0.25, (w.glass_ratio ?? (kind === 'public' || kind === 'school' ? 0.25 : 0.18)) * 3)),
+    widthByFacade: Object.fromEntries(Object.entries(sp.windows?.glass_ratio_by_facade ?? {}).map(([k, v]) => [k, Math.min(0.85, Math.max(0.15, v * 3))])),
+    floors: sp.windows?.floors ?? [], bars: w.bars ?? false,
   };
+  const arcade = part.arcade && part.arcade.present !== false ? part.arcade : null;
+  const awnings = [...(sp.awnings ?? []), ...(part.awnings ?? [])], entrances = partIndex === 0 ? sp.entrances ?? [] : [];
   // Rule details (owner decision D4): balconies on blocks and some villas, AC units on blocks.
   const balconies: Resolved['balconies'] = sp.balconies?.map((x) => ({
     facades: [(x.facade as Facade) ?? 'street'], floors: x.floors ?? range(1, floors), depth: x.depth_m ?? 1.4, width: x.width_m ?? 0,
@@ -111,7 +129,7 @@ export function resolve(b: Building & { spec?: CompactSpec }, area: number, pois
   const solar = sp.roof_equipment?.solar_heaters ?? b.solar_heaters ?? (homey && !pitched ? flats : 0);
   const tanks = sp.roof_equipment?.water_tanks ?? (kind === 'apartment_block' && !pitched ? Math.ceil(flats / 2) : 0);
   const ac = sp.ac_units ?? (kind === 'apartment_block' ? flats : kind === 'shop' || kind === 'public' ? 2 : homey ? 1 : 0);
-  return { kind, floors, floorH, base, pilotis, wallTop, roof, wall, windows, balconies, solar, tanks, ac, shopGround };
+  return { kind, floors, floorH, base, pilotis, wallTop, roof, wall, windows, balconies, solar, tanks, ac, shopGround, arcade, awnings, entrances };
 }
 
 const range = (a: number, b: number) => Array.from({ length: Math.max(0, b - a) }, (_, i) => a + i);
@@ -130,9 +148,15 @@ export function facades(ring: XY[], street: XY | null): Facade[] {
   });
 }
 
-/** Outward normal of the record's street edge (index into the record's own ring order), or null. */
-export function streetNormal(b: Building & { street_edge?: { i: number } | null }): XY | null {
-  const e = b.street_edge;
+/** Compass point an outward normal faces (data frame: +y north). */
+export function compassOf(n: XY): Compass {
+  const a = (Math.atan2(n[0], n[1]) * 180) / Math.PI; // 0 = north, 90 = east
+  return (['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'] as Compass[])[((Math.round(a / 45) % 8) + 8) % 8];
+}
+
+/** Outward normal of the main facade (spec main_facade, else the record's street edge), or null. */
+export function streetNormal(b: Building & { street_edge?: { i: number } | null; spec?: CompactSpec }): XY | null {
+  const e = b.spec?.main_facade?.edge != null ? { i: b.spec.main_facade.edge } : b.street_edge;
   if (!e || e.i == null) return null;
   const r = b.ring, p = r[e.i], q = r[(e.i + 1) % r.length];
   if (!p || !q) return null;

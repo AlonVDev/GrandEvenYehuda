@@ -6,7 +6,7 @@ import { ShapeUtils, Vector2 } from 'three';
 import { centroid, orientedBox, pointInRing, rgb, rng, signedArea } from '../geom.ts';
 import type { Building, Plot, Poi, XY } from '../types.ts';
 import { BSoup, type Paint, type RGB, type V3, type Win } from './bsoup.ts';
-import { type Facade, type Resolved, facades, resolve, streetNormal } from './spec.ts';
+import { type Awning, type Facade, type Resolved, compassOf, facades, resolve, streetNormal } from './spec.ts';
 
 export type Height = (x: number, y: number) => number;
 /** Texture layer per material name (public/models/manifest.json). */
@@ -71,79 +71,146 @@ export interface GenContext { layers?: Layers; pois?: Poi[]; plot?: Plot; detail
 
 /** Generate one building into `mass` (and `ctx.detail`). Returns the resolved description (for tests and stats). */
 export function generate(b: Building, hAt: Height, mass: BSoup, ctx: GenContext = {}): Resolved {
+  const foot = ccw(b.ring, true), holes = (b.holes ?? []).map((h) => ccw(h, false));
+  const parts = b.spec?.parts ?? [];
+  const simple = parts.length <= 1 && !(parts[0]?.area && parts[0].area !== 'all') && !parts[0]?.on_part;
+  if (simple) return genPart(b, foot, holes, hAt, mass, ctx, 0, null, true);
+  // Several volumes (spec parts): each its own outline (area ring, circle or the footprint), parts on a part start
+  // on its top, inset; the first ground part also gets the plot walls and the door.
+  const done = new Map<string, { ring: XY[]; top: number }>();
+  let first: Resolved | null = null;
+  const order = parts.map((_, i) => i).sort((a, c) => (parts[a].on_part ? 1 : 0) - (parts[c].on_part ? 1 : 0));
+  let groundDone = false;
+  for (const i of order) {
+    const part = parts[i], parent = part.on_part ? done.get(part.on_part) : undefined;
+    let ring = partRing(part.area, foot, hAt);
+    if (parent && (!part.area || part.area === 'all')) ring = offsetRing(parent.ring, -(part.inset_m ?? 0));
+    if (!ring || ring.length < 3 || Math.abs(signedArea(ring)) < 1) continue;
+    const R = genPart(b, ring, ring === foot ? holes : [], hAt, mass, ctx, i, parent ? parent.top : null, !parent && !groundDone);
+    if (!parent) groundDone = true;
+    first ??= R;
+    const [cx, cy] = centroid(ring);
+    done.set(part.id ?? `p${i}`, { ring, top: (parent ? parent.top : hAt(cx, cy)) + R.wallTop + (R.roof.form === 'flat' ? 0 : 0) });
+  }
+  return first ?? genPart(b, foot, holes, hAt, mass, ctx, 0, null, true);
+}
+
+/** Outline of a spec part: its own ring, a circle, or the whole footprint. */
+function partRing(area: unknown, foot: XY[], hAt: Height): XY[] {
+  void hAt;
+  if (!area || area === 'all') return foot;
+  const a = area as { ring?: XY[]; circle?: { centre?: XY | 'centroid'; r_m?: number | 'inscribed' } };
+  if (a.ring) return ccw(a.ring, true);
+  if (a.circle) {
+    const c: XY = Array.isArray(a.circle.centre) ? a.circle.centre : centroid(foot);
+    const r = typeof a.circle.r_m === 'number' ? a.circle.r_m
+      : Math.min(...foot.map((p, i) => { const q = foot[(i + 1) % foot.length]; const t = Math.max(0, Math.min(1, ((c[0] - p[0]) * (q[0] - p[0]) + (c[1] - p[1]) * (q[1] - p[1])) / (len(p, q) ** 2 || 1))); return Math.hypot(c[0] - p[0] - t * (q[0] - p[0]), c[1] - p[1] - t * (q[1] - p[1])); }));
+    return Array.from({ length: 28 }, (_, k): XY => [c[0] + r * Math.cos((k / 28) * Math.PI * 2), c[1] + r * Math.sin((k / 28) * Math.PI * 2)]);
+  }
+  return foot;
+}
+
+/** One volume. `zBase`: the top of the part it stands on (null = on the ground). `ground`: gets plot walls. */
+function genPart(b: Building, ring: XY[], holes: XY[][], hAt: Height, mass: BSoup, ctx: GenContext, partIndex: number, zBase: number | null, ground: boolean): Resolved {
   const L = { ...DEFAULT_LAYERS, ...(ctx.layers ?? {}) }, detail = ctx.detail ?? null;
-  const ring = ccw(b.ring, true), holes = (b.holes ?? []).map((h) => ccw(h, false));
   const area = Math.abs(signedArea(ring));
-  const R = resolve(b, area, ctx.pois);
+  const R = resolve(b, area, ctx.pois, partIndex);
   const [cx, cy] = centroid(ring);
-  const g = hAt(cx, cy), gmin = Math.min(...ring.map((p) => hAt(p[0], p[1]))) - 0.3;
-  const rand = rng(`det${b.id}`);
+  const g = zBase ?? hAt(cx, cy), gmin = zBase ?? Math.min(...ring.map((p) => hAt(p[0], p[1]))) - 0.3;
+  const rand = rng(`det${b.id}${partIndex || ''}`);
   const wallCol = rgb(R.wall.colour), wallLayer = L[R.wall.material] ?? L.plaster;
   const fac = facades(ring, streetNormal(b));
+  const comp = ring.map((p, i) => compassOf(outward(p, ring[(i + 1) % ring.length])));
+  const is = (i: number, key?: string) => !key || key === 'all' || key === fac[i] || key === comp[i];
   const top = g + R.wallTop, parapetTop = top + R.roof.parapet;
   const floor0 = R.base + R.pilotis; // floor 0 above the centroid ground
 
   // Bays per edge: the same numbers drive the shader windows and the detail sills.
+  const pick = <T,>(m: Partial<Record<string, T>>, i: number) => m[fac[i]] ?? m[comp[i]] ?? m.all;
   const bays = ring.map((p, i) => {
     const q = ring[(i + 1) % ring.length], l = len(p, q);
-    if (R.windows.pattern === 'none' || l < 2.4) return { n: 0, bay: 0 };
-    const want = R.windows.perFacade[fac[i]];
-    const n = want != null ? Math.round(want * Math.min(1, l / longestOf(ring, fac, fac[i]))) : Math.max(1, Math.round(l / (R.windows.pattern === 'sparse' ? 7 : R.windows.pattern === 'ribbon' ? 1.6 : WINDOW_BAY)));
-    return n > 0 ? { n, bay: l / n } : { n: 0, bay: 0 };
+    if (R.windows.pattern === 'none' || l < 2.4) return { n: 0, bay: 0, w: R.windows.width };
+    const want = pick(R.windows.perFacade, i);
+    const n = want != null ? Math.round(want * Math.min(1, l / longestOf(ring, (k) => pick(R.windows.perFacade, k) === want))) : Math.max(1, Math.round(l / (R.windows.pattern === 'sparse' ? 7 : R.windows.pattern === 'ribbon' ? 1.6 : WINDOW_BAY)));
+    return n > 0 ? { n, bay: l / n, w: pick(R.windows.widthByFacade, i) ?? R.windows.width } : { n: 0, bay: 0, w: R.windows.width };
   });
   const shop = R.shopGround && !R.pilotis;
+  const arcH = R.arcade ? Math.min(R.wallTop - R.base, R.arcade.height_m ?? Math.min(R.floorH, 4)) : 0;
 
-  // --- walls (exact footprint), plinth, pilotis ---
+  // --- walls (exact outline), plinth, pilotis, per-floor window overrides, arcade ---
   const plinthPaint: Paint = { col: shade(wallCol, 0.82), layer: wallLayer };
   ring.forEach((p, i) => {
-    const q = ring[(i + 1) % ring.length], { bay } = bays[i];
-    const win: Win = [R.floorH, bay, R.floors, floor0, R.windows.width, shop ? 1 : 0];
-    if (R.pilotis) {
-      mass.wall(p, q, top - R.floors * R.floorH, parapetTop, g, { col: wallCol, layer: wallLayer, win });
-    } else {
-      if (R.base > 0.05) mass.wall(p, q, gmin, g + R.base, g, plinthPaint);
-      mass.wall(p, q, R.base > 0.05 ? g + R.base : gmin, parapetTop, g, { col: wallCol, layer: wallLayer, win });
+    const q = ring[(i + 1) % ring.length], { bay, w } = bays[i];
+    const paint = (win?: Win): Paint => ({ col: wallCol, layer: wallLayer, win });
+    let z0 = R.pilotis ? top - R.floors * R.floorH : R.base > 0.05 ? g + R.base : gmin;
+    if (!R.pilotis && R.base > 0.05) mass.wall(p, q, gmin, g + R.base, g, plinthPaint);
+    if (R.arcade && is(i, R.arcade.facade) && len(p, q) > 2) {
+      arcade(mass, p, q, g + R.base, g + R.base + arcH, R, wallCol, wallLayer, L, detail);
+      z0 = g + R.base + arcH;
     }
+    if (R.windows.floors.length) {
+      // Storey bands, each with its own pattern; then the parapet band.
+      for (let f = 0; f < R.floors; f++) {
+        const fo = R.windows.floors.find((x) => x.floor === f), zf = g + floor0 + f * R.floorH, zt = zf + R.floorH;
+        if (zt <= z0) continue;
+        const none = fo?.pattern === 'none' || fo?.glazed === false;
+        const fn = fo?.per_floor ? pick(fo.per_floor, i) : undefined, l = len(p, q);
+        const fb = none ? 0 : fn != null ? (fn > 0 ? l / fn : 0) : bay;
+        const fw = fo?.glass_ratio != null ? Math.min(0.85, Math.max(0.15, fo.glass_ratio * 3)) : w;
+        mass.wall(p, q, Math.max(z0, f === 0 ? z0 : zf), zt, g, paint([R.floorH, fb, 1, floor0 + f * R.floorH, fw, shop && f === 0 ? 1 : 0]));
+      }
+      mass.wall(p, q, Math.max(z0, top), parapetTop, g, paint());
+    } else mass.wall(p, q, z0, parapetTop, g, paint([R.floorH, bay, R.floors, floor0, w, shop ? 1 : 0]));
   });
   for (const h of holes) h.forEach((p, i) => mass.wall(p, h[(i + 1) % h.length], gmin, parapetTop, g, { col: wallCol, layer: wallLayer }));
   if (R.pilotis) pilotis(mass, ring, g, gmin, g + R.pilotis, wallCol, wallLayer, L);
 
   // --- roof ---
   const roofCol = rgb(R.roof.colour), roofLayer = L[R.roof.material] ?? L.concrete;
-  if (R.roof.form === 'flat' || holes.length) {
+  if (R.roof.form === 'dome') dome(mass, ring, top, roofCol, roofLayer);
+  else if (R.roof.form === 'flat' || holes.length) {
     flatRoof(mass, ring, holes, top, R.roof.parapet, wallCol, wallLayer, roofCol, roofLayer, L);
   } else pitchedRoof(mass, b, ring, top, R, wallCol, wallLayer, roofCol, roofLayer);
 
-  // --- plot walls, fences, gates, hedges (data plot outlines, owner decision D3) ---
   if (!detail) return R;
   // Plot walls are near-player detail: about 2/3 of a tile's triangles would otherwise be garden walls far away.
   // A plot barely larger than the footprint (thin plot) has no garden to wall in.
-  if (ctx.plot && Math.abs(signedArea(ctx.plot.ring)) > area + 12) plotWalls(detail, ctx.plot, hAt, R, wallCol, L, rand);
-  // --- detail: sills, shutter boxes, door, balconies, AC units, roof equipment ---
+  if (ground && ctx.plot && Math.abs(signedArea(ctx.plot.ring)) > Math.abs(signedArea(b.ring)) + 12) plotWalls(detail, ctx.plot, hAt, R, wallCol, L, rand);
+  // --- detail: sills, shutter boxes, bars, door/entrances, awnings, balconies, AC units, roof equipment ---
   const frame: Paint = { col: rgb('#e9e6df'), layer: L.flat };
   const shutter: Paint = { col: rgb('#d8d4cc'), layer: L.flat };
+  const barP: Paint = { col: rgb('#2c2e30'), layer: L.flat };
   ring.forEach((p, i) => {
-    const q = ring[(i + 1) % ring.length], { n, bay } = bays[i];
+    const q = ring[(i + 1) % ring.length], { n, bay, w } = bays[i];
     if (!n) return;
     const l = len(p, q), u: XY = [(q[0] - p[0]) / l, (q[1] - p[1]) / l], o = outward(p, q);
     for (let f = 0; f < R.floors; f++) {
-      const isShop = shop && f === 0, fz = g + floor0 + f * R.floorH, ww = bay * (isShop ? 0.85 : R.windows.width);
+      const fo = R.windows.floors.find((x) => x.floor === f);
+      if (fo?.pattern === 'none' || fo?.per_floor) continue; // overridden storeys: painted only
+      const isShop = shop && f === 0, fz = g + floor0 + f * R.floorH, ww = bay * (isShop ? 0.85 : w);
+      if (R.arcade && is(i, R.arcade.facade) && fz < g + R.base + arcH) continue;
       const sill = fz + sillOf(isShop), wtop = fz + topOf(R.floorH, isShop);
+      const bars = fo?.bars ?? (R.windows.bars && f === 0);
       for (let k = 0; k < n; k++) {
         const t = (k + 0.5) * bay, x = p[0] + u[0] * t, y = p[1] + u[1] * t;
         if (!isShop) detail.ledge(x, y, u, ww / 2 + 0.06, 0.1, sill - 0.06, sill, frame);
-        if (R.windows.shutters && !isShop) detail.ledge(x, y, u, ww / 2 + 0.03, 0.14, wtop, wtop + 0.2, shutter);
+        if ((fo?.shutters ?? R.windows.shutters) && !isShop) detail.ledge(x, y, u, ww / 2 + 0.03, 0.14, wtop, wtop + 0.2, shutter);
+        if (bars) for (let m = 1; m * 0.12 < ww; m++) detail.box(x + u[0] * (m * 0.12 - ww / 2) + o[0] * 0.06, y + u[1] * (m * 0.12 - ww / 2) + o[1] * 0.06, u, 0.012, 0.012, sill, wtop, barP);
       }
     }
   });
-  door(detail, ring, fac, bays, g + R.base, R, shop, L);
+  if (zBase == null) {
+    if (R.entrances.length) entrances(detail, ring, is, hAt, g + R.base, R, L);
+    else if (ground) door(detail, ring, fac, bays, g + R.base, R, shop, L);
+  }
+  for (const a of R.awnings) awnings(detail, ring, is, g, R, a);
   balconies(detail, ring, fac, bays, g + floor0, R, L);
   acUnits(detail, ring, fac, bays, g + floor0, R, L, rand);
-  if (R.roof.form === 'flat' && !holes.length) roofEquipment(detail, ring, top, R, L, rand);
+  if (R.roof.form === 'flat' && !holes.length && ring.length < 20) roofEquipment(detail, ring, top, R, L, rand);
   return R;
 }
 
-const longestOf = (ring: XY[], fac: Facade[], f: Facade) => Math.max(1, ...ring.map((p, i) => (fac[i] === f ? len(p, ring[(i + 1) % ring.length]) : 0)));
+const longestOf = (ring: XY[], same: (i: number) => boolean) => Math.max(1, ...ring.map((p, i) => (same(i) ? len(p, ring[(i + 1) % ring.length]) : 0)));
 
 function capRing(s: BSoup, ring: XY[], holes: XY[][], z: number, p: Paint, up = true) {
   const v = (r: XY[]) => r.map((q) => new Vector2(q[0], q[1]));
@@ -407,4 +474,102 @@ function wallSeg(s: BSoup, A: XY, B: XY, inw: XY, t: number, h: number, hAt: Hei
   s.wall(Ao, Bo, za + from, za + h, za, side, zb + from, zb + h);
   s.wall(Bi, Ai, zb + from, zb + h, zb, side, za + from, za + h);
   s.quad([Ao[0], Ao[1], za + h], [Bo[0], Bo[1], zb + h], [Bi[0], Bi[1], zb + h], [Ai[0], Ai[1], za + h], Ao, Bo, Bi, Ai, top);
+}
+
+/** Arcade or colonnade along one edge: recessed wall, piers, and arches (round, pointed), lintels (flat) or
+ * slim posts, with a soffit; the edge's wall continues above. */
+function arcade(s: BSoup, p: XY, q: XY, z0: number, z1: number, R: Resolved, wallCol: RGB, wallLayer: number, L: Layers, detail: BSoup | null) {
+  const a = R.arcade!, l = len(p, q), u: XY = [(q[0] - p[0]) / l, (q[1] - p[1]) / l], o = outward(p, q);
+  const depth = a.depth_m ?? 2.5, pier = a.form === 'posts' ? 0.25 : a.pier_width_m ?? 0.6, n = Math.max(1, a.count ?? Math.round(l / (a.span_m ? a.span_m + pier : 3.5)));
+  const col = a.colour ? rgb(a.colour) : wallCol, paint: Paint = { col, layer: wallLayer };
+  const back = (t: XY): XY => [t[0] - o[0] * depth, t[1] - o[1] * depth];
+  // Recessed wall with the doors and windows behind, its ends, and the soffit.
+  s.wall(back(p), back(q), z0, z1, z0, { col: shade(wallCol, 0.95), layer: wallLayer, win: [z1 - z0, l / n, 1, 0, 0.45, 0] });
+  s.wall(p, back(p), z0, z1, z0, paint); s.wall(back(q), q, z0, z1, z0, paint);
+  const sof: Paint = { col: shade(col, 0.8), layer: wallLayer };
+  s.flat([p[0], p[1], z1], [q[0], q[1], z1], [back(q)[0], back(q)[1], z1], sof, false);
+  s.flat([p[0], p[1], z1], [back(q)[0], back(q)[1], z1], [back(p)[0], back(p)[1], z1], sof, false);
+  const span = (l - pier * (n + 1)) / n;
+  if (span <= 0.3) { s.wall(p, q, z0, z1, z0, paint); return; }
+  for (let k = 0; k <= n; k++) { // piers (or posts), a little proud of the face
+    const t = pier / 2 + k * (span + pier), x = p[0] + u[0] * t - o[0] * 0.15, y = p[1] + u[1] * t - o[1] * 0.15;
+    if (a.form === 'posts') s.cylinder(x, y, pier / 2, z0, z1, paint, 10); else s.box(x, y, u, pier / 2, 0.2, z0, z1, paint);
+  }
+  // Arch faces: the wall between pier tops and the arcade top, cut by the arch curve.
+  const at = (t: number, z: number): V3 => [p[0] + u[0] * t, p[1] + u[1] * t, z];
+  for (let k = 0; k < n; k++) {
+    const t0 = pier + k * (span + pier), t1 = t0 + span, r = span / 2, beam = a.form === 'flat' || a.form === 'posts';
+    const spring = beam ? z1 - 0.45 : Math.max(z0 + 1.6, z1 - (a.form === 'pointed' ? r * 1.35 : r) - 0.35);
+    const curve: [number, number][] = [];
+    for (let j = 0; j <= 8; j++) {
+      const ang = Math.PI * (1 - j / 8), dx = Math.cos(ang) * r;
+      const dz = beam ? 0 : a.form === 'pointed' ? Math.sin(ang) * r * 1.35 * (1 - 0.25 * Math.abs(Math.cos(ang))) : Math.sin(ang) * r;
+      curve.push([t0 + r + dx, spring + dz]);
+    }
+    for (let j = 0; j < curve.length - 1; j++) {
+      const [ta, za] = curve[j], [tb, zb] = curve[j + 1];
+      s.quad(at(ta, za), at(tb, zb), at(tb, z1), at(ta, z1), [ta, za - z0], [tb, zb - z0], [tb, z1 - z0], [ta, z1 - z0], paint);
+    }
+    // Intrados (the underside of the arch), so the opening has depth.
+    for (let j = 0; j < curve.length - 1 && !beam; j++) {
+      const [ta, za] = curve[j], [tb, zb] = curve[j + 1], A = at(ta, za), B = at(tb, zb);
+      s.quad(A, [A[0] - o[0] * 0.4, A[1] - o[1] * 0.4, za], [B[0] - o[0] * 0.4, B[1] - o[1] * 0.4, zb], B, [0, 0], [0.4, 0], [0.4, 1], [0, 1], sof);
+    }
+  }
+  void detail; void L;
+}
+
+/** Dome over a round (or any convex) outline. */
+function dome(s: BSoup, ring: XY[], top: number, col: RGB, layer: number) {
+  const [cx, cy] = centroid(ring), paint: Paint = { col, layer };
+  const r = Math.max(...ring.map((p) => Math.hypot(p[0] - cx, p[1] - cy)));
+  const rows = 6, pt = (p: XY, k: number): V3 => {
+    const a = (k / rows) * (Math.PI / 2), f = Math.cos(a);
+    return [cx + (p[0] - cx) * f, cy + (p[1] - cy) * f, top + Math.sin(a) * r * 0.85];
+  };
+  for (let k = 0; k < rows; k++) for (let i = 0; i < ring.length; i++) {
+    const p = ring[i], q = ring[(i + 1) % ring.length], A = pt(p, k), B = pt(q, k), C = pt(q, k + 1), D = pt(p, k + 1);
+    s.quad(A, B, C, D, [A[0], A[1]], [B[0], B[1]], [C[0], C[1]], [D[0], D[1]], paint);
+  }
+}
+
+/** Entrances from the spec: door, steps (out from the wall), ramp beside them. */
+function entrances(s: BSoup, ring: XY[], is: (i: number, key?: string) => boolean, hAt: Height, zFloor: number, R: Resolved, L: Layers) {
+  for (const e of R.entrances) {
+    const i = ring.findIndex((_, k) => is(k, e.facade ?? 'street') && len(ring[k], ring[(k + 1) % ring.length]) > 1.5);
+    if (i < 0) continue;
+    const p = ring[i], q = ring[(i + 1) % ring.length], l = len(p, q), u: XY = [(q[0] - p[0]) / l, (q[1] - p[1]) / l], o = outward(p, q);
+    const t = Math.min(l - 0.6, Math.max(0.6, e.offset_m ?? l / 2)), x = p[0] + u[0] * t, y = p[1] + u[1] * t;
+    const dw = e.door?.width_m ?? 1.1, dh = e.door?.height_m ?? 2.2;
+    s.box(x + o[0] * 0.03, y + o[1] * 0.03, u, dw / 2, 0.03, zFloor, zFloor + dh, { col: rgb(e.door?.colour ?? '#5a4636'), layer: L.flat });
+    const ground = hAt(x + o[0] * 1.5, y + o[1] * 1.5), stone: Paint = { col: rgb('#d8d2c4'), layer: L.stone ?? L.concrete };
+    const n = e.steps?.count ?? Math.max(0, Math.round((zFloor - ground) / 0.16)), rise = n ? (zFloor - ground) / n : 0, sw = e.steps?.width_m ?? dw + 0.8;
+    for (let k = 0; k < n; k++) { // top step against the wall, each lower one 0.3 m further out
+      const d = 0.3 * (k + 1);
+      s.box(x + o[0] * d / 2, y + o[1] * d / 2, u, sw / 2, d / 2, ground - 0.2, zFloor - rise * k, stone);
+    }
+    if (e.ramp) {
+      const rl = e.ramp.length_m ?? 6, rw = e.ramp.width_m ?? 1.3, rx = x + u[0] * (sw / 2 + rw / 2 + 0.1), ry = y + u[1] * (sw / 2 + rw / 2 + 0.1);
+      const A: V3 = [rx - u[0] * rw / 2, ry - u[1] * rw / 2, zFloor], B: V3 = [rx + u[0] * rw / 2, ry + u[1] * rw / 2, zFloor];
+      const C: V3 = [B[0] + o[0] * rl, B[1] + o[1] * rl, ground], D: V3 = [A[0] + o[0] * rl, A[1] + o[1] * rl, ground];
+      s.quad(A, D, C, B, [0, 0], [rl, 0], [rl, rw], [0, rw], { col: rgb('#c9c4b8'), layer: L.concrete });
+    }
+  }
+}
+
+/** Awning on a facade: a sloped canopy from the wall with two side cheeks. */
+function awnings(s: BSoup, ring: XY[], is: (i: number, key?: string) => boolean, g: number, R: Resolved, a: Awning) {
+  ring.forEach((p, i) => {
+    if (!is(i, a.facade ?? 'street')) return;
+    const q = ring[(i + 1) % ring.length], l = len(p, q);
+    if (l < 2) return;
+    const u: XY = [(q[0] - p[0]) / l, (q[1] - p[1]) / l], o = outward(p, q), w = Math.min(l - 0.2, a.width_m ?? l * 0.8), d = a.depth_m ?? 1.2;
+    const z = g + (a.height_m ?? R.base + (a.floor ?? 0) * R.floorH + 2.6), drop = a.drop_m ?? 0.5;
+    const c: XY = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+    const A: V3 = [c[0] - u[0] * w / 2 + o[0] * 0.02, c[1] - u[1] * w / 2 + o[1] * 0.02, z], B: V3 = [c[0] + u[0] * w / 2 + o[0] * 0.02, c[1] + u[1] * w / 2 + o[1] * 0.02, z];
+    const C: V3 = [B[0] + o[0] * d, B[1] + o[1] * d, z - drop], D: V3 = [A[0] + o[0] * d, A[1] + o[1] * d, z - drop];
+    const paint: Paint = { col: rgb(a.colour ?? '#8a3b2e'), layer: 0 };
+    s.quad(A, D, C, B, [0, 0], [d, 0], [d, w], [0, w], paint); s.quad(A, B, C, D, [0, 0], [w, 0], [w, d], [0, d], paint);
+    s.tri(A, [A[0], A[1], z - drop], D, [0, 0], [0, 1], [1, 1], paint); s.tri(B, C, [B[0], B[1], z - drop], [0, 0], [1, 1], [0, 1], paint);
+  });
 }

@@ -6,7 +6,7 @@ import { terrainFn } from '../mesher.ts';
 import type { Building, TileData, XY } from '../types.ts';
 import { BSoup } from './bsoup.ts';
 import { generate, offsetRing, rectangles } from './generate.ts';
-import { facades, resolve } from './spec.ts';
+import { compassOf, facades, resolve } from './spec.ts';
 
 const tile = (f: string): TileData => JSON.parse(readFileSync(new URL(`../../../data/chunks/${f}`, import.meta.url), 'utf8'));
 const box = (w: number, d: number): XY[] => [[0, 0], [w, 0], [w, d], [0, d]];
@@ -83,4 +83,33 @@ test('every building on the start tiles generates; same input, same output', () 
     generate(b, hAt, a1, { pois: t.pois }); generate(b, hAt, a2, { pois: t.pois });
     assert.deepEqual(a1.pos, a2.pos);
   }
+});
+
+test('spec features: parts on parts, round part with dome, arcade, entrance with steps, awning, per-storey windows', () => {
+  const b: Building = {
+    id: 'w9', type: 'yes', ring: box(20, 12), h: 8, roof: 'flat', street_edge: { i: 0 },
+    spec: {
+      main_facade: { edge: 0 },
+      parts: [
+        { id: 'main', floors: 2, floor_height_m: 3.4, base_m: 0.6, trusted: true, arcade: { facade: 'street', count: 4, form: 'round', height_m: 3.2, depth_m: 2 } },
+        { id: 'top', on_part: 'main', inset_m: 2, floors: 1, floor_height_m: 3, trusted: true },
+        { id: 'tank', area: { circle: { centre: [5, 6], r_m: 2 } }, floors: 1, floor_height_m: 9, trusted: true, roof: { form: 'dome' } },
+      ],
+      entrances: [{ facade: 'street', offset_m: 4, steps: { count: 3 }, ramp: { length_m: 5 } }],
+      awnings: [{ facade: 'E', width_m: 4 }],
+      windows: { floors: [{ floor: 0, pattern: 'none' }, { floor: 1, per_floor: { street: 5 } }], bars: true },
+    },
+  };
+  const m = new BSoup(), d = new BSoup();
+  generate(b, flat, m, { detail: d });
+  const mo = m.out(), dout = d.out();
+  assert.ok(mo.pos.every(Number.isFinite) && dout.pos.every(Number.isFinite));
+  const ys = mo.pos.filter((_, i) => i % 3 === 1);
+  assert.ok(Math.max(...ys) > 50 + 0.6 + 6.8 + 2.9, 'the part on top stands on the main part');
+  assert.ok(Math.max(...ys) > 59 + 1, 'the dome rises over the 9 m tank');
+  assert.ok(dout.pos.length / 9 > 40, 'steps, ramp, awning and bars in the detail');
+});
+
+test('compass facades: an edge facing east is E', () => {
+  assert.equal(compassOf([1, 0]), 'E'); assert.equal(compassOf([0, 1]), 'N'); assert.equal(compassOf([-0.7, -0.7]), 'SW');
 });
