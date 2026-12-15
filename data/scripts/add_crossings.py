@@ -66,9 +66,15 @@ def main():
                     if p.geom_type != "Point": continue
                     X, Y, a = along(r["pts"], g.project(p)); add(3, X, Y, a, r["id"].split("_p")[0], r["w"], "zebra", "osm_footway", "inferred", "footway crosses road"); n_fw += 1
     # 4 rules
+    swl = [LineString(r["pts"]) for T in tiles.values() for r in T["sidewalks"] + [x for x in T["roads"] if x["kind"] in ("footway", "cycleway", "pedestrian")]]
+    swt = STRtree(swl)
+    def walk_near(x, y, r=3.5): return any(swl[k].distance(Point(x, y)) <= r for k in swt.query(Point(x, y).buffer(r)))
+    def both_sides(x, y, ang, w):
+        a = math.radians(ang) + math.pi / 2; d = w / 2 + 1.6
+        return walk_near(x + math.cos(a) * d, y + math.sin(a) * d) and walk_near(x - math.cos(a) * d, y - math.sin(a) * d)
     for T in tiles.values():
         for j in T["junctions"]:
-            sig = j.get("signal"); s = 1.2 * max(l["width"] for l in j["legs"]) / 2 + 1
+            sig = j.get("signal"); mainrule = []; s = 1.2 * max(l["width"] for l in j["legs"]) / 2 + 1
             for l in j["legs"]:
                 e = edges.get(l["road"])
                 if not e or e["len"] < 25 or l["way"] in rbw: continue
@@ -76,7 +82,10 @@ def main():
                     st = (math.hypot(e["pts"][0][0] - j["x"], e["pts"][0][1] - j["y"]) < 0.6)
                     pts = e["pts"] if st else e["pts"][::-1]
                     X, Y, a = along(pts, s + (3.0 if sig else 2.5))
-                    add(4 if sig else 5, X, Y, a, l["way"], l["width"], "signal" if sig else "zebra", "rule", "guess", "signalised junction leg" if sig else "main-road junction leg", **({"ring_zone": True} if j.get("ring_zone") else {}))
+                    if sig: add(4, X, Y, a, l["way"], l["width"], "signal", "rule", "guess", "signalised junction leg", **({"ring_zone": True} if j.get("ring_zone") else {}))
+                    elif both_sides(X, Y, a, l["width"]): mainrule.append((-l["width"], X, Y, a, l["way"], l["width"], j))
+            for _, X, Y, a, way, w, jj in sorted(mainrule)[:1 if len(j["legs"]) == 3 else 2]:      # 1 per three-way junction, 2 per four-way: the widest legs with a walkway on both sides
+                add(5, X, Y, a, way, w, "zebra", "rule", "guess", "main-road junction leg (walkway on both sides)", **({"ring_zone": True} if jj.get("ring_zone") else {}))
     for T in tiles.values():
         for p in T["pois"]:
             if p.get("ring"): continue
