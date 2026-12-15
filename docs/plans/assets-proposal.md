@@ -178,3 +178,19 @@ Verdict: simplify works on pine and island_tree_02 (crude but tree-shaped), fail
 - Poly Haven has no human character models (the listing contains none).
 - CC0 candidates (not downloaded; hosts blocked or hand download): Quaternius "Universal Base Characters" and animation library (CC0, rigged, stylised rather than realistic, hand download needed); MakeHuman (the exported models can be used as CC0, realistic, needs the tool and a rig, not tested); Mixamo characters are NOT CC0 (Adobe terms), do not use.
 - A realistic rigged human plus walk/run/drive animations in CC0 is hard to find; a semi-realistic Quaternius character is the practical option. Generic faces are fine (no identifiable people).
+
+### Trees update (2026-12-15): wider search BLOCKED, no verified shortlist yet
+Owner's choice: find more realistic game-ready tree models (CC0 / CC BY / CC BY-SA all fine, credited). I could not search any candidate library from this session, so there is NO ranked shortlist with checked links, triangle counts or thumbnails. I am not listing models from memory.
+
+Tried once each, all refused by the session network settings (HTTP 403): api.sketchfab.com, sketchfab.com, www.blenderkit.com, itch.io, 3d.si.edu (Smithsonian 3D), free3d.com, www.cgtrader.com, www.turbosquid.com, polycam.ai. github.com pages are 403 but raw.githubusercontent.com works: the Khronos glTF Sample Assets contain only two potted plants (CC0/CC BY), no trees.
+Not tried: poly.pizza, kenney.nl, opengameart.org (known to block scripts or refused earlier); the owner chose realistic over stylised anyway.
+
+#### What I need to continue
+1. Hosts to allow: api.sketchfab.com and sketchfab.com (search and thumbnails; search API is public, as far as I know), and the Sketchfab download host (a CDN named in the download response, I will report it after the first call). Optional: www.blenderkit.com and its asset CDN, 3d.si.edu (Smithsonian has few Israeli trees, low priority), itch.io (free asset packs, only pack pages, downloads need clicking), www.cgtrader.com / free3d.com (downloads need a login, low priority).
+2. Sketchfab downloads need a free Sketchfab account and an API token (Settings > Password & API > API token), sent as "Authorization: Token ...". Only models marked downloadable with a CC licence can be fetched, and the glTF download is a zip. Ask the owner to paste the token through the secure credential form (host api.sketchfab.com), never in chat.
+3. BlenderKit free models need a login and the add-on; skip unless Sketchfab lacks a species. Owner hand-download of individual models into data/raw/ is the fallback for any site that refuses scripts.
+
+#### Search plan once allowed (queries, filters, picks)
+Filter: downloadable, licence CC0 / CC BY / CC BY-SA, sorted by likes, under about 10k tris preferred (or with LODs), glTF available, textures included. Per species, pick the best one by: realism, triangle count, whether leaves are alpha cards (good) or loose geometry (heavy), texture size, licence.
+Species queries: ficus (Ficus microcarpa / benjamina), jacaranda, washingtonia palm and date palm (Phoenix), Aleppo pine / stone pine, cypress (Cupressus sempervirens), olive, citrus (orange/lemon tree), eucalyptus, carob, bougainvillea shrub.
+Each pick is recorded with: link, author, licence and required credit, triangle count, texture sizes, format, a thumbnail path, and a row for docs/sources.md. Then the same prep as above: simplify to LOD0/LOD1, impostor atlas, webp textures, budget per the tree plan.
