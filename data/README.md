@@ -125,3 +125,7 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 
 ## Bus stops (2026-12-15; `add_bus_stops.py`)
 - `bus_stops[]`: `{id, poi, x, y, name?, road, side left|right, facing (deg, from the stop toward the road), shelter, bench, shelter_src: "rule", moved?, ring_zone?}`; 82 stops (81 next to a road), 44 with a rule-guessed shelter+bench (tertiary or larger roads).
+
+## Land cover details (2026-12-15; `fetch_landcover.py`, `add_landcover.py`)
+- New area kinds (laid on top of the OSM land use, so the game paints them after farmland): `orchard` (5; dense tree clusters inside farmland, `row_dir`, `row_share`, `row_spacing`, `trees`; `src: "rule_orchard"`), `ploughed` (28; WorldCover crop, `row_dir`), `bare_soil` (45; WorldCover barren, outside mapped open areas); both `src: "worldcover"` (ESA WorldCover 2021 via Overture, CC BY 4.0, from `raw/landcover.json`). No sand exists in the sources.
+- Pitch/sports areas get `sport_guess` (football 3, basketball 4, tennis 4, pumptrack 2, other 32) and `sport_src: "rule"`; OSM `sport` tags were not kept.

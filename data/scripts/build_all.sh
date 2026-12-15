@@ -27,6 +27,7 @@ $PY scripts/add_kerbs.py
 $PY scripts/add_lights.py
 $PY scripts/add_bus_stops.py
 $PY scripts/add_tree_species.py
+if [ -f raw/landcover.json ]; then $PY scripts/add_landcover.py; else echo "skip add_landcover (run fetch_landcover.py)"; fi
 $PY scripts/build_skyline.py
 $PY scripts/make_sample.py
 $PY scripts/coverage_report.py
