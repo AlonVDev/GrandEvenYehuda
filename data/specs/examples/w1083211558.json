@@ -70,6 +70,13 @@
       "conf": "guess"
      }
     }
+   },
+   "arcade": {
+    "present": {
+     "v": false,
+     "src": "rule",
+     "conf": "guess"
+    }
    }
   },
   {
@@ -123,7 +130,35 @@
    "v": true,
    "src": "rule",
    "conf": "guess"
-  }
+  },
+  "glass_ratio_by_facade": {
+   "street": {
+    "v": 0.22,
+    "src": "rule",
+    "conf": "guess"
+   },
+   "back": {
+    "v": 0.12,
+    "src": "rule",
+    "conf": "guess"
+   }
+  },
+  "floors": [
+   {
+    "floor": 0,
+    "glazed": {
+     "v": true,
+     "src": "rule",
+     "conf": "guess"
+    },
+    "bars": {
+     "v": true,
+     "src": "rule",
+     "conf": "guess"
+    },
+    "note": "example per-storey override: barred ground-floor windows"
+   }
+  ]
  },
  "balconies": [
   {
@@ -167,5 +202,57 @@
   "v": 6,
   "src": "rule",
   "conf": "guess"
- }
+ },
+ "main_facade": {
+  "edge": 0,
+  "src": "rule",
+  "conf": "guess",
+  "note": "example: edge index into the tile ring; real specs set it from photos"
+ },
+ "entrances": [
+  {
+   "facade": "street",
+   "door": {
+    "type": "glass",
+    "width_m": {
+     "v": 1.4,
+     "src": "rule",
+     "conf": "guess"
+    }
+   },
+   "steps": {
+    "count": {
+     "v": 3,
+     "src": "rule",
+     "conf": "guess"
+    },
+    "rise_m": {
+     "v": 0.16,
+     "src": "rule",
+     "conf": "guess"
+    },
+    "handrails": {
+     "v": 2,
+     "src": "rule",
+     "conf": "guess"
+    }
+   }
+  }
+ ],
+ "awnings": [
+  {
+   "facade": "street",
+   "width_m": {
+    "v": 2.4,
+    "src": "rule",
+    "conf": "guess"
+   },
+   "depth_m": {
+    "v": 1.2,
+    "src": "rule",
+    "conf": "guess"
+   },
+   "material": "metal"
+  }
+ ]
 }

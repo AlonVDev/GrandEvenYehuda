@@ -417,5 +417,11 @@
    "conf": "inferred"
   }
  ],
- "notes": "The arcade is on the NNE face = tile ring edge 3 (16.4 m), which is NOT the tile street_edge (i=2, the 11.8 m ESE edge, road w1571343142). Facade is therefore given as compass \"N\". Depth of the arcade (4.5 m) and of the hall behind are estimates from the 11.8 m footprint depth. Round arches have no field: the arcade is encoded as pilotis (6 columns), the arches would need a new field. Not in schema: a large metal menorah statue (about 4 m) west of the arcade, striped grey and cream paving in the forecourt, a lower white side block east of the arcade (see p1 right edge; probably outside the footprint). Hall roof ridge height above canopy and the south and west faces are unseen. Photos 2021-03-19, heading about 180 deg in p1 (catalogue)."
+ "notes": "The arcade is on the NNE face = tile ring edge 3 (16.4 m), which is NOT the tile street_edge (i=2, the 11.8 m ESE edge, road w1571343142). Facade is therefore given as compass \"N\". Depth of the arcade (4.5 m) and of the hall behind are estimates from the 11.8 m footprint depth. Round arches have no field: the arcade is encoded as pilotis (6 columns), the arches would need a new field. Not in schema: a large metal menorah statue (about 4 m) west of the arcade, striped grey and cream paving in the forecourt, a lower white side block east of the arcade (see p1 right edge; probably outside the footprint). Hall roof ridge height above canopy and the south and west faces are unseen. Photos 2021-03-19, heading about 180 deg in p1 (catalogue).",
+ "main_facade": {
+  "edge": 3,
+  "src": "photo",
+  "conf": "known",
+  "note": "arcade faces NNE (photographed), not the nearest-road edge 2 (surveyor report; edge index into the tile ring)"
+ }
 }

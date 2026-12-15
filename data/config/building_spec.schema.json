@@ -88,6 +88,48 @@
   },
   "notes": {
    "type": "string"
+  },
+  "main_facade": {
+   "type": "object",
+   "required": [
+    "edge"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "edge": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "index of the footprint edge (edge i runs from ring[i] to ring[(i+1) % n] of the tile ring) that carries the main facade / entrance. Overrides the tile's `street_edge` for this building (add_street_edges.py)."
+    },
+    "facade": {
+     "$ref": "#/$defs/facade"
+    },
+    "src": {
+     "$ref": "#/$defs/src"
+    },
+    "conf": {
+     "$ref": "#/$defs/conf"
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "awnings": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/awning"
+   },
+   "default": [],
+   "description": "fabric or metal awnings and canopies over doors and shop fronts"
+  },
+  "entrances": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/entrance"
+   },
+   "default": [],
+   "description": "doors with the steps or ramp in front of them"
   }
  },
  "$defs": {
@@ -289,12 +331,16 @@
     "left",
     "right",
     "N",
+    "NE",
     "E",
+    "SE",
     "S",
+    "SW",
     "W",
+    "NW",
     "all"
    ],
-   "description": "street = side facing the nearest road (the generator resolves it from the footprint); left/right as seen from the street"
+   "description": "street = side facing the nearest road (tile `street_edge`, or the spec's `main_facade` when given); left/right as seen from the street; 8-point compass for the rest (compass = direction the facade faces, outward)"
   },
   "material": {
    "enum": [
@@ -319,7 +365,7 @@
      "type": "string"
     },
     "area": {
-     "description": "Which footprint area the part covers. Default \"all\". A sub-polygon (local metres, same frame as tiles) is allowed for wings and towers.",
+     "description": "Which footprint area the part covers. Default \"all\". A sub-polygon (local metres, same frame as tiles) is allowed for wings and towers. A round part: {\"circle\": {\"centre\": \"centroid\", \"r_m\": 6}} (tanks, towers); pair it with roof.form cylinder_flat or dome.",
      "oneOf": [
       {
        "const": "all"
@@ -358,6 +404,51 @@
           "left_half",
           "right_half"
          ]
+        }
+       }
+      },
+      {
+       "type": "object",
+       "required": [
+        "circle"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "circle": {
+         "type": "object",
+         "required": [
+          "r_m"
+         ],
+         "properties": {
+          "centre": {
+           "description": "[x, y] in local metres or \"centroid\" (default) of the tile footprint",
+           "oneOf": [
+            {
+             "const": "centroid"
+            },
+            {
+             "type": "array",
+             "items": {
+              "type": "number"
+             },
+             "minItems": 2,
+             "maxItems": 2
+            }
+           ]
+          },
+          "r_m": {
+           "oneOf": [
+            {
+             "type": "number",
+             "exclusiveMinimum": 0
+            },
+            {
+             "const": "inscribed"
+            }
+           ],
+           "description": "radius in metres, or \"inscribed\" = the largest circle inside the footprint"
+          }
+         }
         }
        }
       }
@@ -409,6 +500,15 @@
     "inset_m": {
      "$ref": "#/$defs/sourced_num",
      "description": "set-back from the outline of the part it stands on (or from the footprint), in metres, e.g. 1.5 for a penthouse floor. Default 0."
+    },
+    "arcade": {
+     "$ref": "#/$defs/arcade"
+    },
+    "awnings": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/awning"
+     }
     }
    }
   },
@@ -589,6 +689,63 @@
     "glass_ratio": {
      "$ref": "#/$defs/sourced_num",
      "description": "share of facade covered by glass, 0-1. Default 0.18; shops and public buildings higher"
+    },
+    "glass_ratio_by_facade": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/sourced_num"
+     },
+     "propertyNames": {
+      "$ref": "#/$defs/facade"
+     },
+     "description": "glass share 0-1 per facade (a shop front 0.6, a side wall 0.05); overrides glass_ratio"
+    },
+    "floors": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "floor"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "floor": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "0 = ground floor, 1 = first above ground"
+       },
+       "pattern": {
+        "$ref": "#/$defs/meta"
+       },
+       "per_floor": {
+        "type": "object",
+        "additionalProperties": {
+         "$ref": "#/$defs/sourced_int"
+        }
+       },
+       "glass_ratio": {
+        "$ref": "#/$defs/sourced_num"
+       },
+       "shutters": {
+        "$ref": "#/$defs/sourced_bool"
+       },
+       "bars": {
+        "$ref": "#/$defs/sourced_bool"
+       },
+       "glazed": {
+        "$ref": "#/$defs/sourced_bool",
+        "description": "false = openings without glass (derelict)"
+       },
+       "note": {
+        "type": "string"
+       }
+      }
+     },
+     "description": "overrides for single storeys, e.g. ground floor shop front, barred ground windows, upper floors only"
+    },
+    "bars": {
+     "$ref": "#/$defs/sourced_bool",
+     "description": "window bars on the whole building, default false"
     }
    }
   },
@@ -812,6 +969,191 @@
     "poi_id": {
      "type": "string",
      "description": "id of the POI in the tile, if any (protected from targets)"
+    }
+   }
+  },
+  "awning": {
+   "type": "object",
+   "required": [
+    "facade"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "facade": {
+     "$ref": "#/$defs/facade"
+    },
+    "part": {
+     "type": "string"
+    },
+    "width_m": {
+     "$ref": "#/$defs/sourced_num"
+    },
+    "depth_m": {
+     "$ref": "#/$defs/sourced_num"
+    },
+    "height_m": {
+     "$ref": "#/$defs/sourced_num",
+     "description": "underside above the pavement, default 2.6"
+    },
+    "drop_m": {
+     "$ref": "#/$defs/sourced_num",
+     "description": "front valance drop, default 0.3"
+    },
+    "colour": {
+     "$ref": "#/$defs/sourced_colour"
+    },
+    "material": {
+     "enum": [
+      "fabric",
+      "metal",
+      "glass",
+      "concrete"
+     ]
+    },
+    "floor": {
+     "type": "integer",
+     "minimum": 0
+    }
+   }
+  },
+  "entrance": {
+   "type": "object",
+   "required": [
+    "facade"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "facade": {
+     "$ref": "#/$defs/facade"
+    },
+    "part": {
+     "type": "string"
+    },
+    "offset_m": {
+     "$ref": "#/$defs/sourced_num",
+     "description": "position along the facade from its left end seen from outside; default centred"
+    },
+    "door": {
+     "type": "object",
+     "properties": {
+      "width_m": {
+       "$ref": "#/$defs/sourced_num"
+      },
+      "height_m": {
+       "$ref": "#/$defs/sourced_num"
+      },
+      "type": {
+       "enum": [
+        "steel",
+        "glass",
+        "wood",
+        "metal_grille",
+        "none"
+       ]
+      },
+      "colour": {
+       "$ref": "#/$defs/sourced_colour"
+      }
+     }
+    },
+    "steps": {
+     "type": "object",
+     "properties": {
+      "count": {
+       "$ref": "#/$defs/sourced_int"
+      },
+      "rise_m": {
+       "$ref": "#/$defs/sourced_num"
+      },
+      "width_m": {
+       "$ref": "#/$defs/sourced_num"
+      },
+      "handrails": {
+       "$ref": "#/$defs/sourced_int"
+      },
+      "material": {
+       "$ref": "#/$defs/material"
+      }
+     },
+     "description": "stairs up to the door"
+    },
+    "ramp": {
+     "type": "object",
+     "properties": {
+      "length_m": {
+       "$ref": "#/$defs/sourced_num"
+      },
+      "width_m": {
+       "$ref": "#/$defs/sourced_num"
+      },
+      "railing": {
+       "type": "boolean"
+      }
+     }
+    }
+   }
+  },
+  "arcade": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "open arcade or colonnade along one facade (a row of arches or posts in front of a wall)",
+   "properties": {
+    "present": {
+     "$ref": "#/$defs/sourced_bool"
+    },
+    "facade": {
+     "$ref": "#/$defs/facade"
+    },
+    "count": {
+     "$ref": "#/$defs/sourced_int",
+     "description": "number of openings (bays)"
+    },
+    "span_m": {
+     "$ref": "#/$defs/sourced_num",
+     "description": "clear width of one opening"
+    },
+    "height_m": {
+     "$ref": "#/$defs/sourced_num",
+     "description": "height of the openings to the springing or lintel"
+    },
+    "form": {
+     "allOf": [
+      {
+       "$ref": "#/$defs/meta"
+      },
+      {
+       "type": "object",
+       "required": [
+        "v"
+       ],
+       "properties": {
+        "v": {
+         "enum": [
+          "round",
+          "pointed",
+          "flat",
+          "posts"
+         ]
+        }
+       }
+      }
+     ],
+     "description": "round or pointed arches, flat lintel, or bare posts (colonnade)"
+    },
+    "depth_m": {
+     "$ref": "#/$defs/sourced_num"
+    },
+    "pier_width_m": {
+     "$ref": "#/$defs/sourced_num"
+    },
+    "column_shape": {
+     "enum": [
+      "square",
+      "round"
+     ]
+    },
+    "colour": {
+     "$ref": "#/$defs/sourced_colour"
     }
    }
   }

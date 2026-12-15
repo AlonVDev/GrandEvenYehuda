@@ -302,5 +302,11 @@
   "note": "at least four wall units (one in the upper ribbon window, three on the ground floor sides); count may be higher"
  },
  "signs": [],
- "notes": "Entrance facade is on the WSW face (tile ring edge 3, 10.8 m, compass about 237 deg, so \"W\"), not on the tile street_edge (i=6, a 3.4 m chamfer facing NNW): the street_edge for this building looks wrong for the entrance; map teammate please check which road the shop front faces. The white fabric awning (about 8 m wide, 1.8 m deep, #F2EEE0) over the shop door has no field in the schema. Three steps and two handrails at the entrance; stone-clad low garden wall; a palm and shrubs in front. Tenant shop signs change between photos (blue \"dig\" panel in p2, to-let banners in p1 and p3), so no sign recorded; no bank sign is left. Upper floor windows and the stepped cube shapes are approximate: the stepped parts on the right in p1 are one more cube volume, not modelled. Not seen: the north and east faces. Photos 2021-03-19."
+ "notes": "Entrance facade is on the WSW face (tile ring edge 3, 10.8 m, compass about 237 deg, so \"W\"), not on the tile street_edge (i=6, a 3.4 m chamfer facing NNW): the street_edge for this building looks wrong for the entrance; map teammate please check which road the shop front faces. The white fabric awning (about 8 m wide, 1.8 m deep, #F2EEE0) over the shop door has no field in the schema. Three steps and two handrails at the entrance; stone-clad low garden wall; a palm and shrubs in front. Tenant shop signs change between photos (blue \"dig\" panel in p2, to-let banners in p1 and p3), so no sign recorded; no bank sign is left. Upper floor windows and the stepped cube shapes are approximate: the stepped parts on the right in p1 are one more cube volume, not modelled. Not seen: the north and east faces. Photos 2021-03-19.",
+ "main_facade": {
+  "edge": 3,
+  "src": "photo",
+  "conf": "known",
+  "note": "shop entrance on the WSW face (photographed); the 3.4 m chamfer is not the front (surveyor report; edge index into the tile ring)"
+ }
 }

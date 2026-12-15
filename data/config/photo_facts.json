@@ -236,21 +236,22 @@
   ],
   "color": {
    "v": "#F1EFE9",
-   "conf": "known"
+   "conf": "guess"
   },
   "floors": {
    "v": 1,
-   "conf": "known"
+   "conf": "guess"
   },
   "roof": {
    "v": "flat",
-   "conf": "known"
+   "conf": "guess"
   },
   "height_m": {
    "v": 4.5,
-   "conf": "inferred",
+   "conf": "guess",
    "note": "1 storey pump house (known)"
-  }
+  },
+  "disputed": "Photo identity disputed 2026-12-15: the geographer's catalogue and the surveyor read Dongi well photos 4, 6, 8 and 9 as the same house, w1083704049 (unsure). Facts below kept but lowered to guess."
  },
  "w1082860942": {
   "name_en": "Reservoir pump house",
@@ -259,7 +260,37 @@
   ],
   "color": {
    "v": "#EEE9DF",
+   "conf": "guess"
+  },
+  "floors": {
+   "v": 1,
+   "conf": "guess"
+  },
+  "roof": {
+   "v": "flat",
+   "conf": "guess"
+  },
+  "height_m": {
+   "v": 4.5,
+   "conf": "guess",
+   "note": "1 storey pump house (known)"
+  },
+  "disputed": "Photo identity disputed 2026-12-15: the geographer's catalogue and the surveyor read Dongi well photos 4, 6, 8 and 9 as the same house, w1083704049 (unsure). Facts below kept but lowered to guess."
+ },
+ "w1083211405": {
+  "name_en": "Round concrete reservoir (Dongi site)",
+  "photos": [
+   "Dongi well - 1",
+   "Dongi well - 2"
+  ],
+  "shape": {
+   "v": "cylinder",
    "conf": "known"
+  },
+  "color": {
+   "v": "#B0ACA0",
+   "conf": "inferred",
+   "note": "board-marked bare concrete"
   },
   "floors": {
    "v": 1,
@@ -267,12 +298,41 @@
   },
   "roof": {
    "v": "flat",
-   "conf": "known"
+   "conf": "inferred",
+   "note": "top not visible"
+  },
+  "height_m": {
+   "v": 8.0,
+   "conf": "guess",
+   "note": "read from the 12 m diameter; photos from below give no scale"
+  }
+ },
+ "w1083704049": {
+  "name_en": "Dongi well house (pump house on a plinth)",
+  "photos": [
+   "Dongi well - 4",
+   "Dongi well - 6",
+   "Dongi well - 8",
+   "Dongi well - 9"
+  ],
+  "color": {
+   "v": "#F1EFE9",
+   "conf": "inferred",
+   "note": "white plaster"
+  },
+  "floors": {
+   "v": 1,
+   "conf": "inferred"
+  },
+  "roof": {
+   "v": "flat",
+   "conf": "inferred",
+   "note": "flat roof with overhang"
   },
   "height_m": {
    "v": 4.5,
-   "conf": "inferred",
-   "note": "1 storey pump house (known)"
+   "conf": "guess",
+   "note": "small pump house on a 1 m plinth; the surveyor spec sets the parts"
   }
  }
 }

@@ -10,6 +10,7 @@ $PY scripts/build_tiles.py chunks | tail -3
 $PY scripts/build_records.py
 $PY scripts/trim_to_playarea.py
 $PY scripts/build_records.py --fill
+$PY scripts/apply_photo_facts.py
 $PY scripts/improve_heights.py
 if [ -f raw/gba_crop.json ]; then $PY scripts/improve_heights_gba.py; else echo "skip improve_heights_gba (run fetch_gba.py)"; fi
 $PY scripts/improve_defaults.py

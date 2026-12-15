@@ -46,7 +46,7 @@ def compact(sp, b):
     if parts: out["parts"] = parts
     w = {k: val(v) for k, v in (sp.get("walls") or {}).items() if {"colour": b.get("color"), "material": b.get("wall_material")}.get(k) != val(v)}
     if w: out["walls"] = w
-    for k in ("windows", "balconies", "plot", "signs"):
+    for k in ("windows", "balconies", "plot", "signs", "awnings", "entrances"):
         if sp.get(k): out[k] = val(sp[k])
     if sp.get("ac_units"): out["ac_units"] = val(sp["ac_units"])
     re_ = {k: val(v) for k, v in (sp.get("roof_equipment") or {}).items() if not (k == "solar_heaters" and b.get("solar_heaters") == val(v))}

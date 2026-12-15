@@ -391,5 +391,11 @@
    "conf": "known"
   }
  ],
- "notes": "Not in the batch list; written because the colonnade photos \"Yechiel house - 2\" and \"- 3\" show this footprint better than the museum footprint. Identity inferred (conf inferred): the catalogue lists them for w1083704041 (likely) and w1083704043 (unsure); the 14 m wide five-column colonnade matches the 14 m west edge of this ring (edge 0, faces W, heading 100 deg in the catalogue) while the museum facade is 25 m wide with no colonnade. The tile street_edge is i=2 (east, road w1083704042), a different face from the colonnade. Depth of the porch (3 m) is a guess. The banner sign on the porch and a historic tractor on the lawn are visible; the tractor and the blue-paved disabled parking bay are not in the schema. Photos 2021-03-19."
+ "notes": "Not in the batch list; written because the colonnade photos \"Yechiel house - 2\" and \"- 3\" show this footprint better than the museum footprint. Identity inferred (conf inferred): the catalogue lists them for w1083704041 (likely) and w1083704043 (unsure); the 14 m wide five-column colonnade matches the 14 m west edge of this ring (edge 0, faces W, heading 100 deg in the catalogue) while the museum facade is 25 m wide with no colonnade. The tile street_edge is i=2 (east, road w1083704042), a different face from the colonnade. Depth of the porch (3 m) is a guess. The banner sign on the porch and a historic tractor on the lawn are visible; the tractor and the blue-paved disabled parking bay are not in the schema. Photos 2021-03-19.",
+ "main_facade": {
+  "edge": 0,
+  "src": "photo",
+  "conf": "inferred",
+  "note": "colonnade faces W (photographed) (surveyor report; edge index into the tile ring)"
+ }
 }

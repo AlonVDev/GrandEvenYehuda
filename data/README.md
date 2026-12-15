@@ -132,3 +132,9 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 
 ## Plazas, pedestrian areas, surfaces (2026-12-15; `add_plazas.py`)
 - Areas get `surface` + `surface_src: "rule"`: parking `asphalt` (+ `bays`, `bay_dir` for lots of 120 m2 or more; 80 lots), playground `rubber` (27), pitches by `sport_guess` (45). New derived area kinds `pedestrian` (10 pieces, paving_stones, `road`) and `plaza` (1, the closed pedestrian loop of the central square), `src: "derived"`, rebuilt each run.
+
+## Spec conflicts fixed (2026-12-15)
+- `street_edge`: a spec's `main_facade.edge` overrides it (`src: "spec"`: synagogue edge 3, Leumi bank edge 3, Beit Yechiel hall edge 0); edges under 5 m are skipped when a longer facing edge exists, and the longest of the edges within 2 m of the nearest one wins.
+- `scripts/apply_photo_facts.py` (before improve_heights.py) applies photo facts to tiles and records: `shape` (cylinder), `color_src: "photo"`, `levels`, `roof_src: "photo"`. New facts: round reservoir w1083211405 (cylinder, flat roof, 8 m guess, no longer a hipped red-tile villa) and the Dongi well house w1083704049. The pump-house facts on w1083704044 and w1082860942 are lowered to guess with a `disputed` note (the photos they cite show w1083704049 per the catalogue and the surveyor).
+- Guard house w1087141032: the OSM ring is a plain 4-point rectangle 11 x 24 m (267 m2) with no sub-structure; nothing in the data says whether it includes a yard. The spec's 6.5 x 6.5 m sub-rectangle stays until a wide photo (see specs/photo_walk.md) settles it.
+- Merged: `merge_specs.py` ships the 8 surveyor specs into the tiles as `spec`.
