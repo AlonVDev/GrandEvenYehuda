@@ -12,7 +12,7 @@ import type { FarMesh, TileEntry, TileIndex, TileMesh } from './types.ts';
 const key = (ix: number, iy: number) => `${ix},${iy}`;
 export const tileOf = (x: number, y: number) => [Math.floor(x / TILE), Math.floor(y / TILE)] as const;
 
-interface Loaded { group: THREE.Group; mesh: TileMesh; collider?: Collider; detail?: THREE.Mesh; detailCollider?: Collider; dispose: () => void }
+interface Loaded { group: THREE.Group; mesh: TileMesh; collider?: Collider; detail?: THREE.Mesh; detailCollider?: Collider; grass?: Float32Array; dispose: () => void }
 
 const flat = (o: THREE.MeshLambertMaterialParameters = {}) => edgeFog(new THREE.MeshLambertMaterial({ flatShading: true, ...o }));
 /** Generated-building geometry: BSoup attributes (generator) or the old boxes padded to them (?gen=0). */
@@ -75,6 +75,8 @@ export class World {
   /** Old placeholder trees (no tree models: ?gen=0 or the manifest failed); else treesys.ts draws them. */
   oldTrees = false;
   /** Tree arrays of the tiles in view (for treesys.ts). */
+  /** Grass clumps of the tiles next to the player (grass.ts). */
+  *grassArrays() { for (const t of this.loaded.values()) if (t.grass && t.group.visible) yield t.grass; }
   *treeArrays() { for (const t of this.loaded.values()) if (t.group.visible && t.mesh.trees.length) yield t.mesh.trees; }
   /** Tiles within this distance get the near-player building details (generator L0). */
   detailRadius = 1;
@@ -85,7 +87,7 @@ export class World {
   surfMat: THREE.Material = new THREE.MeshLambertMaterial({ vertexColors: true });
   waterMat: THREE.Material = new THREE.MeshLambertMaterial({ color: '#2b5a66' });
   /** Worker ms for buildings, last tile and last detail pass (?debug). */
-  workerMs = { tile: 0, detail: 0 };
+  workerMs = { tile: 0, detail: 0, grass: 0 };
   private detailInflight = new Set<string>();
 
   constructor(readonly index: TileIndex, readonly base: string, private scene: THREE.Scene, private physics: Physics, private renderer: THREE.WebGLRenderer,
@@ -103,7 +105,7 @@ export class World {
 
   private onMessage(m: any) {
     if (m.type === 'tile') this.add(m.mesh);
-    else if (m.type === 'detail') this.addDetail(m.ix, m.iy, m.detail, m.ms);
+    else if (m.type === 'detail') { this.addDetail(m.ix, m.iy, m.detail, m.ms, m.grass); this.workerMs.grass = m.grassMs ?? 0; }
     else if (m.type === 'error') { console.error('tile worker:', m.message); if (m.entry) this.inflight.delete(key(m.entry.ix, m.entry.iy)); }
     if (m.id && this.waiters.has(m.id)) { this.waiters.get(m.id)!(m.result ?? null); this.waiters.delete(m.id); }
   }
@@ -153,10 +155,11 @@ export class World {
     this.loaded.clear();
   }
 
-  private addDetail(ix: number, iy: number, arr: BuildingArrays, ms: number) {
+  private addDetail(ix: number, iy: number, arr: BuildingArrays, ms: number, grass?: Float32Array) {
     const k = key(ix, iy), t = this.loaded.get(k);
     this.detailInflight.delete(k);
     this.workerMs.detail = ms;
+    if (t && grass) t.grass = grass;
     if (!t || t.detail || !arr.pos.length) return;
     const mesh = new THREE.Mesh(buildingGeometry(arr), this.buildingMat);
     mesh.receiveShadow = true; mesh.castShadow = false; // small parts: shadows would cost more than they show
@@ -166,7 +169,7 @@ export class World {
 
   private dropDetail(t: Loaded) {
     if (!t.detail) return;
-    t.group.remove(t.detail); t.detail.geometry.dispose(); t.detail = undefined;
+    t.group.remove(t.detail); t.detail.geometry.dispose(); t.detail = undefined; t.grass = undefined;
     if (t.detailCollider) { this.physics.remove(t.detailCollider); t.detailCollider = undefined; }
   }
 

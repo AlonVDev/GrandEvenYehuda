@@ -7,6 +7,7 @@ import type { Skyline, TileData, TileEntry, TileMesh } from './types.ts';
 import { BSoup, type BuildingArrays, buildingTransfer } from './buildings/bsoup.ts';
 import { roadRibbons, roadTransfer } from './streets/roads.ts';
 import { surfTransfer, surfaces } from './streets/surfaces.ts';
+import { grassPoints } from './grass.ts';
 import { DEFAULT_LAYERS, type Layers, generate } from './buildings/generate.ts';
 
 let base = '';
@@ -79,8 +80,8 @@ self.onmessage = async (ev: MessageEvent) => {
       // Near-player details (generator L0): sills, shutters, doors, balconies, AC units, roof equipment.
       const t = await load(m.entry), t0 = performance.now(), d = new BSoup();
       if (gen) genBuildings(t, terrainFn(t), d);
-      const detail = d.out();
-      postMessage({ type: 'detail', ix: t.ix, iy: t.iy, detail, ms: performance.now() - t0 }, { transfer: buildingTransfer(detail) });
+      const detail = d.out(), t1 = performance.now(), grass = grassPoints(t, terrainFn(t), 1.5);
+      postMessage({ type: 'detail', ix: t.ix, iy: t.iy, detail, grass, ms: t1 - t0, grassMs: performance.now() - t1 }, { transfer: [...buildingTransfer(detail), grass.buffer] });
     } else if (m.type === 'mapTile') {
       // Big map only: picture and labels, no meshing.
       const t = await load(m.entry), image = bakeMap(t, m.size);

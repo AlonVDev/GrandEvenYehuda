@@ -13,6 +13,7 @@ import { NIGHT, type Manifest, createBuildingMaterial, layersOf } from './world/
 import { createRoadMaterial, createSurfaceMaterial, createWaterMaterial } from './world/streets/material.ts';
 import { Sky } from './sky.ts';
 import { type TreeManifest, TreeSystem } from './world/treesys.ts';
+import { GrassSystem } from './world/grass.ts';
 import type { TileIndex } from './world/types.ts';
 
 const params = new URLSearchParams(location.search);
@@ -71,6 +72,9 @@ world.waterMat = water.material;
 // Trees: species models with impostors (treesys.ts); the old placeholders only without models or with ?gen=0.
 const treeSys = new TreeSystem(highQuality, highQuality);
 scene.add(treeSys.group);
+// Grass near the player (S8): phones get fewer clumps and a shorter radius (owner, 2026-12-15).
+const grass = new GrassSystem(highQuality ? 35 : 15, highQuality ? 1 : 0.45);
+scene.add(grass.mesh);
 world.oldTrees = !gen || !manifest?.trees;
 if (!world.oldTrees) treeSys.load(manifest as unknown as TreeManifest, modelsUrl, renderer).catch((e) => console.warn('trees', e));
 const area = new PlayArea(index.playarea.polygon);
@@ -162,6 +166,7 @@ renderer.setAnimationLoop((now) => {
   if (!playing) { a.lookX = 0.03 * dt; a.lookY = a.zoom = 0; a.zoomStep = false; } // slow orbit behind the menus
   follow.update(dt, a, player.model.position);
   treeSys.update(dt, camera.position, world.treeArrays());
+  grass.update(dt, camera.position, world.grassArrays());
   player.model.visible = !follow.firstPerson; // first person: no body in the way
   skyDome.position.copy(camera.position);
   sun.target.position.copy(player.model.position);
@@ -184,7 +189,7 @@ renderer.setAnimationLoop((now) => {
       `tiles ${world.loaded.size} (+${world.inflight.size})  colliders ${[...world.loaded.values()].filter((t) => t.collider).length}`,
       `geo ${info.memory.geometries}  tex ${info.memory.textures}${mem ? `  heap ${(mem.usedJSHeapSize / 1e6).toFixed(0)}MB` : ''}`,
       `pos ${q.x.toFixed(0)}, ${(-q.z).toFixed(0)}  elev ${q.y.toFixed(1)}  tile ${ix},${iy}`,
-      `buildings ${gen ? 'gen' : 'old'}  worker ms tile ${world.workerMs.tile.toFixed(0)} detail ${world.workerMs.detail.toFixed(0)}`,
+      `buildings ${gen ? 'gen' : 'old'}  worker ms tile ${world.workerMs.tile.toFixed(0)} detail ${world.workerMs.detail.toFixed(0)} grass ${world.workerMs.grass.toFixed(0)}`,
       `protected ids ${world.protectedIds.size}  skyline ${world.farMs ? `${world.farMs.toFixed(0)} ms` : '…'}`,
     ].join('\n');
   }
