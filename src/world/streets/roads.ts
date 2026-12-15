@@ -52,13 +52,16 @@ export function roadRibbons(list: Road[], hAt: Height): RoadArrays {
   const pos: number[] = [], nor: number[] = [], col: number[] = [], uv: number[] = [], road: number[] = [], road2: number[] = [];
   for (const r of list) {
     if (!CAR_ROADS.has(r.kind) || r.tunnel) continue;
-    const pts: XY[] = [];
+    const pts: XY[] = [], dz: number[] = [];
+    // S9 bridges: the deck height (data deck.z_cm per point) instead of the terrain, eased in at the ends.
+    const deck = r.bridge && (r as Road & { deck?: { z_cm?: number[] } }).deck?.z_cm;
     for (let i = 0; i < r.pts.length - 1; i++) {
       const a = r.pts[i], b = r.pts[i + 1];
       const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 4));
-      for (let k = 0; k < n; k++) pts.push([a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]);
+      for (let k = 0; k < n; k++) { pts.push([a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]); if (deck) dz.push((deck[i] + ((deck[i + 1] - deck[i]) * k) / n) / 100); }
     }
     pts.push(r.pts[r.pts.length - 1]);
+    if (deck) dz.push(deck[deck.length - 1] / 100);
     if (pts.length < 2) continue;
     const hw = r.w / 2, lf = lift(r.kind), c = rgb(ROAD_TINT[r.kind.replace('_link', '')] ?? '#525256');
     const cls = markingClass(r), lanes = lanesOf(r), one = r.oneway ? 1 : 0;
@@ -72,7 +75,8 @@ export function roadRibbons(list: Road[], hAt: Height): RoadArrays {
       let jd = 999;
       for (const q of J) jd = Math.min(jd, Math.hypot(q[0] - p[0], q[1] - p[1]));
       const L: XY = [p[0] + nx * hw, p[1] + ny * hw], R: XY = [p[0] - nx * hw, p[1] - ny * hw];
-      return { u, jd, L: [L[0], L[1], hAt(L[0], L[1]) + lf], R: [R[0], R[1], hAt(R[0], R[1]) + lf] };
+      const zL = deck ? Math.max(dz[i], hAt(L[0], L[1])) + lf : hAt(L[0], L[1]) + lf, zR = deck ? Math.max(dz[i], hAt(R[0], R[1])) + lf : hAt(R[0], R[1]) + lf;
+      return { u, jd, L: [L[0], L[1], zL], R: [R[0], R[1], zR] };
     });
     const vert = (p: number[], uu: number, v: number, jd: number, n: number[]) => {
       pos.push(p[0], p[2], -p[1]); nor.push(n[0], n[1], n[2]); col.push(c[0], c[1], c[2]);
@@ -92,6 +96,18 @@ export function roadRibbons(list: Road[], hAt: Height): RoadArrays {
       };
       tri([[A.L, A.u, hw, A.jd], [A.R, A.u, -hw, A.jd], [B.R, B.u, -hw, B.jd]]);
       tri([[A.L, A.u, hw, A.jd], [B.R, B.u, -hw, B.jd], [B.L, B.u, hw, B.jd]]);
+      if (deck) {
+        // Parapets (0.9 m) and the deck's side faces (0.8 m slab), in concrete grey (no markings: class 0).
+        const save = [c[0], c[1], c[2]], cls0 = cls; c[0] = c[1] = c[2] = 0.55; (road as number[]);
+        const wall = (a: number[], b: number[], z0a: number, z1a: number, z0b: number, z1b: number) => {
+          const p1 = [a[0], a[1], z0a], p2 = [b[0], b[1], z0b], p3 = [b[0], b[1], z1b], p4 = [a[0], a[1], z1a];
+          const ex = p2[0] - p1[0], ey = p2[1] - p1[1], el = Math.hypot(ex, ey) || 1, nx = ey / el, ny = -ex / el; // horizontal normal
+          for (const [tri, sgn] of [[[p1, p2, p3, p1, p3, p4], 1], [[p1, p3, p2, p1, p4, p3], -1]] as [number[][], number][])
+            for (const q of tri) { pos.push(q[0], q[2], -q[1]); nor.push(nx * sgn, 0, -ny * sgn); col.push(c[0], c[1], c[2]); uv.push(0, 0); road.push(0, 1, 0, 999); road2.push(hw, 0); }
+        };
+        for (const [P, Q] of [[A.L, B.L], [B.R, A.R]] as [number[], number[]][]) { wall(P, Q, P[2], P[2] + 0.9, Q[2], Q[2] + 0.9); wall(Q, P, Q[2] - 0.8, Q[2], P[2] - 0.8, P[2]); }
+        c[0] = save[0]; c[1] = save[1]; c[2] = save[2]; void cls0;
+      }
     }
   }
   const f = (a: number[]) => new Float32Array(a);
