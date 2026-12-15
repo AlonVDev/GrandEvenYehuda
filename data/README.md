@@ -112,5 +112,10 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 
 ## Junctions and crossings (2026-12-15; `add_junctions.py`, `add_crossings.py`)
 - `junctions[]`: `{node, x, y, ring, legs[{road (graph edge id), way, dir, width, kind, drive}], signal?, ring_zone?}`; 991 (3+ car legs), ring = corner points of the legs sorted by angle.
-- `crossings[]`: `{id, x, y, ang, road, road_w, kind zebra|signal, src osm|osm_footway|rule|photo, conf, why}`; 393 (10 OSM, 13 footway, 370 rule guesses). Rules: signalised legs, main-road junction legs, near schools and bus stops.
-- Photo hook for the geographer: `data/photos/crossings.json` = `{"v":1,"crossings":[{"x","y" (or "lat","lon"),"kind":"zebra|signal|none","photo":"<catalogue id>","conf":"sure|likely","note"}]}`. They become `src: "photo"` and drop rule crossings within 14 m; kind `none` (a photo shows no crossing) removes rule crossings within 20 m. Re-run `add_crossings.py` after editing the file.
+- `crossings[]`: `{id, x, y, ang, road, road_w, kind zebra|signal, src osm|osm_footway|rule|photo, conf, why}`; ~300 (OSM, footway and rule guesses; counts in the script output). Rules: signalised legs, main-road junction legs, near schools and bus stops.
+- Photo hook for the geographer: `data/photos/crossings.json` = `{"v":1,"crossings":[{"x","y" (or "lat","lon"),"kind":"zebra|signal|none","photo":"<catalogue id>","conf":"sure|likely","note"}]}`. They become `src: "photo"` and drop rule crossings within 18 m; kind `none` (a photo shows no crossing) removes rule crossings within 20 m. Re-run `add_crossings.py` after editing the file.
+
+## Kerbs, gates, street lights (2026-12-15; `add_gates.py`, `add_kerbs.py`, `add_lights.py`)
+- `plots[].gate {x, y, w, edge, src: rule, conf: guess}` (1,657 car gates on house/villa plots, on the longest street edge).
+- `kerbs[]`: `{id, road, side left|right, pts, drops[[s0, s1, "crossing"|"driveway"]] (metres along pts), ring?}`; cut where other car roads cross, so side-street mouths are gaps; 3,674 lines, 752 crossing drops, 1,645 driveway drops.
+- `lights[]`: `{id, x, y, h, arms, facing, kind pole|median, road, src: rule, conf: guess}`; 2,119: 8 m one side on residential, 10 m both sides staggered on tertiary and up, 93 double-arm 12 m on carriageway-pair medians. No OSM street lamps exist in the data. Review picture: `scripts/diag/render_street.py` to data/review/street-1.png.

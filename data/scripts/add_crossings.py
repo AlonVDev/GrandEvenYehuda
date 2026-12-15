@@ -2,7 +2,7 @@
 """Pedestrian crossings (realistic-world plan, map item 3, owner O1). Re-runnable, after add_junctions.py. Tile field `crossings[]`:
  {id, x, y, ang (road direction at the crossing, degrees from +x, counter-clockwise; people cross perpendicular), road (way id), road_w (m, = crossing length),
   kind: "zebra" | "signal", src: "osm" | "osm_footway" | "rule" | "photo", conf: "known" | "inferred" | "guess", why, ring_zone?: true}
-Sources, in priority order (a lower-priority crossing within 14 m of a higher one is dropped):
+Sources, in priority order (a lower-priority crossing within 18 m of a higher one is dropped):
  1. photo: data/photos/crossings.json written by the geographer (hook, see data/README.md): {"v":1,"crossings":[{"x","y","kind":"zebra|signal|none","photo":"<catalogue id>","conf":"sure|likely","note"}]}.
     kind "none" means a photo shows NO crossing there: rule-made ones within 20 m are removed. Positions snap to the nearest car road.
  2. osm: traffic[] nodes of kind crossing (OSM node, src osm, conf known).
@@ -100,9 +100,10 @@ def main():
     cand = [(p, r) for p, r in cand if not any(math.hypot(r["x"] - x, r["y"] - y) <= 20 for x, y in none_pts) or r["src"] == "photo"]
     cand.sort(key=lambda t: (t[0], t[1]["x"], t[1]["y"])); kept = []
     for pri, r in cand:
-        if any(math.hypot(r["x"] - k["x"], r["y"] - k["y"]) <= 14 for k in kept): continue
-        kept.append(r)
+        if any(math.hypot(r["x"] - k["x"], r["y"] - k["y"]) <= (18 if pri >= 3 or kp < pri else 4) for kp, k in kept): continue    # OSM and photo crossings only drop duplicates (4 m)
+        kept.append((pri, r))
     for T in tiles.values(): T["crossings"] = []
+    kept = [r for _, r in kept]
     for i, r in enumerate(kept):
         tk = (int(r["x"] // 256), int(r["y"] // 256))
         if tk in tiles: r["id"] = f"x{i}"; tiles[tk]["crossings"].append(r)

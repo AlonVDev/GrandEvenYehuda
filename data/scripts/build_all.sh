@@ -22,6 +22,9 @@ $PY scripts/add_crossings.py
 $PY scripts/merge_specs.py
 $PY scripts/add_plots.py
 $PY scripts/fix_tree_positions.py
+$PY scripts/add_gates.py
+$PY scripts/add_kerbs.py
+$PY scripts/add_lights.py
 $PY scripts/build_skyline.py
 $PY scripts/make_sample.py
 $PY scripts/coverage_report.py
