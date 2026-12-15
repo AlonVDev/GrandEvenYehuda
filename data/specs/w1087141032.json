@@ -1,0 +1,454 @@
+{
+ "spec_version": 1,
+ "id": "w1087141032",
+ "status": "partial",
+ "updated": "2026-12-15",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "p1",
+   "kind": "commons",
+   "title": "Even Yehuda - The guard house - 1",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_guard_house_-_1.jpg",
+   "license": "CC BY-SA 4.0",
+   "date": "2021-03-19",
+   "facade": "face with balcony box, from the road"
+  },
+  {
+   "key": "p2",
+   "kind": "commons",
+   "title": "Even Yehuda - The guard house - 2",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_guard_house_-_2.jpg",
+   "license": "CC BY-SA 4.0",
+   "date": "2021-03-19",
+   "facade": "same face from the other side"
+  },
+  {
+   "key": "p3",
+   "kind": "commons",
+   "title": "Even Yehuda - The guard house - 3",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_guard_house_-_3.jpg",
+   "license": "CC BY-SA 4.0",
+   "date": "2021-03-19",
+   "facade": "side face and rear, taken from the pavement"
+  },
+  {
+   "key": "p4",
+   "kind": "commons",
+   "title": "104458 even yehuda - the house of the guards PikiWiki Israel",
+   "url": "https://commons.wikimedia.org/wiki/File:104458_even_yehuda_-_the_house_of_the_guards_PikiWiki_Israel.jpg",
+   "license": "CC BY 2.5",
+   "date": "2018",
+   "facade": "corner view with the heritage sign"
+  },
+  {
+   "key": "p5",
+   "kind": "commons",
+   "title": "Even Yehuda - The guard house - 4",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_guard_house_-_4.jpg",
+   "license": "CC BY-SA 4.0",
+   "date": "2021-03-19",
+   "facade": "heritage sign Beit HaShomer incl. archive photo of the original flat-roofed cube"
+  },
+  {
+   "key": "f1",
+   "kind": "other",
+   "title": "Heritage sign text: one of three western guard posts of the colony, middle post"
+  }
+ ],
+ "kind": {
+  "v": "utility",
+  "src": "photo",
+  "conf": "inferred",
+  "refs": [
+   "p5"
+  ],
+  "note": "derelict historic guard post"
+ },
+ "parts": [
+  {
+   "id": "main",
+   "area": {
+    "ring": [
+     [
+      136.2,
+      386.9
+     ],
+     [
+      142.7,
+      387.4
+     ],
+     [
+      142.2,
+      393.9
+     ],
+     [
+      135.7,
+      393.4
+     ]
+    ]
+   },
+   "floors": {
+    "v": 2,
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p1",
+     "p2",
+     "p3"
+    ]
+   },
+   "floor_height_m": {
+    "v": 3.1,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ],
+    "note": "ground-floor door about 1 m wide on a front of about 6.5 m; two storeys to the slab are about as tall as the front is wide"
+   },
+   "base_m": {
+    "v": 0.2,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ]
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1",
+      "p5"
+     ],
+     "note": "concrete slab; in 2021 an eave of wooden battens and fibre-cement sheets hangs on the left side (remains of a later pitched roof), the original (archive photo on the sign) was flat with a parapet"
+    },
+    "material": {
+     "v": "concrete",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1"
+     ]
+    },
+    "colour": {
+     "v": "#CFCAC0",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p1"
+     ],
+     "note": "weathered concrete"
+    },
+    "overhang_m": {
+     "v": 0.4,
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1",
+      "p3"
+     ]
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "photo",
+      "conf": "known",
+      "refs": [
+       "p1"
+      ],
+      "note": "a raised box of about 1.2 m on the rear half of the roof"
+     },
+     "height_m": {
+      "v": 1.2,
+      "src": "photo",
+      "conf": "inferred",
+      "refs": [
+       "p1"
+      ]
+     }
+    }
+   },
+   "walls": {
+    "colour": {
+     "v": "#EEEAE0",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1",
+      "p2",
+      "p3"
+     ]
+    },
+    "material": {
+     "v": "plaster",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1"
+     ],
+     "note": "peeling white lime plaster, stained greenish-brown"
+    },
+    "state": "derelict: peeling plaster, stains, openings without glass"
+   },
+   "windows": {
+    "pattern": {
+     "v": "sparse",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1",
+      "p2"
+     ]
+    },
+    "per_floor": {
+     "street": {
+      "v": 3,
+      "src": "photo",
+      "conf": "known",
+      "refs": [
+       "p1"
+      ],
+      "note": "upper floor only, no glass, three openings; ground floor has none"
+     },
+     "right": {
+      "v": 1,
+      "src": "photo",
+      "conf": "known",
+      "refs": [
+       "p1"
+      ],
+      "note": "one upper window on the narrow face"
+     }
+    },
+    "shutters": {
+     "v": false,
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1"
+     ]
+    },
+    "frame_colour": {
+     "v": "#D8D4C8",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p1"
+     ]
+    },
+    "glass_ratio": {
+     "v": 0.06,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "roof_box",
+   "on_part": "main",
+   "inset_m": {
+    "v": 0.5,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ]
+   },
+   "floors": {
+    "v": 1,
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p1",
+     "p2"
+    ]
+   },
+   "floor_height_m": {
+    "v": 1.2,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ]
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1"
+     ]
+    }
+   }
+  }
+ ],
+ "walls": {
+  "colour": {
+   "v": "#EEEAE0",
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p1",
+    "p2",
+    "p3"
+   ]
+  },
+  "material": {
+   "v": "plaster",
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p1"
+   ]
+  },
+  "state": "derelict: peeling plaster, stained"
+ },
+ "windows": {
+  "pattern": {
+   "v": "sparse",
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p1",
+    "p2"
+   ]
+  },
+  "glass_ratio": {
+   "v": 0.06,
+   "src": "photo",
+   "conf": "inferred",
+   "refs": [
+    "p1"
+   ]
+  }
+ },
+ "balconies": [
+  {
+   "facade": "street",
+   "floors": [
+    1
+   ],
+   "count_per_floor": {
+    "v": 1,
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p1",
+     "p2"
+    ]
+   },
+   "width_m": {
+    "v": 2.8,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ]
+   },
+   "depth_m": {
+    "v": 1.2,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ]
+   },
+   "railing": "solid",
+   "colour": {
+    "v": "#EEEAE0",
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p1"
+    ]
+   },
+   "meta": {
+    "v": "cantilevered concrete box with a solid parapet, about 0.9 m high, under a window",
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p1",
+     "p2"
+    ]
+   }
+  }
+ ],
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 0,
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p1",
+    "p2"
+   ],
+   "note": "none"
+  },
+  "antennas": {
+   "v": 0,
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p1"
+   ]
+  }
+ },
+ "ac_units": {
+  "v": 0,
+  "src": "photo",
+  "conf": "known",
+  "refs": [
+   "p1",
+   "p2"
+  ]
+ },
+ "plot": {
+  "fence": {
+   "type": {
+    "v": "chain_link",
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p1",
+     "p2"
+    ],
+    "note": "low wire mesh fence on posts along the pavement, sagging"
+   },
+   "height_m": {
+    "v": 1.0,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ]
+   }
+  }
+ },
+ "signs": [
+  {
+   "text": "בית השומר",
+   "text_en": "The Guard House (Beit HaShomer)",
+   "src": "photo",
+   "kind": "plaque",
+   "facade": "street",
+   "floor": 0,
+   "colours": {
+    "background": "#1F3FA6",
+    "text": "#FFFFFF"
+   },
+   "refs": [
+    "p5"
+   ],
+   "conf": "known"
+  }
+ ],
+ "notes": "CONFLICT: the OSM footprint is 11.0 x 24.2 m but the cube in every photo is only about 6.5 x 6 m on plan (door and window scale). The main part is therefore given as a sub-rectangle (6.5 x 6.5 m) at the street (south, edge i=1, road w1242495421) end of the footprint, centred; its position along the footprint is a guess. If the map teammate confirms the footprint is just mis-drawn, replace \"area\" by \"all\". Street face assumed to be the face with the balcony box (balcony and sign on opposite corners, which face of the cube meets the road is not certain). Floor schedule: per_floor window keys cannot say \"upper floor only\". Blue heritage sign stands on the grass in front. Window openings have no glass; the ground floor has a steel door and a few blank panels. Photos 2021-03-19 (p4 2018)."
+}
