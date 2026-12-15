@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-15T06:28Z",
+ "generated": "2026-12-15T06:42Z",
  "frame": "local tmerc metres, origin lat 32.268 lon 34.88 (data/chunks/index.json)",
  "sources": {
   "kartaview": "api.kartaview.org 2.0/photo, grid scan radius 150 m step 200 m, 2026-12-14. 234 photos reached, 160 inside the play area, 20 with a building within 40 m in view. Image hosts storage13 (502 unreachable), storage7 and cdn.kartaview.org (403 refused) so no image was viewed.",
@@ -41,8 +41,9 @@
      "confidence": "unsure"
     }
    ],
-   "downloaded": false,
-   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+   "downloaded": true,
+   "notes": "Image viewed (2025/2018 dashcam view, forward camera). Buildings appear at oblique angles and partly hidden by walls, trees and parked cars; identity rests on geotag + heading, so confidence stays likely/unsure. The same photos supply street features (see street_features.json). Auto-blurred by KartaView.",
+   "viewed": true
   },
   {
    "id": "kartaview:2545898553",
@@ -77,8 +78,9 @@
      "confidence": "unsure"
     }
    ],
-   "downloaded": false,
-   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+   "downloaded": true,
+   "notes": "Image viewed (2025/2018 dashcam view, forward camera). Buildings appear at oblique angles and partly hidden by walls, trees and parked cars; identity rests on geotag + heading, so confidence stays likely/unsure. The same photos supply street features (see street_features.json). Auto-blurred by KartaView.",
+   "viewed": true
   },
   {
    "id": "kartaview:2545898761",
@@ -129,8 +131,9 @@
      "confidence": "unsure"
     }
    ],
-   "downloaded": false,
-   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+   "downloaded": true,
+   "notes": "Image viewed (2025/2018 dashcam view, forward camera). Buildings appear at oblique angles and partly hidden by walls, trees and parked cars; identity rests on geotag + heading, so confidence stays likely/unsure. The same photos supply street features (see street_features.json). Auto-blurred by KartaView.",
+   "viewed": true
   },
   {
    "id": "kartaview:2545898825",
@@ -181,8 +184,9 @@
      "confidence": "unsure"
     }
    ],
-   "downloaded": false,
-   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+   "downloaded": true,
+   "notes": "Image viewed (2025/2018 dashcam view, forward camera). Buildings appear at oblique angles and partly hidden by walls, trees and parked cars; identity rests on geotag + heading, so confidence stays likely/unsure. The same photos supply street features (see street_features.json). Auto-blurred by KartaView.",
+   "viewed": true
   },
   {
    "id": "kartaview:2575574985",
@@ -217,8 +221,9 @@
      "confidence": "unsure"
     }
    ],
-   "downloaded": false,
-   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+   "downloaded": true,
+   "notes": "Image viewed (2025/2018 dashcam view, forward camera). Buildings appear at oblique angles and partly hidden by walls, trees and parked cars; identity rests on geotag + heading, so confidence stays likely/unsure. The same photos supply street features (see street_features.json). Auto-blurred by KartaView.",
+   "viewed": true
   },
   {
    "id": "kartaview:2575577001",
@@ -253,8 +258,9 @@
      "confidence": "unsure"
     }
    ],
-   "downloaded": false,
-   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+   "downloaded": true,
+   "notes": "Image viewed (2025/2018 dashcam view, forward camera). Buildings appear at oblique angles and partly hidden by walls, trees and parked cars; identity rests on geotag + heading, so confidence stays likely/unsure. The same photos supply street features (see street_features.json). Auto-blurred by KartaView.",
+   "viewed": true
   },
   {
    "id": "kartaview:2622590739",
@@ -289,8 +295,9 @@
      "confidence": "unsure"
     }
    ],
-   "downloaded": false,
-   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+   "downloaded": true,
+   "notes": "Image viewed (2025/2018 dashcam view, forward camera). Buildings appear at oblique angles and partly hidden by walls, trees and parked cars; identity rests on geotag + heading, so confidence stays likely/unsure. The same photos supply street features (see street_features.json). Auto-blurred by KartaView.",
+   "viewed": true
   },
   {
    "id": "kartaview:2622590753",
@@ -325,8 +332,9 @@
      "confidence": "unsure"
     }
    ],
-   "downloaded": false,
-   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+   "downloaded": true,
+   "notes": "Image viewed (2025/2018 dashcam view, forward camera). Buildings appear at oblique angles and partly hidden by walls, trees and parked cars; identity rests on geotag + heading, so confidence stays likely/unsure. The same photos supply street features (see street_features.json). Auto-blurred by KartaView.",
+   "viewed": true
   },
   {
    "id": "kartaview:2622791464",
@@ -361,8 +369,9 @@
      "confidence": "unsure"
     }
    ],
-   "downloaded": false,
-   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+   "downloaded": true,
+   "notes": "Image viewed (2025/2018 dashcam view, forward camera). Buildings appear at oblique angles and partly hidden by walls, trees and parked cars; identity rests on geotag + heading, so confidence stays likely/unsure. The same photos supply street features (see street_features.json). Auto-blurred by KartaView.",
+   "viewed": true
   },
   {
    "id": "kartaview:2622791503",
@@ -397,8 +406,9 @@
      "confidence": "unsure"
     }
    ],
-   "downloaded": false,
-   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+   "downloaded": true,
+   "notes": "Image viewed (2025/2018 dashcam view, forward camera). Buildings appear at oblique angles and partly hidden by walls, trees and parked cars; identity rests on geotag + heading, so confidence stays likely/unsure. The same photos supply street features (see street_features.json). Auto-blurred by KartaView.",
+   "viewed": true
   },
   {
    "id": "kartaview:2622791508",
@@ -433,8 +443,9 @@
      "confidence": "unsure"
     }
    ],
-   "downloaded": false,
-   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+   "downloaded": true,
+   "notes": "Image viewed (2025/2018 dashcam view, forward camera). Buildings appear at oblique angles and partly hidden by walls, trees and parked cars; identity rests on geotag + heading, so confidence stays likely/unsure. The same photos supply street features (see street_features.json). Auto-blurred by KartaView.",
+   "viewed": true
   },
   {
    "id": "kartaview:2622791529",
@@ -469,8 +480,9 @@
      "confidence": "unsure"
     }
    ],
-   "downloaded": false,
-   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+   "downloaded": true,
+   "notes": "Image viewed (2025/2018 dashcam view, forward camera). Buildings appear at oblique angles and partly hidden by walls, trees and parked cars; identity rests on geotag + heading, so confidence stays likely/unsure. The same photos supply street features (see street_features.json). Auto-blurred by KartaView.",
+   "viewed": true
   },
   {
    "id": "kartaview:2622791551",
@@ -505,8 +517,9 @@
      "confidence": "unsure"
     }
    ],
-   "downloaded": false,
-   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+   "downloaded": true,
+   "notes": "Image viewed (2025/2018 dashcam view, forward camera). Buildings appear at oblique angles and partly hidden by walls, trees and parked cars; identity rests on geotag + heading, so confidence stays likely/unsure. The same photos supply street features (see street_features.json). Auto-blurred by KartaView.",
+   "viewed": true
   },
   {
    "id": "kartaview:2622791559",
@@ -541,8 +554,9 @@
      "confidence": "likely"
     }
    ],
-   "downloaded": false,
-   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+   "downloaded": true,
+   "notes": "Image viewed (2025/2018 dashcam view, forward camera). Buildings appear at oblique angles and partly hidden by walls, trees and parked cars; identity rests on geotag + heading, so confidence stays likely/unsure. The same photos supply street features (see street_features.json). Auto-blurred by KartaView.",
+   "viewed": true
   },
   {
    "id": "kartaview:2622791567",
@@ -585,8 +599,9 @@
      "confidence": "unsure"
     }
    ],
-   "downloaded": false,
-   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+   "downloaded": true,
+   "notes": "Image viewed (2025/2018 dashcam view, forward camera). Buildings appear at oblique angles and partly hidden by walls, trees and parked cars; identity rests on geotag + heading, so confidence stays likely/unsure. The same photos supply street features (see street_features.json). Auto-blurred by KartaView.",
+   "viewed": true
   },
   {
    "id": "kartaview:2622791574",
@@ -621,8 +636,9 @@
      "confidence": "unsure"
     }
    ],
-   "downloaded": false,
-   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+   "downloaded": true,
+   "notes": "Image viewed (2025/2018 dashcam view, forward camera). Buildings appear at oblique angles and partly hidden by walls, trees and parked cars; identity rests on geotag + heading, so confidence stays likely/unsure. The same photos supply street features (see street_features.json). Auto-blurred by KartaView.",
+   "viewed": true
   },
   {
    "id": "kartaview:2622791586",
@@ -657,8 +673,9 @@
      "confidence": "unsure"
     }
    ],
-   "downloaded": false,
-   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+   "downloaded": true,
+   "notes": "Image viewed (2025/2018 dashcam view, forward camera). Buildings appear at oblique angles and partly hidden by walls, trees and parked cars; identity rests on geotag + heading, so confidence stays likely/unsure. The same photos supply street features (see street_features.json). Auto-blurred by KartaView.",
+   "viewed": true
   },
   {
    "id": "kartaview:2622791599",
@@ -709,8 +726,9 @@
      "confidence": "unsure"
     }
    ],
-   "downloaded": false,
-   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+   "downloaded": true,
+   "notes": "Image viewed (2025/2018 dashcam view, forward camera). Buildings appear at oblique angles and partly hidden by walls, trees and parked cars; identity rests on geotag + heading, so confidence stays likely/unsure. The same photos supply street features (see street_features.json). Auto-blurred by KartaView.",
+   "viewed": true
   },
   {
    "id": "kartaview:2622791604",
@@ -753,8 +771,9 @@
      "confidence": "unsure"
     }
    ],
-   "downloaded": false,
-   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+   "downloaded": true,
+   "notes": "Image viewed (2025/2018 dashcam view, forward camera). Buildings appear at oblique angles and partly hidden by walls, trees and parked cars; identity rests on geotag + heading, so confidence stays likely/unsure. The same photos supply street features (see street_features.json). Auto-blurred by KartaView.",
+   "viewed": true
   },
   {
    "id": "kartaview:2622849894",
@@ -789,8 +808,9 @@
      "confidence": "unsure"
     }
    ],
-   "downloaded": false,
-   "notes": "Image host refused or unreachable from this environment; pinned from geotag + heading only, never viewed, so confidence is capped at likely. Auto-blurred by KartaView."
+   "downloaded": true,
+   "notes": "Image viewed (2025/2018 dashcam view, forward camera). Buildings appear at oblique angles and partly hidden by walls, trees and parked cars; identity rests on geotag + heading, so confidence stays likely/unsure. The same photos supply street features (see street_features.json). Auto-blurred by KartaView.",
+   "viewed": true
   },
   {
    "id": "commons:104458 even yehuda - the house of the guards PikiWiki Israel.jpg",

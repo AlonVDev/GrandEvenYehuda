@@ -1,0 +1,37 @@
+{
+ "v": 1,
+ "crossings": [
+  {
+   "x": -140.3,
+   "y": 1531.6,
+   "kind": "zebra",
+   "photo": "kartaview:2622791604",
+   "conf": "likely",
+   "note": "Zebra crossing at the junction, blue pedestrian-crossing signs on both sides, yield sign; also seen in photo 2545898825"
+  },
+  {
+   "x": 72.6,
+   "y": 1564.2,
+   "kind": "zebra",
+   "photo": "kartaview:2545898553",
+   "conf": "likely",
+   "note": "Zebra stripes at the signalised junction ahead; pedestrian-crossing signs on the signal pole and on the right"
+  },
+  {
+   "x": 486.9,
+   "y": 1331.3,
+   "kind": "zebra",
+   "photo": "kartaview:2622791551",
+   "conf": "likely",
+   "note": "Raised zebra crossing (speed table with white stripes) ahead; also seen in 2622791529 at about 40 m"
+  },
+  {
+   "x": 865.4,
+   "y": 1117.2,
+   "kind": "zebra",
+   "photo": "kartaview:2622791519",
+   "conf": "likely",
+   "note": "Zebra crossing at the entry of a small roundabout, red-white and yellow-orange kerb paint, stop signs"
+  }
+ ]
+}
