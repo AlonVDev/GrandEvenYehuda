@@ -206,3 +206,11 @@ Every answer from the owner, newest last. Read before starting work.
 
 ## 2026-12-15: Trees go ahead
 - The owner approved the 5 Sketchfab trees (ficus, washingtonia palm, Canary date palm, olive, cypress; CC BY, credited "Model" by Author), with simpler far versions; then the assets teammate tests bigger alternatives for jacaranda, citrus and pine.
+
+## 2026-12-15: Realistic world plan approved
+- docs/plans/world.md approved (S1-S9).
+- O1 Crossings: the owner wants them based on the available pictures (KartaView, GovMap, Google Earth, everything). GovMap and Google Earth cannot be used to extract or trace data (their terms; decisions 2026-12-13/14), so crossings come from the map data plus what the geographer finds in allowed photos (KartaView, Commons, Openverse); fallback for streets with no photo: see the next entry.
+- O2 Time of day: a day-night cycle, with a menu setting (lit street lights and windows at night).
+- O3 Ambient occlusion: cheap AO now, real AO as a High option later (lead's call: not asked; the owner can override).
+- O4 Phones: grass at lower density within 15 m.
+- O5 Street lights: rule positions in the map data, reviewable, reused for driving.
