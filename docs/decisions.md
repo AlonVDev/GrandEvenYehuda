@@ -214,3 +214,4 @@ Every answer from the owner, newest last. Read before starting work.
 - O3 Ambient occlusion: cheap AO now, real AO as a High option later (lead's call: not asked; the owner can override).
 - O4 Phones: grass at lower density within 15 m.
 - O5 Street lights: rule positions in the map data, reviewable, reused for driving.
+- O1 fallback (owner): crossings confirmed from allowed photos where possible; elsewhere rule-made crossings (signals, main junctions, schools, bus stops), marked as guesses and replaced when the owner's photo walk confirms them.
