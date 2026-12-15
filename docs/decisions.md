@@ -218,3 +218,4 @@ Every answer from the owner, newest last. Read before starting work.
 
 ## 2026-12-15: Contacting the Survey of Israel
 - The owner wants to ask the Survey of Israel (MAPI) for permission to use GovMap imagery (reverses "no requests to the Survey" for v1). Draft letter in docs/outreach/mapi-request.md (Hebrew, with an English summary): private non-commercial game, derived information only, credit, asks about newer imagery and any cost (zero budget). Not sent; the owner confirms the address and text first.
+- Lead's calls (2026-12-15, small details): the guardrail's ~1k triangles are acceptable (few instances; the coder may replace it with a code-built profile); tree impostors/billboards for far distance are baked by the coder in the browser (headless Chromium can render), since the assets machine has no GL.
