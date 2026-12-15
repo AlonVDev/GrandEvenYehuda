@@ -52,7 +52,8 @@ seen, then sorts them. Output: data/reports/building_priority.csv.
    institutions' public pages (terms checked), and open street-level imagery:
    Mapillary (CC BY-SA; excluded in the first source decision, **owner** to revisit)
    and KartaView (CC BY-SA). Coverage of Even Yehuda for each, and the rules.
-   Google Street View and GovMap stay out: their terms forbid deriving data.
+   GovMap is allowed (Survey of Israel permission, 2026-12-15; CLAUDE.md, Permits).
+   Google Street View stays out by its terms.
 2. **Spec format (map + coder)** – agree the fields above in a short schema, with
    defaults for unknown values. Map writes it; coder reads it.
 3. **Priority list (map)** – the scoring script and the first list.

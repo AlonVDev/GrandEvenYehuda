@@ -1,5 +1,7 @@
 # Google Open Buildings heights for Even Yehuda
 
+> **Update 2026-12-15:** the owner received explicit permission from the Survey of Israel to use GovMap for this game (CLAUDE.md, "Permits"; docs/permits/). Statements below that GovMap cannot be used are superseded.
+
 Date: 2026-12-14. Researcher. Scratch files (manifests, 6 MB) are in `/tmp/claude-0/s/628374549565/scratchpad/research-gob/`; no data was written to `data/` or `src/`. No login was used.
 
 ## Answer: no. Open Buildings has no data for Even Yehuda

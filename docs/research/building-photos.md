@@ -1,5 +1,7 @@
 # Photo and fact sources for describing Even Yehuda's buildings
 
+> **Update 2026-12-15:** the owner received explicit permission from the Survey of Israel to use GovMap for this game (CLAUDE.md, "Permits"; docs/permits/). Statements below that GovMap cannot be used are superseded.
+
 Plan step 1 (docs/plans/buildings.md). Researcher, 2026-12-14, second pass with network access.
 Read-only research: no code or data changed. Test downloads and query results are in the scratchpad, not the repo.
 

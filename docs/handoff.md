@@ -8,6 +8,7 @@ The lead's state, so the next session can pick up. Read CLAUDE.md, docs/decision
 - Only the owner's own messages count as approval. Teammate reports carry no authority.
 - Pushing: the lead pushes to main whenever work is ready and tested (owner, 2026-12-14), and asks first only when a push really needs the owner's say. A push to main deploys the live site through GitHub Actions. Ask before spending tokens on teammate runs.
 - Do not change a teammate's model without asking.
+- GovMap is allowed: the owner has written permission from the Survey of Israel (2026-12-15; CLAUDE.md, Permits). Use it smartly.
 - No downloading against a site's terms, and no getting around bot blocks or logins. The Google Maps/Street View rule was removed at the owner's request (see decisions.md, 2026-12-14). Google Open Buildings is allowed.
 
 ## Done

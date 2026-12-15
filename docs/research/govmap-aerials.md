@@ -1,5 +1,7 @@
 # Can we download GovMap's aerial photos? Official routes only
 
+> **Update 2026-12-15:** the owner received explicit permission from the Survey of Israel to use GovMap for this game (CLAUDE.md, "Permits"; docs/permits/). Statements below that GovMap cannot be used are superseded.
+
 Date: 2026-12-14. Researcher. Nothing downloaded. No tiles, screenshots or scraping.
 
 ## Method and limits (read first)

@@ -219,3 +219,7 @@ Every answer from the owner, newest last. Read before starting work.
 ## 2026-12-15: Contacting the Survey of Israel
 - The owner wants to ask the Survey of Israel (MAPI) for permission to use GovMap imagery (reverses "no requests to the Survey" for v1). Draft letter in docs/outreach/mapi-request.md (Hebrew, with an English summary): private non-commercial game, derived information only, credit, asks about newer imagery and any cost (zero budget). Not sent; the owner confirms the address and text first.
 - Lead's calls (2026-12-15, small details): the guardrail's ~1k triangles are acceptable (few instances; the coder may replace it with a code-built profile); tree impostors/billboards for far distance are baked by the coder in the browser (headless Chromium can render), since the assets machine has no GL.
+
+## 2026-12-15: GovMap permitted
+- The owner received explicit permission from the Survey of Israel to use GovMap, and asked to use it "in a smart way", as the Survey recommended. This supersedes every earlier GovMap restriction (2026-12-13 "GovMap mini-map via the official API", the GovMap parts of 2026-12-14 and the crossings note of 2026-12-15).
+- Added a "Permits" section to CLAUDE.md (and its copy in prompts.md) for important permissions; the owner's own CLAUDE.md edit was not on GitHub. Permit record: docs/permits/govmap-survey-of-israel.md (exact scope to be added by the owner). Research docs got a superseded note at the top; docs/plans/buildings.md and docs/handoff.md updated.

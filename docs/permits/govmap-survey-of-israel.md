@@ -1,0 +1,13 @@
+# Permit: GovMap / Survey of Israel
+
+- Date: 2026-12-15 (reported by the owner)
+- From: Survey of Israel (המרכז למיפוי ישראל)
+- What: explicit permission to use GovMap for the Grand Even Yehuda game.
+- Guidance from the Survey (as relayed by the owner): use it in a smart way, because it is a strong tool.
+- Exact scope, conditions, reference number and any credit wording: to be added by the owner (paste the approval text or its key terms here).
+
+How the team uses it (lead's working rules until the exact terms are added):
+- Only what the game needs: Even Yehuda and the play area, not the whole country.
+- Polite access: official GovMap interfaces, low request rate, no bulk mirroring.
+- Raw imagery and layers stay in data/raw/ (gitignored): never committed or shipped; only derived data (roof shapes and colours, crossings, markings, lights, trees, footprints checks) goes into the game.
+- Every use logged in docs/sources.md; the Survey of Israel credited in the game's credits.

@@ -1,4 +1,6 @@
-# Request to the Survey of Israel (MAPI) – draft, not sent
+# Request to the Survey of Israel (MAPI)
+
+Outcome (2026-12-15): the owner reports explicit permission from the Survey of Israel to use GovMap for the game. See CLAUDE.md, Permits, and docs/permits/.
 
 To: Survey of Israel, support and service centre (address to be confirmed by the owner)
 Subject: בקשה לאישור שימוש פרטי ולא מסחרי בתצלומי אוויר של GovMap – אבן יהודה

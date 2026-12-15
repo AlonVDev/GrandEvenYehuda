@@ -1,5 +1,7 @@
 # GovMap layers vs open downloads for Even Yehuda
 
+> **Update 2026-12-15:** the owner received explicit permission from the Survey of Israel to use GovMap for this game (CLAUDE.md, "Permits"; docs/permits/). Statements below that GovMap cannot be used are superseded.
+
 Date: 2026-12-13. Researcher. No data downloaded; no GovMap content read beyond its landing page.
 
 ## Method and limits

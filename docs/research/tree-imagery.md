@@ -1,5 +1,7 @@
 # Tree positions and canopy from imagery: what we may use
 
+> **Update 2026-12-15:** the owner received explicit permission from the Survey of Israel to use GovMap for this game (CLAUDE.md, "Permits"; docs/permits/). Statements below that GovMap cannot be used are superseded.
+
 Date of research: 2026-12-13. Question: which satellite or aerial imagery source can we legally use to place real trees in Even Yehuda for a free public game? Nothing was downloaded; only terms pages, catalogue metadata and API metadata were read.
 
 ## Short answer
