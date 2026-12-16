@@ -204,26 +204,6 @@
       "p2"
      ]
     },
-    "per_floor": {
-     "street": {
-      "v": 3,
-      "src": "photo",
-      "conf": "known",
-      "refs": [
-       "p1"
-      ],
-      "note": "upper floor only, no glass, three openings; ground floor has none"
-     },
-     "right": {
-      "v": 1,
-      "src": "photo",
-      "conf": "known",
-      "refs": [
-       "p1"
-      ],
-      "note": "one upper window on the narrow face"
-     }
-    },
     "shutters": {
      "v": false,
      "src": "photo",
@@ -247,7 +227,79 @@
      "refs": [
       "p1"
      ]
-    }
+    },
+    "floors": [
+     {
+      "floor": 0,
+      "pattern": {
+       "v": "none",
+       "src": "photo",
+       "conf": "known",
+       "refs": [
+        "p1",
+        "p2"
+       ],
+       "note": "ground floor has no windows, only a steel door and blank panels"
+      },
+      "glazed": {
+       "v": false,
+       "src": "photo",
+       "conf": "known",
+       "refs": [
+        "p1"
+       ]
+      }
+     },
+     {
+      "floor": 1,
+      "pattern": {
+       "v": "sparse",
+       "src": "photo",
+       "conf": "known",
+       "refs": [
+        "p1",
+        "p2"
+       ]
+      },
+      "per_floor": {
+       "street": {
+        "v": 3,
+        "src": "photo",
+        "conf": "known",
+        "refs": [
+         "p1"
+        ],
+        "note": "three openings on the balcony face"
+       },
+       "right": {
+        "v": 1,
+        "src": "photo",
+        "conf": "known",
+        "refs": [
+         "p1"
+        ]
+       }
+      },
+      "glazed": {
+       "v": false,
+       "src": "photo",
+       "conf": "known",
+       "refs": [
+        "p1",
+        "p2"
+       ],
+       "note": "openings without glass"
+      },
+      "shutters": {
+       "v": false,
+       "src": "photo",
+       "conf": "known",
+       "refs": [
+        "p1"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -450,5 +502,5 @@
    "conf": "known"
   }
  ],
- "notes": "CONFLICT: the OSM footprint is 11.0 x 24.2 m but the cube in every photo is only about 6.5 x 6 m on plan (door and window scale). The main part is therefore given as a sub-rectangle (6.5 x 6.5 m) at the street (south, edge i=1, road w1242495421) end of the footprint, centred; its position along the footprint is a guess. If the map teammate confirms the footprint is just mis-drawn, replace \"area\" by \"all\". Street face assumed to be the face with the balcony box (balcony and sign on opposite corners, which face of the cube meets the road is not certain). Floor schedule: per_floor window keys cannot say \"upper floor only\". Blue heritage sign stands on the grass in front. Window openings have no glass; the ground floor has a steel door and a few blank panels. Photos 2021-03-19 (p4 2018)."
+ "notes": "CONFLICT: the OSM footprint is 11.0 x 24.2 m but the cube in every photo is only about 6.5 x 6 m on plan (door and window scale). The main part is therefore given as a sub-rectangle (6.5 x 6.5 m) at the street (south, edge i=1, road w1242495421) end of the footprint, centred; its position along the footprint is a guess. If the map teammate confirms the footprint is just mis-drawn, replace \"area\" by \"all\". Street face assumed to be the face with the balcony box (balcony and sign on opposite corners, which face of the cube meets the road is not certain). Upper-floor-only windows are in windows.floors[]. Blue heritage sign stands on the grass in front. Window openings have no glass; the ground floor has a steel door and a few blank panels. Photos 2021-03-19 (p4 2018)."
 }

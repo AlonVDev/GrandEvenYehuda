@@ -88,44 +88,6 @@
     ],
     "note": "piers about 2.8 m, arch crown about 3.8 m, thick canopy slab above"
    },
-   "pilotis": {
-    "present": {
-     "v": true,
-     "src": "photo",
-     "conf": "known",
-     "refs": [
-      "p1",
-      "p2"
-     ],
-     "note": "open arcade of round arches on piers"
-    },
-    "height_m": {
-     "v": 3.8,
-     "src": "photo",
-     "conf": "inferred",
-     "refs": [
-      "p1",
-      "p2"
-     ]
-    },
-    "columns": {
-     "v": 6,
-     "src": "photo",
-     "conf": "known",
-     "refs": [
-      "p1"
-     ],
-     "note": "6 piers, 5 round arches in the front row"
-    },
-    "enclosed_core": {
-     "v": false,
-     "src": "photo",
-     "conf": "known",
-     "refs": [
-      "p1"
-     ]
-    }
-   },
    "roof": {
     "form": {
      "v": "flat",
@@ -201,6 +163,84 @@
      "note": "white-painted brick piers with visible mortar joints"
     },
     "accent_where": "the piers (brick, 0.6 m square)"
+   },
+   "arcade": {
+    "present": {
+     "v": true,
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1",
+      "p2"
+     ]
+    },
+    "facade": "NE",
+    "count": {
+     "v": 5,
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1"
+     ],
+     "note": "5 round arches in the front row, 6 piers"
+    },
+    "span_m": {
+     "v": 2.3,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p1"
+     ],
+     "note": "about 15 m run divided into 5 bays with 0.6 m piers"
+    },
+    "height_m": {
+     "v": 2.9,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p1",
+      "p2"
+     ],
+     "note": "to the springing of the arch; crown about 3.8 m"
+    },
+    "form": {
+     "v": "round",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1",
+      "p2"
+     ]
+    },
+    "depth_m": {
+     "v": 4.0,
+     "src": "photo",
+     "conf": "guess",
+     "refs": [
+      "p1",
+      "p2"
+     ],
+     "note": "porch depth read from p2"
+    },
+    "pier_width_m": {
+     "v": 0.6,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p1"
+     ]
+    },
+    "column_shape": "square",
+    "colour": {
+     "v": "#E6E3DA",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1",
+      "p2"
+     ],
+     "note": "white-painted brick piers with joints"
+    }
    }
   },
   {
@@ -308,7 +348,7 @@
      "note": "4 small square windows high under the cornice on the north wall"
     },
     "per_floor": {
-     "N": {
+     "NE": {
       "v": 4,
       "src": "photo",
       "conf": "known",
@@ -410,18 +450,19 @@
    "text_en": "The Central Synagogue",
    "src": "fact",
    "kind": "plaque",
-   "facade": "N",
+   "facade": "NE",
    "refs": [
     "p3"
    ],
    "conf": "inferred"
   }
  ],
- "notes": "The arcade is on the NNE face = tile ring edge 3 (16.4 m), which is NOT the tile street_edge (i=2, the 11.8 m ESE edge, road w1571343142). Facade is therefore given as compass \"N\". Depth of the arcade (4.5 m) and of the hall behind are estimates from the 11.8 m footprint depth. Round arches have no field: the arcade is encoded as pilotis (6 columns), the arches would need a new field. Not in schema: a large metal menorah statue (about 4 m) west of the arcade, striped grey and cream paving in the forecourt, a lower white side block east of the arcade (see p1 right edge; probably outside the footprint). Hall roof ridge height above canopy and the south and west faces are unseen. Photos 2021-03-19, heading about 180 deg in p1 (catalogue).",
+ "notes": "The arcade is on the NNE face = tile ring edge 3 (16.4 m), which is NOT the tile street_edge (i=2, the 11.8 m ESE edge, road w1571343142). main_facade edge 3 overrides it; compass NE used (about 32 deg). Depth of the arcade (4.5 m) and of the hall behind are estimates from the 11.8 m footprint depth. Arcade encoded with the new parts[].arcade field (round arches). Not in schema: a large metal menorah statue (about 4 m) west of the arcade, striped grey and cream paving in the forecourt, a lower white side block east of the arcade (see p1 right edge; probably outside the footprint). Hall roof ridge height above canopy and the south and west faces are unseen. Photos 2021-03-19, heading about 180 deg in p1 (catalogue).",
  "main_facade": {
   "edge": 3,
+  "facade": "NE",
   "src": "photo",
-  "conf": "known",
-  "note": "arcade faces NNE (photographed), not the nearest-road edge 2 (surveyor report; edge index into the tile ring)"
+  "conf": "inferred",
+  "note": "arcade faces NNE (about 32 deg); tile street_edge i=2 is the short ESE edge"
  }
 }

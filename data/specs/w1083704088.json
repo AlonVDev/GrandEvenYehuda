@@ -269,6 +269,111 @@
    "refs": [
     "p1"
    ]
+  },
+  "floors": [
+   {
+    "floor": 0,
+    "pattern": {
+     "v": "sparse",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1",
+      "p2"
+     ]
+    },
+    "bars": {
+     "v": true,
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1"
+     ],
+     "note": "barred ground windows on the side faces"
+    },
+    "glazed": {
+     "v": true,
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p2"
+     ]
+    },
+    "glass_ratio": {
+     "v": 0.3,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p2"
+     ]
+    }
+   },
+   {
+    "floor": 1,
+    "pattern": {
+     "v": "ribbon",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1",
+      "p3"
+     ]
+    },
+    "bars": {
+     "v": true,
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1",
+      "p3"
+     ]
+    },
+    "glass_ratio": {
+     "v": 0.12,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p1",
+      "p3"
+     ]
+    }
+   }
+  ],
+  "glass_ratio_by_facade": {
+   "SW": {
+    "v": 0.45,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p2"
+    ],
+    "note": "glazed shop front"
+   },
+   "NW": {
+    "v": 0.08,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ]
+   },
+   "SE": {
+    "v": 0.08,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ]
+   }
+  },
+  "bars": {
+   "v": true,
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p1",
+    "p3"
+   ]
   }
  },
  "roof_equipment": {
@@ -302,11 +407,131 @@
   "note": "at least four wall units (one in the upper ribbon window, three on the ground floor sides); count may be higher"
  },
  "signs": [],
- "notes": "Entrance facade is on the WSW face (tile ring edge 3, 10.8 m, compass about 237 deg, so \"W\"), not on the tile street_edge (i=6, a 3.4 m chamfer facing NNW): the street_edge for this building looks wrong for the entrance; map teammate please check which road the shop front faces. The white fabric awning (about 8 m wide, 1.8 m deep, #F2EEE0) over the shop door has no field in the schema. Three steps and two handrails at the entrance; stone-clad low garden wall; a palm and shrubs in front. Tenant shop signs change between photos (blue \"dig\" panel in p2, to-let banners in p1 and p3), so no sign recorded; no bank sign is left. Upper floor windows and the stepped cube shapes are approximate: the stepped parts on the right in p1 are one more cube volume, not modelled. Not seen: the north and east faces. Photos 2021-03-19.",
+ "notes": "Entrance facade is on the WSW face (tile ring edge 3, 10.8 m, compass about 237 deg, given as SW; main_facade edge 3), not on the tile street_edge (i=6, a 3.4 m chamfer facing NNW): the street_edge for this building looks wrong for the entrance; map teammate please check which road the shop front faces. The white fabric awning is now in awnings[]. Three steps and two handrails at the entrance; stone-clad low garden wall; a palm and shrubs in front. Tenant shop signs change between photos (blue \"dig\" panel in p2, to-let banners in p1 and p3), so no sign recorded; no bank sign is left. Upper floor windows and the stepped cube shapes are approximate: the stepped parts on the right in p1 are one more cube volume, not modelled. Not seen: the north and east faces. Photos 2021-03-19.",
  "main_facade": {
   "edge": 3,
+  "facade": "SW",
   "src": "photo",
-  "conf": "known",
-  "note": "shop entrance on the WSW face (photographed); the 3.4 m chamfer is not the front (surveyor report; edge index into the tile ring)"
- }
+  "conf": "inferred",
+  "note": "shop front faces WSW (about 237 deg); tile street_edge i=6 is a 3.4 m chamfer"
+ },
+ "awnings": [
+  {
+   "facade": "SW",
+   "part": "ground",
+   "width_m": {
+    "v": 8.0,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p2"
+    ]
+   },
+   "depth_m": {
+    "v": 1.8,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1",
+     "p2"
+    ]
+   },
+   "height_m": {
+    "v": 2.7,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p2"
+    ]
+   },
+   "drop_m": {
+    "v": 0.3,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p2"
+    ]
+   },
+   "colour": {
+    "v": "#F2EEE0",
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p1",
+     "p2"
+    ]
+   },
+   "material": "fabric",
+   "floor": 0
+  }
+ ],
+ "entrances": [
+  {
+   "facade": "SW",
+   "part": "ground",
+   "door": {
+    "width_m": {
+     "v": 1.6,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p2"
+     ],
+     "note": "glazed double door in the shop front"
+    },
+    "height_m": {
+     "v": 2.4,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p2"
+     ]
+    },
+    "type": "glass",
+    "colour": {
+     "v": "#E8E6E0",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p2"
+     ]
+    }
+   },
+   "steps": {
+    "count": {
+     "v": 3,
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p2"
+     ]
+    },
+    "rise_m": {
+     "v": 0.17,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p2"
+     ]
+    },
+    "width_m": {
+     "v": 3.0,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p2"
+     ]
+    },
+    "handrails": {
+     "v": 2,
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p2"
+     ]
+    },
+    "material": "stone"
+   }
+  }
+ ]
 }

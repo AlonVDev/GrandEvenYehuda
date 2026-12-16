@@ -41,7 +41,12 @@
  "parts": [
   {
    "id": "tank",
-   "area": "all",
+   "area": {
+    "circle": {
+     "centre": "centroid",
+     "r_m": "inscribed"
+    }
+   },
    "floors": {
     "v": 1,
     "src": "photo",
@@ -278,5 +283,5 @@
   }
  },
  "signs": [],
- "notes": "The OSM footprint is a rotated 11.5 x 12.2 m rectangle; the tank is a circle of about 12 m. The schema has no round footprint: the generator should recognise roof.form cylinder_flat and extrude the circle inscribed in the ring. The existing tile record (hipped red tile villa, 7 m, 2 floors) is a map default and is wrong; this spec replaces it. Steel ladder with safety cage on the south-east side and a drain / overflow pipe near the top (p2); a blue heritage information sign stands on the grass in front. This is the reservoir \"Dongi\" site: the separate 20 m Dongi tower w1082901629 is not this building. Roof top not visible. Photos 2021-03-19."
+ "notes": "The OSM footprint is a rotated 11.5 x 12.2 m rectangle; the tank is a circle of about 12 m. The part is round (area.circle, inscribed in the 11.5 x 12.2 m ring, radius about 5.7 m; real diameter about 12 m). The existing tile record (hipped red tile villa, 7 m, 2 floors) is a map default and is wrong; this spec replaces it. Steel ladder with safety cage on the south-east side and a drain / overflow pipe near the top (p2); a blue heritage information sign stands on the grass in front. This is the reservoir \"Dongi\" site: the separate 20 m Dongi tower w1082901629 is not this building. Roof top not visible. Photos 2021-03-19."
 }

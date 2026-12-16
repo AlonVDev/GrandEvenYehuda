@@ -281,7 +281,7 @@
   "gate": {
    "type": "pedestrian",
    "width_m": 3.5,
-   "facade": "street",
+   "facade": "SE",
    "meta": {
     "v": "open path",
     "src": "photo",
@@ -299,7 +299,7 @@
    "text_en": "Museum of the First Settlers",
    "src": "photo",
    "kind": "painted",
-   "facade": "street",
+   "facade": "SE",
    "floor": 1,
    "colours": {
     "background": "#D6D0BE",
@@ -312,5 +312,102 @@
    "poi_id": "see tile pois"
   }
  ],
- "notes": "Street facade = tile street_edge i=2 (25.4 m, road w1083689757), matches p1 (red and white kerb in front). The entrance is a recessed bay with a pale fabric/metal awning above a double dark-brown wooden door, 2.5 m wide, just right of the centre. Stone paving. The sign text beside it also reads \"founded by the Farmers Association, 1933\" (second line, not recorded as a sign). Utility cabinets on the pavement to the right of the entrance are not part of the building. The back and both short sides are unseen (need photos). The Beit Yechiel colonnade photos (p2, p3) are listed in the catalogue for this building as \"likely\" but better match the separate building w1083704043 (see its spec). Photos 2021-03-19."
+ "notes": "Street facade = tile street_edge i=2 (given as SE, main_facade edge 2) (25.4 m, road w1083689757), matches p1 (red and white kerb in front). The entrance is a recessed bay with a pale fabric/metal awning above a double dark-brown wooden door, 2.5 m wide, just right of the centre. Stone paving. The sign text beside it also reads \"founded by the Farmers Association, 1933\" (second line, not recorded as a sign). Utility cabinets on the pavement to the right of the entrance are not part of the building. The back and both short sides are unseen (need photos). The Beit Yechiel colonnade photos (p2, p3) are listed in the catalogue for this building as \"likely\" but better match the separate building w1083704043 (see its spec). Photos 2021-03-19.",
+ "main_facade": {
+  "edge": 2,
+  "facade": "SE",
+  "src": "photo",
+  "conf": "known",
+  "note": "street facade, matches tile street_edge"
+ },
+ "awnings": [
+  {
+   "facade": "SE",
+   "width_m": {
+    "v": 3.0,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ]
+   },
+   "depth_m": {
+    "v": 0.9,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ]
+   },
+   "height_m": {
+    "v": 2.7,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ]
+   },
+   "drop_m": {
+    "v": 0.3,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ]
+   },
+   "colour": {
+    "v": "#EDEBE4",
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p1"
+    ],
+    "note": "pale fabric or metal awning over the entrance recess"
+   },
+   "material": "fabric",
+   "floor": 0
+  }
+ ],
+ "entrances": [
+  {
+   "facade": "SE",
+   "offset_m": {
+    "v": 16.8,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ],
+    "note": "door centre about 0.66 of the way from the left end seen from outside"
+   },
+   "door": {
+    "width_m": {
+     "v": 2.2,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p1"
+     ]
+    },
+    "height_m": {
+     "v": 2.6,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p1"
+     ]
+    },
+    "type": "wood",
+    "colour": {
+     "v": "#5A3A2A",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1"
+     ],
+     "note": "dark brown double door"
+    }
+   }
+  }
+ ]
 }

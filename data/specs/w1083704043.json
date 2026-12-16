@@ -79,42 +79,6 @@
     ],
     "note": "square columns about 4.5 m, using the 2.1 m door as the scale"
    },
-   "pilotis": {
-    "present": {
-     "v": true,
-     "src": "photo",
-     "conf": "known",
-     "refs": [
-      "p1",
-      "p2"
-     ]
-    },
-    "height_m": {
-     "v": 4.4,
-     "src": "photo",
-     "conf": "inferred",
-     "refs": [
-      "p2"
-     ]
-    },
-    "columns": {
-     "v": 5,
-     "src": "photo",
-     "conf": "known",
-     "refs": [
-      "p2"
-     ],
-     "note": "5 square columns on the west front"
-    },
-    "enclosed_core": {
-     "v": false,
-     "src": "photo",
-     "conf": "known",
-     "refs": [
-      "p2"
-     ]
-    }
-   },
    "roof": {
     "form": {
      "v": "flat",
@@ -168,6 +132,77 @@
        "p2"
       ]
      }
+    }
+   },
+   "arcade": {
+    "present": {
+     "v": true,
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1",
+      "p2"
+     ]
+    },
+    "facade": "W",
+    "count": {
+     "v": 4,
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p2"
+     ],
+     "note": "5 square columns, 4 bays"
+    },
+    "span_m": {
+     "v": 2.6,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p2"
+     ]
+    },
+    "height_m": {
+     "v": 4.4,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p2"
+     ]
+    },
+    "form": {
+     "v": "posts",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p2"
+     ]
+    },
+    "depth_m": {
+     "v": 3.0,
+     "src": "photo",
+     "conf": "guess",
+     "refs": [
+      "p1",
+      "p2"
+     ]
+    },
+    "pier_width_m": {
+     "v": 0.5,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p2"
+     ]
+    },
+    "column_shape": "square",
+    "colour": {
+     "v": "#C8B8A8",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p2"
+     ]
     }
    }
   },
@@ -394,8 +429,9 @@
  "notes": "Not in the batch list; written because the colonnade photos \"Yechiel house - 2\" and \"- 3\" show this footprint better than the museum footprint. Identity inferred (conf inferred): the catalogue lists them for w1083704041 (likely) and w1083704043 (unsure); the 14 m wide five-column colonnade matches the 14 m west edge of this ring (edge 0, faces W, heading 100 deg in the catalogue) while the museum facade is 25 m wide with no colonnade. The tile street_edge is i=2 (east, road w1083704042), a different face from the colonnade. Depth of the porch (3 m) is a guess. The banner sign on the porch and a historic tractor on the lawn are visible; the tractor and the blue-paved disabled parking bay are not in the schema. Photos 2021-03-19.",
  "main_facade": {
   "edge": 0,
+  "facade": "W",
   "src": "photo",
   "conf": "inferred",
-  "note": "colonnade faces W (photographed) (surveyor report; edge index into the tile ring)"
+  "note": "colonnade face; tile street_edge i=2 is the east edge"
  }
 }

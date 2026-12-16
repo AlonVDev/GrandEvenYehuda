@@ -335,15 +335,6 @@
    ]
   },
   "per_floor": {
-   "street": {
-    "v": 2,
-    "src": "photo",
-    "conf": "known",
-    "refs": [
-     "p2"
-    ],
-    "note": "ground floor only: a small window next to the glazed double door and one small square window to its right; none on the upper floor"
-   },
    "E": {
     "v": 1,
     "src": "photo",
@@ -352,6 +343,15 @@
      "p1"
     ],
     "note": "one small window per floor visible on the long east wall; the rest is blank"
+   },
+   "S": {
+    "v": 2,
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p2"
+    ],
+    "note": "ground floor only: a small window next to the glazed double door and one small square window to its right; none on the upper floor"
    }
   },
   "frame_colour": {
@@ -379,7 +379,49 @@
    "refs": [
     "p2"
    ]
-  }
+  },
+  "floors": [
+   {
+    "floor": 0,
+    "pattern": {
+     "v": "sparse",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p2"
+     ]
+    },
+    "glass_ratio": {
+     "v": 0.12,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p2"
+     ]
+    }
+   },
+   {
+    "floor": 1,
+    "pattern": {
+     "v": "none",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p2",
+      "p3"
+     ],
+     "note": "upper south facade is blank wall with the sign"
+    },
+    "glass_ratio": {
+     "v": 0.0,
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p2"
+     ]
+    }
+   }
+  ]
  },
  "roof_equipment": {
   "antennas": {
@@ -471,5 +513,111 @@
    "conf": "known"
   }
  ],
- "notes": "Street facade = south, short edge index 1 of the tile ring (10.1 m): matches the tile street_edge (i=1, road w1083211579). Part rings are in local metres, built from the tile ring (u along edge 1, v into the building). The split between the tall front block (14 m deep) and the lower rear wing is a guess; the roof box position is a guess. Council crest, a flame-shaped emblem, an Israeli flag and an orange council flag on masts at the south roof edge are not in the schema (props). Catalogue camera heading for p1/p2 is not consistent with the facade it shows; the facade was matched by its sign and shape. Entrance: glazed double door, 5 stone steps, ramp with railings to the east side. Not seen: north, west and most of the east wall. Photos 2021-03-19."
+ "notes": "Street facade = south, short edge index 1 of the tile ring (10.1 m): matches the tile street_edge (i=1, road w1083211579). Part rings are in local metres, built from the tile ring (u along edge 1, v into the building). The split between the tall front block (14 m deep) and the lower rear wing is a guess; the roof box position is a guess. Council crest, a flame-shaped emblem, an Israeli flag and an orange council flag on masts at the south roof edge are not in the schema (props). Catalogue camera heading for p1/p2 is not consistent with the facade it shows; the facade was matched by its sign and shape. Entrance, steps and ramp are in entrances[] (ramp on the east side, lengths estimated). Not seen: north, west and most of the east wall. Photos 2021-03-19.",
+ "main_facade": {
+  "edge": 1,
+  "facade": "S",
+  "src": "photo",
+  "conf": "known",
+  "note": "south facade with sign and entrance; equals tile street_edge"
+ },
+ "entrances": [
+  {
+   "facade": "S",
+   "part": "front",
+   "offset_m": {
+    "v": 2.6,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p2"
+    ],
+    "note": "door centre about 2.6 m from the west end"
+   },
+   "door": {
+    "width_m": {
+     "v": 1.6,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p2"
+     ],
+     "note": "glazed double door with a side window"
+    },
+    "height_m": {
+     "v": 2.6,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p2"
+     ]
+    },
+    "type": "glass",
+    "colour": {
+     "v": "#E8E6E0",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p2"
+     ]
+    }
+   },
+   "steps": {
+    "count": {
+     "v": 5,
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p2"
+     ]
+    },
+    "rise_m": {
+     "v": 0.16,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p2"
+     ]
+    },
+    "width_m": {
+     "v": 4.5,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p2"
+     ]
+    },
+    "handrails": {
+     "v": 2,
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p2"
+     ]
+    },
+    "material": "stone"
+   },
+   "ramp": {
+    "length_m": {
+     "v": 6.0,
+     "src": "photo",
+     "conf": "guess",
+     "refs": [
+      "p1",
+      "p2"
+     ],
+     "note": "ramp along the east side, length not measurable"
+    },
+    "width_m": {
+     "v": 1.2,
+     "src": "photo",
+     "conf": "guess",
+     "refs": [
+      "p1"
+     ]
+    },
+    "railing": true
+   }
+  }
+ ]
 }
