@@ -1,0 +1,478 @@
+{
+ "v": 1,
+ "area": "council street, ~150 m around local (850,195)",
+ "date": "2026-12-16",
+ "sun_calibration": {
+  "shadow_azimuth_deg": 80,
+  "azimuth_unc_deg": 10,
+  "k_eff": 1.0,
+  "k_eff_unc": 0.2,
+  "note": "Shadow run from footprint edge / height, fitted on council, bank, synagogue (photo heights): 1.1, 1.17, 0.8. Includes ~0.25h wall lean. Implies sun about az 260, el ~40, which does NOT fit the stated capture date 2026-11-11 (az 260 never occurs in November; at az 227 the sun would be only 24 deg). Date of imagery should be rechecked. Sun angle is calibrated from shadows, not from the date."
+ },
+ "landmarks": [
+  {
+   "id": "w1083211542",
+   "name": "Local council",
+   "height_m": 6.9,
+   "unc_m": 0.8,
+   "floors": 2,
+   "method": "photo: council-3 head-on; door 2.1 m = 104 px, wall to parapet 5.8 m above sill + ~6 steps (1.0 m) to pavement",
+   "sources": [
+    "commons: Even Yehuda - The local council building - 3",
+    "... - 2"
+   ],
+   "our_height_m": 8.5,
+   "delta_m": -1.6
+  },
+  {
+   "id": "w1083704088",
+   "name": "Former Leumi bank",
+   "height_m": 6.5,
+   "unc_m": 0.9,
+   "floors": 2,
+   "method": "photo: Leumi bank-1; barred window ~1.2 m square = 75 px/m; ground floor ~2.7 m, upper ~3.6 m",
+   "sources": [
+    "commons: Even Yehuda - Leumi bank - 1",
+    "... - 3"
+   ],
+   "our_height_m": 8.0,
+   "delta_m": -1.5
+  },
+  {
+   "id": "w1083704087",
+   "name": "Main synagogue",
+   "height_m": 6.0,
+   "unc_m": 0.8,
+   "floors": 1,
+   "method": "photo: synagogue-2; arcade ~3.4 m, hall wall ~2.5 m higher",
+   "sources": [
+    "commons: Even Yehuda - The main synagogue - 2"
+   ],
+   "our_height_m": 7.5,
+   "delta_m": -1.5
+  },
+  {
+   "id": "w1083704041",
+   "name": "Beit HaRishonim museum (outside aerial cover)",
+   "height_m": 4.3,
+   "unc_m": 0.5,
+   "floors": 1,
+   "method": "photo: Yechiel house-1; door 2.2 m = 102 px, parapet 3.9 m above door base + stone wall",
+   "sources": [
+    "commons: Even Yehuda - Yechiel house - 1"
+   ],
+   "our_height_m": 5.5,
+   "delta_m": -1.2
+  },
+  {
+   "id": "w1083704043",
+   "name": "Beit Yechiel hall (outside aerial cover)",
+   "height_m": 4.8,
+   "unc_m": 0.8,
+   "floors": 1,
+   "method": "photo: Yechiel house-2; door 2.1 m, columns with canopy, perspective makes it rough",
+   "sources": [
+    "commons: Even Yehuda - Yechiel house - 2"
+   ],
+   "our_height_m": 5.5,
+   "delta_m": -0.7
+  },
+  {
+   "id": "w1087141032",
+   "name": "Guard house (outside aerial cover)",
+   "height_m": 8.2,
+   "unc_m": 0.8,
+   "floors": 2,
+   "method": "photo: guard house-1; door ~2.1 m = 180 px, slab at 6.7 m, roof box ~1.5 m more; floor to floor ~3.3 m",
+   "sources": [
+    "commons: Even Yehuda - The guard house - 1"
+   ],
+   "our_height_m": 8.0,
+   "delta_m": 0.2
+  }
+ ],
+ "others_from_shadows": [
+  {
+   "id": "w1083211544",
+   "height_m": 5.8,
+   "unc_m": 1.5,
+   "floors": 2,
+   "method": "shadow run p80 of 12 clean rays / k_eff 1.0",
+   "our_height_m": 6.8,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083211545",
+   "height_m": 2.5,
+   "unc_m": 1.5,
+   "floors": 1,
+   "method": "shadow run p80 of 10 clean rays / k_eff 1.0",
+   "our_height_m": 7.0,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083211546",
+   "height_m": 9.0,
+   "unc_m": 1.5,
+   "floors": 3,
+   "method": "shadow run p80 of 21 clean rays / k_eff 1.0",
+   "our_height_m": 7.3,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083211548",
+   "height_m": 2.2,
+   "unc_m": 1.5,
+   "floors": 1,
+   "method": "shadow run p80 of 12 clean rays / k_eff 1.0",
+   "our_height_m": 7.2,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083704083",
+   "height_m": 4.6,
+   "unc_m": 1.5,
+   "floors": 1,
+   "method": "shadow run p80 of 28 clean rays / k_eff 1.0",
+   "our_height_m": 4.2,
+   "our_src": "guess+gba"
+  },
+  {
+   "id": "w1083704084",
+   "height_m": 5.1,
+   "unc_m": 1.5,
+   "floors": 1,
+   "method": "shadow run p80 of 13 clean rays / k_eff 1.0",
+   "our_height_m": 4.2,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083704082",
+   "height_m": 5.6,
+   "unc_m": 1.5,
+   "floors": 2,
+   "method": "shadow run p80 of 22 clean rays / k_eff 1.0",
+   "our_height_m": 7.0,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083211444",
+   "height_m": 15.2,
+   "unc_m": 1.5,
+   "floors": 5,
+   "method": "shadow run p80 of 11 clean rays / k_eff 1.0",
+   "our_height_m": 10.4,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083211445",
+   "height_m": 6.9,
+   "unc_m": 1.5,
+   "floors": 2,
+   "method": "shadow run p80 of 15 clean rays / k_eff 1.0",
+   "our_height_m": 7.4,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083211449",
+   "height_m": 6.0,
+   "unc_m": 1.5,
+   "floors": 2,
+   "method": "shadow run p80 of 17 clean rays / k_eff 1.0",
+   "our_height_m": 7.3,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083211451",
+   "height_m": 3.3,
+   "unc_m": 1.5,
+   "floors": 1,
+   "method": "shadow run p80 of 12 clean rays / k_eff 1.0",
+   "our_height_m": 7.0,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083211452",
+   "height_m": 2.9,
+   "unc_m": 1.5,
+   "floors": 1,
+   "method": "shadow run p80 of 13 clean rays / k_eff 1.0",
+   "our_height_m": 7.0,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083211453",
+   "height_m": 5.7,
+   "unc_m": 1.5,
+   "floors": 2,
+   "method": "shadow run p80 of 17 clean rays / k_eff 1.0",
+   "our_height_m": 7.3,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083211457",
+   "height_m": 8.1,
+   "unc_m": 1.5,
+   "floors": 2,
+   "method": "shadow run p80 of 14 clean rays / k_eff 1.0",
+   "our_height_m": 4.3,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083211458",
+   "height_m": 6.4,
+   "unc_m": 1.5,
+   "floors": 2,
+   "method": "shadow run p80 of 15 clean rays / k_eff 1.0",
+   "our_height_m": 7.4,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083211461",
+   "height_m": 4.5,
+   "unc_m": 1.5,
+   "floors": 1,
+   "method": "shadow run p80 of 13 clean rays / k_eff 1.0",
+   "our_height_m": 10.7,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083211462",
+   "height_m": 5.1,
+   "unc_m": 1.5,
+   "floors": 1,
+   "method": "shadow run p80 of 20 clean rays / k_eff 1.0",
+   "our_height_m": 7.3,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083211464",
+   "height_m": 5.7,
+   "unc_m": 1.5,
+   "floors": 2,
+   "method": "shadow run p80 of 14 clean rays / k_eff 1.0",
+   "our_height_m": 7.3,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083211466",
+   "height_m": 3.7,
+   "unc_m": 1.5,
+   "floors": 1,
+   "method": "shadow run p80 of 18 clean rays / k_eff 1.0",
+   "our_height_m": 7.4,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083211468",
+   "height_m": 7.4,
+   "unc_m": 1.5,
+   "floors": 2,
+   "method": "shadow run p80 of 26 clean rays / k_eff 1.0",
+   "our_height_m": 7.3,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083211470",
+   "height_m": 5.3,
+   "unc_m": 1.5,
+   "floors": 1,
+   "method": "shadow run p80 of 13 clean rays / k_eff 1.0",
+   "our_height_m": 7.3,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083211543",
+   "height_m": 10.2,
+   "unc_m": 1.5,
+   "floors": 3,
+   "method": "shadow run p80 of 25 clean rays / k_eff 1.0",
+   "our_height_m": 10.6,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083513372",
+   "height_m": 4.3,
+   "unc_m": 1.5,
+   "floors": 1,
+   "method": "shadow run p80 of 14 clean rays / k_eff 1.0",
+   "our_height_m": 7.4,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083513373",
+   "height_m": 5.5,
+   "unc_m": 1.5,
+   "floors": 2,
+   "method": "shadow run p80 of 21 clean rays / k_eff 1.0",
+   "our_height_m": 10.7,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083513374",
+   "height_m": 3.0,
+   "unc_m": 1.5,
+   "floors": 1,
+   "method": "shadow run p80 of 15 clean rays / k_eff 1.0",
+   "our_height_m": 10.4,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083513375",
+   "height_m": 4.7,
+   "unc_m": 1.5,
+   "floors": 1,
+   "method": "shadow run p80 of 13 clean rays / k_eff 1.0",
+   "our_height_m": 6.9,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083513376",
+   "height_m": 8.5,
+   "unc_m": 1.5,
+   "floors": 3,
+   "method": "shadow run p80 of 25 clean rays / k_eff 1.0",
+   "our_height_m": 7.2,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083513377",
+   "height_m": 6.5,
+   "unc_m": 1.5,
+   "floors": 2,
+   "method": "shadow run p80 of 16 clean rays / k_eff 1.0",
+   "our_height_m": 7.0,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083513380",
+   "height_m": 2.5,
+   "unc_m": 1.5,
+   "floors": 1,
+   "method": "shadow run p80 of 12 clean rays / k_eff 1.0",
+   "our_height_m": 10.6,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083513381",
+   "height_m": 4.4,
+   "unc_m": 1.5,
+   "floors": 1,
+   "method": "shadow run p80 of 14 clean rays / k_eff 1.0",
+   "our_height_m": 10.4,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083704086",
+   "height_m": 4.4,
+   "unc_m": 1.5,
+   "floors": 1,
+   "method": "shadow run p80 of 10 clean rays / k_eff 1.0",
+   "our_height_m": 10.6,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083513369",
+   "height_m": 3.1,
+   "unc_m": 1.5,
+   "floors": 1,
+   "method": "shadow run p80 of 15 clean rays / k_eff 1.0",
+   "our_height_m": 7.0,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083513370",
+   "height_m": 10.8,
+   "unc_m": 1.5,
+   "floors": 3,
+   "method": "shadow run p80 of 12 clean rays / k_eff 1.0",
+   "our_height_m": 7.4,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083513371",
+   "height_m": 4.2,
+   "unc_m": 1.5,
+   "floors": 1,
+   "method": "shadow run p80 of 17 clean rays / k_eff 1.0",
+   "our_height_m": 7.2,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083513388",
+   "height_m": 3.3,
+   "unc_m": 1.5,
+   "floors": 1,
+   "method": "shadow run p80 of 11 clean rays / k_eff 1.0",
+   "our_height_m": 7.4,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083513389",
+   "height_m": 5.1,
+   "unc_m": 1.5,
+   "floors": 1,
+   "method": "shadow run p80 of 20 clean rays / k_eff 1.0",
+   "our_height_m": 7.1,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083513390",
+   "height_m": 5.2,
+   "unc_m": 1.5,
+   "floors": 1,
+   "method": "shadow run p80 of 15 clean rays / k_eff 1.0",
+   "our_height_m": 10.7,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083513391",
+   "height_m": 4.1,
+   "unc_m": 1.5,
+   "floors": 1,
+   "method": "shadow run p80 of 20 clean rays / k_eff 1.0",
+   "our_height_m": 4.3,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083704007",
+   "height_m": 9.2,
+   "unc_m": 1.5,
+   "floors": 3,
+   "method": "shadow run p80 of 17 clean rays / k_eff 1.0",
+   "our_height_m": 10.6,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083704010",
+   "height_m": 1.4,
+   "unc_m": 1.5,
+   "floors": 1,
+   "method": "shadow run p80 of 11 clean rays / k_eff 1.0",
+   "our_height_m": 6.9,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083704011",
+   "height_m": 3.4,
+   "unc_m": 1.5,
+   "floors": 1,
+   "method": "shadow run p80 of 18 clean rays / k_eff 1.0",
+   "our_height_m": 7.3,
+   "our_src": "guess"
+  },
+  {
+   "id": "w1083704014",
+   "height_m": 6.9,
+   "unc_m": 1.5,
+   "floors": 2,
+   "method": "shadow run p80 of 10 clean rays / k_eff 1.0",
+   "our_height_m": 7.0,
+   "our_src": "guess"
+  }
+ ],
+ "gaps": [
+  "Per-house shadow heights are noisy (many rays blocked by trees/neighbours); only buildings with >=10 clean rays listed, uncertainty +-1.5 m.",
+  "Road widths, sidewalk widths, car sizes on the aerial and the in-game measurement were NOT done (stopped to save usage)."
+ ]
+}
