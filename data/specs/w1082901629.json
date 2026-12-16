@@ -1,0 +1,297 @@
+{
+ "spec_version": 1,
+ "id": "w1082901629",
+ "status": "partial",
+ "updated": "2026-12-16",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "p1",
+   "kind": "commons",
+   "title": "PikiWiki Israel 78386 dongi blessing in even yehuda",
+   "url": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_78386_dongi_blessing_in_even_yehuda.jpg",
+   "license": "CC BY 2.5",
+   "date": "2021-05-11",
+   "facade": "tank from the south-west, ladder and pipe, agaves"
+  },
+  {
+   "key": "p2",
+   "kind": "commons",
+   "title": "Even Yehuda - The water reservoir and Dongi well - 2",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_water_reservoir_and_Dongi_well_-_2",
+   "license": "CC BY-SA 4.0",
+   "date": "2021-03-19",
+   "facade": "same tank, ladder and pipe, behind agaves"
+  },
+  {
+   "key": "p3",
+   "kind": "commons",
+   "title": "PikiWiki Israel 64015 even yehuda water tower",
+   "url": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_64015_even_yehuda_water_tower.jpg",
+   "license": "CC BY 2.5",
+   "date": "2015",
+   "facade": "from the road: the tank on the slope behind the well house"
+  },
+  {
+   "key": "p4",
+   "kind": "commons",
+   "title": "Even Yehuda - The water reservoir and Dongi well - 1",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_The_water_reservoir_and_Dongi_well_-_1",
+   "license": "CC BY-SA 4.0",
+   "date": "2021-03-19",
+   "facade": "tank from a garden terrace, railing in front"
+  },
+  {
+   "key": "o1",
+   "kind": "osm",
+   "title": "OSM footprint: 19-gon, edges 1.5 m, so a round tank of about 9 m across"
+  }
+ ],
+ "kind": {
+  "v": "utility",
+  "src": "photo",
+  "conf": "known",
+  "refs": [
+   "p1",
+   "p2"
+  ]
+ },
+ "parts": [
+  {
+   "id": "tank",
+   "area": {
+    "circle": {
+     "centre": "centroid",
+     "r_m": 4.5
+    }
+   },
+   "floors": {
+    "v": 1,
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p1",
+     "p2"
+    ]
+   },
+   "floor_height_m": {
+    "v": 9.0,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "p1",
+     "p2",
+     "p3"
+    ],
+    "note": "about as tall as wide (height/diameter 0.8-1.0 from p1 and p2). photo_facts and the tile hold 20 m as a hand estimate; the photos do not support a tower that tall"
+   },
+   "base_m": {
+    "v": 0.0,
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p1"
+    ]
+   },
+   "roof": {
+    "form": {
+     "v": "cylinder_flat",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1",
+      "p2"
+     ]
+    },
+    "material": {
+     "v": "concrete",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1"
+     ]
+    },
+    "colour": {
+     "v": "#A9A598",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1",
+      "p2"
+     ],
+     "note": "bare board-marked concrete, stained"
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "photo",
+      "conf": "known",
+      "refs": [
+       "p1",
+       "p2"
+      ],
+      "note": "thicker rim ring about 0.8 m high with small square slots"
+     },
+     "height_m": {
+      "v": 0.8,
+      "src": "photo",
+      "conf": "inferred",
+      "refs": [
+       "p1"
+      ]
+     },
+     "colour": {
+      "v": "#A9A598",
+      "src": "photo",
+      "conf": "known",
+      "refs": [
+       "p1"
+      ]
+     }
+    }
+   },
+   "walls": {
+    "colour": {
+     "v": "#A9A598",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1",
+      "p2"
+     ]
+    },
+    "material": {
+     "v": "concrete",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1",
+      "p2"
+     ],
+     "note": "vertical board marks, cracks and dark water stains"
+    },
+    "state": "weathered concrete"
+   },
+   "windows": {
+    "pattern": {
+     "v": "none",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1",
+      "p2"
+     ]
+    }
+   }
+  }
+ ],
+ "walls": {
+  "colour": {
+   "v": "#A9A598",
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p1",
+    "p2"
+   ]
+  },
+  "material": {
+   "v": "concrete",
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p1",
+    "p2"
+   ]
+  }
+ },
+ "windows": {
+  "pattern": {
+   "v": "none",
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p1",
+    "p2"
+   ]
+  }
+ },
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 0,
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p1"
+   ]
+  },
+  "antennas": {
+   "v": 0,
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p1"
+   ]
+  }
+ },
+ "ac_units": {
+  "v": 0,
+  "src": "photo",
+  "conf": "known",
+  "refs": [
+   "p1"
+  ]
+ },
+ "plot": {
+  "hedge": {
+   "present": {
+    "v": true,
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p1",
+     "p2"
+    ],
+    "note": "rockery of agaves with rough stone blocks at the base"
+   },
+   "height_m": {
+    "v": 1.5,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1",
+     "p2"
+    ]
+   }
+  },
+  "fence": {
+   "type": {
+    "v": "metal_fence",
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p4"
+    ],
+    "note": "grey tubular railing with vertical bars along the terrace"
+   },
+   "height_m": {
+    "v": 1.1,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p4"
+    ]
+   },
+   "colour": {
+    "v": "#D0D0CC",
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p4"
+    ]
+   }
+  }
+ },
+ "signs": [],
+ "notes": "REPLACES the earlier spec of w1083211405 (deleted): I had matched these photos to that 11.5 x 12.2 m rectangle only by geotag and the catalogue note. The PikiWiki photos show that the Dongi tank is the round OSM footprint w1082901629 (19 edges of 1.5 m, about 9 m across), which is about 70 m from the well house in p3 (tank visible on the slope behind it). Photo 1 (p4) shows a tank of the same kind; I treat all as one tank. If a second tank exists at w1083211405, it needs its own photo. Steel ladder with cage and a drain/overflow pipe on the south-east side; a blue heritage sign stands in front (text: water pool and Dongi well, built 1936). Height 9 m is a guess (conflict with the 20 m in photo_facts and the tile). No roof view."
+}

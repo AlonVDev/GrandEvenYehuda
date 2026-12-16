@@ -1,0 +1,407 @@
+{
+ "spec_version": 1,
+ "id": "w176754935",
+ "status": "partial",
+ "updated": "2026-12-16",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "p1",
+   "kind": "commons",
+   "title": "IHM אולם ספורט רלף קלין",
+   "url": "https://commons.wikimedia.org/wiki/File:IHM_אולם_ספורט_רלף_קלין.jpeg",
+   "license": "CC BY-SA 4.0",
+   "date": "2020-09-27",
+   "facade": "main facade head-on from across the street, kerb in front"
+  },
+  {
+   "key": "o1",
+   "kind": "osm",
+   "title": "OSM name: Ralph Klein sports hall; the way carries this image tag"
+  }
+ ],
+ "kind": {
+  "v": "public",
+  "src": "osm",
+  "conf": "known",
+  "refs": [
+   "o1"
+  ]
+ },
+ "parts": [
+  {
+   "id": "main",
+   "area": "all",
+   "floors": {
+    "v": 2,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ],
+    "note": "stone-clad ground floor plus a tall upper hall level with a clerestory band"
+   },
+   "floor_height_m": {
+    "v": 5.0,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "p1"
+    ],
+    "note": "ground floor about 4.5 m to the canopy, upper level about 5.5 m; tile height 11 m is a guess"
+   },
+   "base_m": {
+    "v": 0.2,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ],
+    "note": "forecourt level with the door"
+   },
+   "roof": {
+    "form": {
+     "v": "shed",
+     "src": "photo",
+     "conf": "guess",
+     "refs": [
+      "p1"
+     ],
+     "note": "low-pitched dark roof with a very deep overhang; the slope direction is not clear from one front view"
+    },
+    "pitch_deg": {
+     "v": 4,
+     "src": "photo",
+     "conf": "guess",
+     "refs": [
+      "p1"
+     ]
+    },
+    "material": {
+     "v": "metal",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p1"
+     ],
+     "note": "dark grey metal sheeting"
+    },
+    "colour": {
+     "v": "#7A7D80",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p1"
+     ]
+    },
+    "overhang_m": {
+     "v": 1.5,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p1"
+     ]
+    },
+    "parapet": {
+     "present": {
+      "v": false,
+      "src": "photo",
+      "conf": "inferred",
+      "refs": [
+       "p1"
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "walls": {
+  "colour": {
+   "v": "#D9CBA9",
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p1"
+   ],
+   "note": "sandy limestone panels, ground floor and the band under the clerestory"
+  },
+  "material": {
+   "v": "stone",
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p1"
+   ],
+   "note": "light cladding panels with visible joints"
+  },
+  "accent_colour": {
+   "v": "#2D4A8A",
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p1"
+   ],
+   "note": "blue window and door frames"
+  },
+  "accent_where": "entrance curtain wall and clerestory frames"
+ },
+ "windows": {
+  "pattern": {
+   "v": "ribbon",
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p1"
+   ],
+   "note": "continuous clerestory band of 9 dark glazed panes above a stone band"
+  },
+  "floors": [
+   {
+    "floor": 0,
+    "pattern": {
+     "v": "sparse",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1"
+     ],
+     "note": "blank stone walls with one glazed entrance wall in the middle"
+    },
+    "glass_ratio": {
+     "v": 0.12,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p1"
+     ]
+    }
+   },
+   {
+    "floor": 1,
+    "pattern": {
+     "v": "ribbon",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1"
+     ]
+    },
+    "glass_ratio": {
+     "v": 0.3,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p1"
+     ]
+    },
+    "bars": {
+     "v": false,
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1"
+     ]
+    }
+   }
+  ],
+  "glass_ratio_by_facade": {
+   "street": {
+    "v": 0.2,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ]
+   }
+  },
+  "frame_colour": {
+   "v": "#2D4A8A",
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "p1"
+   ]
+  }
+ },
+ "awnings": [
+  {
+   "facade": "street",
+   "width_m": {
+    "v": 30.0,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ],
+    "note": "a curved metal canopy band between the floors, across most of the facade"
+   },
+   "depth_m": {
+    "v": 1.5,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ]
+   },
+   "height_m": {
+    "v": 4.3,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ]
+   },
+   "drop_m": {
+    "v": 0.3,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "p1"
+    ]
+   },
+   "colour": {
+    "v": "#8A9199",
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ]
+   },
+   "material": "metal",
+   "floor": 0
+  }
+ ],
+ "entrances": [
+  {
+   "facade": "street",
+   "offset_m": {
+    "v": 17.9,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ],
+    "note": "door centre about 0.53 of the facade from the left"
+   },
+   "door": {
+    "width_m": {
+     "v": 3.5,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p1"
+     ],
+     "note": "double glazed doors in a blue-framed glass wall about 9 m wide"
+    },
+    "height_m": {
+     "v": 3.0,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p1"
+     ]
+    },
+    "type": "glass",
+    "colour": {
+     "v": "#2D4A8A",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1"
+     ]
+    }
+   }
+  }
+ ],
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 0,
+   "src": "photo",
+   "conf": "guess"
+  },
+  "antennas": {
+   "v": 0,
+   "src": "photo",
+   "conf": "guess"
+  }
+ },
+ "ac_units": {
+  "v": 0,
+  "src": "photo",
+  "conf": "guess",
+  "refs": [
+   "p1"
+  ]
+ },
+ "plot": {
+  "fence": {
+   "type": {
+    "v": "metal_fence",
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p1"
+    ],
+    "note": "low grey metal arch railing between white bollards along the forecourt edge"
+   },
+   "height_m": {
+    "v": 0.9,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ]
+   },
+   "colour": {
+    "v": "#8A9199",
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p1"
+    ]
+   },
+   "sides": [
+    "street"
+   ]
+  },
+  "hedge": {
+   "present": {
+    "v": true,
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p1"
+    ],
+    "note": "low shrubs in planters left and right of the entrance"
+   },
+   "height_m": {
+    "v": 0.8,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ]
+   }
+  }
+ },
+ "signs": [
+  {
+   "text": "מרכז פיס קהילתי",
+   "text_en": "Pais Community Centre",
+   "src": "photo",
+   "kind": "painted",
+   "facade": "street",
+   "floor": 0,
+   "colours": {
+    "background": "#D9CBA9",
+    "text": "#2D4A8A"
+   },
+   "refs": [
+    "p1"
+   ],
+   "conf": "known",
+   "poi_id": "see tile pois"
+  }
+ ],
+ "notes": "Front (street) facade only, taken 2020-09-27; the facade is assumed to be tile street_edge i=0 (33.8 m, road w1082860979), the camera stands across a road with a red and white kerb and a paved forecourt. Unseen: the back, both sides, roof slope and the hall interior volume. Roof form is a guess; check with an aerial or a side photo. Width of the glass wall, the curved canopy and a plain stone-clad base are visible. Street lamps and planters on the forecourt are not part of the spec."
+}
