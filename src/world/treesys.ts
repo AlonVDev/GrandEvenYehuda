@@ -14,7 +14,7 @@ const MODEL_KEY: Record<string, string> = { ficus: 'ficus', washingtonia: 'washi
 interface Part { geo: THREE.BufferGeometry; mat: THREE.Material; mesh: THREE.InstancedMesh | null }
 interface Band { parts: Part[]; count: number }
 interface Kind { rho: number; near: Band; mid: Band; imp: Band; impSize: number }
-export interface TreeManifest { trees: Record<string, { lods: Record<string, { file: string }> } | string> }
+export interface TreeManifest { trees?: Record<string, { lods: Record<string, { file: string }> } | string> }
 
 /** GLTFLoader has no spec-gloss support any more; the ficus model uses it. Take its diffuse map and colour. */
 class SpecGlossFallback {
@@ -52,8 +52,15 @@ export class TreeSystem {
     const loader = new GLTFLoader().register((p) => new SpecGlossFallback(p));
     const nearLod = this.high ? 'near' : 'phone';
     await Promise.all(SPECIES.map(async (sp, i) => {
-      const entry = manifest.trees[MODEL_KEY[sp]];
-      if (!entry || typeof entry === 'string') return;
+      const entry = manifest.trees?.[MODEL_KEY[sp]];
+      if (!entry || typeof entry === 'string') {
+        // No model for this species (2026-12-16: model-site models removed): a tree built in code, with the
+        // species' rough shape and colour, drawn through the same bands and impostor.
+        const c = codeTree(sp);
+        const imp = this.bakeImpostor(c.parts, c.rho, renderer);
+        this.kinds[i] = { rho: c.rho, near: { parts: c.parts, count: 0 }, mid: { parts: codeTree(sp, true).parts, count: 0 }, imp: { parts: [imp.part], count: 0 }, impSize: imp.size };
+        return;
+      }
       try {
         const [near, mid] = await Promise.all([nearLod, 'far'].map((l) => loader.loadAsync(modelsUrl + entry.lods[l].file)));
         const n = this.normalize(near.scene, false), f = this.normalize(mid.scene, true);
@@ -238,4 +245,55 @@ gl_Position = projectionMatrix * mvPosition;`);
     }
     for (const part of band.parts) part.mesh!.instanceMatrix.needsUpdate = true;
   }
+}
+
+/** Simple trees built in code, height 1 with the trunk foot at the origin; rho = crown radius in heights.
+ * Shapes and colours hint at the species (palm, cypress, olive, citrus, jacaranda, ficus). */
+function codeTree(sp: string, light = false): { parts: Part[]; rho: number } {
+  const detail = light ? 0 : 1, geos: THREE.BufferGeometry[] = [];
+  const paint = (g: THREE.BufferGeometry, c: string, jitter = 0) => {
+    const k = new THREE.Color(c), n = g.attributes.position.count, a = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { const v = 1 + (((i * 7919) % 13) / 13 - 0.5) * jitter; a[i * 3] = k.r * v; a[i * 3 + 1] = k.g * v; a[i * 3 + 2] = k.b * v; }
+    g.setAttribute('color', new THREE.BufferAttribute(a, 3));
+    for (const key of Object.keys(g.attributes)) if (!['position', 'normal', 'color'].includes(key)) g.deleteAttribute(key);
+    geos.push(g.index ? g.toNonIndexed() : g);
+  };
+  const blob = (r: number, x: number, y: number, z: number, sy = 0.85) => new THREE.IcosahedronGeometry(r, detail).scale(1, sy, 1).translate(x, y, z);
+  let rho = 0.35;
+  if (sp === 'washingtonia' || sp === 'canary') {
+    const tall = sp === 'washingtonia', trunkR = tall ? 0.018 : 0.045;
+    paint(new THREE.CylinderGeometry(trunkR * 0.8, trunkR, 0.86, 8).translate(0, 0.43, 0), tall ? '#7d6a55' : '#6b5a43', 0.2);
+    const fronds = tall ? 14 : 22, len = tall ? 0.2 : 0.42;
+    for (let k = 0; k < fronds; k++) {
+      const a = (k / fronds) * Math.PI * 2, droop = 0.25 + (k % 3) * 0.12;
+      const f = new THREE.PlaneGeometry(len, len * 0.22, 3, 1).translate(len / 2, 0, 0);
+      const pos = f.attributes.position;
+      for (let v = 0; v < pos.count; v++) { const x = pos.getX(v); pos.setY(v, pos.getY(v) - droop * (x / len) ** 2 * len * 1.6); }
+      f.rotateY(-a).translate(0, 0.86, 0);
+      paint(f, tall ? '#5f7d3c' : '#4f7a35', 0.3);
+    }
+    rho = len * 0.9;
+  } else if (sp === 'cypress') {
+    paint(new THREE.CylinderGeometry(0.02, 0.03, 0.15, 6).translate(0, 0.075, 0), '#5a4630');
+    paint(new THREE.ConeGeometry(0.11, 0.9, 10, 3).translate(0, 0.55, 0), '#2f4f2a', 0.25);
+    paint(blob(0.1, 0, 0.3, 0, 1.6), '#34552d', 0.25);
+    rho = 0.11;
+  } else {
+    const olive = sp === 'olive', citrus = sp === 'citrus', jac = sp === 'jacaranda';
+    const trunkH = olive ? 0.38 : citrus ? 0.3 : 0.45, trunkR = olive ? 0.07 : 0.045;
+    paint(new THREE.CylinderGeometry(trunkR * 0.7, trunkR, trunkH, 7).translate(0, trunkH / 2, 0), olive ? '#6e6256' : '#5d4a36', 0.25);
+    const col = olive ? '#7f8c63' : citrus ? '#2f5a26' : jac ? '#7f6fae' : '#3f6a31';
+    const r = olive ? 0.3 : citrus ? 0.26 : 0.32, cy = trunkH + r * 0.55;
+    paint(blob(r, 0, cy, 0), col, 0.3);
+    paint(blob(r * 0.7, r * 0.55, cy - r * 0.1, r * 0.2), col, 0.3);
+    paint(blob(r * 0.65, -r * 0.5, cy - r * 0.05, -r * 0.3), col, 0.3);
+    if (jac) paint(blob(r * 0.6, 0.1, cy + r * 0.3, -0.1), '#4f7a3a', 0.3);
+    rho = r * 1.25;
+  }
+  const geo = mergeGeometries(geos)!;
+  geo.computeBoundingBox();
+  const h = geo.boundingBox!.max.y || 1;
+  geo.scale(1 / h, 1 / h, 1 / h); geo.computeVertexNormals(); geo.computeBoundingSphere();
+  const mat = edgeFog(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, metalness: 0, side: THREE.DoubleSide, flatShading: true }));
+  return { parts: [{ geo, mat, mesh: null }], rho: rho / h };
 }

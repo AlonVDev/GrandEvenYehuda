@@ -46,7 +46,12 @@ export class PropSystem {
       if (type === 'street_light_double') { this.kinds[i] = { near: doubleLight(), far: doubleLight(), meshes: new Map() }; return; }
       if (type === 'bus_pole') { this.kinds[i] = { near: busPole(), far: busPole(), meshes: new Map() }; return; }
       const e = manifest.props?.[type] as { lods: Record<string, { file: string }> } | undefined;
-      if (!e?.lods) return;
+      if (!e?.lods) {
+        // No model yet (2026-12-16: model-site models removed): simple code-built stand-ins for the poles; others not drawn.
+        const code = type === 'street_light_single' ? singleLight() : type === 'traffic_light' ? signalPole(4.5, 3) : type === 'ped_light' ? signalPole(2.8, 2) : null;
+        if (code) this.kinds[i] = { near: code, far: code, meshes: new Map() };
+        return;
+      }
       try {
         const [n, f] = await Promise.all([this.high ? 'near' : 'phone', 'far'].map((l) => loader.loadAsync(modelsUrl + e.lods[l].file)));
         this.kinds[i] = { near: model(n.scene, this.high), far: model(f.scene, this.high), meshes: new Map() };
@@ -180,4 +185,35 @@ function busPole(): Model {
   const col = (g: THREE.BufferGeometry, c: string) => { const k = new THREE.Color(c); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3).map((_, i) => [k.r, k.g, k.b][i % 3]), 3)); return g; };
   const geo = mergeGeometries([col(pole, '#8a8f93'), col(plate, '#f2f2ee'), col(band, '#1f4e9c')])!;
   return { geo, mat: edgeFog(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.2 })), height: 2.8, heads: [], front: 0 };
+}
+
+const metal = () => edgeFog(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.45, metalness: 0.5 }));
+function coloured(parts: [THREE.BufferGeometry, string][]) {
+  return mergeGeometries(parts.map(([g, c]) => {
+    const n = g.toNonIndexed(), k = new THREE.Color(c);
+    for (const key of Object.keys(n.attributes)) if (key !== 'position' && key !== 'normal') n.deleteAttribute(key);
+    n.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n.attributes.position.count * 3).map((_, i) => [k.r, k.g, k.b][i % 3]), 3));
+    return n;
+  }))!;
+}
+
+/** Single-arm galvanised street light (8 m in the model; scaled to the data height), arm along +X. */
+function singleLight(): Model {
+  const geo = coloured([
+    [new THREE.CylinderGeometry(0.07, 0.11, 8, 10).translate(0, 4, 0), '#9aa0a3'],
+    [new THREE.CylinderGeometry(0.045, 0.045, 1.6, 6).rotateZ(Math.PI / 2 - 0.12).translate(0.8, 7.92, 0), '#9aa0a3'],
+    [new THREE.BoxGeometry(0.6, 0.12, 0.28).translate(1.65, 8.0, 0), '#7d8387'],
+  ]);
+  return { geo, mat: metal(), height: 8.06, heads: [new THREE.Vector3(1.65, 7.9, 0)], front: Math.PI / 2 };
+}
+
+/** Signal pole with a dark head (3 lamps for traffic, 2 for pedestrians), facing +Z. */
+function signalPole(h: number, lamps: number): Model {
+  const parts: [THREE.BufferGeometry, string][] = [
+    [new THREE.CylinderGeometry(0.06, 0.07, h, 8).translate(0, h / 2, 0), '#8a8f93'],
+    [new THREE.BoxGeometry(0.32, lamps * 0.3 + 0.1, 0.22).translate(0, h - (lamps * 0.3) / 2 - 0.1, 0.12), '#1d1f21'],
+  ];
+  const cols = lamps === 2 ? ['#c0392b', '#3faa5b'] : ['#c0392b', '#d9a33b', '#3faa5b'];
+  cols.forEach((c, k) => parts.push([new THREE.CylinderGeometry(0.09, 0.09, 0.04, 10).rotateX(Math.PI / 2).translate(0, h - 0.25 - k * 0.3, 0.24), c]));
+  return { geo: coloured(parts), mat: metal(), height: h, heads: [], front: 0 };
 }

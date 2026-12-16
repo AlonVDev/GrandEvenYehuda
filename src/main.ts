@@ -82,8 +82,8 @@ if (manifest) propSys.load(manifest as never, modelsUrl).catch((e) => console.wa
 // Grass near the player (S8): phones get fewer clumps and a shorter radius (owner, 2026-12-15).
 const grass = new GrassSystem(highQuality ? 35 : 15, highQuality ? 1 : 0.45);
 scene.add(grass.mesh);
-world.oldTrees = !gen || !manifest?.trees;
-if (!world.oldTrees) treeSys.load(manifest as unknown as TreeManifest, modelsUrl, renderer).catch((e) => console.warn('trees', e));
+world.oldTrees = !gen;
+if (!world.oldTrees) treeSys.load((manifest ?? {}) as unknown as TreeManifest, modelsUrl, renderer).catch((e) => console.warn('trees', e));
 const area = new PlayArea(index.playarea.polygon);
 setEdgeField(area.distanceField(12, 480)); // covers the 200 m strip and the ring tiles' outer corners
 // Start at the council and shops (decisions.md, "After M1"). Data frame, meters from the map origin.
