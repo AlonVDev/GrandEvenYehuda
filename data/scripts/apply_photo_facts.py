@@ -21,11 +21,23 @@ def main():
             if F.get("color") or F.get("roof"):
                 for k in ("style_rule", "solar_heaters", "equip_src", "wall_material", "roof_material"): b.pop(k, None)
                 if F.get("roof") and F["roof"]["v"] == "flat" and b.get("roof_src") == "photo": b.pop("roof_color", None)
+    # undo facts of buildings that LOST their entry (color_src "photo" is only set by this script): back to the rule/OSM state
+    undone = []
+    for T in tiles.values():
+        for b in T["buildings"]:
+            if b.get("color_src") == "photo" and b["id"] not in FACTS:
+                for k in ("color", "color_src", "levels", "shape"): b.pop(k, None)
+                if b.get("roof_src") == "photo": b["roof_src"] = "guess"
+                if b.get("height_src") == "photo": b["height_src"] = "guess"
+                undone.append(b["id"])
     L.save_tiles(idx, tiles); n = 0
     for f in glob.glob(L.D + "/buildings/b_*.json"):
         R = json.load(open(f)); dirty = False
         for r in R["buildings"]:
             b = hit.get(r["id"]); F = FACTS.get(r["id"])
+            if r["id"] in undone:
+                r["shape"] = {"src": "osm_footprint", "conf": "inferred"}; r["color"] = {"v": None, "src": None, "conf": "unknown"}
+                r["floors"] = {"v": 1, "src": "guess", "conf": "guess"}; r["visual"] = "photo_ref" if r.get("photos") else "guess"; dirty = True; continue
             if not b: continue
             if F.get("color"): r["color"] = {"v": F["color"]["v"], "src": "photo", "conf": F["color"]["conf"]}
             if F.get("floors"): r["floors"] = {"v": F["floors"]["v"], "src": "photo", "conf": F["floors"]["conf"]}
@@ -34,5 +46,5 @@ def main():
             for k in ("style_rule", "solar_heaters"): r.pop(k, None)
             r["visual"] = "photo_facts"; dirty = True; n += 1
         if dirty: json.dump(R, open(f, "w"), ensure_ascii=False, separators=(",", ":"))
-    print(len(hit), "buildings with photo facts applied;", n, "records")
+    print(len(hit), "buildings with photo facts applied;", n, "records; undone:", undone)
 if __name__ == "__main__": main()

@@ -50,7 +50,7 @@
   }
  },
  "w1082901629": {
-  "name_en": "Dongi water tower (reservoir)",
+  "name_en": "Dongi water tank (round reservoir)",
   "photos": [
    "78386"
   ],
@@ -69,9 +69,9 @@
    "note": "open flat top with parapet"
   },
   "height_m": {
-   "v": 20.0,
+   "v": 9.0,
    "conf": "guess",
-   "note": "tall slender concrete tower (about 9 m across at ground); height is a hand estimate, not measured: check with a photo"
+   "note": "round tank about 9 m across; 9 m tall is the surveyor's guess (spec w1082901629); the earlier 20 m tower reading was wrong"
   }
  },
  "w1083704041": {
@@ -276,36 +276,6 @@
    "note": "1 storey pump house (known)"
   },
   "disputed": "Photo identity disputed 2026-12-15: the geographer's catalogue and the surveyor read Dongi well photos 4, 6, 8 and 9 as the same house, w1083704049 (unsure). Facts below kept but lowered to guess."
- },
- "w1083211405": {
-  "name_en": "Round concrete reservoir (Dongi site)",
-  "photos": [
-   "Dongi well - 1",
-   "Dongi well - 2"
-  ],
-  "shape": {
-   "v": "cylinder",
-   "conf": "known"
-  },
-  "color": {
-   "v": "#B0ACA0",
-   "conf": "inferred",
-   "note": "board-marked bare concrete"
-  },
-  "floors": {
-   "v": 1,
-   "conf": "known"
-  },
-  "roof": {
-   "v": "flat",
-   "conf": "inferred",
-   "note": "top not visible"
-  },
-  "height_m": {
-   "v": 8.0,
-   "conf": "guess",
-   "note": "read from the 12 m diameter; photos from below give no scale"
-  }
  },
  "w1083704049": {
   "name_en": "Dongi well house (pump house on a plinth)",
