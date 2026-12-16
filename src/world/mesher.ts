@@ -216,6 +216,23 @@ export function trees(t: TileData, hAt: Height): Float32Array {
 export const signPois = (t: TileData): Poi[] =>
   t.pois.filter((p) => p.name && !p.ring && !/^(public_transport|highway):/.test(p.kind)).slice(0, 31);
 
+/** Name boards written in a building spec (e.g. the council's name): a point just inside the main facade's middle,
+ * so signs() puts the board on that wall. Shop/POI boards are not drawn any more (owner, 2026-12-16). */
+export function specSigns(t: TileData, lang: Lang): Poi[] {
+  const out: Poi[] = [];
+  for (const b of t.buildings as (Building & { spec?: { signs?: { text?: string; text_en?: string }[]; main_facade?: { edge?: number } } })[]) {
+    const list = b.spec?.signs ?? [];
+    if (!list.length) continue;
+    const r = b.ring, e = b.spec?.main_facade?.edge ?? b.street_edge?.i ?? 0, p = r[e % r.length], q = r[(e + 1) % r.length];
+    const [cx, cy] = centroid(r), mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, d = Math.hypot(cx - mx, cy - my) || 1;
+    list.forEach((sg, k) => {
+      const text = lang === 'en' ? sg.text_en ?? sg.text : sg.text;
+      if (text) out.push({ id: `${b.id}_sign${k}`, kind: 'spec:sign', x: mx + ((cx - mx) / d) * 0.5, y: my + ((cy - my) / d) * 0.5, name: text });
+    });
+  }
+  return out.slice(0, 31);
+}
+
 export const SIGN_CELL = { w: 256, h: 64, cols: 2 };
 /** Atlas cell rect in pixels; cell 0 is a solid colour used for posts and backs. */
 export const signCell = (i: number) => ({ x: (i % SIGN_CELL.cols) * SIGN_CELL.w, y: Math.floor(i / SIGN_CELL.cols) * SIGN_CELL.h });

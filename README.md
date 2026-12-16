@@ -6,7 +6,7 @@ Explore a walkable, browser-based 3D recreation of Even Yehuda, Israel.
 
 ## Explore the town
 
-Walk around a defined play area with a surrounding visual buffer: see textured roads, crossings, sidewalks and bridges; buildings and local landmarks; trees, grass, fields and parks; and sports pitches, playgrounds and pools. Street furniture includes lights, signals, bus shelters and benches. A day–night cycle changes the sky and lighting. The minimap and larger map help with orientation; menus are available in Hebrew and English.
+Walk around a defined play area with a surrounding visual buffer: see textured roads, crossings, sidewalks and bridges; buildings and local landmarks; trees, grass, fields and parks; and sports pitches, playgrounds and pools. Street furniture is built in code for now: street lights (lit at night), traffic and pedestrian signals and bus stop poles; street-name poles stand at junctions. There are no shop signs; only a few landmark name boards from the building specs. Trees are simple code-built shapes per species until our own models arrive. A day–night cycle changes the sky and lighting. The minimap and larger map help with orientation; menus are available in Hebrew and English.
 
 On desktop, click to look, use **WASD** or the arrow keys to move, **Shift** to run, **Space** to jump, **Z** to change camera view, **M** for the map and **Esc** for the menu. Touch controls and standard gamepads are supported; the in-game help shows their controls.
 

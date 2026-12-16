@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { Soup, heightAt, orientedBox, pointInRing } from './geom.ts';
-import { SPECIES, TREE_STRIDE, building, ground, junctions, mapLabels, nearestRoad, protectedIds, roads, signPois, signs, terrainFn, treeSize, trees } from './mesher.ts';
+import { SPECIES, TREE_STRIDE, specSigns, building, ground, junctions, mapLabels, nearestRoad, protectedIds, roads, signPois, signs, terrainFn, treeSize, trees } from './mesher.ts';
 import type { TileData } from './types.ts';
 
 const tile: TileData = JSON.parse(readFileSync(new URL('../../data/sample/c_0_0.json', import.meta.url), 'utf8'));
@@ -134,4 +134,12 @@ test('canopy tiles: real trees only, sized from their crown radius with a little
   const hs = new Set(Array.from({ length: 50 }, (_, i) => treeSize(i * 7.3, i * 3.1, 3.5)[1].toFixed(3)));
   assert.ok(hs.size > 30, 'heights vary');
   for (const [x, y] of [[0, 0], [1e4, -1e4]]) for (const r of [0.5, 3.5, 12]) for (const sp of SPECIES) for (const v of treeSize(x, y, r, sp)) assert.ok(Number.isFinite(v) && v > 0);
+});
+
+test('sign boards: only signs written in a building spec, no shop or POI boards', () => {
+  const t: TileData = JSON.parse(readFileSync(new URL('../../data/chunks/c_2_0.json', import.meta.url), 'utf8'));
+  const s = specSigns(t, 'he');
+  const withSpec = t.buildings.filter((b) => (b as { spec?: { signs?: unknown[] } }).spec?.signs?.length).length;
+  assert.ok(s.length >= withSpec && s.every((p) => p.kind === 'spec:sign'));
+  assert.ok(!s.some((p) => t.pois.some((q) => q.id === p.id)), 'no POI from the tile');
 });

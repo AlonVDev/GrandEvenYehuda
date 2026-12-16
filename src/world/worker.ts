@@ -2,7 +2,7 @@
 import { bakeGround, bakeMap, bakeOverview, bakeSigns } from './bake.ts';
 import { farMesh } from './far.ts';
 import { Soup } from './geom.ts';
-import { type Lang, building, ground, junctions, mapLabels, nearestRoad, protectedIds, roads, signPois, signs, terrainFn, trees } from './mesher.ts';
+import { type Lang, building, ground, junctions, mapLabels, nearestRoad, protectedIds, roads, signs, specSigns, terrainFn, trees } from './mesher.ts';
 import type { Skyline, TileData, TileEntry, TileMesh } from './types.ts';
 import { BSoup, type BuildingArrays, buildingTransfer } from './buildings/bsoup.ts';
 import { roadRibbons, roadTransfer } from './streets/roads.ts';
@@ -59,7 +59,8 @@ function meshTile(t: TileData): { mesh: TileMesh; transfer: Transferable[] } {
   const t0 = performance.now();
   const bld = gen ? genBuildings(t, hAt, null).out() : oldBuildings(t, hAt);
   const ms = performance.now() - t0;
-  const pois = signPois(t), streets = junctions(t, lang);
+  // Shop and POI sign boards are gone for good (owner, 2026-12-16); only signs written in a building spec remain.
+  const pois = specSigns(t, lang), streets = junctions(t, lang);
   let sign: TileMesh['signs'] = null;
   if (pois.length || streets.length) { const s = signs(t, hAt, pois, streets); sign = { pos: s.pos, uv: s.uv, image: bakeSigns(s.texts, s.atlas) }; }
   const g = ground(t);
