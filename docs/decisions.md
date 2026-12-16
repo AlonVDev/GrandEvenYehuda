@@ -247,3 +247,6 @@ Every answer from the owner, newest last. Read before starting work.
 - The modeler's plan (docs/plans/models.md): ON HOLD by the owner; no models are built until the owner says go.
 - Answers kept for when it starts: near trees ~6k triangles; street lights green curved (gooseneck) in the old centre and residential streets, galvanised poles on main roads; council flags: download real flag images from the best source (no recreation), e.g. the Israeli flag and the council's flag from Wikimedia Commons, logged and credited.
 - Lead's calls (not asked): 2 variants each for ficus and olive, one for other species; wooden electricity poles and overhead wires later (step 5 of the plan).
+
+## 2026-12-16: Fix building heights
+- The owner chose to fix building heights next (not performance yet). Use the analyzer's measurements (data/measurements/): measured landmark heights where the uncertainty is about ±1 m or better (src measured); lower the height rules town-wide so two-storey houses and public buildings land at about 6.5-7 m and floors at ~3.0-3.2 m (buildings were 10-25% too tall); shadow heights only as a hint. Street widths (parking bays, sidewalks) wait.
