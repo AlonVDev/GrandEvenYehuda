@@ -50,7 +50,7 @@ def main():
     idx = L.load_index(); tiles = L.load_tiles(idx)
     B = [(k, b) for k, T in tiles.items() for b in T["buildings"]]
     fp = [Polygon(b["ring"], b.get("holes") or []).buffer(0) for _, b in B]
-    surf = unary_union([LineString(r["pts"]).buffer(r["w"] / 2) for T in tiles.values() for r in T["roads"] if r["kind"] in CARW] +
+    surf = unary_union([L.asphalt(r) if r["kind"] not in ("pedestrian", "footway", "cycleway", "steps") else LineString(r["pts"]).buffer(r["w"] / 2) for T in tiles.values() for r in T["roads"] if r["kind"] in CARW] +
                        [LineString(r["pts"]).buffer(r["w"] / 2) for T in tiles.values() for r in T["sidewalks"]])
     surf_t = STRtree(polys_of(surf)); sb = surf.boundary
     sites, owner = [], []

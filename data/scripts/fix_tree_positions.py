@@ -37,7 +37,7 @@ def main():
     idx = L.load_index(); tiles = L.load_tiles(idx)
     car, sw, bld = [], [], []
     for T in tiles.values():
-        car += [LineString(r["pts"]).buffer(r["w"] / 2) for r in T["roads"] if r["kind"] in CAR]
+        car += [L.asphalt(r) for r in T["roads"] if r["kind"] in CAR]
         sw += [LineString(r["pts"]).buffer(r["w"] / 2) for r in T["sidewalks"]]
         bld += [Polygon(b["ring"]).buffer(0.3) for b in T["buildings"]]
     U = unary_union(car + sw + bld).buffer(MARGIN)       # forbidden for trunks (road/sidewalk/building plus margin)

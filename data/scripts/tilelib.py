@@ -23,3 +23,19 @@ def save_tiles(idx, tiles, only=None):
         e["bytes"] = len(s); e["gzip_bytes"] = len(zlib.compress(s, 6)); e["sha1"] = hashlib.sha1(s).hexdigest()[:12]
         e["counts"].update(counts_of(T))
     json.dump(idx, open(CH + "/index.json", "w"), indent=1, ensure_ascii=False)
+
+def asphalt(r):
+    """Road surface polygon: the driving carriageway (centreline buffered by w / 2) plus the parking strips on the sides that have parking (road_widths.py)."""
+    from shapely.geometry import LineString
+    ls = LineString(r["pts"]); g = ls.buffer(r["w"] / 2)
+    for side, sgn in (("left", 1), ("right", -1)):
+        p = (r.get("parking") or {}).get(side)
+        if p and p.get("type") not in (None, "none") and p.get("width_m", 0) > 0:
+            try: g = g.union(ls.offset_curve(sgn * (r["w"] / 2 + p["width_m"] / 2)).buffer(p["width_m"] / 2, cap_style=2))
+            except Exception: pass
+    return g
+
+def edge_off(r, side):
+    """distance from the centreline to the outer edge of the asphalt on one side (carriageway plus parking)"""
+    p = (r.get("parking") or {}).get(side)
+    return r["w"] / 2 + (p["width_m"] if p and p.get("type") not in (None, "none") else 0.0)

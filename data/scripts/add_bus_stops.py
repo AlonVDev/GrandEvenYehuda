@@ -32,7 +32,8 @@ def main():
                 r, g = roads[best[1]]; s = g.project(pt); c = g.interpolate(s); c2 = g.interpolate(min(g.length, s + 1)); c0 = g.interpolate(max(0, s - 1))
                 tx, ty = c2.x - c0.x, c2.y - c0.y; tl = math.hypot(tx, ty) or 1; nx, ny = -ty / tl, tx / tl
                 side = (pt.x - c.x) * nx + (pt.y - c.y) * ny; sg = 1 if side >= 0 else -1
-                if best[0] < r["w"] / 2 + 0.8: rec["x"], rec["y"] = rnd(c.x + nx * sg * (r["w"] / 2 + 1.2)), rnd(c.y + ny * sg * (r["w"] / 2 + 1.2)); rec["moved"] = True
+                eo = L.edge_off(r, "left" if sg > 0 else "right")
+                if best[0] < eo + 0.8: rec["x"], rec["y"] = rnd(c.x + nx * sg * (eo + 1.2)), rnd(c.y + ny * sg * (eo + 1.2)); rec["moved"] = True
                 rec.update({"road": r["id"].split("_p")[0], "side": "left" if sg > 0 else "right", "facing": round(math.degrees(math.atan2(-ny * sg, -nx * sg)), 1)})
                 rec["shelter"] = bool(r["kind"] in MAIN); rec["bench"] = rec["shelter"]
             else: rec.update({"road": None, "side": None, "facing": None, "shelter": False, "bench": False})

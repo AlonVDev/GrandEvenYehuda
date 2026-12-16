@@ -28,6 +28,10 @@ def main():
         for r in T["roads"]:
             ss = r.get("sidewalk_sides")
             if ss: w = r["id"].split("_p")[0]; sides[w][0] += ss["left"]; sides[w][1] += ss["right"]
+    offs = {}
+    for T in tiles.values():
+        for r in T["roads"]:
+            if r["kind"] in LOW or r["kind"] in HIGH: offs.setdefault(r["id"].split("_p")[0], {1: L.edge_off(r, "left") + 0.5, -1: L.edge_off(r, "right") + 0.5})
     junc = STRtree([Polygon(j["ring"]).buffer(2.0) for T in tiles.values() for j in T["junctions"]])
     jp = [Polygon(j["ring"]).buffer(2.0) for T in tiles.values() for j in T["junctions"]]
     cross = [(c["x"], c["y"]) for T in tiles.values() for c in T["crossings"]]
@@ -65,12 +69,12 @@ def main():
             if kind == "median":
                 t = nearest_points(p, target)[1]; xy = ((p.x + t.x) / 2, (p.y + t.y) / 2); face = math.degrees(math.atan2(ny, nx))
             else:
-                xy = (p.x + nx * off * side_sgn, p.y + ny * off * side_sgn); face = math.degrees(math.atan2(-ny * side_sgn, -nx * side_sgn))
+                o_ = off[side_sgn] if isinstance(off, dict) else off; xy = (p.x + nx * o_ * side_sgn, p.y + ny * o_ * side_sgn); face = math.degrees(math.atan2(-ny * side_sgn, -nx * side_sgn))
             if not ok(xy) or any(math.hypot(xy[0] - a, xy[1] - b) < 8.0 for a, b in placed[-400:] if abs(a - xy[0]) < 9 and abs(b - xy[1]) < 9): continue
             placed.append(xy); lights.append({"x": rnd(xy[0]), "y": rnd(xy[1]), "h": h, "arms": arms, "facing": round(face, 1), "kind": kind, "road": e["way"], "src": "rule", "conf": "guess"}); tag[kind + str(h)] += 1; return
         tag["dropped"] += 1
     for e in sorted(edges, key=lambda e: e["id"]):
-        k = e["kind"]; ls = LineString(e["pts"]); off = e["w"] / 2 + 0.5
+        k = e["kind"]; ls = LineString(e["pts"]); off = offs.get(e["way"], {1: e["w"] / 2 + 0.5, -1: e["w"] / 2 + 0.5})
         if e["id"] in medians:
             sp = 35.0; s = 10 + u(e["id"]) * sp
             while s < ls.length - 10: place(e, ls, s, 0, 0, 12, 2, "median", medians[e["id"]]); s += sp

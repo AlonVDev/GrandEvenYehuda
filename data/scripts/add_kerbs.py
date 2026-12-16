@@ -19,7 +19,7 @@ def lines_of(g):
 def main():
     idx = L.load_index(); tiles = L.load_tiles(idx)
     roads = [(r, LineString(r["pts"])) for T in tiles.values() for r in T["roads"] if r["kind"] in CAR and not r.get("tunnel") and not r.get("bridge")]
-    surf = [g.buffer(r["w"] / 2 - 0.05) for r, g in roads]; st = STRtree(surf)
+    surf = [L.asphalt(r).buffer(-0.05) for r, g in roads]; st = STRtree(surf)
     cross = [c for T in tiles.values() for c in T["crossings"]]; gates = [p["gate"] for T in tiles.values() for p in T["plots"] if p.get("gate")]
     n = collections.Counter()
     for T in tiles.values():
@@ -28,7 +28,7 @@ def main():
             if r["kind"] not in CAR or r.get("tunnel") or r.get("bridge"): continue
             ls = LineString(r["pts"]); way = r["id"].split("_p")[0]
             for side, sgn in (("left", 1), ("right", -1)):
-                try: o = ls.offset_curve(r["w"] / 2 * sgn)
+                try: o = ls.offset_curve(L.edge_off(r, side) * sgn)
                 except Exception: continue
                 if o.is_empty: continue
                 cut = unary_union([surf[j] for j in st.query(o.buffer(0.1)) if roads[j][0]["id"].split("_p")[0] != way])
@@ -38,7 +38,7 @@ def main():
                     for c in cross:
                         if c["road"] != way: continue
                         q = Point(c["x"], c["y"])
-                        if piece.distance(q) > r["w"] / 2 + 1.2: continue
+                        if piece.distance(q) > L.edge_off(r, side) + 1.2: continue
                         s = piece.project(q); drops.append([rnd(max(0, s - 1.75)), rnd(min(piece.length, s + 1.75)), "crossing"])
                     drops.sort()
                     rec = {"id": f"{r['id']}{side[0]}{k}", "road": r["id"], "side": side, "pts": [[rnd(x), rnd(y)] for x, y in piece.coords], "drops": drops}
