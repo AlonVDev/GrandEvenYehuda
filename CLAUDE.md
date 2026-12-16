@@ -33,7 +33,8 @@ to .claude/agents/ (name, description, model), and note it in docs/decisions.md.
 Ask me about design choices and big decisions (teammates ask through the lead): architecture, new
 libraries, data sources, anything that changes how the game looks or plays,
 and anything hard to undo. Decide small details yourself and note them.
-Record every answer in docs/decisions.md and read it before starting work.
+Record every answer in docs/decisions.md and update the matching line in
+docs/decisions-current.md. Read docs/decisions-current.md before starting work.
 Ask with the question form (AskUserQuestion), never as questions in plain text.
 
 ## Rules

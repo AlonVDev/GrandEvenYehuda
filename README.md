@@ -33,7 +33,7 @@ The production and preview base path is `/GrandEvenYehuda/`; use the URL printed
 
 ## Deployment
 
-[GitHub Actions](.github/workflows/pages.yml) runs on pushes to `main` or manual dispatch. It installs dependencies on Node 24, runs tests and the build, checks for `dist/chunks/index.json`, then uploads and deploys `dist/` to GitHub Pages. Both build and deploy jobs succeeded for commit `abf6a27` in [run #52](https://github.com/AlonVDev/GrandEvenYehuda/actions/runs/49540971462).
+[GitHub Actions](.github/workflows/pages.yml) runs on pushes to `main` or manual dispatch. It installs dependencies on Node 24, runs tests and the build, checks for `dist/chunks/index.json`, then uploads and deploys `dist/` to GitHub Pages. [A check workflow](.github/workflows/check.yml) runs the same tests and build on pull requests without deploying. Both build and deploy jobs succeeded for commit `abf6a27` in [run #52](https://github.com/AlonVDev/GrandEvenYehuda/actions/runs/49540971462).
 
 ## Data, attribution and licenses
 
@@ -47,7 +47,7 @@ Other important inputs include:
 - **Land cover:** © ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium; CC BY 4.0.
 - **Aerial reference:** Survey of Israel / GovMap imagery informed a pilot area; raw imagery is not shipped. The repository records owner-reported permission, but its exact wording and conditions are not recorded.
 - **Building-height hints:** GlobalBuildingAtlas, Zhu et al., *Earth System Science Data* 17, 6647–6668 (2025), [doi:10.5194/essd-17-6647-2025](https://doi.org/10.5194/essd-17-6647-2025). The source log identifies the heights as CC BY-NC 4.0; review restrictions before commercial use.
-- **Materials and models:** ambientCG and Poly Haven textures include CC0 assets; Sketchfab models have individual licenses, including CC BY and CC BY-SA. Wikimedia Commons photos were used as references, with per-file licenses.
+- **Materials and models:** ambientCG and Poly Haven textures include CC0 assets. Sketchfab and other model-site models were removed on 2026-12-16; models are being rebuilt by the project itself. Wikimedia Commons photos were used as references, with per-file licenses.
 
 See [docs/sources.md](docs/sources.md) and [public/models/manifest.json](public/models/manifest.json) for full source, creator, license and attribution details. No repository-wide code license is specified in the inspected snapshot; do not assume the code is licensed for reuse.
 
@@ -64,7 +64,7 @@ data/scripts/        Data-fetching and processing scripts
 data/specs/          Building specifications and survey notes
 public/models/       Models, textures and asset manifest
 docs/                Sources, decisions, plans and QA
-.github/workflows/   GitHub Pages workflow
+.github/workflows/   GitHub Pages deploy and pull-request check
 ```
 
 ## Known gaps

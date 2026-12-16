@@ -1,6 +1,6 @@
 # Lead handoff (2026-12-14)
 
-The lead's state, so the next session can pick up. Read CLAUDE.md, docs/decisions.md and docs/status.md first.
+The lead's state, so the next session can pick up. Read CLAUDE.md, docs/decisions-current.md (the full log is docs/decisions.md) and docs/status.md first.
 
 ## Team and rules
 - The lead coordinates and does not write code or map data. Teammates are in .claude/agents/: map (sonnet), coder (opus), researcher (sonnet), optimizer (opus), tester (sonnet), assets (sonnet; textures and props) surveyor (sonnet; building specs) , geographer (sonnet; finds, dates and pins photos) , modeler (opus; our own 3D models) and analyzer (sonnet; measures heights and scale). Their role prompts are in prompts.md.
@@ -21,22 +21,15 @@ The lead's state, so the next session can pick up. Read CLAUDE.md, docs/decision
   - govmap-aerials.md: ways to get aerial photos. The only route that gives files is the 2015 2 m Survey orthophoto on data.gov.il (sheets "ntn" and "ksb"), downloaded by hand in a browser.
 
 ## Waiting on the owner
-1. Use CC0 3D house models and textures, or keep the simple box shapes? This changes how the game looks.
-2. 2015 aerial photos at 2 m:
-   - Good enough for roof and ground colours?
-   - If yes, the owner downloads the ntn and ksb sheets from data.gov.il into data/raw/orthophoto/.
-3. Allow data.gov.il, www.gov.il, www.govmap.gov.il and api.govmap.gov.il in the cloud environment, for reading pages only? They are blocked now.
-4. Skip paid or formal requests to the Survey of Israel? They would break the zero-spending rule.
-5. Add the roughly 335 extra Overture businesses to signs?
-6. What looks wrong with the trees?
-7. Check the Ministry of Transport bus feed and the Israel Meteorological Service weather data? Download the parcels file?
-8. The frame rates from a phone with `?debug` on. They decide the phone settings.
-9. GovMap API key:
-   - Two domain requests are pending: alonvdev.github.io and grandevenyehuda.test.
-   - Local testing needs the line `127.0.0.1 grandevenyehuda.test` in the hosts file.
-   - When the key arrives, the coder adds aerial photos to the mini-map, shown live only.
-   - The owner pastes any terms about caching the imagery.
-10. Building heights: use GlobalBuildingAtlas or Google Open Buildings? Test either on a small area first.
+Most of the 2026-12-14 list was answered (docs/decisions.md, "Owner's answers
+to the open-question list" and later entries). Still open:
+1. Full GovMap capture of the play area (owner said "not now"; ask again later).
+2. Modeler plan: on hold until the owner says go.
+3. Uploads to a GitHub release: the canopy ZIP and the Quaternius character pack.
+4. GovMap API token for vector layers: not issued yet.
+5. Exact wording and conditions of the GovMap permit, for docs/permits/.
+6. Later, no rush: the owner's photo walk, real-phone frame rates, the device
+   checklist.
 
 ## Not started
 - M3 (driving) is on hold. The lead writes the plan and gets the owner's approval before any building.
