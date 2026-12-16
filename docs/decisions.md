@@ -236,3 +236,9 @@ Every answer from the owner, newest last. Read before starting work.
 - Work order: finish everything on the council street first (buildings, models, street), then the rest of the map by the priority list.
 - Old models: remove the Sketchfab and other model-site models (trees, props) now, before replacements (the game falls back to the simple code-built trees and the code-built props until the modeler's models arrive). Credits and sources rows for removed models are marked "not shipped".
 - The modeler makes, council street first: trees, street furniture, landmark details. The player figure is not in this list (the Quaternius plan stays for now).
+
+## 2026-12-16: Street View again; shop signs; real scale; analyzer
+- The owner asked again for Google Street View and other street-view services. Still not used: Google's (and Apple Look Around's) terms forbid scraping, caching and derived content, and Google's API needs billing (zero spending). Allowed street-level sources: KartaView, Commons, the owner's photos; plus the GovMap aerials (permitted). The way to change this is written permission from Google, as with GovMap.
+- Shop signs: remove them for good (the Overture/OSM shop sign boards). Street-name poles stay. Protected ids stay for targeting rules.
+- Real scale: match the player, buildings, trees, ground and the whole world to the real human-to-building ratio, measured from people and cars in photos and from the aerials; also heights. Council street first.
+- New agent **analyzer** (sonnet; owner's suggestion, lead's decision to create it): measures heights, floor heights and scale from GovMap aerials (shadows, cars, widths) paired with street-level photos; writes data/measurements/. Definition .claude/agents/analyzer.md, prompt in prompts.md.
