@@ -1,7 +1,7 @@
 # Decisions in force (short version)
 
-A digest of docs/decisions.md as of 2026-12-16 (last entry: "Modeler plan
-answers"). It lists only what still applies. The full log stays the record:
+A digest of docs/decisions.md as of 2026-12-16 (last entry: "Street widths now,
+performance at 7:00"). It lists only what still applies. The full log stays the record:
 open it for the reasons behind a rule, or when this digest seems to miss
 something. Whoever adds a decision to the log updates the matching line here.
 
@@ -48,6 +48,13 @@ something. Whoever adds a decision to the log updates the matching line here.
 - Real scale: player, buildings, trees and ground match real proportions
   (player 1.76 m), measured by the analyzer. Council street first, then the
   rest by the priority list.
+- Heights: measured landmarks win (council 6.9 m, bank 6.5, synagogue 6.0,
+  museum 4.3, Beit Yechiel hall 4.8, guard house 8.2, Carasso center 15.2 m /
+  5 floors), locked; rule floors 3.0 m + 0.7 m roof/parapet.
+- Street widths: parking lanes/bays and real sidewalk widths (measured on the
+  council street, rules elsewhere) are being added (2026-12-16).
+- Performance: the optimizer's fixes (docs/perf/2026-12-15-realistic-world.md)
+  start at 7:00 on 2026-12-17, one at a time.
 - Play area: the owner's drawn outline (data/config/playarea.geojson) with a
   200 m ring with no buildings, soft push-back at the edge, fog wall beyond.
 - Camera: Near / Far setting (Far default) and a first-person view.
