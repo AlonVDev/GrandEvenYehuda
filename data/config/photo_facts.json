@@ -316,5 +316,19 @@
    "conf": "guess",
    "note": "small pump house on a 1 m plinth; the surveyor spec sets the parts"
   }
+ },
+ "w1083211444": {
+  "name_en": "Carasso center",
+  "floors": {
+   "v": 5,
+   "conf": "inferred"
+  },
+  "height_m": {
+   "v": 15.2,
+   "conf": "inferred",
+   "src": "measured",
+   "unc_m": 1.5,
+   "note": "shadow height from the GovMap aerial (analyzer, data/measurements/council-street.json), owner decision 2026-12-16; about 5 floors"
+  }
  }
 }

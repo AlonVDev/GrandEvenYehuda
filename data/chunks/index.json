@@ -3295,9 +3295,9 @@
    "ix": 3,
    "iy": 0,
    "file": "c_3_0.json",
-   "bytes": 143533,
-   "gzip_bytes": 30373,
-   "sha1": "9c99e8e463ba",
+   "bytes": 143572,
+   "gzip_bytes": 30439,
+   "sha1": "0fb5ff9ff345",
    "counts": {
     "roads": 37,
     "sidewalks": 50,
@@ -5205,9 +5205,9 @@
  "note_town_polygon": "town_polygon/town_bounds are the old municipal boundary (OSM relation 1395619), kept for reference; the play area is `playarea`.",
  "skyline": {
   "file": "skyline.json",
-  "bytes": 452452,
-  "gzip_bytes": 135053,
-  "sha1": "d41f4dcceb8e",
+  "bytes": 452453,
+  "gzip_bytes": 135057,
+  "sha1": "a172139c9061",
   "buildings": 2755,
   "tiles": 212
  },
