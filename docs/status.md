@@ -71,3 +71,10 @@ Updated 2026-12-13 by the lead, after the first three performance fixes.
 - Look direction changed to realistic/semi-realistic (CLAUDE.md). Trees and the player are still low-poly: biggest mismatch now.
 - Geographer: photo catalogue in progress.
 - 8:00 questions: pilot verdict, realistic trees, phone detail level, plus the geographer's.
+
+## Update 2026-12-16 (evening)
+- Done and live: realistic world S1-S9, day-night with setting, generated buildings with 9 landmark specs, roofs from the GovMap 2026 aerial in the pilot area, old-centre roof rule corrected; model-site models and shop signs removed (simple code-built trees, code-built props only).
+- Analyzer (data/measurements/): player and door/floor ratios are right; buildings are 10-25% too tall (council 6.9 m vs 8.5, bank 6.5 vs 8.0, synagogue 6.0 vs 7.5); roads lack parking bays; sidewalks 2-3.5 m in reality vs 2.0 m generated. GovMap aerial date looks inconsistent with its shadows.
+- Optimizer (docs/perf/2026-12-15-realistic-world.md): top problems: 198 MB geometry in JS heap, 11 s to Play, 54-82 ms hitches per tile, 160-240 draw calls, near-tile download 823 KB.
+- On hold: modeler plan (owner), full GovMap capture (owner).
+- Team idle to save usage; next steps wait for the owner.
