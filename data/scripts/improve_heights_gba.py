@@ -49,7 +49,7 @@ def main():
         z = (gh[n] - med) / sig
         if abs(z) <= Z: stat["not_outlier"] += 1; continue
         rule = b.get("height_rule", ""); t = b["type"]; area = pol[i].area
-        lock = (b.get("height_src") in ("osm", "photo") and "osm/photo") or (b.get("tier") == "landmark" and "landmark") or (rule.startswith(LOCK_RULES) and "block/school/by_type") or \
+        lock = (b.get("height_src") in ("osm", "photo", "measured") and "osm/photo") or (b.get("tier") == "landmark" and "landmark") or (rule.startswith(LOCK_RULES) and "block/school/by_type") or \
                (t in ("apartments", "residential") and "apartments") or (b["h"] <= 4.6 and "one floor") or (area > 400 and "over 400 m2") or (b["id"] in specs and "spec")
         if lock: stat["locked:" + lock] += 1; continue
         nudge = STEP if z > 0 else -STEP
@@ -72,7 +72,7 @@ def main():
                 r["height_m"]["gba_h"] = tb["gba_h"]; r["height_m"]["gba_iou"] = tb["gba_iou"]
                 r["floors"] = {"v": max(1, round((tb["h"] - 0.5) / 3)), "src": "guess", "conf": "guess"}
             elif r["floors"].get("src") == "guess":
-                r["floors"] = {"v": max(1, round((tb["h"] - 1.0) / 3.1)) if tb["h"] > 4.5 else 1, "src": "guess", "conf": "guess"}
+                r["floors"] = {"v": max(1, round((tb["h"] - 0.7) / 3.0)) if tb["h"] > 4.5 else 1, "src": "guess", "conf": "guess"}
             dirty = True
         if dirty: json.dump(R, open(f, "w"), ensure_ascii=False, separators=(",", ":"))
     ex = sorted(changed, key=lambda b: -abs(b["gba_h"] - b["h"] + b["gba_nudge"]))[:5]

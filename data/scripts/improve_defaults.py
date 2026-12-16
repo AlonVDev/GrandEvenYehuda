@@ -46,7 +46,7 @@ def main():
             hood = "hadassim" if name == "הדסים" else "bnei_dror" if name == "בני דרור" else "main"
             core = hood == "main" and ((c.x - START[0]) ** 2 + (c.y - START[1]) ** 2) ** .5 < 500
             key = "core" if core else hood
-            floors = max(1, round((b["h"] - 1.0) / 3.1)) if b["h"] > 4.5 else 1
+            floors = max(1, round((b["h"] - 0.7) / 3.0)) if b["h"] > 4.5 else 1
             if hr.startswith(("block", "district_block", "by_type: apartments")) or t in ("apartments", "residential"):
                 roof, rc, wall, mat, solar, why = "flat", pick(FLAT_ROOF, bid, "rc"), pick(BLOCK_WALL, bid, "w"), "plaster", max(1, round(floors * 0.75)), "apartment block: flat roof with solar heaters"
             elif hr.startswith(("wide_low", "big_public")) or t in ("industrial", "warehouse", "commercial", "retail", "office"):

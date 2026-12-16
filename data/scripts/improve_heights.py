@@ -6,7 +6,7 @@ Order of authority (first match wins):
   1. height_src "osm"        : OSM height / building:levels tag, kept as is.
   2. height_src "photo"      : hand-set landmark height from config/photo_facts.json `height_m` (conf in height_conf).
   3. height_src "guess"      : rule below, with a short `height_rule` and deterministic jitter from the id.
-Rules (floor = 3.1 m + 1.0 m roof; one-storey 4.2 m; see RULES in the code):
+Rules (floor = 3.0 m + 0.7 m roof/parapet; one-storey 3.9 m; type table x0.92; see RULES in the code):
   tiny, outbuilding, house1, house2, villa, villa_big, block (apartment block), district_block, wide_low, big_public, by_type.
 `block` = footprint 280-1500 m2, rectangular (>= 0.85 of its minimum rotated rectangle) and >= 2 similar-sized
 neighbours within 40 m; `district_block` lowers the footprint limit to 200 m2 where >= 4 such blocks stand within 120 m.
@@ -29,7 +29,7 @@ KEEP_TYPES = {"school", "kindergarten", "college", "synagogue", "train_station",
 def hid(s): return int(hashlib.md5(str(s).encode()).hexdigest()[:8], 16)
 def unit(s, salt=""): return (hid(str(s) + salt) % 10000) / 10000.0      # deterministic in [0, 1)
 def jit(s, amp, salt=""): return (unit(s, salt) * 2 - 1) * amp
-def storey_h(f): return round(3.1 * f + 1.0, 1) if f > 1 else 4.2
+def storey_h(f): return round(3.0 * f + 0.7, 1) if f > 1 else 3.9      # measured 2026-12-16: council street buildings were 10-25% too tall
 
 def main():
     idx = L.load_index(); tiles = L.load_tiles(idx)
@@ -64,15 +64,16 @@ def main():
             stat["osm"] += 1; continue
         F = FACTS.get(bid, {}).get("height_m")
         if F:
-            b["h"], b["height_src"], b["height_conf"] = F["v"], "photo", F["conf"]
-            b["height_rule"] = "photo_facts hand estimate"; stat["photo"] += 1; continue
+            b["h"], b["height_src"], b["height_conf"] = F["v"], F.get("src", "photo"), F["conf"]
+            if F.get("unc_m") is not None: b["height_unc_m"] = F["unc_m"]
+            b["height_rule"] = "measured from photo (data/measurements)" if F.get("src") == "measured" else "photo_facts hand estimate"; stat["photo"] += 1; continue
         u = unit(bid)
         if t in ("apartments", "residential"):
             f = 4 if a < 500 else 5; rule = "by_type: apartments 4-5 floors"
             if t == "residential": f = 3 + (u > 0.5)
             h = storey_h(f) + jit(bid, 0.4)
         elif t in KEEP_TYPES:
-            base, amp = BY_TYPE[t]; h = base + jit(bid, amp); rule = f"by_type: {t}"
+            base, amp = BY_TYPE[t]; h = base * 0.92 + jit(bid, amp); rule = f"by_type: {t}"
             if t in ("retail", "commercial", "office", "industrial", "warehouse") and a > 1500: h = max(h, 8.0)
         elif a < 25:
             h = 2.8 + jit(bid, 0.2); rule = "tiny: shed or utility, under 25 m2"
@@ -89,10 +90,10 @@ def main():
         elif zone[i] in ("industrial", "commercial") and a >= 250:
             h = 7.5 + jit(bid, 1.5); rule = f"wide_low: {zone[i]} area"
         elif a < 110:
-            if u < 0.6: h = 4.2 + jit(bid, 0.3); rule = "house1: 60-110 m2, one floor"
+            if u < 0.6: h = 3.9 + jit(bid, 0.25); rule = "house1: 60-110 m2, one floor"
             else: h = storey_h(2) + jit(bid, 0.3); rule = "house2: 60-110 m2, two floors"
         elif a < 280:
-            if u < 0.18: h = 4.5 + jit(bid, 0.3); rule = "villa: 110-280 m2, one floor"
+            if u < 0.18: h = 4.0 + jit(bid, 0.25); rule = "villa: 110-280 m2, one floor"
             elif u < 0.85: h = storey_h(2) + jit(bid, 0.35); rule = "villa: 110-280 m2, two floors"
             else: h = storey_h(3) + jit(bid, 0.4); rule = "villa: 110-280 m2, three floors"
         else:
@@ -112,7 +113,7 @@ def main():
             r["height_m"] = {"v": b["h"], "src": src, "conf": "inferred" if src == "osm" else (b.get("height_conf") or "guess")}
             if src != "osm": r["height_m"]["rule"] = b.get("height_rule")
             fl = r.get("floors", {})
-            if fl.get("src") == "guess": r["floors"] = {"v": max(1, round((b["h"] - 1.0) / 3.1)) if b["h"] > 4.5 else 1, "src": "guess", "conf": "guess"}
+            if fl.get("src") == "guess": r["floors"] = {"v": max(1, round((b["h"] - 0.7) / 3.0)) if b["h"] > 4.5 else 1, "src": "guess", "conf": "guess"}
             n += 1
         json.dump(R, open(f, "w"), ensure_ascii=False, separators=(",", ":"))
     print("rules:", dict(stat), "| records updated:", n)

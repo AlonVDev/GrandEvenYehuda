@@ -11,7 +11,7 @@ Buildings without a spec (or whose spec was removed) lose any old `spec` field, 
 import glob, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tilelib as L
-TRUST = {"photo", "fact", "owner", "osm"}
+TRUST = {"photo", "fact", "owner", "osm", "measured"}
 HEIGHT_KEYS = ("floors", "floor_height_m", "base_m", "pilotis")
 
 def val(o):

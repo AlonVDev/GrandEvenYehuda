@@ -24,9 +24,11 @@
   },
   "state": "derelict: windows without glass, peeling cream plaster",
   "height_m": {
-   "v": 8.0,
+   "v": 8.2,
    "conf": "inferred",
-   "note": "2 storeys (known) plus a parapet box; ~3.5 m per storey, old building"
+   "src": "measured",
+   "unc_m": 0.8,
+   "note": "measured from Commons photos (data/measurements/council-street.json): photo: guard house-1; door ~2.1 m = 180 px, slab at 6.7 m, roof box ~1.5 m more; floor to floor ~3.3 m; before 8.0"
   }
  },
  "w1082861005": {
@@ -94,9 +96,11 @@
   },
   "sign_text_seen": "מוזיאון הראשונים (name only)",
   "height_m": {
-   "v": 5.5,
+   "v": 4.3,
    "conf": "inferred",
-   "note": "1 storey (known) with high ceilings"
+   "src": "measured",
+   "unc_m": 0.5,
+   "note": "measured from Commons photos (data/measurements/council-street.json): photo: Yechiel house-1; door 2.2 m = 102 px, parapet 3.9 m above door base + stone wall; before 5.5"
   }
  },
  "w1083704043": {
@@ -121,9 +125,11 @@
   },
   "sign_text_seen": "בית יחיאל (name only)",
   "height_m": {
-   "v": 5.5,
+   "v": 4.8,
    "conf": "inferred",
-   "note": "1 storey hall (known) with high ceilings"
+   "src": "measured",
+   "unc_m": 0.8,
+   "note": "measured from Commons photos (data/measurements/council-street.json): photo: Yechiel house-2; door 2.1 m, columns with canopy, perspective makes it rough; before 5.5"
   }
  },
  "w1083211542": {
@@ -148,9 +154,11 @@
   },
   "sign_text_seen": "המועצה המקומית אבן יהודה (name only)",
   "height_m": {
-   "v": 8.5,
+   "v": 6.9,
    "conf": "inferred",
-   "note": "2 storeys, public building"
+   "src": "measured",
+   "unc_m": 0.8,
+   "note": "measured from Commons photos (data/measurements/council-street.json): photo: council-3 head-on; door 2.1 m = 104 px, wall to parapet 5.8 m above sill + ~6 steps (1.0 m) to pavement; before 8.5"
   }
  },
  "w1083704088": {
@@ -173,9 +181,11 @@
    "note": "flat with canopy awning at entrance"
   },
   "height_m": {
-   "v": 8.0,
+   "v": 6.5,
    "conf": "inferred",
-   "note": "2 storeys (known), old bank"
+   "src": "measured",
+   "unc_m": 0.9,
+   "note": "measured from Commons photos (data/measurements/council-street.json): photo: Leumi bank-1; barred window ~1.2 m square = 75 px/m; ground floor ~2.7 m, upper ~3.6 m; before 8.0"
   }
  },
  "w1083704087": {
@@ -198,9 +208,11 @@
    "conf": "known"
   },
   "height_m": {
-   "v": 7.5,
-   "conf": "guess",
-   "note": "1 storey but a tall prayer hall"
+   "v": 6.0,
+   "conf": "inferred",
+   "src": "measured",
+   "unc_m": 0.8,
+   "note": "measured from Commons photos (data/measurements/council-street.json): photo: synagogue-2; arcade ~3.4 m, hall wall ~2.5 m higher; before 7.5"
   }
  },
  "w176754935": {
