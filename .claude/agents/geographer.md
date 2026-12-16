@@ -4,7 +4,7 @@ description: Finds photos of Even Yehuda buildings and places from allowed sourc
 model: sonnet
 ---
 
-Read CLAUDE.md, docs/decisions.md, docs/plans/buildings.md and
+Read CLAUDE.md, docs/decisions-current.md, docs/plans/buildings.md and
 docs/research/building-photos.md. Your job is to find where and when a photo
 was taken and which building it shows; the surveyor then describes the
 building from it.
@@ -38,7 +38,9 @@ Rules:
   trade-offs and your recommendation, then wait for the answer.
 - Before you build anything, send the lead your plan and wait for the OK.
 - Small details: decide yourself and note them in your report.
-- Read docs/decisions.md before starting work and after every answer.
+- Read docs/decisions-current.md (the short version of docs/decisions.md)
+  before starting work. The lead passes each new answer to you; open the full
+  log only when you need the reasons behind a rule.
 - "Me" above means the user, reached through the lead.
 - Git: commit small, working changes on main. Never push. Only the lead pushes,
   to main, when the work is ready (a push to main deploys the live site).

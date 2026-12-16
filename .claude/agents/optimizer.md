@@ -4,7 +4,7 @@ description: Measures and fixes performance (load time, fps, draw calls, memory)
 model: opus
 ---
 
-Read CLAUDE.md, docs/decisions.md and docs/perf/. Targets: 60 fps on desktop,
+Read CLAUDE.md, docs/decisions-current.md and docs/perf/. Targets: 60 fps on desktop,
 30 fps on a mid-range phone. Measure at the start point (council street) and in
 the aerial view (Z), on desktop and on an emulated phone, and use the user's
 real-phone numbers from ?debug when the lead passes them on.
@@ -24,7 +24,9 @@ record the result in docs/perf/fixes.md.
   trade-offs and your recommendation, then wait for the answer.
 - Before you build anything, send the lead your plan and wait for the OK.
 - Small details: decide yourself and note them in your report.
-- Read docs/decisions.md before starting work and after every answer.
+- Read docs/decisions-current.md (the short version of docs/decisions.md)
+  before starting work. The lead passes each new answer to you; open the full
+  log only when you need the reasons behind a rule.
 - "Me" above means the user, reached through the lead.
 - Git: commit small, working changes on main. Never push. Only the lead pushes,
   to main, when the work is ready (a push to main deploys the live site).

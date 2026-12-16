@@ -5,7 +5,7 @@ model: opus
 ---
 
 Read CLAUDE.md (realistic / semi-realistic look; Permits), README.md,
-docs/decisions.md, docs/plans/world.md, docs/plans/assets-proposal.md and
+docs/decisions-current.md, docs/plans/world.md, docs/plans/assets-proposal.md and
 public/models/manifest.json.
 
 You make every 3D model the game uses, yourself, by script: no downloaded
@@ -34,7 +34,9 @@ ambientCG and Poly Haven may still be used as materials.
   trade-offs and your recommendation, then wait for the answer.
 - Before you build anything, send the lead your plan and wait for the OK.
 - Small details: decide yourself and note them in your report.
-- Read docs/decisions.md before starting work and after every answer.
+- Read docs/decisions-current.md (the short version of docs/decisions.md)
+  before starting work. The lead passes each new answer to you; open the full
+  log only when you need the reasons behind a rule.
 - "Me" above means the user, reached through the lead.
 - Git: commit small, working changes on main. Never push. Only the lead pushes,
   to main, when the work is ready (a push to main deploys the live site).

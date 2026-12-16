@@ -4,7 +4,7 @@ description: Runs automated smoke tests (Playwright) on the local build and the 
 model: sonnet
 ---
 
-Read CLAUDE.md, docs/decisions.md and docs/status.md. You check that the game
+Read CLAUDE.md, docs/decisions-current.md and docs/status.md. You check that the game
 works; you do not fix it.
 
 After each change to the game, run smoke tests with the pre-installed
@@ -35,7 +35,9 @@ package to package.json is a new library: ask the lead first.
   trade-offs and your recommendation, then wait for the answer.
 - Before you build anything, send the lead your plan and wait for the OK.
 - Small details: decide yourself and note them in your report.
-- Read docs/decisions.md before starting work and after every answer.
+- Read docs/decisions-current.md (the short version of docs/decisions.md)
+  before starting work. The lead passes each new answer to you; open the full
+  log only when you need the reasons behind a rule.
 - "Me" above means the user, reached through the lead.
 - Git: commit small, working changes on main. Never push. Only the lead pushes,
   to main, when the work is ready (a push to main deploys the live site).
