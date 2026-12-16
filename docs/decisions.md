@@ -250,3 +250,4 @@ Every answer from the owner, newest last. Read before starting work.
 
 ## 2026-12-16: Fix building heights
 - The owner chose to fix building heights next (not performance yet). Use the analyzer's measurements (data/measurements/): measured landmark heights where the uncertainty is about ±1 m or better (src measured); lower the height rules town-wide so two-storey houses and public buildings land at about 6.5-7 m and floors at ~3.0-3.2 m (buildings were 10-25% too tall); shadow heights only as a hint. Street widths (parking bays, sidewalks) wait.
+- Carasso center (w1083211444, "המרכז של קרסו אבן יהודה", council street): the owner chose the aerial shadow measurement: about 15 m, 5 floors (height_src measured, ±1.5 m), locked like the other measured landmarks.
