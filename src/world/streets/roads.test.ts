@@ -36,6 +36,14 @@ test('ribbons for a real tile: finite, facing up, uv across within the half widt
   for (const a of Object.values(r)) assert.ok(a.every(Number.isFinite));
   for (let i = 0; i < n; i++) {
     assert.ok(r.normal[i * 3 + 1] > 0.5, 'faces up');
-    assert.ok(Math.abs(Math.abs(r.uv[i * 2 + 1]) - r.road2[i * 2]) < 1e-5, 'v is +-half width');
+    assert.ok(Math.abs(r.uv[i * 2 + 1]) >= r.road2[i * 2] - 1e-5, 'v reaches at least the carriageway edge');
   }
+});
+
+test('parking strips widen the ribbon to the asphalt edge on their side only', () => {
+  const r = { id: 'p', kind: 'residential', w: 6, pts: [[0, 0], [20, 0]] as [number, number][], parking: { left: { type: 'parallel', width_m: 2.3 }, right: { type: 'none', width_m: 0 } } } as Road;
+  const a = roadRibbons([r], () => 50);
+  const vs = Array.from(a.uv).filter((_, i) => i % 2 === 1);
+  assert.ok(Math.abs(Math.max(...vs) - 5.3) < 1e-5 && Math.abs(Math.min(...vs) + 3) < 1e-5);
+  assert.equal(a.road2[1], 1 * 4 + 0, 'parking code left parallel, right none');
 });

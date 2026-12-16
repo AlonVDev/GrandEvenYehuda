@@ -1,6 +1,7 @@
 // S3 ground: a 1 m land-cover class map per tile (worker) that the ground shader turns into blended real
 // textures (grass, dry grass, ploughed fields, soil, sand, gravel, paving, asphalt). Pure; runs in the worker.
 import { CAR_ROADS } from './mesher.ts';
+import { parkingOf } from './streets/roads.ts';
 import { Raster } from './raster.ts';
 import type { TileData } from './types.ts';
 
@@ -48,6 +49,6 @@ export function groundClasses(t: TileData): Uint8Array {
   for (const a of areas) if (a.kind === 'parking' || a.kind === 'square' || a.kind === 'pedestrian' || a.kind === 'plaza') R.fill([a.ring, ...(a.holes ?? [])], AREA_CLASS[a.kind]);
   for (const r of [...t.sidewalks, ...t.roads.filter((r) => !CAR_ROADS.has(r.kind))]) R.stroke(r.pts, Math.max(0.6, r.w) / 2, LINE_CLASS[r.kind] ?? C.path);
   // Under the car-road ribbons, so junction gaps never show grass.
-  for (const r of t.roads) if (CAR_ROADS.has(r.kind)) R.stroke(r.pts, r.w / 2, C.road);
+  for (const r of t.roads) if (CAR_ROADS.has(r.kind)) { const p = parkingOf(r); R.stroke(r.pts, r.w / 2 + Math.max(p.left.w, p.right.w), C.road); }
   return R.data;
 }

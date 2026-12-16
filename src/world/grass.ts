@@ -6,6 +6,7 @@ import { CAR_ROADS } from './mesher.ts';
 import type { TileData, XY } from './types.ts';
 import { edgeFog } from './edgefog.ts';
 import { Raster } from './raster.ts';
+import { parkingOf } from './streets/roads.ts';
 
 /** Floats per clump: x, elevation, z (Three.js frame), dry (0/1). */
 export const GRASS_STRIDE = 4;
@@ -22,7 +23,7 @@ export function grassPoints(t: TileData, hAt: (x: number, y: number) => number, 
   // Not on hard or wet ground: pitches, playgrounds, pools, water, parking, squares; buildings; roads and paths.
   for (const a of t.areas) if (['pitch', 'playground', 'pool', 'water', 'parking', 'square', 'pedestrian', 'plaza'].includes(a.kind)) fill([a.ring, ...(a.holes ?? [])], 0);
   for (const b of t.buildings) fill([b.ring, ...(b.holes ?? [])], 0);
-  for (const r of [...t.roads, ...t.sidewalks]) stroke(r.pts, ((r.w ?? 2) + (CAR_ROADS.has(r.kind) ? 1.5 : 0.6)) / 2);
+  for (const r of [...t.roads, ...t.sidewalks]) { const p = parkingOf(r); stroke(r.pts, ((r.w ?? 2) + (CAR_ROADS.has(r.kind) ? 1.5 : 0.6)) / 2 + Math.max(p.left.w, p.right.w)); }
   const out: number[] = [];
   let seed = (t.ix * 73856093) ^ (t.iy * 19349663);
   const rnd = () => ((seed = (seed * 1664525 + 1013904223) | 0) >>> 0) / 4294967296;

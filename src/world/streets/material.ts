@@ -47,6 +47,20 @@ float dash(float u, float period, float on) { float px = fwidth(u) + 1e-4; float
   if (twoway && cls >= 3 && cls <= 4) paint += band(v, 0.13, 0.12) + band(v, -0.13, 0.12);
   if (cls >= 2 && lanes >= 2.0) { for (int k = 1; k < 4; k++) { if (float(k) >= lanes) break;
     float lv = -hw + lw * float(k); if (twoway && abs(lv) < 0.5) continue; paint += band(v, lv, 0.12) * dash(u, 12.0, 4.0); } }
+  // Parking strips beyond the carriageway: a solid line at the carriageway edge, then bays by type
+  // (parallel: 6 m bays; angled: 45-degree stalls every 2.6 m; perpendicular: stalls every 2.5 m).
+  int pc = int(vRoad2.y + 0.5), pl = pc / 4, pr = pc - pl * 4;
+  int pt = v > hw ? pl : (v < -hw ? pr : 0);
+  if (pl > 0) paint += band(v, hw, 0.12);
+  if (pr > 0) paint += band(v, -hw, 0.12);
+  if (pt > 0) {
+    float d = abs(v) - hw; // 0 at the carriageway edge, growing outwards
+    float along = pt == 2 ? u + d : u;
+    float period = pt == 1 ? 6.0 : 2.6;
+    float lx = mod(along, period);
+    paint += (1.0 - smoothstep(0.06, 0.06 + fwidth(along) + 1e-4, min(lx, period - lx))) * (pt == 1 ? step(d, 0.6) : 1.0);
+    diffuseColor.rgb *= 1.04; // parking asphalt a touch lighter (less traffic wear)
+  }
   paint = clamp(paint, 0.0, 1.0) * fade * far * (0.75 + 0.25 * vnoise(vWxy * 3.0));
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.82, 0.82, 0.78), paint);
   // Manhole covers on the centre line every 43 m, drain grates at the edge every 27 m.

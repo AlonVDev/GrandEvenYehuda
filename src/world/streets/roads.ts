@@ -45,6 +45,14 @@ export function junctionNodes(list: Road[]): XY[] {
   return [...count].filter(([, c]) => c >= 3).map(([id]) => at.get(id)!);
 }
 
+const PARK_TYPE: Record<string, number> = { none: 0, parallel: 1, angled: 2, perpendicular: 3 };
+/** Parking per side (type code for the shader, strip width m). */
+export function parkingOf(r: Road): { left: { t: number; w: number }; right: { t: number; w: number } } {
+  const p = (r as Road & { parking?: Record<string, { type?: string; width_m?: number }> }).parking ?? {};
+  const side = (k: string) => { const s = p[k]; const t = PARK_TYPE[s?.type ?? 'none'] ?? 0; return t && (s?.width_m ?? 0) > 0 ? { t, w: s!.width_m! } : { t: 0, w: 0 }; };
+  return { left: side('left'), right: side('right') };
+}
+
 export interface RoadArrays { pos: Float32Array; normal: Float32Array; color: Float32Array; uv: Float32Array; road: Float32Array; road2: Float32Array }
 
 export function roadRibbons(list: Road[], hAt: Height): RoadArrays {
@@ -64,6 +72,8 @@ export function roadRibbons(list: Road[], hAt: Height): RoadArrays {
     if (deck) dz.push(deck[deck.length - 1] / 100);
     if (pts.length < 2) continue;
     const hw = r.w / 2, lf = lift(r.kind), c = rgb(ROAD_TINT[r.kind.replace('_link', '')] ?? '#525256');
+    // Parking strips beside the carriageway (data parking.left/right, 2026-12-16): the ribbon reaches the asphalt edge.
+    const pk = parkingOf(r), eL = hw + pk.left.w, eR = hw + pk.right.w, pcode = pk.left.t * 4 + pk.right.t;
     const cls = markingClass(r), lanes = lanesOf(r), one = r.oneway ? 1 : 0;
     // Start the dash pattern from the road's position in the world so pieces cut at tile edges line up.
     let u = Math.hypot(r.pts[0][0], r.pts[0][1]) % 9;
@@ -74,13 +84,13 @@ export function roadRibbons(list: Road[], hAt: Height): RoadArrays {
       const nx = -(b[1] - a[1]) / len, ny = (b[0] - a[0]) / len;
       let jd = 999;
       for (const q of J) jd = Math.min(jd, Math.hypot(q[0] - p[0], q[1] - p[1]));
-      const L: XY = [p[0] + nx * hw, p[1] + ny * hw], R: XY = [p[0] - nx * hw, p[1] - ny * hw];
+      const L: XY = [p[0] + nx * eL, p[1] + ny * eL], R: XY = [p[0] - nx * eR, p[1] - ny * eR];
       const zL = deck ? Math.max(dz[i], hAt(L[0], L[1])) + lf : hAt(L[0], L[1]) + lf, zR = deck ? Math.max(dz[i], hAt(R[0], R[1])) + lf : hAt(R[0], R[1]) + lf;
       return { u, jd, L: [L[0], L[1], zL], R: [R[0], R[1], zR] };
     });
     const vert = (p: number[], uu: number, v: number, jd: number, n: number[]) => {
       pos.push(p[0], p[2], -p[1]); nor.push(n[0], n[1], n[2]); col.push(c[0], c[1], c[2]);
-      uv.push(uu, v); road.push(cls, lanes, one, jd); road2.push(hw, 0);
+      uv.push(uu, v); road.push(cls, lanes, one, jd); road2.push(hw, pcode);
     };
     for (let i = 0; i < rows.length - 1; i++) {
       const A = rows[i], B = rows[i + 1];
@@ -94,8 +104,8 @@ export function roadRibbons(list: Road[], hAt: Height): RoadArrays {
         const [a, b, cc] = p, cr = (b[0][0] - a[0][0]) * (cc[0][1] - a[0][1]) - (b[0][1] - a[0][1]) * (cc[0][0] - a[0][0]);
         for (const q of cr >= 0 ? [a, b, cc] : [a, cc, b]) vert(q[0], q[1], q[2], q[3], n);
       };
-      tri([[A.L, A.u, hw, A.jd], [A.R, A.u, -hw, A.jd], [B.R, B.u, -hw, B.jd]]);
-      tri([[A.L, A.u, hw, A.jd], [B.R, B.u, -hw, B.jd], [B.L, B.u, hw, B.jd]]);
+      tri([[A.L, A.u, eL, A.jd], [A.R, A.u, -eR, A.jd], [B.R, B.u, -eR, B.jd]]);
+      tri([[A.L, A.u, eL, A.jd], [B.R, B.u, -eR, B.jd], [B.L, B.u, eL, B.jd]]);
       if (deck) {
         // Parapets (0.9 m) and the deck's side faces (0.8 m slab), in concrete grey (no markings: class 0).
         const save = [c[0], c[1], c[2]], cls0 = cls; c[0] = c[1] = c[2] = 0.55; (road as number[]);
