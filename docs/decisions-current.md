@@ -1,0 +1,63 @@
+# Decisions in force (short version)
+
+A digest of docs/decisions.md as of 2026-12-16 (last entry: "Modeler plan
+answers"). It lists only what still applies. The full log stays the record:
+open it for the reasons behind a rule, or when this digest seems to miss
+something. Whoever adds a decision to the log updates the matching line here.
+
+## Working rules
+- The lead coordinates; teammates send design questions to the lead, who asks
+  the owner with the question form (AskUserQuestion), never in plain text.
+- The owner approves every teammate plan before building starts.
+- Only the lead pushes, to main, when work is ready and tested; teammates
+  commit small working changes on main and never push. A push deploys the
+  live site. No side branches (owner, 2026-12-14).
+- Folder owners: lead .claude/, docs/decisions.md, docs/status.md;
+  map data/, docs/sources.md; coder src/, public/ (not public/models/),
+  index.html, root build config, docs/requests.md; researcher docs/research/;
+  optimizer docs/perf/; tester tests/e2e/, docs/qa/; assets public/models/;
+  surveyor data/specs/; geographer data/photos/; analyzer data/measurements/.
+  Ask before editing another agent's folder.
+- Blocked site, login or terms that forbid automated use: stop and report.
+  Never get around a block.
+
+## Sources
+- Allowed: OpenStreetMap, Copernicus DEM GLO-30, Survey of Israel canopy
+  layer (data.gov.il), Overture places, ESA WorldCover, GlobalBuildingAtlas
+  (as a relative height signal only), Google Open Buildings, Wikimedia
+  Commons, KartaView, Openverse, Flickr API, the owner's photos, CC0 textures
+  (ambientCG, Poly Haven). Every source logged in docs/sources.md and credited.
+- GovMap: permitted by the Survey of Israel (CLAUDE.md, Permits). One request
+  at a time, 1-2 s apart, cache in data/raw/, stop on errors. Only the
+  council-street pilot is captured; the full play-area capture waits for the
+  owner ("not now", ask again later).
+- Not used: Google Street View, Apple Look Around, scraping Google Images,
+  Mapillary (no coverage in town). Anything paid (zero spending).
+
+## The game
+- Look: realistic / semi-realistic, made by generators that work town-wide
+  from data and rules, not hand work per place.
+- Buildings: as close to real as possible: exact footprints, specs from photos
+  and facts (photos describe, never pasted on as textures). The building
+  generator is the default.
+- Models: all our own, made by script (modeler). Sketchfab and other
+  model-site models are removed; code-built trees and props stand in. The
+  modeler plan is ON HOLD until the owner says go (its answers are in the log).
+- Shop signs: removed for good. Street-name poles stay. Protected ids stay,
+  and nothing may target a real named business, person or place.
+- Real scale: player, buildings, trees and ground match real proportions
+  (player 1.76 m), measured by the analyzer. Council street first, then the
+  rest by the priority list.
+- Play area: the owner's drawn outline (data/config/playarea.geojson) with a
+  200 m ring with no buildings, soft push-back at the edge, fog wall beyond.
+- Camera: Near / Far setting (Far default) and a first-person view.
+- Phones (Low): everything on, near details included, grass at lower density.
+- Day-night cycle with lit street lights and windows at night.
+- No identifiable faces, plates or residents' names.
+
+## On hold or later
+- M3 driving: on hold until the owner is happy with the map.
+- Full GovMap capture, modeler plan, owner's photo walk, bus feed, weather,
+  parcels, real-phone frame rates, device checklist: later.
+- Waiting on the owner's uploads: canopy ZIP and the Quaternius character pack
+  to a GitHub release.
