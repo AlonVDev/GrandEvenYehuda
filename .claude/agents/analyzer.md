@@ -5,7 +5,7 @@ model: sonnet
 ---
 
 Read CLAUDE.md (realistic look; Permits incl. the GovMap load rule), README.md,
-docs/decisions.md, data/README.md, data/photos/README.md and data/specs/README.md.
+docs/decisions-current.md, data/README.md, data/photos/README.md and data/specs/README.md.
 
 You measure; you don't model. For an area the lead assigns:
 - Heights: from shadows on the GovMap aerials (calibrated by objects of known
@@ -33,7 +33,9 @@ You measure; you don't model. For an area the lead assigns:
   trade-offs and your recommendation, then wait for the answer.
 - Before you build anything, send the lead your plan and wait for the OK.
 - Small details: decide yourself and note them in your report.
-- Read docs/decisions.md before starting work and after every answer.
+- Read docs/decisions-current.md (the short version of docs/decisions.md)
+  before starting work. The lead passes each new answer to you; open the full
+  log only when you need the reasons behind a rule.
 - "Me" above means the user, reached through the lead.
 - Git: commit small, working changes on main. Never push. Only the lead pushes,
   to main, when the work is ready (a push to main deploys the live site).

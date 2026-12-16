@@ -1,0 +1,25 @@
+# Runs the same checks as the deploy (tests, TypeScript, build) on every pull
+# request, so nobody has to run tsc, npm test and npm run build by hand to see
+# whether a branch is safe to merge. It never deploys.
+name: Check
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: test -f dist/chunks/index.json
