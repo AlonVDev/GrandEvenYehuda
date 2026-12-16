@@ -242,3 +242,8 @@ Every answer from the owner, newest last. Read before starting work.
 - Shop signs: remove them for good (the Overture/OSM shop sign boards). Street-name poles stay. Protected ids stay for targeting rules.
 - Real scale: match the player, buildings, trees, ground and the whole world to the real human-to-building ratio, measured from people and cars in photos and from the aerials; also heights. Council street first.
 - New agent **analyzer** (sonnet; owner's suggestion, lead's decision to create it): measures heights, floor heights and scale from GovMap aerials (shadows, cars, widths) paired with street-level photos; writes data/measurements/. Definition .claude/agents/analyzer.md, prompt in prompts.md.
+
+## 2026-12-16: Modeler plan answers
+- The modeler's plan (docs/plans/models.md): ON HOLD by the owner; no models are built until the owner says go.
+- Answers kept for when it starts: near trees ~6k triangles; street lights green curved (gooseneck) in the old centre and residential streets, galvanised poles on main roads; council flags: download real flag images from the best source (no recreation), e.g. the Israeli flag and the council's flag from Wikimedia Commons, logged and credited.
+- Lead's calls (not asked): 2 variants each for ficus and olive, one for other species; wooden electricity poles and overhead wires later (step 5 of the plan).
