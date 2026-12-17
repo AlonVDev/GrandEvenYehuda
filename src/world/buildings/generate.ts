@@ -67,7 +67,7 @@ export function rectangles(ring: XY[]): { c: XY; u: XY; a: number; b: number }[]
   return out.length ? out : null;
 }
 
-export interface GenContext { layers?: Layers; pois?: Poi[]; plot?: Plot; detail?: BSoup | null }
+export interface GenContext { layers?: Layers; pois?: Poi[]; plot?: Plot; detail?: BSoup | null; /** Collects plot-wall triangle positions (Three.js frame) for the collider; small detail parts get none. */ walls?: number[] }
 
 /** Generate one building into `mass` (and `ctx.detail`). Returns the resolved description (for tests and stats). */
 export function generate(b: Building, hAt: Height, mass: BSoup, ctx: GenContext = {}): Resolved {
@@ -175,7 +175,7 @@ function genPart(b: Building, ring: XY[], holes: XY[][], hAt: Height, mass: BSou
   if (!detail) return R;
   // Plot walls are near-player detail: about 2/3 of a tile's triangles would otherwise be garden walls far away.
   // A plot barely larger than the footprint (thin plot) has no garden to wall in.
-  if (ground && ctx.plot && Math.abs(signedArea(ctx.plot.ring)) > Math.abs(signedArea(b.ring)) + 12) plotWalls(detail, ctx.plot, hAt, R, wallCol, L, rand);
+  if (ground && ctx.plot && Math.abs(signedArea(ctx.plot.ring)) > Math.abs(signedArea(b.ring)) + 12) { const from = detail.pos.length; plotWalls(detail, ctx.plot, hAt, R, wallCol, L, rand); if (ctx.walls) for (let i = from; i < detail.pos.length; i++) ctx.walls.push(detail.pos[i]); }
   // --- detail: sills, shutter boxes, bars, door/entrances, awnings, balconies, AC units, roof equipment ---
   const frame: Paint = { col: rgb('#e9e6df'), layer: L.flat };
   const shutter: Paint = { col: rgb('#d8d4cc'), layer: L.flat };

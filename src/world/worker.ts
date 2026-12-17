@@ -42,10 +42,10 @@ function oldBuildings(t: TileData, hAt: ReturnType<typeof terrainFn>): BuildingA
   return { pos, normal, color, uv: new Float32Array(n * 2), layer: new Float32Array(n), win: new Float32Array(n * 4), win2: new Float32Array(n * 2) };
 }
 
-function genBuildings(t: TileData, hAt: ReturnType<typeof terrainFn>, detail: BSoup | null) {
+function genBuildings(t: TileData, hAt: ReturnType<typeof terrainFn>, detail: BSoup | null, walls?: number[]) {
   const mass = new BSoup(), plots = new Map((t.plots ?? []).map((p) => [p.id, p]));
   for (const b of t.buildings) {
-    try { generate(b, hAt, mass, { layers, pois: t.pois, plot: plots.get(b.id), detail }); }
+    try { generate(b, hAt, mass, { layers, pois: t.pois, plot: plots.get(b.id), detail, walls }); }
     catch (err) { console.warn('building', b.id, err); }
   }
   return mass;
@@ -96,9 +96,11 @@ self.onmessage = async (ev: MessageEvent) => {
       const t = await load(m.entry);
       await yieldToUrgent();
       const t0 = performance.now(), d = new BSoup();
-      if (gen) genBuildings(t, terrainFn(t), d);
+      const wl: number[] = [];
+      if (gen) genBuildings(t, terrainFn(t), d, wl);
+      const walls = new Float32Array(wl);
       const detail = d.out(), t1 = performance.now(), grass = grassPoints(t, terrainFn(t), 1.5);
-      postMessage({ type: 'detail', ix: t.ix, iy: t.iy, detail, grass, ms: t1 - t0, grassMs: performance.now() - t1 }, { transfer: [...buildingTransfer(detail), grass.buffer] });
+      postMessage({ type: 'detail', ix: t.ix, iy: t.iy, detail, grass, walls, ms: t1 - t0, grassMs: performance.now() - t1 }, { transfer: [...buildingTransfer(detail), grass.buffer, walls.buffer] });
     } else if (m.type === 'mapTile') {
       // Big map only: picture and labels, no meshing.
       const t = await load(m.entry), image = bakeMap(t, m.size);

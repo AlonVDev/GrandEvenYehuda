@@ -94,6 +94,8 @@ export class World {
   /** Worker ms for buildings, last tile and last detail pass (?debug). */
   workerMs = { tile: 0, detail: 0, grass: 0 };
   private detailInflight = new Set<string>();
+  /** Finished detail passes, added one per frame so a tile entering radius 1 doesn't stall a frame. */
+  private detailQueue: { ix: number; iy: number; detail: BuildingArrays; ms: number; grass?: Float32Array; walls?: Float32Array }[] = [];
 
   constructor(readonly index: TileIndex, readonly base: string, private scene: THREE.Scene, private physics: Physics, private renderer: THREE.WebGLRenderer,
     options: { gen?: boolean; layers?: Record<string, number> } = {}) {
@@ -110,7 +112,7 @@ export class World {
 
   private onMessage(m: any) {
     if (m.type === 'tile') this.add(m.mesh);
-    else if (m.type === 'detail') { this.addDetail(m.ix, m.iy, m.detail, m.ms, m.grass); this.workerMs.grass = m.grassMs ?? 0; }
+    else if (m.type === 'detail') { this.detailQueue.push(m); this.workerMs.grass = m.grassMs ?? 0; }
     else if (m.type === 'error') { console.error('tile worker:', m.message); if (m.entry) this.inflight.delete(key(m.entry.ix, m.entry.iy)); }
     if (m.id && this.waiters.has(m.id)) { this.waiters.get(m.id)!(m.result ?? null); this.waiters.delete(m.id); }
   }
@@ -126,6 +128,8 @@ export class World {
 
   /** Call every frame with the player's data-frame position. */
   update(x: number, y: number) {
+    const dq = this.detailQueue.shift();
+    if (dq) this.addDetail(dq.ix, dq.iy, dq.detail, dq.ms, dq.grass, dq.walls);
     const [px, py] = tileOf(x, y), R = this.radius;
     for (const [k, t] of this.loaded) {
       const d = Math.max(Math.abs(t.mesh.ix - px), Math.abs(t.mesh.iy - py));
@@ -160,7 +164,7 @@ export class World {
     this.loaded.clear();
   }
 
-  private addDetail(ix: number, iy: number, arr: BuildingArrays, ms: number, grass?: Float32Array) {
+  private addDetail(ix: number, iy: number, arr: BuildingArrays, ms: number, grass?: Float32Array, walls?: Float32Array) {
     const k = key(ix, iy), t = this.loaded.get(k);
     this.detailInflight.delete(k);
     this.workerMs.detail = ms;
@@ -169,7 +173,8 @@ export class World {
     const mesh = new THREE.Mesh(buildingGeometry(arr), this.buildingMat);
     mesh.receiveShadow = true; mesh.castShadow = false; // small parts: shadows would cost more than they show
     t.detail = mesh; t.group.add(mesh);
-    t.detailCollider = this.physics.addTris(arr.pos);
+    // Only garden walls collide; sills, shutters, AC units and the like are too small to matter on foot.
+    if (walls?.length) t.detailCollider = this.physics.addTris(walls);
   }
 
   private dropDetail(t: Loaded) {
