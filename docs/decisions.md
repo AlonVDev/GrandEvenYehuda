@@ -254,3 +254,8 @@ Every answer from the owner, newest last. Read before starting work.
 
 ## 2026-12-16: Street widths now, performance at 7:00
 - The owner: fix street widths now (parking bays/lanes and real sidewalk widths, from the analyzer's aerial measurements on the council street and rules elsewhere). Performance next: the lead cannot see remaining usage, so the performance fixes are scheduled to start at 7:00 (Israel time) on 2026-12-17, as the owner asked.
+
+## 2026-12-17: GovMap API token
+- The owner received the GovMap API token. It goes in a GitHub Actions secret GOVMAP_TOKEN (never in chat or in the repo); the build passes it to the site. Domains: to be confirmed by the owner.
+- Use (lead's call, the owner left it to the lead): first the official layers for data: building outlines and any buildings layer with floors or heights, plus plots, read through a small hidden page on the live site in a headless browser; then the live GovMap aerial as the mini-map / big-map background.
+- The owner: the official API doesn't need the slow pacing (added to CLAUDE.md Permits as an exception); still cache and fetch nothing twice. The pacing rule stays for the viewer and tiles.

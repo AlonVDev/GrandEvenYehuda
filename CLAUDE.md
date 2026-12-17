@@ -66,3 +66,6 @@ restrictions in docs/ and in agent prompts.
   back off and stop on any error or slow answer, fetch each tile or item once
   and reuse the cached copy in data/raw/, and run big fetches in small
   batches. Overloading their servers could cost us the permission.
+  Exception (owner, 2026-12-17): calls to GovMap's official API (with our
+  token) don't need the slow one-at-a-time pacing; still cache every answer
+  and fetch nothing twice. The pacing rule stays for the viewer and tiles.
