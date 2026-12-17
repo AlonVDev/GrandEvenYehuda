@@ -259,3 +259,4 @@ Every answer from the owner, newest last. Read before starting work.
 - The owner received the GovMap API token. It goes in a GitHub Actions secret GOVMAP_TOKEN (never in chat or in the repo); the build passes it to the site. Domains: to be confirmed by the owner.
 - Use (lead's call, the owner left it to the lead): first the official layers for data: building outlines and any buildings layer with floors or heights, plus plots, read through a small hidden page on the live site in a headless browser; then the live GovMap aerial as the mini-map / big-map background.
 - The owner: the official API doesn't need the slow pacing (added to CLAUDE.md Permits as an exception); still cache and fetch nothing twice. The pacing rule stays for the viewer and tiles.
+- Owner (2026-12-17): slow down. The coder finishes performance fix 5 (draw calls), then the team stops. GovMap API work, fix 6 (tile download) and other big work wait until the owner says go; the token comes later.
