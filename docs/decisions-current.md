@@ -29,7 +29,8 @@ something. Whoever adds a decision to the log updates the matching line here.
   (ambientCG, Poly Haven). Every source logged in docs/sources.md and credited.
 - GovMap: permitted by the Survey of Israel (CLAUDE.md, Permits). One request
   at a time, 1-2 s apart, cache in data/raw/, stop on errors. The official API
-  (token in the GOVMAP_TOKEN repo secret) needs no pacing; still cache. Next:
+  (token in the GOVMAP_TOKEN repo secret, saved 2026-12-17; domains
+  alonvdev.github.io and grandevenyehuda.test) needs no pacing; still cache. Next:
   outlines/floors/plots layers, then the live mini-map aerial. Only the
   council-street pilot is captured; the full play-area capture waits for the
   owner ("not now", ask again later).
