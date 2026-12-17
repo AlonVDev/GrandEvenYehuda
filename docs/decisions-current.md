@@ -18,6 +18,8 @@ something. Whoever adds a decision to the log updates the matching line here.
   optimizer docs/perf/; tester tests/e2e/, docs/qa/; assets public/models/;
   surveyor data/specs/; geographer data/photos/; analyzer data/measurements/.
   Ask before editing another agent's folder.
+- Code questions go to the Graphify tools first (repo indexed), to save
+  tokens; read files only for what changed since the indexed commit.
 - Blocked site, login or terms that forbid automated use: stop and report.
   Never get around a block.
 

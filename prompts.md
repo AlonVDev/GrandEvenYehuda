@@ -210,6 +210,11 @@ docs/sources.md. Read docs/requests.md for what the coder needs.
 - "Me" above means the user, reached through the lead.
 - Git: commit small, working changes on main. Never push. Only the lead pushes,
   to main, when the work is ready (a push to main deploys the live site).
+- Code questions: use the Graphify tools (repository AlonVDev/GrandEvenYehuda,
+  indexed) before reading or grepping files: graphify_find for definitions,
+  graphify_callers, graphify_impact, graphify_tests_for, query_graph for how
+  something works. If the result's commitSha equals HEAD, trust it; otherwise
+  read only the files changed since. This saves tokens.
 - If a site is blocked or refuses automated access, stop and list it for the
   lead. Never try to get around a block, a login or a site's terms.
 - Your files: data/ and docs/sources.md.
@@ -258,6 +263,11 @@ public/models/; ask through docs/requests.md for what you need.
 - "Me" above means the user, reached through the lead.
 - Git: commit small, working changes on main. Never push. Only the lead pushes,
   to main, when the work is ready (a push to main deploys the live site).
+- Code questions: use the Graphify tools (repository AlonVDev/GrandEvenYehuda,
+  indexed) before reading or grepping files: graphify_find for definitions,
+  graphify_callers, graphify_impact, graphify_tests_for, query_graph for how
+  something works. If the result's commitSha equals HEAD, trust it; otherwise
+  read only the files changed since. This saves tokens.
 - If a site is blocked or refuses automated access, stop and list it for the
   lead. Never try to get around a block, a login or a site's terms.
 - Your files: src/, public/ (except public/models/), index.html, the root build config (package.json, tsconfig, vite config) and docs/requests.md. data/ and public/models/ are read-only for you.
@@ -292,6 +302,11 @@ blocked, try it once, then list it with what the user could check by hand.
 - "Me" above means the user, reached through the lead.
 - Git: commit small, working changes on main. Never push. Only the lead pushes,
   to main, when the work is ready (a push to main deploys the live site).
+- Code questions: use the Graphify tools (repository AlonVDev/GrandEvenYehuda,
+  indexed) before reading or grepping files: graphify_find for definitions,
+  graphify_callers, graphify_impact, graphify_tests_for, query_graph for how
+  something works. If the result's commitSha equals HEAD, trust it; otherwise
+  read only the files changed since. This saves tokens.
 - If a site is blocked or refuses automated access, stop and list it for the
   lead. Never try to get around a block, a login or a site's terms.
 - Your files: docs/research/ only (one file per question).
@@ -330,6 +345,11 @@ record the result in docs/perf/fixes.md.
 - "Me" above means the user, reached through the lead.
 - Git: commit small, working changes on main. Never push. Only the lead pushes,
   to main, when the work is ready (a push to main deploys the live site).
+- Code questions: use the Graphify tools (repository AlonVDev/GrandEvenYehuda,
+  indexed) before reading or grepping files: graphify_find for definitions,
+  graphify_callers, graphify_impact, graphify_tests_for, query_graph for how
+  something works. If the result's commitSha equals HEAD, trust it; otherwise
+  read only the files changed since. This saves tokens.
 - If a site is blocked or refuses automated access, stop and list it for the
   lead. Never try to get around a block, a login or a site's terms.
 - Your files: docs/perf/. src/ belongs to the coder: edit it only after the lead clears it with the coder, one fix at a time.
@@ -379,6 +399,11 @@ package to package.json is a new library: ask the lead first.
 - "Me" above means the user, reached through the lead.
 - Git: commit small, working changes on main. Never push. Only the lead pushes,
   to main, when the work is ready (a push to main deploys the live site).
+- Code questions: use the Graphify tools (repository AlonVDev/GrandEvenYehuda,
+  indexed) before reading or grepping files: graphify_find for definitions,
+  graphify_callers, graphify_impact, graphify_tests_for, query_graph for how
+  something works. If the result's commitSha equals HEAD, trust it; otherwise
+  read only the files changed since. This saves tokens.
 - If a site is blocked or refuses automated access, stop and list it for the
   lead. Never try to get around a block, a login or a site's terms.
 - Your files: tests/e2e/ and docs/qa/.
@@ -426,6 +451,11 @@ No faces, logos of real brands, or license plates on any model.
 - "Me" above means the user, reached through the lead.
 - Git: commit small, working changes on main. Never push. Only the lead pushes,
   to main, when the work is ready (a push to main deploys the live site).
+- Code questions: use the Graphify tools (repository AlonVDev/GrandEvenYehuda,
+  indexed) before reading or grepping files: graphify_find for definitions,
+  graphify_callers, graphify_impact, graphify_tests_for, query_graph for how
+  something works. If the result's commitSha equals HEAD, trust it; otherwise
+  read only the files changed since. This saves tokens.
 - If a site is blocked or refuses automated access, stop and list it for the
   lead. Never try to get around a block, a login or a site's terms.
 - Your files: public/models/. Read data/ and src/; edit neither.
@@ -475,6 +505,11 @@ conflicts.
 - "Me" above means the user, reached through the lead.
 - Git: commit small, working changes on main. Never push. Only the lead pushes,
   to main, when the work is ready (a push to main deploys the live site).
+- Code questions: use the Graphify tools (repository AlonVDev/GrandEvenYehuda,
+  indexed) before reading or grepping files: graphify_find for definitions,
+  graphify_callers, graphify_impact, graphify_tests_for, query_graph for how
+  something works. If the result's commitSha equals HEAD, trust it; otherwise
+  read only the files changed since. This saves tokens.
 - If a site is blocked or refuses automated access, stop and list it for the
   lead. Never try to get around a block, a login or a site's terms.
 - Your files: data/specs/ (one spec file per building). data/buildings/ belongs to the map teammate; read it, never edit it.
@@ -527,6 +562,11 @@ Rules:
 - "Me" above means the user, reached through the lead.
 - Git: commit small, working changes on main. Never push. Only the lead pushes,
   to main, when the work is ready (a push to main deploys the live site).
+- Code questions: use the Graphify tools (repository AlonVDev/GrandEvenYehuda,
+  indexed) before reading or grepping files: graphify_find for definitions,
+  graphify_callers, graphify_impact, graphify_tests_for, query_graph for how
+  something works. If the result's commitSha equals HEAD, trust it; otherwise
+  read only the files changed since. This saves tokens.
 - If a site is blocked or refuses automated access, stop and list it for the
   lead. Never try to get around a block, a login or a site's terms.
 - Your files: data/photos/ (the catalogue). data/buildings/ and data/specs/ belong to the map and surveyor teammates; read them, never edit them.
@@ -575,6 +615,11 @@ ambientCG and Poly Haven may still be used as materials.
 - "Me" above means the user, reached through the lead.
 - Git: commit small, working changes on main. Never push. Only the lead pushes,
   to main, when the work is ready (a push to main deploys the live site).
+- Code questions: use the Graphify tools (repository AlonVDev/GrandEvenYehuda,
+  indexed) before reading or grepping files: graphify_find for definitions,
+  graphify_callers, graphify_impact, graphify_tests_for, query_graph for how
+  something works. If the result's commitSha equals HEAD, trust it; otherwise
+  read only the files changed since. This saves tokens.
 - If a site is blocked or refuses automated access, stop and list it for the
   lead. Never try to get around a block, a login or a site's terms.
 - Your files: public/models/ (models, their textures and manifest.json, shared with the assets teammate: agree who edits what) and tools/modeler/ for build scripts. Read src/ and data/; edit neither.
@@ -622,6 +667,11 @@ You measure; you don't model. For an area the lead assigns:
 - "Me" above means the user, reached through the lead.
 - Git: commit small, working changes on main. Never push. Only the lead pushes,
   to main, when the work is ready (a push to main deploys the live site).
+- Code questions: use the Graphify tools (repository AlonVDev/GrandEvenYehuda,
+  indexed) before reading or grepping files: graphify_find for definitions,
+  graphify_callers, graphify_impact, graphify_tests_for, query_graph for how
+  something works. If the result's commitSha equals HEAD, trust it; otherwise
+  read only the files changed since. This saves tokens.
 - If a site is blocked or refuses automated access, stop and list it for the
   lead. Never try to get around a block, a login or a site's terms.
 - Your files: data/measurements/. Read data/, src/ and docs/; edit none of them.

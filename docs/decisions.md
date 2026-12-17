@@ -261,3 +261,6 @@ Every answer from the owner, newest last. Read before starting work.
 - The owner: the official API doesn't need the slow pacing (added to CLAUDE.md Permits as an exception); still cache and fetch nothing twice. The pacing rule stays for the viewer and tiles.
 - Owner (2026-12-17): slow down. The coder finishes performance fix 5 (draw calls), then the team stops. GovMap API work, fix 6 (tile download) and other big work wait until the owner says go; the token comes later.
 - GovMap API token saved by the owner as the GitHub Actions secret GOVMAP_TOKEN (2026-12-17). Approved domains: alonvdev.github.io and grandevenyehuda.test.
+
+## 2026-12-17: Graphify
+- The owner installed Graphify on the repo (indexed: AlonVDev/GrandEvenYehuda). Every agent uses the Graphify tools for code questions (definitions, callers, impact, tests, how something works) before reading or grepping files, to save tokens. Added to every agent file in .claude/agents/ and their copies in prompts.md.
