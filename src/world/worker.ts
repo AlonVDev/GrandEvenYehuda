@@ -76,17 +76,26 @@ function meshTile(t: TileData): { mesh: TileMesh; transfer: Transferable[] } {
   return { mesh, transfer };
 }
 
+// Spawn and teleport ask for the nearest road: those answers go first (they gate Play), so tile and detail
+// meshing waits while one is pending.
+let urgent = 0, urgentDone: Promise<void> = Promise.resolve(), release = () => {};
+const yieldToUrgent = async () => { while (urgent) await urgentDone; };
+
 self.onmessage = async (ev: MessageEvent) => {
   const m = ev.data;
   try {
     if (m.type === 'base') { base = m.base; gen = m.gen ?? true; layers = m.layers ?? DEFAULT_LAYERS; }
     else if (m.type === 'lang') lang = m.lang;
     else if (m.type === 'tile') {
-      const { mesh, transfer } = meshTile(await load(m.entry));
+      const t = await load(m.entry);
+      await yieldToUrgent();
+      const { mesh, transfer } = meshTile(t);
       postMessage({ type: 'tile', mesh }, { transfer });
     } else if (m.type === 'detail') {
       // Near-player details (generator L0): sills, shutters, doors, balconies, AC units, roof equipment.
-      const t = await load(m.entry), t0 = performance.now(), d = new BSoup();
+      const t = await load(m.entry);
+      await yieldToUrgent();
+      const t0 = performance.now(), d = new BSoup();
       if (gen) genBuildings(t, terrainFn(t), d);
       const detail = d.out(), t1 = performance.now(), grass = grassPoints(t, terrainFn(t), 1.5);
       postMessage({ type: 'detail', ix: t.ix, iy: t.iy, detail, grass, ms: t1 - t0, grassMs: performance.now() - t1 }, { transfer: [...buildingTransfer(detail), grass.buffer] });
@@ -99,9 +108,11 @@ self.onmessage = async (ev: MessageEvent) => {
       const far = farMesh(sky, m.minIx, m.minIy), overview = bakeOverview(sky, m.minIx, m.minIy, m.maxIx, m.maxIy);
       postMessage({ type: 'far', far, overview }, { transfer: [far.pos.buffer, far.color.buffer, far.tile.buffer, overview] });
     } else if (m.type === 'nearestRoad') {
+      if (!urgent++) urgentDone = new Promise((r) => { release = r; });
       let best: { d2: number; x: number; y: number; z: number } | null = null;
-      for (const e of m.tiles as TileEntry[]) {
-        const t = await load(e), c = nearestRoad(t, m.x, m.y);
+      const tiles = await Promise.all((m.tiles as TileEntry[]).map(load)).finally(() => { if (!--urgent) release(); });
+      for (const t of tiles) {
+        const c = nearestRoad(t, m.x, m.y);
         if (c && (!best || c.d2 < best.d2)) best = { ...c, z: terrainFn(t)(c.x, c.y) };
         // No road nearby: stand on the ground right here rather than at a guessed height.
         if (!best && t.ix === Math.floor(m.x / 256) && t.iy === Math.floor(m.y / 256)) best = { d2: Infinity, x: m.x, y: m.y, z: terrainFn(t)(m.x, m.y) };
