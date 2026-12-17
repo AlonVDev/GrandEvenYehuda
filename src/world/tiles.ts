@@ -52,6 +52,19 @@ function texture(img: ImageBitmap, renderer: THREE.WebGLRenderer) {
   return t;
 }
 
+/** After upload: let the JS copy go (three only needs it again if the attribute is updated). */
+function freeArray(this: THREE.BufferAttribute) { (this as unknown as { array: ArrayLike<number> | null }).array = null; }
+const NONE = new Float32Array(0);
+/** Drop a tile's mesh arrays that only fed the GPU, keeping collider inputs, trees, props and the map picture. */
+function stripMesh(m: TileMesh) {
+  const r = m.roads, s = m.surfaces;
+  m.roads = { pos: NONE, normal: NONE, color: NONE, uv: NONE, road: NONE, road2: NONE } as typeof r;
+  m.surfaces = { surf: { ...s.surf, normal: NONE, color: NONE, uv: NONE, layer: NONE, pitch: NONE, sport: NONE }, water: { pos: NONE, uv: NONE } };
+  m.buildings = { ...m.buildings, normal: NONE, color: NONE, uv: NONE, layer: NONE, win: NONE, win2: NONE };
+  m.ground = { ...m.ground, uv: NONE as unknown as Float32Array, cls: undefined };
+  if (m.signs) m.signs = { ...m.signs, pos: NONE, uv: NONE };
+}
+
 export class World {
   readonly entries = new Map<string, TileEntry>();
   readonly loaded = new Map<string, Loaded>();
@@ -171,6 +184,7 @@ export class World {
     if (t && grass) t.grass = grass;
     if (!t || t.detail || !arr.pos.length) return;
     const mesh = new THREE.Mesh(buildingGeometry(arr), this.buildingMat);
+    for (const at of Object.values(mesh.geometry.attributes) as THREE.BufferAttribute[]) at.onUpload(freeArray);
     mesh.receiveShadow = true; mesh.castShadow = false; // small parts: shadows would cost more than they show
     t.detail = mesh; t.group.add(mesh);
     // Only garden walls collide; sills, shutters, AC units and the like are too small to matter on foot.
@@ -226,7 +240,7 @@ export class World {
       const o = new THREE.Object3D(), c = new THREE.Color();
       for (let i = 0; i < n; i++) {
         const [x, y, z, cr, h, r] = m.trees.subarray(i * TREE_STRIDE, (i + 1) * TREE_STRIDE);
-        o.position.set(x, y, z); o.scale.set(cr / 1.6, h / 4.76, cr / 1.6); // the old placeholder: crown 1.6 m, 4.76 m tall o.rotation.set(0, r, 0); o.updateMatrix();
+        o.position.set(x, y, z); o.scale.set(cr / 1.6, h / 4.76, cr / 1.6); o.rotation.set(0, r, 0); o.updateMatrix(); // old placeholder: crown 1.6 m, 4.76 m tall
         trees.setMatrixAt(i, o.matrix);
         const v = (i * 0.618) % 1; // per-tree tint so the crowns are not all one green
         trees.setColorAt(i, c.setRGB(0.75 + v * 0.35, 0.85 + ((i * 0.37) % 1) * 0.25, 0.7 + v * 0.2));
@@ -237,6 +251,16 @@ export class World {
       disposables.push({ dispose: () => trees.dispose() });
     }
     for (const id of m.protectedIds) this.protectedIds.add(id);
+    // Memory: once on the GPU, vertex arrays are not needed in JS. Keep only what the tile collider reads
+    // (ground grid and index, building and surface positions); drop the rest after upload.
+    const keep = new Set<ArrayLike<number>>([m.ground.pos, m.buildings.pos, m.surfaces.surf.pos]);
+    group.traverse((o) => {
+      const g = (o as THREE.Mesh).geometry;
+      if (!g || (o as THREE.InstancedMesh).isInstancedMesh) return;
+      for (const a of Object.values(g.attributes) as THREE.BufferAttribute[]) if (!keep.has(a.array)) a.onUpload(freeArray);
+      if (g.index && g.index.array !== m.ground.index) g.index.onUpload(freeArray);
+    });
+    stripMesh(m);
     this.root.add(group);
     this.loaded.set(k, {
       group, mesh: m,
