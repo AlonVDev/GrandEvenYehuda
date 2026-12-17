@@ -67,7 +67,7 @@ export function rectangles(ring: XY[]): { c: XY; u: XY; a: number; b: number }[]
   return out.length ? out : null;
 }
 
-export interface GenContext { layers?: Layers; pois?: Poi[]; plot?: Plot; detail?: BSoup | null; /** Collects plot-wall triangle positions (Three.js frame) for the collider; small detail parts get none. */ walls?: number[] }
+export interface GenContext { layers?: Layers; pois?: Poi[]; plot?: Plot; detail?: BSoup | null; /** false: no window sills or shutter boxes (phones, tiles around the player's own) */ ledges?: boolean; /** Collects plot-wall triangle positions (Three.js frame) for the collider; small detail parts get none. */ walls?: number[] }
 
 /** Generate one building into `mass` (and `ctx.detail`). Returns the resolved description (for tests and stats). */
 export function generate(b: Building, hAt: Height, mass: BSoup, ctx: GenContext = {}): Resolved {
@@ -193,8 +193,8 @@ function genPart(b: Building, ring: XY[], holes: XY[][], hAt: Height, mass: BSou
       const bars = fo?.bars ?? (R.windows.bars && f === 0);
       for (let k = 0; k < n; k++) {
         const t = (k + 0.5) * bay, x = p[0] + u[0] * t, y = p[1] + u[1] * t;
-        if (!isShop) detail.ledge(x, y, u, ww / 2 + 0.06, 0.1, sill - 0.06, sill, frame);
-        if ((fo?.shutters ?? R.windows.shutters) && !isShop) detail.ledge(x, y, u, ww / 2 + 0.03, 0.14, wtop, wtop + 0.2, shutter);
+        if (!isShop && ctx.ledges !== false) detail.ledge(x, y, u, ww / 2 + 0.06, 0.1, sill - 0.06, sill, frame);
+        if ((fo?.shutters ?? R.windows.shutters) && !isShop && ctx.ledges !== false) detail.ledge(x, y, u, ww / 2 + 0.03, 0.14, wtop, wtop + 0.2, shutter);
         if (bars) for (let m = 1; m * 0.12 < ww; m++) detail.box(x + u[0] * (m * 0.12 - ww / 2) + o[0] * 0.06, y + u[1] * (m * 0.12 - ww / 2) + o[1] * 0.06, u, 0.012, 0.012, sill, wtop, barP);
       }
     }

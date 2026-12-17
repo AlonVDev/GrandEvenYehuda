@@ -13,7 +13,7 @@ import type { FarMesh, TileEntry, TileIndex, TileMesh } from './types.ts';
 const key = (ix: number, iy: number) => `${ix},${iy}`;
 export const tileOf = (x: number, y: number) => [Math.floor(x / TILE), Math.floor(y / TILE)] as const;
 
-interface Loaded { group: THREE.Group; mesh: TileMesh; collider?: Collider; detail?: THREE.Mesh; detailCollider?: Collider; grass?: Float32Array; dispose: () => void }
+interface Loaded { group: THREE.Group; mesh: TileMesh; collider?: Collider; detail?: THREE.Mesh; detailCollider?: Collider; detailLedges?: boolean; grass?: Float32Array; dispose: () => void }
 
 const flat = (o: THREE.MeshLambertMaterialParameters = {}) => edgeFog(new THREE.MeshLambertMaterial({ flatShading: true, ...o }));
 /** Generated-building geometry: BSoup attributes (generator) or the old boxes padded to them (?gen=0). */
@@ -108,7 +108,9 @@ export class World {
   workerMs = { tile: 0, detail: 0, grass: 0 };
   private detailInflight = new Set<string>();
   /** Finished detail passes, added one per frame so a tile entering radius 1 doesn't stall a frame. */
-  private detailQueue: { ix: number; iy: number; detail: BuildingArrays; ms: number; grass?: Float32Array; walls?: Float32Array }[] = [];
+  private detailQueue: { ix: number; iy: number; detail: BuildingArrays; ms: number; grass?: Float32Array; walls?: Float32Array; ledges?: boolean }[] = [];
+  /** Phones (Low): window sills and shutter boxes only on the player's own tile (perf fix 4). */
+  ledgesOwnTileOnly = false;
 
   constructor(readonly index: TileIndex, readonly base: string, private scene: THREE.Scene, private physics: Physics, private renderer: THREE.WebGLRenderer,
     options: { gen?: boolean; layers?: Record<string, number> } = {}) {
@@ -142,7 +144,7 @@ export class World {
   /** Call every frame with the player's data-frame position. */
   update(x: number, y: number) {
     const dq = this.detailQueue.shift();
-    if (dq) this.addDetail(dq.ix, dq.iy, dq.detail, dq.ms, dq.grass, dq.walls);
+    if (dq) this.addDetail(dq.ix, dq.iy, dq.detail, dq.ms, dq.grass, dq.walls, dq.ledges);
     const [px, py] = tileOf(x, y), R = this.radius;
     for (const [k, t] of this.loaded) {
       const d = Math.max(Math.abs(t.mesh.ix - px), Math.abs(t.mesh.iy - py));
@@ -152,9 +154,14 @@ export class World {
       if (t.group.visible !== show) { t.group.visible = show; this.setMask(t.mesh.ix, t.mesh.iy, show ? 255 : 0); }
       if (d <= 1 && !t.collider) t.collider = this.physics.addTile(t.mesh);
       else if (d > 1 && t.collider) { this.physics.remove(t.collider); t.collider = undefined; }
-      if (d <= this.detailRadius && !t.detail && !this.detailInflight.has(k) && this.detailInflight.size < 2) {
+      const ledges = !this.ledgesOwnTileOnly || d === 0;
+      // A tile's detail level changed (phones: the player moved to or from it): rebuild its detail.
+      if (t.detail && t.detailLedges !== ledges && d <= this.detailRadius && !this.detailInflight.has(k) && this.detailInflight.size < 2) {
         const e = this.entries.get(k);
-        if (e) { this.detailInflight.add(k); this.worker.postMessage({ type: 'detail', entry: e }); }
+        if (e) { this.detailInflight.add(k); this.worker.postMessage({ type: 'detail', entry: e, ledges }); }
+      } else if (d <= this.detailRadius && !t.detail && !this.detailInflight.has(k) && this.detailInflight.size < 2) {
+        const e = this.entries.get(k);
+        if (e) { this.detailInflight.add(k); this.worker.postMessage({ type: 'detail', entry: e, ledges }); }
       } else if (d > this.detailRadius && t.detail) this.dropDetail(t);
     }
     if (this.inflight.size >= 2) return;
@@ -177,12 +184,16 @@ export class World {
     this.loaded.clear();
   }
 
-  private addDetail(ix: number, iy: number, arr: BuildingArrays, ms: number, grass?: Float32Array, walls?: Float32Array) {
+  private addDetail(ix: number, iy: number, arr: BuildingArrays, ms: number, grass?: Float32Array, walls?: Float32Array, ledges = true) {
     const k = key(ix, iy), t = this.loaded.get(k);
     this.detailInflight.delete(k);
     this.workerMs.detail = ms;
-    if (t && grass) t.grass = grass;
-    if (!t || t.detail || !arr.pos.length) return;
+    if (!t) return;
+    if (t.detail) this.dropDetail(t); // replaced by a new level
+    if (grass) t.grass = grass;
+    t.detailLedges = ledges;
+    // A tile with no buildings still gets an (empty) detail marker, so it is not asked for again every frame.
+    if (!arr.pos.length) { t.detail = new THREE.Mesh(); t.group.add(t.detail); return; }
     const mesh = new THREE.Mesh(buildingGeometry(arr), this.buildingMat);
     for (const at of Object.values(mesh.geometry.attributes) as THREE.BufferAttribute[]) at.onUpload(freeArray);
     mesh.receiveShadow = true; mesh.castShadow = false; // small parts: shadows would cost more than they show

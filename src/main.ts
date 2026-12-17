@@ -102,6 +102,7 @@ function applySettings(s: Settings) {
   renderer.setPixelRatio(low ? 1 : Math.min(devicePixelRatio, 2));
   world.radius = low ? 2 : 3;
   world.detailRadius = 1; // near-player details on every device, phones too (owner, 2026-12-15)
+  world.ledgesOwnTileOnly = low; // phones: sills and shutter boxes only on the player's own tile (perf fix 4)
   sun.castShadow = !low;
   (scene.fog as THREE.Fog).far = low ? 1800 : 2800;
   input.sensitivity = s.sensitivity;
