@@ -13,7 +13,7 @@ import type { FarMesh, TileEntry, TileIndex, TileMesh } from './types.ts';
 const key = (ix: number, iy: number) => `${ix},${iy}`;
 export const tileOf = (x: number, y: number) => [Math.floor(x / TILE), Math.floor(y / TILE)] as const;
 
-interface Loaded { group: THREE.Group; mesh: TileMesh; collider?: Collider; detail?: THREE.Mesh; detailCollider?: Collider; detailLedges?: boolean; grass?: Float32Array; dispose: () => void }
+interface Loaded { group: THREE.Group; mesh: TileMesh; collider?: Collider; detail?: THREE.Mesh; detailCollider?: Collider; detailLedges?: boolean; bmesh?: THREE.Mesh; smesh?: THREE.Mesh; grass?: Float32Array; dispose: () => void }
 
 const flat = (o: THREE.MeshLambertMaterialParameters = {}) => edgeFog(new THREE.MeshLambertMaterial({ flatShading: true, ...o }));
 /** Generated-building geometry: BSoup attributes (generator) or the old boxes padded to them (?gen=0). */
@@ -152,6 +152,9 @@ export class World {
       // The ring at R + 1 stays loaded (no reload when stepping back) but is drawn by the far skyline instead.
       const show = d <= R;
       if (t.group.visible !== show) { t.group.visible = show; this.setMask(t.mesh.ix, t.mesh.iy, show ? 255 : 0); }
+      // Perf fix 5: buildings cast shadows and street-name signs are drawn only within radius 1.
+      if (t.bmesh) t.bmesh.castShadow = d <= 1;
+      if (t.smesh) t.smesh.visible = d <= 1;
       if (d <= 1 && !t.collider) t.collider = this.physics.addTile(t.mesh);
       else if (d > 1 && t.collider) { this.physics.remove(t.collider); t.collider = undefined; }
       const ledges = !this.ledgesOwnTileOnly || d === 0;
@@ -238,12 +241,13 @@ export class World {
     const sf = m.surfaces.surf, wt = m.surfaces.water;
     if (sf.pos.length) add(new THREE.Mesh(geometry(sf.pos, { normal: [sf.normal, 3], color: [sf.color, 3], aUvm: [sf.uv, 2], aLayer: [sf.layer, 1], aPitch: [sf.pitch, 4], aSport: [sf.sport, 1] }), this.surfMat));
     if (wt.pos.length) { const wg = geometry(wt.pos, { uv: [wt.uv, 2] }); wg.computeVertexNormals(); add(new THREE.Mesh(wg, this.waterMat)); }
-    if (m.buildings.pos.length) add(new THREE.Mesh(buildingGeometry(m.buildings), this.buildingMat), true);
+    const bmesh = m.buildings.pos.length ? add(new THREE.Mesh(buildingGeometry(m.buildings), this.buildingMat), false) : undefined;
     if (m.buildMs != null) this.workerMs.tile = m.buildMs;
+    let smesh: THREE.Mesh | undefined;
     if (m.signs) {
       const stex = texture(m.signs.image, this.renderer), smat = edgeFog(new THREE.MeshLambertMaterial({ map: stex }));
       disposables.push(stex, smat, { dispose: () => m.signs!.image.close() });
-      add(new THREE.Mesh(geometry(m.signs.pos, { uv: [m.signs.uv, 2] }), smat), true);
+      smesh = add(new THREE.Mesh(geometry(m.signs.pos, { uv: [m.signs.uv, 2] }), smat), false); smesh.visible = false;
     }
     const n = this.oldTrees ? m.trees.length / TREE_STRIDE : 0;
     if (n) {
@@ -274,7 +278,7 @@ export class World {
     stripMesh(m);
     this.root.add(group);
     this.loaded.set(k, {
-      group, mesh: m,
+      group, mesh: m, bmesh, smesh,
       dispose: () => { const me = this.loaded.get(k); if (me) this.dropDetail(me); m.map.image.close(); this.onMapChange(); this.root.remove(group); for (const d of disposables) d.dispose(); if (this.loaded.get(k)?.collider) this.physics.remove(this.loaded.get(k)!.collider!); },
     });
     this.setMask(m.ix, m.iy, 255);

@@ -227,7 +227,7 @@ gl_Position = projectionMatrix * mvPosition;`);
         if (part.mesh) { this.group.remove(part.mesh); part.mesh.dispose(); }
         part.mesh = new THREE.InstancedMesh(part.geo, part.mat, Math.max(16, Math.ceil(n * 1.5)));
         part.mesh.frustumCulled = false; // instances spread over the whole loaded area
-        part.mesh.castShadow = this.shadows && !impostor; part.mesh.receiveShadow = !impostor;
+        part.mesh.castShadow = this.shadows && band === kind.near; // shadows only from the nearest band (perf fix 5) part.mesh.receiveShadow = !impostor;
         this.group.add(part.mesh);
       }
       part.mesh.count = n;

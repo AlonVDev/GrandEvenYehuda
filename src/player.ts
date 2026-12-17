@@ -1,5 +1,6 @@
 // On-foot character: Rapier kinematic controller plus a low-poly figure built from primitives.
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { Physics } from './physics.ts';
 import type { Actions } from './input/input.ts';
 import type { PlayArea } from './world/playarea.ts';
@@ -11,23 +12,27 @@ const FIGURE_H = 1.92; // the primitive figure below as modelled (feet at 0, hea
 const WALK = 4, RUN = 8.5, JUMP = 6.5, GRAVITY = 22;
 
 function figure() {
+  // Five meshes, one material with vertex colours: the body (torso and head) and four limbs on pivots
+  // (perf fix 5: was 10 meshes and 4 materials, 20 draw calls with shadows).
   const g = new THREE.Group();
-  const m = (c: string) => new THREE.MeshLambertMaterial({ color: c, flatShading: true });
-  const skin = m('#d9a77c'), shirt = m('#d8452f'), jeans = m('#34507a'), shoe = m('#2b2b2b');
-  const part = (geo: THREE.BufferGeometry, mat: THREE.Material, y: number, parent: THREE.Object3D = g) => {
-    const mesh = new THREE.Mesh(geo, mat); mesh.position.y = y; mesh.castShadow = true; parent.add(mesh); return mesh;
+  const mat = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
+  const piece = (geo: THREE.BufferGeometry, c: string, x: number, y: number, z = 0) => {
+    const n = geo.toNonIndexed().translate(x, y, z), k = new THREE.Color(c);
+    n.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n.attributes.position.count * 3).map((_, i) => [k.r, k.g, k.b][i % 3]), 3));
+    for (const key of Object.keys(n.attributes)) if (!['position', 'normal', 'color'].includes(key)) n.deleteAttribute(key);
+    return n;
   };
-  part(new THREE.BoxGeometry(0.5, 0.6, 0.28), shirt, 1.2);
-  part(new THREE.IcosahedronGeometry(0.2, 1), skin, 1.72); // no face on purpose
-  const limb = (x: number, y: number, len: number, w: number, mat: THREE.Material, foot?: THREE.Material) => {
+  const mesh = (parts: THREE.BufferGeometry[], parent: THREE.Object3D) => { const m = new THREE.Mesh(mergeGeometries(parts)!, mat); m.castShadow = true; parent.add(m); return m; };
+  mesh([piece(new THREE.BoxGeometry(0.5, 0.6, 0.28), '#d8452f', 0, 1.2), piece(new THREE.IcosahedronGeometry(0.2, 1), '#d9a77c', 0, 1.72)], g); // no face on purpose
+  const limb = (x: number, y: number, len: number, w: number, c: string, end: [THREE.BufferGeometry, string, number, number] | null) => {
     const pivot = new THREE.Group(); pivot.position.set(x, y, 0); g.add(pivot);
-    part(new THREE.BoxGeometry(w, len, w), mat, -len / 2, pivot);
-    if (foot) part(new THREE.BoxGeometry(w + 0.02, 0.08, w + 0.12), foot, -len, pivot).position.z = 0.05;
+    const parts = [piece(new THREE.BoxGeometry(w, len, w), c, 0, -len / 2)];
+    if (end) parts.push(piece(end[0], end[1], 0, end[2], end[3]));
+    mesh(parts, pivot);
     return pivot;
   };
-  const legs = [limb(-0.13, 0.9, 0.86, 0.17, jeans, shoe), limb(0.13, 0.9, 0.86, 0.17, jeans, shoe)];
-  const arms = [limb(-0.33, 1.46, 0.62, 0.13, shirt), limb(0.33, 1.46, 0.62, 0.13, shirt)];
-  for (const a of arms) part(new THREE.BoxGeometry(0.12, 0.14, 0.12), skin, -0.36, a.children[0]); // hands
+  const legs = [-0.13, 0.13].map((x) => limb(x, 0.9, 0.86, 0.17, '#34507a', [new THREE.BoxGeometry(0.19, 0.08, 0.29), '#2b2b2b', -0.86, 0.05]));
+  const arms = [-0.33, 0.33].map((x) => limb(x, 1.46, 0.62, 0.13, '#d8452f', [new THREE.BoxGeometry(0.12, 0.14, 0.12), '#d9a77c', -0.31 - 0.36, 0]));
   g.scale.setScalar(PLAYER_H / FIGURE_H); // feet stay at 0
   return { g, legs, arms };
 }
