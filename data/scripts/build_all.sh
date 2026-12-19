@@ -29,6 +29,7 @@ if [ -f raw/govmap/api/identify_all.json ]; then $PY scripts/use_parcels.py; els
 $PY scripts/add_gates.py
 $PY scripts/add_kerbs.py
 $PY scripts/add_lights.py
+$PY scripts/add_street_furniture.py
 $PY scripts/add_bus_stops.py
 $PY scripts/add_tree_species.py
 if [ -f raw/landcover.json ]; then $PY scripts/add_landcover.py; else echo "skip add_landcover (run fetch_landcover.py)"; fi

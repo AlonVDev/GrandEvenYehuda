@@ -6,7 +6,7 @@ Tile field `lights[]`: {id, x, y, h (pole height m), arms 1|2, facing (degrees, 
 - tertiary, secondary, primary, trunk: 10 m poles on BOTH sides, about every 35 m, the two sides staggered by half a spacing;
 - one-way carriageway pairs of trunk/primary/secondary roads (a median between): double-arm 12 m poles on the median line every 35 m (only the pair's first carriageway makes them), no side poles on that edge;
 - service roads, links, paths, bridges, tunnels and ring-zone roads get none.
-Pole centre 0.5 m beyond the kerb line (road width / 2 + 0.5 m from the centreline). Positions are moved by up to 3 m, otherwise dropped, to keep clear of: junction polygons (+2 m),
+Each light has `style`: gooseneck (within 500 m of the start point (850,195), and on residential / living / unclassified streets), galvanised (tertiary and up elsewhere), double (median double-arm). Pole centre 0.5 m beyond the kerb line (road width / 2 + 0.5 m from the centreline). Positions are moved by up to 3 m, otherwise dropped, to keep clear of: junction polygons (+2 m),
 crossings (3.5 m), driveway gates (3 m), tree trunks (1.8 m), buildings (1 m) and other lights (8 m)."""
 import collections, hashlib, json, math, os, sys
 import numpy as np
@@ -60,6 +60,10 @@ def main():
             d = LineString(g["pts"]).distance(mid)
             if 3 <= d <= 30: medians[e["id"]] = LineString(g["pts"]); used.add(e["id"]); used.add(g["id"]); break
     lights = []; tag = collections.Counter(); placed = []
+    def style_of(e, kind, xy):
+        if kind == "median": return "double"
+        if math.hypot(xy[0] - 850.0, xy[1] - 195.0) < 500 or e["kind"] in LOW: return "gooseneck"      # old centre and residential streets: green curved
+        return "galvanised"      # main roads: galvanised poles
     def place(e, ls, s, side_sgn, off, h, arms, kind, target=None):
         for dd in (0, 1, -1, 2, -2, 3, -3):
             ss = s + dd
@@ -71,7 +75,7 @@ def main():
             else:
                 o_ = off[side_sgn] if isinstance(off, dict) else off; xy = (p.x + nx * o_ * side_sgn, p.y + ny * o_ * side_sgn); face = math.degrees(math.atan2(-ny * side_sgn, -nx * side_sgn))
             if not ok(xy) or any(math.hypot(xy[0] - a, xy[1] - b) < 8.0 for a, b in placed[-400:] if abs(a - xy[0]) < 9 and abs(b - xy[1]) < 9): continue
-            placed.append(xy); lights.append({"x": rnd(xy[0]), "y": rnd(xy[1]), "h": h, "arms": arms, "facing": round(face, 1), "kind": kind, "road": e["way"], "src": "rule", "conf": "guess"}); tag[kind + str(h)] += 1; return
+            placed.append(xy); lights.append({"x": rnd(xy[0]), "y": rnd(xy[1]), "h": h, "arms": arms, "facing": round(face, 1), "kind": kind, "style": style_of(e, kind, xy), "road": e["way"], "src": "rule", "conf": "guess"}); tag[kind + str(h)] += 1; return
         tag["dropped"] += 1
     for e in sorted(edges, key=lambda e: e["id"]):
         k = e["kind"]; ls = LineString(e["pts"]); off = offs.get(e["way"], {1: e["w"] / 2 + 0.5, -1: e["w"] / 2 + 0.5})
