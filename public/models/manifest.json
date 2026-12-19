@@ -414,6 +414,12 @@
   {
    "pack": "Poly Haven ground textures",
    "line": "Poly Haven (CC0)"
+  },
+  {
+   "pack": "Flag of Israel",
+   "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Israel.svg",
+   "licence": "public domain",
+   "line": "Flag of Israel: Wikimedia Commons (public domain)"
   }
  ],
  "roofMaterials": {
@@ -754,5 +760,364 @@
    }
   }
  },
- "modelsNote": "2026-12-16: models from model sites removed (owner). Trees, props and landmark parts are our own, built by tools/modeler/build.mjs (same trees/props shape: lods near/phone/far)."
+ "modelsNote": "2026-12-16: models from model sites removed (owner). Trees, props and landmark parts are our own, built by tools/modeler/build.mjs (same trees/props shape: lods near/phone/far).",
+ "landmarkParts": {
+  "flagpole_roof_il": {
+   "label": "Roof flagpole, 3.2 m, Israeli flag",
+   "lods": {
+    "near": {
+     "file": "landmarks/flagpole_roof_il_near.glb",
+     "tris": 100,
+     "kb": 9.8
+    },
+    "phone": {
+     "file": "landmarks/flagpole_roof_il_phone.glb",
+     "tris": 52,
+     "kb": 8.4
+    }
+   },
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/landmarks/parts.mjs"
+  },
+  "flagpole_roof_council": {
+   "label": "Roof flagpole, 3.2 m, Even Yehuda council flag",
+   "lods": {
+    "near": {
+     "file": "landmarks/flagpole_roof_council_near.glb",
+     "tris": 100,
+     "kb": 9.8
+    },
+    "phone": {
+     "file": "landmarks/flagpole_roof_council_phone.glb",
+     "tris": 52,
+     "kb": 8.5
+    }
+   },
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/landmarks/parts.mjs"
+  },
+  "flagpole_ground_il": {
+   "label": "Ground flagpole, 8 m, Israeli flag",
+   "lods": {
+    "near": {
+     "file": "landmarks/flagpole_ground_il_near.glb",
+     "tris": 164,
+     "kb": 11.5
+    },
+    "phone": {
+     "file": "landmarks/flagpole_ground_il_phone.glb",
+     "tris": 116,
+     "kb": 10.2
+    }
+   },
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/landmarks/parts.mjs"
+  },
+  "crest_disc": {
+   "label": "Plain crest disc on a stand, 1.2 m",
+   "lods": {
+    "near": {
+     "file": "landmarks/crest_disc_near.glb",
+     "tris": 290,
+     "kb": 14.6
+    },
+    "phone": {
+     "file": "landmarks/crest_disc_phone.glb",
+     "tris": 150,
+     "kb": 11
+    }
+   },
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/landmarks/parts.mjs"
+  },
+  "antenna": {
+   "label": "Slim roof antenna mast, 4 m",
+   "lods": {
+    "near": {
+     "file": "landmarks/antenna_near.glb",
+     "tris": 22,
+     "kb": 7.6
+    },
+    "phone": {
+     "file": "landmarks/antenna_phone.glb",
+     "tris": 12,
+     "kb": 7.2
+    }
+   },
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/landmarks/parts.mjs"
+  },
+  "pergola_wood": {
+   "label": "Wooden pergola 3 x 3 m",
+   "lods": {
+    "near": {
+     "file": "landmarks/pergola_wood_near.glb",
+     "tris": 180,
+     "kb": 18.9
+    },
+    "phone": {
+     "file": "landmarks/pergola_wood_phone.glb",
+     "tris": 132,
+     "kb": 15.7
+    }
+   },
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/landmarks/parts.mjs"
+  },
+  "pergola_slatted": {
+   "label": "White slatted metal pergola 5 x 3 m",
+   "lods": {
+    "near": {
+     "file": "landmarks/pergola_slatted_near.glb",
+     "tris": 184,
+     "kb": 16.6
+    },
+    "phone": {
+     "file": "landmarks/pergola_slatted_phone.glb",
+     "tris": 120,
+     "kb": 13.7
+    }
+   },
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/landmarks/parts.mjs"
+  },
+  "menorah": {
+   "label": "Hanukkah menorah statue, 5.5 m (bulbs = heads, lit at night)",
+   "lods": {
+    "near": {
+     "file": "landmarks/menorah_near.glb",
+     "tris": 1320,
+     "kb": 43.9
+    },
+    "phone": {
+     "file": "landmarks/menorah_phone.glb",
+     "tris": 804,
+     "kb": 31.2
+    }
+   },
+   "heads": [
+    [
+     -0.55,
+     5.35,
+     0
+    ],
+    [
+     0.55,
+     5.35,
+     0
+    ],
+    [
+     -1.05,
+     5.35,
+     0
+    ],
+    [
+     1.05,
+     5.35,
+     0
+    ],
+    [
+     -1.55,
+     5.35,
+     0
+    ],
+    [
+     1.55,
+     5.35,
+     0
+    ],
+    [
+     -2.05,
+     5.35,
+     0
+    ],
+    [
+     2.05,
+     5.35,
+     0
+    ],
+    [
+     0,
+     5.35,
+     0
+    ]
+   ],
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/landmarks/parts.mjs"
+  },
+  "eave_battens": {
+   "label": "Hanging eave of battens and fibre-cement sheets, 6.5 m",
+   "lods": {
+    "near": {
+     "file": "landmarks/eave_battens_near.glb",
+     "tris": 32,
+     "kb": 8.3
+    },
+    "phone": {
+     "file": "landmarks/eave_battens_phone.glb",
+     "tris": 28,
+     "kb": 8
+    }
+   },
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/landmarks/parts.mjs"
+  },
+  "chain_link": {
+   "label": "Sagging chain-link fence section, 2.5 m",
+   "lods": {
+    "near": {
+     "file": "landmarks/chain_link_near.glb",
+     "tris": 32,
+     "kb": 8
+    },
+    "phone": {
+     "file": "landmarks/chain_link_phone.glb",
+     "tris": 16,
+     "kb": 7.4
+    }
+   },
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/landmarks/parts.mjs"
+  }
+ },
+ "landmarks": {
+  "_note": "Extra parts per building id, beyond what the building generator makes. items[]: part (key of landmarkParts), x, y (data frame m), yawDeg (three.js rotation.y in degrees: yaw 0 = part +X east, +Z south), on: ground (terrain at x,y) | roof (top of the generated roof slab of roofPart at x,y, parapet not included). Only near/phone LODs: draw within the near band. Flags: see credits.",
+  "w1083211542": {
+   "label": "Even Yehuda local council",
+   "basedOn": "Commons council photos 1-3 (2021): two flagpoles on the roof edge above the entrance (Israeli and council flags), a tall flagpole in the front bed, a disc on the roof box, slim masts, wooden pergola east of the entrance; spec w1083211542",
+   "items": [
+    {
+     "part": "flagpole_roof_il",
+     "x": 754.4,
+     "y": 128.4,
+     "yawDeg": -22,
+     "on": "roof",
+     "roofPart": "front"
+    },
+    {
+     "part": "flagpole_roof_council",
+     "x": 762.7,
+     "y": 125.1,
+     "yawDeg": -22,
+     "on": "roof",
+     "roofPart": "front"
+    },
+    {
+     "part": "flagpole_ground_il",
+     "x": 753.3,
+     "y": 125.1,
+     "yawDeg": -22,
+     "on": "ground"
+    },
+    {
+     "part": "crest_disc",
+     "x": 761.3,
+     "y": 132.4,
+     "yawDeg": -22,
+     "on": "roof",
+     "roofPart": "roof_box"
+    },
+    {
+     "part": "antenna",
+     "x": 764.3,
+     "y": 128.4,
+     "yawDeg": 68,
+     "on": "roof",
+     "roofPart": "front"
+    },
+    {
+     "part": "antenna",
+     "x": 765.6,
+     "y": 131.7,
+     "yawDeg": 68,
+     "on": "roof",
+     "roofPart": "front"
+    },
+    {
+     "part": "antenna",
+     "x": 766.9,
+     "y": 134.9,
+     "yawDeg": 68,
+     "on": "roof",
+     "roofPart": "front"
+    },
+    {
+     "part": "pergola_wood",
+     "x": 764.9,
+     "y": 122.6,
+     "yawDeg": -22,
+     "on": "ground"
+    }
+   ]
+  },
+  "w1083704087": {
+   "label": "Main synagogue",
+   "basedOn": "Commons synagogue photo 1 (2021): tall wire Hanukkah menorah left (east) of the arcade, white slatted pergola in the forecourt; spec w1083704087",
+   "items": [
+    {
+     "part": "menorah",
+     "x": 795.6,
+     "y": 225.8,
+     "yawDeg": 148,
+     "on": "ground"
+    },
+    {
+     "part": "pergola_slatted",
+     "x": 797.5,
+     "y": 231.7,
+     "yawDeg": 148,
+     "on": "ground"
+    }
+   ]
+  },
+  "w1087141032": {
+   "label": "Guard house (Beit HaShomer)",
+   "basedOn": "Commons guard house photos 1-5 (2021): eave of battens and fibre-cement sheets hanging on the left (west) side, sagging chain-link fence along the pavement; spec w1087141032",
+   "items": [
+    {
+     "part": "eave_battens",
+     "x": 135.9,
+     "y": 390.2,
+     "yawDeg": -86,
+     "on": "roof",
+     "roofPart": "main"
+    },
+    {
+     "part": "chain_link",
+     "x": 137.2,
+     "y": 384,
+     "yawDeg": 4,
+     "on": "ground"
+    },
+    {
+     "part": "chain_link",
+     "x": 139.7,
+     "y": 384.2,
+     "yawDeg": 4,
+     "on": "ground"
+    },
+    {
+     "part": "chain_link",
+     "x": 142.2,
+     "y": 384.3,
+     "yawDeg": 4,
+     "on": "ground"
+    },
+    {
+     "part": "chain_link",
+     "x": 144.7,
+     "y": 384.5,
+     "yawDeg": 4,
+     "on": "ground"
+    },
+    {
+     "part": "chain_link",
+     "x": 147.1,
+     "y": 384.7,
+     "yawDeg": 4,
+     "on": "ground"
+    }
+   ]
+  }
+ }
 }

@@ -7,6 +7,9 @@ import * as BL from './trees/broadleaf.mjs';
 import * as CP from './trees/conifer_palm.mjs';
 import * as ST from './props/street.mjs';
 import { palette } from './lib/tex.mjs';
+import * as LP from './landmarks/parts.mjs';
+import { LANDMARKS } from './landmarks/placements.mjs';
+import sharp from 'sharp';
 
 const ROOT = new URL('../../public/models/', import.meta.url).pathname;
 const MANIFEST = ROOT + 'manifest.json';
@@ -91,8 +94,51 @@ async function props(man) {
   man.props._note = 'Own models (tools/modeler), metres, base at the origin, one mesh, one material (palette atlas). front: "x+" = lamp arm along +X (heads = lamp positions in model metres), "z+" = front side toward +Z. street_light_gooseneck is new: the map\'s lights[] style picks it (old centre, residential streets) over street_light_single (main roads).';
 }
 
+/** Landmark atlas (512): Israeli flag, council flag, palette, chain-link mesh. Flag images: tools/modeler/assets/. */
+async function landmarkAtlas() {
+  const A = new URL('./assets/', import.meta.url).pathname, Q = 256;
+  const il = await sharp(A + 'flag_israel.svg').resize(Q, Q, { fit: 'fill' }).png().toBuffer();
+  const council = await sharp(A + 'flag_even_yehuda.png').resize(Q, Q, { fit: 'fill' }).png().toBuffer();
+  const pal = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${Q}" height="${Q}">` + LP.PAL.map((c, i) => `<rect x="${(i % 4) * Q / 4}" y="${Math.floor(i / 4) * Q / 4}" width="${Q / 4}" height="${Q / 4}" fill="${c}"/>`).join('') + '</svg>');
+  let chain = ''; for (let i = -16; i <= 32; i++) { const x = i * 16; chain += `<line x1="${x}" y1="0" x2="${x + Q}" y2="${Q}" stroke="#a9aeb0" stroke-width="2.2"/><line x1="${x + Q}" y1="0" x2="${x}" y2="${Q}" stroke="#a9aeb0" stroke-width="2.2"/>`; }
+  const ch = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${Q}" height="${Q}">${chain}</svg>`);
+  const img = await sharp({ create: { width: 2 * Q, height: 2 * Q, channels: 4, background: { r: 160, g: 165, b: 168, alpha: 0 } } })
+    .composite([{ input: il, left: 0, top: 0 }, { input: council, left: Q, top: 0 }, { input: await sharp(pal).png().toBuffer(), left: 0, top: Q }, { input: await sharp(ch).png().toBuffer(), left: Q, top: Q }]).png().toBuffer();
+  return { webp: await sharp(img).webp({ quality: 88, alphaQuality: 95 }).toBuffer(), png: img };
+}
+
+const PARTS = {
+  flagpole_roof_il: { make: (L) => LP.flagpole(L, 0, 3.2), label: 'Roof flagpole, 3.2 m, Israeli flag' },
+  flagpole_roof_council: { make: (L) => LP.flagpole(L, 1, 3.2), label: 'Roof flagpole, 3.2 m, Even Yehuda council flag' },
+  flagpole_ground_il: { make: (L) => LP.flagpole(L, 0, 8), label: 'Ground flagpole, 8 m, Israeli flag' },
+  crest_disc: { make: (L) => LP.crestDisc(L), label: 'Plain crest disc on a stand, 1.2 m' },
+  antenna: { make: (L) => LP.antenna(L), label: 'Slim roof antenna mast, 4 m' },
+  pergola_wood: { make: (L) => LP.pergolaWood(L), label: 'Wooden pergola 3 x 3 m' },
+  pergola_slatted: { make: (L) => LP.pergolaSlatted(L), label: 'White slatted metal pergola 5 x 3 m' },
+  menorah: { make: (L) => LP.menorah(L), label: 'Hanukkah menorah statue, 5.5 m (bulbs = heads, lit at night)' },
+  eave_battens: { make: (L) => LP.eave(L), label: 'Hanging eave of battens and fibre-cement sheets, 6.5 m' },
+  chain_link: { make: (L) => LP.chainLink(L), label: 'Sagging chain-link fence section, 2.5 m', alpha: true },
+};
+async function landmarks(man) {
+  mkdirSync(ROOT + 'landmarks', { recursive: true });
+  const tex = await landmarkAtlas();
+  man.landmarkParts = {};
+  for (const [key, P] of Object.entries(PARTS)) {
+    const lods = {}; let heads = [];
+    for (const lod of ['near', 'phone']) {
+      const out = P.make(LP.LOD[lod]), mesh = out.mesh ?? out; heads = out.heads ?? [];
+      const r = await writeGLB(`${ROOT}landmarks/${key}_${lod}.glb`, mesh, { name: `${key}_${lod}`, texture: tex.webp, roughness: 0.7, metalness: 0.2, doubleSided: true, ...(P.alpha ? { alpha: 'MASK', cutoff: 0.5 } : {}) });
+      lods[lod] = { file: `landmarks/${key}_${lod}.glb`, tris: r.tris, kb: Math.round(r.kb * 10) / 10 };
+      report.push({ model: `${key}_${lod}`, tris: r.tris, kb: r.kb });
+    }
+    man.landmarkParts[key] = { label: P.label, lods, ...(heads.length ? { heads: heads.map((h) => h.map((x) => +x.toFixed(2))) } : {}), credit: CREDIT, source: 'tools/modeler/landmarks/parts.mjs' };
+  }
+  man.landmarks = { _note: 'Extra parts per building id, beyond what the building generator makes. items[]: part (key of landmarkParts), x, y (data frame m), yawDeg (three.js rotation.y in degrees: yaw 0 = part +X east, +Z south), on: ground (terrain at x,y) | roof (top of the generated roof slab of roofPart at x,y, parapet not included). Only near/phone LODs: draw within the near band. Flags: see credits.', ...LANDMARKS };
+}
+
 const man = JSON.parse(readFileSync(MANIFEST, 'utf8'));
 if (doing('trees')) await trees(man);
 if (doing('props')) await props(man);
+if (doing('landmarks')) await landmarks(man);
 writeFileSync(MANIFEST, JSON.stringify(man, null, 1) + '\n');
 console.table(report);
