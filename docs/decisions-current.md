@@ -32,8 +32,9 @@ something. Whoever adds a decision to the log updates the matching line here.
 - GovMap: permitted by the Survey of Israel (CLAUDE.md, Permits). One request
   at a time, 1-2 s apart, cache in data/raw/, stop on errors. The official API
   (token in the GOVMAP_TOKEN repo secret, saved 2026-12-17; domains
-  alonvdev.github.io and grandevenyehuda.test) needs no pacing; still cache. Next:
-  outlines/floors/plots layers, then the live mini-map aerial. Only the
+  alonvdev.github.io and grandevenyehuda.test) needs no pacing; still cache. GovMap has no
+  building/floors layer here; real parcels replace our approximate plots
+  (2026-12-19). Live mini-map aerial later. Only the
   council-street pilot is captured; the full play-area capture waits for the
   owner ("not now", ask again later).
 - Not used: Google Street View, Apple Look Around, scraping Google Images,
