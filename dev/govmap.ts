@@ -19,7 +19,7 @@ if (token && window.govmap) {
   });
 }
 
-/** Call any govmap.* function; thenables (jQuery deferreds, promises) are awaited; the answer is plain JSON. */
+/** Call any govmap.* function (own or prototype method); thenables (jQuery deferreds, promises) are awaited; the answer is plain JSON. */
 async function call(name: string, ...args: unknown[]) {
   await ready;
   const f = window.govmap?.[name];
@@ -28,16 +28,19 @@ async function call(name: string, ...args: unknown[]) {
   return JSON.parse(JSON.stringify(r ?? null));
 }
 
+// GovMap's standalone functions take the token as an argument; the wrappers insert it so callers never see it.
 window.gm = {
   ready: () => ready.then(() => true),
   call,
-  getPublicLayers: (params?: unknown) => call('getPublicLayers', params),
-  getLayerFilterFields: (layerName: string) => call('getLayerFilterFields', layerName),
-  /** params: as GovMap documents it; `wkt` geometry in ITM (EPSG:2039) and `radius` metres (<= 3000 here). */
-  getLayerFeaturesByLocation: (params: { radius?: number } & Record<string, unknown>) => {
+  getPublicLayers: (lang = 'he') => call('getPublicLayers', token, lang),
+  getLayerFilterFields: (layer: string) => call('getLayerFilterFields', layer, token),
+  /** geometry: WKT in ITM (EPSG:2039); radius metres (<= 3000 here); layers: [{ name, fields: [...] }] (fields required). */
+  getLayerFeaturesByLocation: (params: { geometry: string; radius?: number; layers: { name: string; fields: string[] }[] }) => {
     if (params.radius != null && params.radius > MAX_RADIUS) return Promise.reject(new Error(`radius over ${MAX_RADIUS} m`));
-    return call('getLayerFeaturesByLocation', params);
+    return call('getLayerFeaturesByLocation', params, token);
   },
+  /** Features of the given layers at an ITM point. */
+  identifyByXYAndLayer: (x: number, y: number, layers: string[]) => call('identifyByXYAndLayer', x, y, layers),
 };
 ready.then(() => { status.textContent = 'ready'; }, (e) => { status.textContent = `not ready: ${e.message}`; });
 export {};
