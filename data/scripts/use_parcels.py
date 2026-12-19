@@ -38,6 +38,7 @@ def main():
     asph = unary_union([L.asphalt(r) for T in tiles.values() for r in T["roads"] if r["kind"] in CAR and not r.get("tunnel") and not r.get("bridge")])
     surf = unary_union([asph] + [LineString(s["pts"]).buffer(s["w"] / 2) for T in tiles.values() for s in T["sidewalks"]])
     sb = surf.boundary
+    bfp = [fp for _, _, fp in B]; bid_of = [b['id'] for _, b, _ in B]; btree = STRtree(bfp)
     owner = {}; groups = collections.defaultdict(list); nopar = 0
     for k, b, fp in B:
         c = fp.representative_point(); hit = [pids[j] for j in ptree.query(c) if parcels[pids[j]][0].contains(c)]
@@ -55,7 +56,10 @@ def main():
         g = unary_union([P.difference(asph)] + [x[2] for x in bl]).buffer(0)
         parts = polys(g)
         if not parts: continue
-        g = max(parts, key=lambda x: x.intersection(fp).area); g = orient(g, 1.0)
+        g = max(parts, key=lambda x: x.intersection(fp).area)
+        cut = [fpx for j in btree.query(g) for fpx in [bfp[j]] if bid_of[j] != b["id"]]
+        if cut: g = max(polys(g.difference(unary_union(cut))) or [g], key=lambda x: x.area)      # every other building (same parcel or a neighbour's overlap) is cut out: no lawn inside any other building
+        g = orient(g, 1.0)
         co = list(g.exterior.coords)[:-1]; tags = []
         others = [parcels[pids[j]][0] for j in ptree.query(g.buffer(0.6)) if pids[j] != pid and pids[j] in groups]    # neighbours that carry buildings
         for a in range(len(co)):
