@@ -14,7 +14,7 @@ const MODEL_KEY: Record<string, string> = { ficus: 'ficus', washingtonia: 'washi
 interface Part { geo: THREE.BufferGeometry; mat: THREE.Material; mesh: THREE.InstancedMesh | null }
 interface Band { parts: Part[]; count: number }
 interface Kind { rho: number; near: Band; mid: Band; imp: Band; impSize: number }
-export interface TreeManifest { trees?: Record<string, { lods: Record<string, { file: string }> } | string> }
+export interface TreeManifest { trees?: Record<string, { lods: Record<string, { file: string }>; variants?: { lods: Record<string, { file: string }> }[] } | string> }
 
 /** GLTFLoader has no spec-gloss support any more; the ficus model uses it. Take its diffuse map and colour. */
 class SpecGlossFallback {
@@ -36,7 +36,9 @@ export class TreeSystem {
   /** Band limits in metres from the camera. */
   nearDist = 22;
   midDist = 90;
-  private kinds: (Kind | null)[] = SPECIES.map(() => null);
+  private kinds: Kind[] = [];
+  /** Species index -> its variants' indices in kinds (one variant per tree, picked by position). */
+  private spKinds: number[][] = SPECIES.map(() => []);
   private since = 1;
   private last = new THREE.Vector3(1e9, 0, 0);
   private m = new THREE.Matrix4(); private q = new THREE.Quaternion(); private s = new THREE.Vector3(); private p = new THREE.Vector3();
@@ -51,6 +53,7 @@ export class TreeSystem {
   async load(manifest: TreeManifest, modelsUrl: string, renderer: THREE.WebGLRenderer) {
     const loader = new GLTFLoader().register((p) => new SpecGlossFallback(p));
     const nearLod = this.high ? 'near' : 'phone';
+    const per: Kind[][] = SPECIES.map(() => []);
     await Promise.all(SPECIES.map(async (sp, i) => {
       const entry = manifest.trees?.[MODEL_KEY[sp]];
       if (!entry || typeof entry === 'string') {
@@ -58,16 +61,20 @@ export class TreeSystem {
         // species' rough shape and colour, drawn through the same bands and impostor.
         const c = codeTree(sp);
         const imp = this.bakeImpostor(c.parts, c.rho, renderer);
-        this.kinds[i] = { rho: c.rho, near: { parts: c.parts, count: 0 }, mid: { parts: codeTree(sp, true).parts, count: 0 }, imp: { parts: [imp.part], count: 0 }, impSize: imp.size };
+        per[i] = [{ rho: c.rho, near: { parts: c.parts, count: 0 }, mid: { parts: codeTree(sp, true).parts, count: 0 }, imp: { parts: [imp.part], count: 0 }, impSize: imp.size }];
         return;
       }
-      try {
-        const [near, mid] = await Promise.all([nearLod, 'far'].map((l) => loader.loadAsync(modelsUrl + entry.lods[l].file)));
-        const n = this.normalize(near.scene, false), f = this.normalize(mid.scene, true);
-        const imp = this.bakeImpostor(f.parts, f.rho, renderer);
-        this.kinds[i] = { rho: f.rho, near: { parts: n.parts, count: 0 }, mid: { parts: f.parts, count: 0 }, imp: { parts: [imp.part], count: 0 }, impSize: imp.size };
-      } catch (e) { console.warn('tree model', sp, e); }
+      // The species' own model plus its variants (manifest variants[]), each a full set of bands.
+      for (const set of [entry, ...((entry as { variants?: { lods: Record<string, { file: string }> }[] }).variants ?? [])]) {
+        try {
+          const [near, mid] = await Promise.all([nearLod, 'far'].map((l) => loader.loadAsync(modelsUrl + set.lods[l].file)));
+          const n = this.normalize(near.scene, false), f = this.normalize(mid.scene, true);
+          const imp = this.bakeImpostor(f.parts, f.rho, renderer);
+          per[i].push({ rho: f.rho, near: { parts: n.parts, count: 0 }, mid: { parts: f.parts, count: 0 }, imp: { parts: [imp.part], count: 0 }, impSize: imp.size });
+        } catch (e) { console.warn('tree model', sp, e); }
+      }
     }));
+    for (const [i, list] of per.entries()) for (const k of list) this.spKinds[i].push(this.kinds.push(k) - 1);
     this.ready = true;
     this.since = 1;
   }
@@ -204,8 +211,10 @@ gl_Position = projectionMatrix * mvPosition;`);
     for (const arr of tiles) {
       const a = src.push(arr) - 1;
       for (let i = 0; i < arr.length; i += TREE_STRIDE) {
-        const k = arr[i + 6] | 0;
-        if (!this.kinds[k]) continue;
+        const vs = this.spKinds[arr[i + 6] | 0];
+        if (!vs?.length) continue;
+        // Variant by position: stable for a tree, mixed along a street.
+        const k = vs.length === 1 ? vs[0] : vs[Math.abs(Math.floor(arr[i] * 7.31 + arr[i + 2] * 3.17)) % vs.length];
         const dx = arr[i] - camera.x, dz = arr[i + 2] - camera.z, d2 = dx * dx + dz * dz;
         (d2 < near2 ? lists[k].near : d2 < mid2 ? lists[k].mid : lists[k].imp).push(a, i);
       }

@@ -4,13 +4,15 @@
 import { orientedBox } from './geom.ts';
 import type { TileData, XY } from './types.ts';
 
-export const PROP_TYPES = ['street_light_single', 'street_light_double', 'traffic_light', 'ped_light', 'bus_shelter', 'bus_pole', 'bench', 'bin_green', 'football_goal', 'basketball_hoop', 'pool_ladder'] as const;
+export const PROP_TYPES = ['street_light_single', 'street_light_double', 'traffic_light', 'ped_light', 'bus_shelter', 'bus_pole', 'bench', 'bin_green', 'football_goal', 'basketball_hoop', 'pool_ladder', 'street_light_gooseneck', 'bollard', 'railing'] as const;
+/** Street-light types: the first three entries and the gooseneck (lit at night, lamps in LAMPS). */
+export const LIGHT_TYPES = new Set([0, 1, 11]);
 export type PropType = (typeof PROP_TYPES)[number];
 /** Floats per prop: type index, x, elevation, z (Three.js frame), yaw (Three.js rotation.y for the model's front), height m. */
 export const PROP_STRIDE = 6;
 
 type Height = (x: number, y: number) => number;
-interface Light { x: number; y: number; h: number; arms: number; facing: number; kind: string; ring?: boolean }
+interface Light { x: number; y: number; h: number; arms: number; facing: number; kind: string; ring?: boolean; style?: string }
 interface Junction { x: number; y: number; signal?: boolean; legs: { dir: XY; width: number; drive: boolean }[]; ring_zone?: boolean }
 interface BusStop { x: number; y: number; facing: number; shelter?: boolean; bench?: boolean; ring_zone?: boolean }
 interface Crossing { x: number; y: number; ang: number; road_w: number; kind: string }
@@ -18,14 +20,16 @@ interface Crossing { x: number; y: number; ang: number; road_w: number; kind: st
 /** Three.js yaw that turns a model's front (+Z) to face data-frame direction (dx, dy). */
 export const yawFor = (dx: number, dy: number) => Math.atan2(dx, -dy);
 
-export function propList(t: TileData & { lights?: Light[]; junctions?: Junction[]; bus_stops?: BusStop[]; crossings?: Crossing[] }, hAt: Height): Float32Array {
+export function propList(t: TileData & { lights?: Light[]; junctions?: Junction[]; bus_stops?: BusStop[]; crossings?: Crossing[]; bollards?: { x: number; y: number }[]; railings?: { pts: XY[] }[] }, hAt: Height): Float32Array {
   const out: number[] = [];
   const put = (type: PropType, x: number, y: number, dx: number, dy: number, h: number) => out.push(PROP_TYPES.indexOf(type), x, hAt(x, y), -y, yawFor(dx, dy), h);
   const deg = (a: number): XY => [Math.cos((a * Math.PI) / 180), Math.sin((a * Math.PI) / 180)];
   for (const l of t.lights ?? []) {
     if (l.ring) continue;
     const [dx, dy] = deg(l.facing);
-    put(l.arms >= 2 || l.kind === 'median' ? 'street_light_double' : 'street_light_single', l.x, l.y, dx, dy, l.h);
+    // Model by the data's style (gooseneck / galvanised / double), else by arms.
+    const type: PropType = l.style === 'gooseneck' ? 'street_light_gooseneck' : l.style === 'double' || l.arms >= 2 || l.kind === 'median' ? 'street_light_double' : 'street_light_single';
+    put(type, l.x, l.y, dx, dy, l.h);
   }
   // Traffic lights: on each driven leg of a signalised junction, on the kerb to the right of incoming traffic.
   for (const j of t.junctions ?? []) {
@@ -62,6 +66,14 @@ export function propList(t: TileData & { lights?: Light[]; junctions?: Junction[
       const e = ob.a - 0.7;
       put('pool_ladder', ob.c[0] + ux * e, ob.c[1] + uy * e, -ux, -uy, 1.2);
     }
+  }
+  for (const b of t.bollards ?? []) put('bollard', b.x, b.y, 0, -1, 0.85);
+  // Railings: one stretched piece per polyline segment (height slot = segment length; model length along x).
+  for (const r of t.railings ?? []) for (let i = 0; i < r.pts.length - 1; i++) {
+    const [ax, ay] = r.pts[i], [bx, by] = r.pts[i + 1], l = Math.hypot(bx - ax, by - ay);
+    if (l < 0.3) continue;
+    const sx = (bx - ax) / l, sy = (by - ay) / l;
+    put('railing', (ax + bx) / 2, (ay + by) / 2, sy, -sx, l);
   }
   return new Float32Array(out);
 }

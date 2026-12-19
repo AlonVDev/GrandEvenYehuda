@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { edgeFog } from './edgefog.ts';
-import { PROP_STRIDE, PROP_TYPES } from './props.ts';
+import { LIGHT_TYPES, PROP_STRIDE, PROP_TYPES } from './props.ts';
 import { NIGHT } from './buildings/material.ts';
 
 const NLAMPS = 24;
@@ -17,7 +17,8 @@ vec3 lampLight(vec2 p) { float s = 0.0; for (int i = 0; i < ${NLAMPS}; i++) { ve
   return vec3(1.0, 0.78, 0.5) * min(s, 1.5) * 1.6 * uNight; }
 `;
 
-interface Model { geo: THREE.BufferGeometry; mat: THREE.Material; height: number; heads: THREE.Vector3[]; front: number }
+interface Model { geo: THREE.BufferGeometry; mat: THREE.Material; height: number; heads: THREE.Vector3[]; front: number; /** metric model (manifest scaleToMeters 1): drawn at its own size */ metric?: boolean; /** length along x (railings are stretched to their segment) */ length?: number }
+interface PropEntry { lods: Record<string, { file: string }>; scaleToMeters?: number; front?: string; heads?: number[][] }
 interface Kind { near: Model | null; far: Model | null; meshes: Map<Model, THREE.InstancedMesh> }
 
 export class PropSystem {
@@ -45,7 +46,7 @@ export class PropSystem {
     await Promise.all(PROP_TYPES.map(async (type, i) => {
       if (type === 'street_light_double') { this.kinds[i] = { near: doubleLight(), far: doubleLight(), meshes: new Map() }; return; }
       if (type === 'bus_pole') { this.kinds[i] = { near: busPole(), far: busPole(), meshes: new Map() }; return; }
-      const e = manifest.props?.[type] as { lods: Record<string, { file: string }> } | undefined;
+      const e = manifest.props?.[type] as PropEntry | undefined;
       if (!e?.lods) {
         // No model yet (2026-12-16: model-site models removed): simple code-built stand-ins for the poles; others not drawn.
         const code = type === 'street_light_single' ? singleLight() : type === 'traffic_light' ? signalPole(4.5, 3) : type === 'ped_light' ? signalPole(2.8, 2) : null;
@@ -54,7 +55,7 @@ export class PropSystem {
       }
       try {
         const [n, f] = await Promise.all([this.high ? 'near' : 'phone', 'far'].map((l) => loader.loadAsync(modelsUrl + e.lods[l].file)));
-        this.kinds[i] = { near: model(n.scene, this.high), far: model(f.scene, this.high), meshes: new Map() };
+        this.kinds[i] = { near: model(n.scene, this.high, e), far: model(f.scene, this.high, e), meshes: new Map() };
       } catch (err) { console.warn('prop', type, err); }
     }));
     this.ready = true; this.since = 1;
@@ -75,7 +76,7 @@ export class PropSystem {
         const k = arr[i] | 0, dx = arr[i + 1] - camera.x, dz = arr[i + 3] - camera.z, d2 = dx * dx + dz * dz;
         if (!this.kinds[k] || d2 > f2) continue;
         (d2 < n2 ? lists[k].near : lists[k].far).push(a, i);
-        if (k <= 1) lamps.push({ d: d2, x: arr[i + 1], y: -arr[i + 3], r: arr[i + 5] * 1.6 });
+        if (LIGHT_TYPES.has(k)) lamps.push({ d: d2, x: arr[i + 1], y: -arr[i + 3], r: arr[i + 5] * 1.6 });
       }
     }
     let glows = 0;
@@ -93,10 +94,13 @@ export class PropSystem {
         }
         mesh.count = n; mesh.visible = n > 0;
         for (let j = 0; j < n; j++) {
-          const arr = src[list[j * 2]], i = list[j * 2 + 1], sc = arr[i + 5] / model.height;
-          this.p.set(arr[i + 1], arr[i + 2], arr[i + 3]); this.q.setFromAxisAngle(this.up, arr[i + 4] - model.front); this.s.setScalar(sc);
+          const arr = src[list[j * 2]], i = list[j * 2 + 1];
+          // Lights take the data height; other metric models keep their size; railings stretch to the segment.
+          const sc = LIGHT_TYPES.has(k) || !model.metric ? arr[i + 5] / model.height : 1;
+          this.p.set(arr[i + 1], arr[i + 2], arr[i + 3]); this.q.setFromAxisAngle(this.up, arr[i + 4] - model.front);
+          if (PROP_TYPES[k] === 'railing' && model.length) this.s.set(arr[i + 5] / model.length, 1, 1); else this.s.setScalar(sc);
           this.m.compose(this.p, this.q, this.s); mesh.setMatrixAt(j, this.m);
-          if (band === 'near' && k <= 1) for (const h of model.heads) {
+          if (band === 'near' && LIGHT_TYPES.has(k)) for (const h of model.heads) {
             if (glows >= this.glow.instanceMatrix.count) break;
             const hp = h.clone().multiplyScalar(sc).applyQuaternion(this.q).add(this.p);
             this.m.makeTranslation(hp.x, hp.y, hp.z); this.glow.setMatrixAt(glows++, this.m);
@@ -113,7 +117,7 @@ export class PropSystem {
 
 /** A glTF prop as one part: parts merged, colour maps in an atlas, base at the origin (centred on its lowest
  * vertices, e.g. a pole's foot), front = +Z unless it is a lamp (front = the arm's direction). */
-function model(root: THREE.Object3D, high: boolean): Model {
+function model(root: THREE.Object3D, high: boolean, entry?: PropEntry): Model {
   root.updateMatrixWorld(true);
   const parts: { geo: THREE.BufferGeometry; mat: THREE.MeshStandardMaterial }[] = [];
   root.traverse((o) => {
@@ -152,17 +156,21 @@ function model(root: THREE.Object3D, high: boolean): Model {
   const bb = geo.boundingBox!, h = bb.max.y - bb.min.y || 1, pos = geo.attributes.position;
   let bx = 0, bz = 0, bn = 0;
   for (let k = 0; k < pos.count; k++) if (pos.getY(k) < bb.min.y + h * 0.03) { bx += pos.getX(k); bz += pos.getZ(k); bn++; }
-  geo.translate(-(bx / Math.max(1, bn)), -bb.min.y, -(bz / Math.max(1, bn)));
+  const ox = bx / Math.max(1, bn), oy = bb.min.y, oz = bz / Math.max(1, bn);
+  geo.translate(-ox, -oy, -oz);
   // Lamp arm: from the pole axis to the highest far-out vertices.
   let ax = 0, az = 0, an = 0;
   for (let k = 0; k < pos.count; k++) if (pos.getY(k) > h * 0.85) { ax += pos.getX(k); az += pos.getZ(k); an++; }
   const armLen = Math.hypot(ax / Math.max(1, an), az / Math.max(1, an));
-  const front = armLen > h * 0.05 ? Math.atan2(ax, az) : 0;
-  const heads = armLen > h * 0.05 ? [new THREE.Vector3(ax / an, h * 0.96, az / an)] : [];
+  // The manifest says where the model faces and where its lamps are; else guess from the arm.
+  const FRONT: Record<string, number> = { 'x+': Math.PI / 2, 'x-': -Math.PI / 2, 'z+': 0, 'z-': Math.PI };
+  const front = entry?.front && FRONT[entry.front] != null ? FRONT[entry.front] : armLen > h * 0.05 ? Math.atan2(ax, az) : 0;
+  const heads = entry?.heads ? entry.heads.map(([x, y, z]) => new THREE.Vector3(x - ox, y - oy, z - oz))
+    : armLen > h * 0.05 ? [new THREE.Vector3(ax / an, h * 0.96, az / an)] : [];
   geo.computeBoundingSphere();
   const tex = new THREE.CanvasTexture(cv); tex.flipY = false; tex.colorSpace = THREE.SRGBColorSpace;
   const mat = edgeFog(new THREE.MeshStandardMaterial({ map: tex, roughness: 0.6, metalness: 0.3, side: THREE.DoubleSide }));
-  return { geo, mat, height: h, heads, front };
+  return { geo, mat, height: h, heads, front, metric: entry?.scaleToMeters === 1, length: bb.max.x - bb.min.x };
 }
 
 /** Galvanised 12 m pole with two arms and lamp heads (median lights), built in code. */
