@@ -5,7 +5,7 @@ For each building: the parcel (WKT in ITM, converted to the local frame) that co
   - buildings sharing a parcel: the largest footprint owns the plot (`plot.buildings` lists all ids on it); the others get no plot record (the game draws one garden wall per parcel);
   - plot = parcel polygon minus the road asphalt (unioned with the footprints so the building stays inside), largest part if it falls apart, with holes kept;
   - format as before {id (owner building), ring, holes?, edges[], area_m2} plus new fields `src: "parcel"`, `parcel {gush, parcel, legal_area_m2}`, `buildings[]` (when shared), `plan` (planning plot land use text);
-  - edge tags per edge i = ring[i] -> ring[i+1]: street = within 2.5 m of the asphalt or sidewalk surface of a road; side = within 0.4 m of another parcel; back = the rest.
+  - edge tags per edge i = ring[i] -> ring[i+1]: side = within 0.4 m of another parcel that carries buildings; street = within 8 m of the road asphalt (the frontage line sits behind the sidewalk, and road or open parcels lie across it); back = the rest.
 Buildings with no parcel found keep their approximate plot (`src` absent). Report: reports/parcels_plots.md"""
 import collections, json, os, sys
 import numpy as np
@@ -29,13 +29,9 @@ def main():
     O = json.load(open(L.D + "/config/params.json"))["origin"]
     i2l = Transformer.from_crs("EPSG:2039", f"+proj=tmerc +lat_0={O['lat']} +lon_0={O['lon']} +k=1 +x_0=0 +y_0=0 +datum=WGS84 +units=m", always_xy=True)
     tf = lambda g: transform(lambda x, y, z=None: i2l.transform(x, y), g)
-    parcels, plans, near = {}, {}, {}
-    for r in json.load(open(path)):
-        if "err" in r: continue
-        for e in r.get("parcel_all", []):
-            if e["geom"] and e["objectId"] not in parcels: parcels[e["objectId"]] = (tf(wkt.loads(e["geom"])), e["fields"])
-        for e in r.get("retzefmigrashim", []):
-            if e["geom"] and e["objectId"] not in plans: plans[e["objectId"]] = (tf(wkt.loads(e["geom"])), e["fields"])
+    D_ = json.load(open(path))
+    parcels = {k: (tf(wkt.loads(v["geom"])), v["fields"]) for k, v in D_["entities"].get("parcel_all", {}).items() if v["geom"]}
+    plans = {k: (tf(wkt.loads(v["geom"])), v["fields"]) for k, v in D_["entities"].get("retzefmigrashim", {}).items() if v["geom"]}
     pids = list(parcels); ptree = STRtree([parcels[i][0] for i in pids])
     idx = L.load_index(); tiles = L.load_tiles(idx)
     B = [(k, b, Polygon(b["ring"], b.get("holes") or []).buffer(0)) for k, T in tiles.items() for b in T["buildings"]]
@@ -61,11 +57,11 @@ def main():
         if not parts: continue
         g = max(parts, key=lambda x: x.intersection(fp).area); g = orient(g, 1.0)
         co = list(g.exterior.coords)[:-1]; tags = []
-        others = [parcels[pids[j]][0] for j in ptree.query(g.buffer(0.6)) if pids[j] != pid]
+        others = [parcels[pids[j]][0] for j in ptree.query(g.buffer(0.6)) if pids[j] != pid and pids[j] in groups]    # neighbours that carry buildings
         for a in range(len(co)):
             m = LineString([co[a], co[(a + 1) % len(co)]]).interpolate(0.5, normalized=True)
-            if sb.distance(m) <= 2.5 and not surf.contains(m): tag = "street"
-            elif any(o.distance(m) <= 0.4 for o in others): tag = "side"
+            if any(o.distance(m) <= 0.4 for o in others): tag = "side"
+            elif asph.distance(m) <= 8.0 and not asph.contains(m): tag = "street"
             else: tag = "back"
             tags.append(tag)
         f = parcels[pid][1]

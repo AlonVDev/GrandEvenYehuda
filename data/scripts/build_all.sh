@@ -25,6 +25,7 @@ $PY scripts/add_crossings.py
 $PY scripts/merge_specs.py
 $PY scripts/add_plots.py
 $PY scripts/fix_tree_positions.py
+if [ -f raw/govmap/api/identify_all.json ]; then $PY scripts/use_parcels.py; else echo "skip use_parcels (run govmap_parcels.py all all; node govmap_identify.mjs all)"; fi
 $PY scripts/add_gates.py
 $PY scripts/add_kerbs.py
 $PY scripts/add_lights.py
