@@ -1,0 +1,13 @@
+{
+  "name": "gey-modeler",
+  "private": true,
+  "type": "module",
+  "description": "Build scripts for Grand Even Yehuda's own 3D models (trees, street furniture, landmark parts). Output: public/models/. Not shipped.",
+  "scripts": { "build": "node build.mjs", "preview": "node preview/shoot.mjs" },
+  "dependencies": {
+    "@gltf-transform/core": "^4.2.0",
+    "@gltf-transform/extensions": "^4.2.0",
+    "sharp": "^0.35.6",
+    "three": "0.187.0"
+  }
+}

@@ -1,234 +1,444 @@
 {
-  "version": 2,
-  "status": "draft; keys match data/config/building_spec.schema.json (64ee258)",
-  "textureSets": {
-    "256": "tex/256/",
-    "512": "tex/512/"
+ "version": 2,
+ "status": "draft; keys match data/config/building_spec.schema.json (64ee258)",
+ "textureSets": {
+  "256": "tex/256/",
+  "512": "tex/512/"
+ },
+ "note": "All textures are square, tileable JPG, same file names in both sets. layer = index for a texture array / atlas; 0 is a plain white layer (flat, metal, glass) for glass, fences, hedges (colour comes from the spec/flatColors). tintable=true: near-white/grey, multiply by the spec wall colour. tintable=false: keeps its own colour.",
+ "materials": {
+  "flat": {
+   "layer": 0,
+   "file": "flat.jpg",
+   "tileMeters": 1,
+   "tintable": true,
+   "roughness": 0.8
   },
-  "note": "All textures are square, tileable JPG, same file names in both sets. layer = index for a texture array / atlas; 0 is a plain white layer (flat, metal, glass) for glass, fences, hedges (colour comes from the spec/flatColors). tintable=true: near-white/grey, multiply by the spec wall colour. tintable=false: keeps its own colour.",
-  "materials": {
-    "flat": {
-      "layer": 0,
-      "file": "flat.jpg",
-      "tileMeters": 1,
-      "tintable": true,
-      "roughness": 0.8
+  "plaster": {
+   "layer": 1,
+   "file": "plaster.jpg",
+   "tileMeters": 3,
+   "tintable": true,
+   "roughness": 0.9,
+   "defaultTint": "#f4efe4"
+  },
+  "plaster_cool": {
+   "layer": 1,
+   "file": "plaster.jpg",
+   "tileMeters": 3,
+   "tintable": true,
+   "roughness": 0.9,
+   "note": "same texture as plaster, cooler default tint",
+   "defaultTint": "#e6ebf0"
+  },
+  "stone": {
+   "layer": 2,
+   "file": "stone.jpg",
+   "tileMeters": 2,
+   "tintable": false,
+   "roughness": 0.85,
+   "note": "Jerusalem stone"
+  },
+  "concrete": {
+   "layer": 3,
+   "file": "concrete.jpg",
+   "tileMeters": 3,
+   "tintable": true,
+   "roughness": 0.95
+  },
+  "brick": {
+   "layer": 8,
+   "file": "brick.jpg",
+   "tileMeters": 2,
+   "tintable": false,
+   "roughness": 0.9,
+   "note": "ambientCG Bricks103 (CC0), orange brick"
+  },
+  "metal": {
+   "layer": 0,
+   "file": "flat.jpg",
+   "tintable": true,
+   "defaultColor": "#8a9199",
+   "roughness": 0.5,
+   "note": "flat layer, no texture"
+  },
+  "glass": {
+   "layer": 0,
+   "file": "flat.jpg",
+   "tintable": true,
+   "defaultColor": "#7f98a8",
+   "opacity": 0.6,
+   "roughness": 0.1,
+   "note": "flat layer, no texture"
+  }
+ },
+ "flatColors": {
+  "window_glass": {
+   "color": "#7f98a8",
+   "opacity": 0.6
+  },
+  "metal_fence": "#2f4a3a",
+  "hedge": "#2e6b34"
+ },
+ "groundMaterialMap": {
+  "road": "asphalt",
+  "sidewalk": "concrete",
+  "plaza": "paving"
+ },
+ "props": {},
+ "credits": [
+  {
+   "pack": "ambientCG",
+   "url": "https://ambientcg.com",
+   "licence": "CC0 1.0",
+   "line": "Textures: ambientCG.com (CC0)"
+  },
+  {
+   "pack": "ambientCG ground textures",
+   "line": "Textures: ambientCG.com (CC0)"
+  },
+  {
+   "pack": "Poly Haven ground textures",
+   "line": "Poly Haven (CC0)"
+  }
+ ],
+ "roofMaterials": {
+  "clay_tile": "clay_tile",
+  "bitumen": "bitumen",
+  "concrete": "concrete",
+  "metal": "metal",
+  "none": null
+ },
+ "roofNote": "roof 'none' = no roof cap (no mesh, no material)",
+ "groundMaterials": {
+  "asphalt": {
+   "layer": 6,
+   "file": "asphalt.jpg",
+   "tileMeters": 4,
+   "tintable": false,
+   "roughness": 0.95
+  },
+  "paving": {
+   "layer": 7,
+   "file": "paving.jpg",
+   "tileMeters": 2,
+   "tintable": false,
+   "roughness": 0.9,
+   "note": "crazy paving, plazas only"
+  }
+ },
+ "trees": {
+  "ficus": {
+   "species": "Ficus microcarpa (Chinese banyan)",
+   "lods": {
+    "near": {
+     "file": "trees/ficus_near.glb",
+     "tris": 5870,
+     "kb": 365
     },
-    "plaster": {
-      "layer": 1,
-      "file": "plaster.jpg",
-      "tileMeters": 3,
-      "tintable": true,
-      "roughness": 0.9,
-      "defaultTint": "#f4efe4"
+    "phone": {
+     "file": "trees/ficus_phone.glb",
+     "tris": 2378,
+     "kb": 208
     },
-    "plaster_cool": {
-      "layer": 1,
-      "file": "plaster.jpg",
-      "tileMeters": 3,
-      "tintable": true,
-      "roughness": 0.9,
-      "note": "same texture as plaster, cooler default tint",
-      "defaultTint": "#e6ebf0"
-    },
-    "stone": {
-      "layer": 2,
-      "file": "stone.jpg",
-      "tileMeters": 2,
-      "tintable": false,
-      "roughness": 0.85,
-      "note": "Jerusalem stone"
-    },
-    "concrete": {
-      "layer": 3,
-      "file": "concrete.jpg",
-      "tileMeters": 3,
-      "tintable": true,
-      "roughness": 0.95
-    },
-    "brick": {
-      "layer": 8,
-      "file": "brick.jpg",
-      "tileMeters": 2,
-      "tintable": false,
-      "roughness": 0.9,
-      "note": "ambientCG Bricks103 (CC0), orange brick"
-    },
-    "metal": {
-      "layer": 0,
-      "file": "flat.jpg",
-      "tintable": true,
-      "defaultColor": "#8a9199",
-      "roughness": 0.5,
-      "note": "flat layer, no texture"
-    },
-    "glass": {
-      "layer": 0,
-      "file": "flat.jpg",
-      "tintable": true,
-      "defaultColor": "#7f98a8",
-      "opacity": 0.6,
-      "roughness": 0.1,
-      "note": "flat layer, no texture"
+    "far": {
+     "file": "trees/ficus_far.glb",
+     "tris": 618,
+     "kb": 66
     }
-  },
-  "flatColors": {
-    "window_glass": {
-      "color": "#7f98a8",
-      "opacity": 0.6
-    },
-    "metal_fence": "#2f4a3a",
-    "hedge": "#2e6b34"
-  },
-  "groundMaterialMap": {
-    "road": "asphalt",
-    "sidewalk": "concrete",
-    "plaza": "paving"
-  },
-  "props": {},
-  "credits": [
+   },
+   "modelHeightM": 9.68,
+   "crownRadiusM": 5.8,
+   "scaleToDefault": 1,
+   "variants": [
     {
-      "pack": "ambientCG",
-      "url": "https://ambientcg.com",
-      "licence": "CC0 1.0",
-      "line": "Textures: ambientCG.com (CC0)"
-    },
-    {
-      "pack": "ambientCG ground textures",
-      "line": "Textures: ambientCG.com (CC0)"
-    },
-    {
-      "pack": "Poly Haven ground textures",
-      "line": "Poly Haven (CC0)"
-    }
-  ],
-  "roofMaterials": {
-    "clay_tile": "clay_tile",
-    "bitumen": "bitumen",
-    "concrete": "concrete",
-    "metal": "metal",
-    "none": null
-  },
-  "roofNote": "roof 'none' = no roof cap (no mesh, no material)",
-  "groundMaterials": {
-    "asphalt": {
-      "layer": 6,
-      "file": "asphalt.jpg",
-      "tileMeters": 4,
-      "tintable": false,
-      "roughness": 0.95
-    },
-    "paving": {
-      "layer": 7,
-      "file": "paving.jpg",
-      "tileMeters": 2,
-      "tintable": false,
-      "roughness": 0.9,
-      "note": "crazy paving, plazas only"
-    }
-  },
-  "trees": {},
-  "ground": {
-    "dir": "ground/",
-    "sizes": [
-      256,
-      512
-    ],
-    "note": "colour jpg for all, *_n.jpg normal maps for High only; square tileable; decals are webp with alpha",
-    "textures": {
-      "asphalt_new": {
-        "color": "asphalt_new.jpg",
-        "normal": "asphalt_new_n.jpg",
-        "source": "Asphalt031 (ambientCG)"
+     "lods": {
+      "near": {
+       "file": "trees/ficus_b_near.glb",
+       "tris": 6170,
+       "kb": 374
       },
-      "asphalt_old": {
-        "color": "asphalt_old.jpg",
-        "normal": "asphalt_old_n.jpg",
-        "source": "Road012B (ambientCG)"
+      "phone": {
+       "file": "trees/ficus_b_phone.glb",
+       "tris": 2424,
+       "kb": 209
       },
-      "curb_concrete": {
-        "color": "curb_concrete.jpg",
-        "normal": "curb_concrete_n.jpg",
-        "source": "Concrete047A (ambientCG)"
-      },
-      "paving_behaton": {
-        "color": "paving_behaton.jpg",
-        "normal": "paving_behaton_n.jpg",
-        "source": "PavingStones071 (ambientCG)"
-      },
-      "paving_slab": {
-        "color": "paving_slab.jpg",
-        "normal": "paving_slab_n.jpg",
-        "source": "PavingStones108 (ambientCG)"
-      },
-      "cobble": {
-        "color": "cobble.jpg",
-        "normal": "cobble_n.jpg",
-        "source": "PavingStones070 (ambientCG)"
-      },
-      "gravel": {
-        "color": "gravel.jpg",
-        "normal": "gravel_n.jpg",
-        "source": "Gravel023 (ambientCG)"
-      },
-      "grass": {
-        "color": "grass.jpg",
-        "normal": "grass_n.jpg",
-        "source": "Grass005 (ambientCG)"
-      },
-      "dry_grass": {
-        "color": "dry_grass.jpg",
-        "normal": "dry_grass_n.jpg",
-        "source": "Grass004 hue-shifted (ambientCG derived)"
-      },
-      "soil": {
-        "color": "soil.jpg",
-        "normal": "soil_n.jpg",
-        "source": "brown_mud_dry (Poly Haven)"
-      },
-      "ploughed": {
-        "color": "ploughed.jpg",
-        "normal": "ploughed_n.jpg",
-        "source": "brown_mud_dry plus procedural furrows (derived)"
-      },
-      "sand": {
-        "color": "sand.jpg",
-        "normal": "sand_n.jpg",
-        "source": "coast_sand_01 (Poly Haven)"
-      },
-      "playground_rubber": {
-        "color": "playground_rubber.jpg",
-        "normal": "playground_rubber_n.jpg",
-        "source": "Rubber002 greyscaled for tint (ambientCG)"
-      },
-      "pool_tiles": {
-        "color": "pool_tiles.jpg",
-        "normal": "pool_tiles_n.jpg",
-        "source": "Tiles132A (ambientCG)"
-      },
-      "water_normal": {
-        "normal": "water_n.jpg",
-        "source": "procedural tileable noise (own work, CC0)"
-      },
-      "decal_manhole": {
-        "color": "decal_manhole.webp",
-        "normal": "decal_manhole_n.jpg",
-        "alpha": true,
-        "source": "ManholeCover009 (ambientCG)"
-      },
-      "decal_manhole_square": {
-        "color": "decal_manhole_square.webp",
-        "normal": "decal_manhole_square_n.jpg",
-        "alpha": true,
-        "source": "ManholeCover011 (ambientCG)"
-      },
-      "decal_drain_grate": {
-        "color": "decal_drain_grate.webp",
-        "normal": "decal_drain_grate_n.jpg",
-        "alpha": true,
-        "source": "Grate002 (ambientCG)"
+      "far": {
+       "file": "trees/ficus_b_far.glb",
+       "tris": 640,
+       "kb": 66
       }
+     },
+     "modelHeightM": 10.28,
+     "crownRadiusM": 5.84
     }
+   ],
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/build.mjs",
+   "licence": "own",
+   "basedOn": "GovMap 2026 aerial (dense round crowns, council car park), council photo 1 (Commons 2021): low split grey trunk, dense dome pruned flat below"
   },
-  "modelsNote": "2026-12-16: models from Sketchfab and other model sites removed (owner); trees and props are code-built until the modeler's own GLBs arrive (same `trees`/`props` shape: lods near/phone/far)."
+  "olive": {
+   "species": "Olea europaea (olive)",
+   "lods": {
+    "near": {
+     "file": "trees/olive_near.glb",
+     "tris": 5378,
+     "kb": 427
+    },
+    "phone": {
+     "file": "trees/olive_phone.glb",
+     "tris": 1998,
+     "kb": 228
+    },
+    "far": {
+     "file": "trees/olive_far.glb",
+     "tris": 478,
+     "kb": 68
+    }
+   },
+   "modelHeightM": 6.74,
+   "crownRadiusM": 4.12,
+   "scaleToDefault": 1,
+   "variants": [
+    {
+     "lods": {
+      "near": {
+       "file": "trees/olive_b_near.glb",
+       "tris": 4996,
+       "kb": 417
+      },
+      "phone": {
+       "file": "trees/olive_b_phone.glb",
+       "tris": 1762,
+       "kb": 220
+      },
+      "far": {
+       "file": "trees/olive_b_far.glb",
+       "tris": 478,
+       "kb": 68
+      }
+     },
+     "modelHeightM": 6.6,
+     "crownRadiusM": 4.07
+    }
+   ],
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/build.mjs",
+   "licence": "own",
+   "basedOn": "common Israeli street/garden olive: gnarled leaning trunk, open irregular crown, silvery narrow leaves; crown sizes from the canopy data"
+  },
+  "sour_orange": {
+   "species": "Citrus aurantium (sour orange)",
+   "lods": {
+    "near": {
+     "file": "trees/sour_orange_near.glb",
+     "tris": 2954,
+     "kb": 274
+    },
+    "phone": {
+     "file": "trees/sour_orange_phone.glb",
+     "tris": 1092,
+     "kb": 162
+    },
+    "far": {
+     "file": "trees/sour_orange_far.glb",
+     "tris": 242,
+     "kb": 53
+    }
+   },
+   "modelHeightM": 5.28,
+   "crownRadiusM": 3.08,
+   "scaleToDefault": 1,
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/build.mjs",
+   "licence": "own",
+   "basedOn": "street and garden citrus of the old centre (museum photo: orange tree behind the wall): dense round low crown, dark glossy leaves, fruit"
+  },
+  "cypress": {
+   "species": "Cupressus sempervirens (Mediterranean cypress)",
+   "lods": {
+    "near": {
+     "file": "trees/cypress_near.glb",
+     "tris": 1824,
+     "kb": 315
+    },
+    "phone": {
+     "file": "trees/cypress_phone.glb",
+     "tris": 740,
+     "kb": 167
+    },
+    "far": {
+     "file": "trees/cypress_far.glb",
+     "tris": 192,
+     "kb": 52
+    }
+   },
+   "modelHeightM": 11.14,
+   "crownRadiusM": 1.99,
+   "scaleToDefault": 1,
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/build.mjs",
+   "licence": "own",
+   "basedOn": "council photo 1 and KartaView road photos: narrow dark columnar \"flame\" shape"
+  },
+  "washingtonia": {
+   "species": "Washingtonia robusta (Mexican fan palm)",
+   "lods": {
+    "near": {
+     "file": "trees/washingtonia_near.glb",
+     "tris": 420,
+     "kb": 120
+    },
+    "phone": {
+     "file": "trees/washingtonia_phone.glb",
+     "tris": 292,
+     "kb": 73
+    },
+    "far": {
+     "file": "trees/washingtonia_far.glb",
+     "tris": 124,
+     "kb": 28
+    }
+   },
+   "modelHeightM": 13.5,
+   "crownRadiusM": 2.75,
+   "scaleToDefault": 1,
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/build.mjs",
+   "licence": "own",
+   "basedOn": "council photo 1 (fan palms behind the annex) and town photos: tall slim grey ringed trunk, fan crown, short dead-frond skirt"
+  },
+  "canary_palm": {
+   "species": "Phoenix canariensis (Canary Island date palm)",
+   "lods": {
+    "near": {
+     "file": "trees/canary_palm_near.glb",
+     "tris": 2088,
+     "kb": 225
+    },
+    "phone": {
+     "file": "trees/canary_palm_phone.glb",
+     "tris": 816,
+     "kb": 123
+    },
+    "far": {
+     "file": "trees/canary_palm_far.glb",
+     "tris": 334,
+     "kb": 45
+    }
+   },
+   "modelHeightM": 7.08,
+   "crownRadiusM": 3.63,
+   "scaleToDefault": 1,
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/build.mjs",
+   "licence": "own",
+   "basedOn": "common avenue palm in Israeli towns: thick trunk with diamond leaf bases, round crown of arching pinnate fronds"
+  },
+  "_note": "Own models (tools/modeler). near = desktop LOD0, phone = phone LOD0, far = mid band and the impostor source. One mesh, one material (WebP atlas, alpha MASK 0.45, double-sided), trunk foot at the origin. variants[] (optional): more shapes of the same species, same LOD keys; use by a hash of the position."
+ },
+ "ground": {
+  "dir": "ground/",
+  "sizes": [
+   256,
+   512
+  ],
+  "note": "colour jpg for all, *_n.jpg normal maps for High only; square tileable; decals are webp with alpha",
+  "textures": {
+   "asphalt_new": {
+    "color": "asphalt_new.jpg",
+    "normal": "asphalt_new_n.jpg",
+    "source": "Asphalt031 (ambientCG)"
+   },
+   "asphalt_old": {
+    "color": "asphalt_old.jpg",
+    "normal": "asphalt_old_n.jpg",
+    "source": "Road012B (ambientCG)"
+   },
+   "curb_concrete": {
+    "color": "curb_concrete.jpg",
+    "normal": "curb_concrete_n.jpg",
+    "source": "Concrete047A (ambientCG)"
+   },
+   "paving_behaton": {
+    "color": "paving_behaton.jpg",
+    "normal": "paving_behaton_n.jpg",
+    "source": "PavingStones071 (ambientCG)"
+   },
+   "paving_slab": {
+    "color": "paving_slab.jpg",
+    "normal": "paving_slab_n.jpg",
+    "source": "PavingStones108 (ambientCG)"
+   },
+   "cobble": {
+    "color": "cobble.jpg",
+    "normal": "cobble_n.jpg",
+    "source": "PavingStones070 (ambientCG)"
+   },
+   "gravel": {
+    "color": "gravel.jpg",
+    "normal": "gravel_n.jpg",
+    "source": "Gravel023 (ambientCG)"
+   },
+   "grass": {
+    "color": "grass.jpg",
+    "normal": "grass_n.jpg",
+    "source": "Grass005 (ambientCG)"
+   },
+   "dry_grass": {
+    "color": "dry_grass.jpg",
+    "normal": "dry_grass_n.jpg",
+    "source": "Grass004 hue-shifted (ambientCG derived)"
+   },
+   "soil": {
+    "color": "soil.jpg",
+    "normal": "soil_n.jpg",
+    "source": "brown_mud_dry (Poly Haven)"
+   },
+   "ploughed": {
+    "color": "ploughed.jpg",
+    "normal": "ploughed_n.jpg",
+    "source": "brown_mud_dry plus procedural furrows (derived)"
+   },
+   "sand": {
+    "color": "sand.jpg",
+    "normal": "sand_n.jpg",
+    "source": "coast_sand_01 (Poly Haven)"
+   },
+   "playground_rubber": {
+    "color": "playground_rubber.jpg",
+    "normal": "playground_rubber_n.jpg",
+    "source": "Rubber002 greyscaled for tint (ambientCG)"
+   },
+   "pool_tiles": {
+    "color": "pool_tiles.jpg",
+    "normal": "pool_tiles_n.jpg",
+    "source": "Tiles132A (ambientCG)"
+   },
+   "water_normal": {
+    "normal": "water_n.jpg",
+    "source": "procedural tileable noise (own work, CC0)"
+   },
+   "decal_manhole": {
+    "color": "decal_manhole.webp",
+    "normal": "decal_manhole_n.jpg",
+    "alpha": true,
+    "source": "ManholeCover009 (ambientCG)"
+   },
+   "decal_manhole_square": {
+    "color": "decal_manhole_square.webp",
+    "normal": "decal_manhole_square_n.jpg",
+    "alpha": true,
+    "source": "ManholeCover011 (ambientCG)"
+   },
+   "decal_drain_grate": {
+    "color": "decal_drain_grate.webp",
+    "normal": "decal_drain_grate_n.jpg",
+    "alpha": true,
+    "source": "Grate002 (ambientCG)"
+   }
+  }
+ },
+ "modelsNote": "2026-12-16: models from model sites removed (owner). Trees, props and landmark parts are our own, built by tools/modeler/build.mjs (same trees/props shape: lods near/phone/far)."
 }

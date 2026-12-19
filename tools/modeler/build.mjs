@@ -1,0 +1,76 @@
+// Build Grand Even Yehuda's own models into public/models/ and merge their entries into manifest.json.
+// Usage: node build.mjs [trees] [props] [landmarks]   (no argument = all)
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { atlas, leafClumpSVG, barkSVG, pinnateSVG, fanSVG, palmTrunkSVG } from './lib/tex.mjs';
+import { writeGLB } from './lib/glb.mjs';
+import * as BL from './trees/broadleaf.mjs';
+import * as CP from './trees/conifer_palm.mjs';
+
+const ROOT = new URL('../../public/models/', import.meta.url).pathname;
+const MANIFEST = ROOT + 'manifest.json';
+const want = process.argv.slice(2); const doing = (k) => !want.length || want.includes(k);
+const LODS = ['near', 'phone', 'far'], TEX = { near: 1024, phone: 512, far: 256 };
+const CREDIT = 'Grand Even Yehuda (own model, built by script)';
+const report = [];
+
+const cellOf = (cx, cy) => ({ u0: cx / 2 + 0.004, v0: cy / 2 + 0.004, u1: (cx + 1) / 2 - 0.004, v1: (cy + 1) / 2 - 0.004 });
+const CELLS = { leaf: [cellOf(0, 0), cellOf(1, 0), cellOf(0, 1)], bark: cellOf(1, 1), trunk: cellOf(1, 1), dead: cellOf(0, 1) };
+const S = 1024, H = S / 2;
+const quad4 = (a, b, c, d) => [{ x: 0, y: 0, w: H, h: H, svg: a }, { x: H, y: 0, w: H, h: H, svg: b }, { x: 0, y: H, w: H, h: H, svg: c }, { x: H, y: H, w: H, h: H, svg: d }];
+
+/** Leaf clump atlas: lit / mid / shade variants of one leaf type + bark. */
+const leafAtlas = (o, bark, seed) => atlas(S, quad4(
+  leafClumpSVG(H, seed, { ...o, shade: 1.0, light: [0.4, 0.6] }), leafClumpSVG(H, seed + 1, { ...o, shade: 0.9, light: [0.3, 0.4] }),
+  leafClumpSVG(H, seed + 2, { ...o, shade: 0.74, light: [0, 0] }), barkSVG(H, seed, bark)), { fill: o.top, outSizes: [1024, 512, 256] });
+
+const TREES = {
+  ficus: { species: 'Ficus microcarpa (Chinese banyan)', basedOn: 'GovMap 2026 aerial (dense round crowns, council car park), council photo 1 (Commons 2021): low split grey trunk, dense dome pruned flat below', variants: [3, 21],
+    tex: () => leafAtlas({ n: 300, len: 40, wid: 18, top: [58, 104, 44], under: [104, 134, 78] }, { base: [132, 128, 116], dark: [92, 88, 80], light: [170, 166, 152] }, 11),
+    make: (lod, cells, seed) => BL.build(BL.skeleton(BL.SPECIES.ficus, seed), lod, cells, seed + 4) },
+  olive: { species: 'Olea europaea (olive)', basedOn: 'common Israeli street/garden olive: gnarled leaning trunk, open irregular crown, silvery narrow leaves; crown sizes from the canopy data', variants: [5, 17],
+    tex: () => leafAtlas({ n: 650, len: 40, wid: 11, top: [92, 108, 74], under: [150, 158, 132], underShare: 0.3, taper: 0.5 }, { base: [104, 98, 86], dark: [62, 58, 50], light: [140, 134, 120] }, 31),
+    make: (lod, cells, seed) => BL.build(BL.skeleton(BL.SPECIES.olive, seed), lod, cells, seed + 4) },
+  sour_orange: { species: 'Citrus aurantium (sour orange)', basedOn: 'street and garden citrus of the old centre (museum photo: orange tree behind the wall): dense round low crown, dark glossy leaves, fruit', variants: [7],
+    tex: () => leafAtlas({ n: 320, len: 36, wid: 17, top: [44, 84, 34], under: [90, 118, 62], fruit: 10 }, { base: [110, 104, 88], dark: [74, 70, 58], light: [140, 136, 120] }, 41),
+    make: (lod, cells, seed) => BL.build(BL.skeleton(BL.SPECIES.citrus, seed), lod, cells, seed + 4) },
+  cypress: { species: 'Cupressus sempervirens (Mediterranean cypress)', basedOn: 'council photo 1 and KartaView road photos: narrow dark columnar "flame" shape', variants: [5],
+    tex: () => atlas(S, quad4(leafClumpSVG(H, 51, { n: 1500, len: 30, wid: 11, fill: 0.48, top: [44, 72, 38], under: [62, 90, 50], shade: 1, taper: 0.55 }), leafClumpSVG(H, 52, { n: 1500, len: 30, wid: 11, fill: 0.48, top: [44, 72, 38], under: [62, 90, 50], shade: 0.86, taper: 0.55 }),
+      leafClumpSVG(H, 53, { n: 1500, len: 30, wid: 11, fill: 0.48, top: [40, 64, 34], under: [52, 78, 44], shade: 0.7, taper: 0.55 }), barkSVG(H, 54, { base: [100, 84, 68], dark: [64, 52, 42], light: [130, 112, 92] })), { fill: [44, 70, 38], outSizes: [1024, 512, 256] }),
+    make: (lod, cells, seed) => CP.cypress(lod, cells, seed) },
+  washingtonia: { species: 'Washingtonia robusta (Mexican fan palm)', basedOn: 'council photo 1 (fan palms behind the annex) and town photos: tall slim grey ringed trunk, fan crown, short dead-frond skirt', variants: [9],
+    tex: () => atlas(S, quad4(fanSVG(H, 61, {}), fanSVG(H, 62, { shade: 0.78 }), fanSVG(H, 63, { col: [150, 120, 80], dead: true }), palmTrunkSVG(H, 64, 'washingtonia')), { fill: [82, 118, 52], outSizes: [1024, 512, 256] }),
+    make: (lod, cells, seed) => CP.washingtonia(lod, cells, seed) },
+  canary_palm: { species: 'Phoenix canariensis (Canary Island date palm)', basedOn: 'common avenue palm in Israeli towns: thick trunk with diamond leaf bases, round crown of arching pinnate fronds', variants: [13],
+    tex: () => atlas(S, quad4(pinnateSVG(H, 71, {}), pinnateSVG(H, 72, { shade: 0.78 }), pinnateSVG(H, 73, { col: [140, 118, 72], dead: true }), palmTrunkSVG(H, 74, 'canary')), { fill: [74, 112, 46], outSizes: [1024, 512, 256] }),
+    make: (lod, cells, seed) => CP.canary(lod, cells, seed) },
+};
+
+async function trees(man) {
+  mkdirSync(ROOT + 'trees', { recursive: true });
+  man.trees = man.trees && typeof man.trees === 'object' ? man.trees : {};
+  for (const [key, T] of Object.entries(TREES)) {
+    const tex = await T.tex();
+    const vars = [];
+    for (const [vi, seed] of T.variants.entries()) {
+      const lods = {}; let hM = 0, rM = 0;
+      for (const lod of LODS) {
+        const m = T.make(lod, CELLS, seed), bb = m.bbox();
+        const name = `${key}${vi ? '_' + String.fromCharCode(97 + vi) : ''}_${lod}`;
+        const r = await writeGLB(`${ROOT}trees/${name}.glb`, m, { name, texture: tex[TEX[lod]].webp, alpha: 'MASK', cutoff: 0.45, doubleSided: true, roughness: 0.8 });
+        lods[lod] = { file: `trees/${name}.glb`, tris: r.tris, kb: Math.round(r.kb) };
+        hM = bb.mx[1]; rM = Math.max(bb.mx[0] - bb.mn[0], bb.mx[2] - bb.mn[2]) / 2;
+        report.push({ model: name, tris: r.tris, kb: r.kb });
+      }
+      vars.push({ lods, modelHeightM: +hM.toFixed(2), crownRadiusM: +rM.toFixed(2) });
+    }
+    const [a, ...rest] = vars;
+    man.trees[key] = { species: T.species, lods: a.lods, modelHeightM: a.modelHeightM, crownRadiusM: a.crownRadiusM, scaleToDefault: 1,
+      ...(rest.length ? { variants: rest } : {}), credit: CREDIT, source: 'tools/modeler/build.mjs', licence: 'own', basedOn: T.basedOn };
+  }
+  man.trees._note = 'Own models (tools/modeler). near = desktop LOD0, phone = phone LOD0, far = mid band and the impostor source. One mesh, one material (WebP atlas, alpha MASK 0.45, double-sided), trunk foot at the origin. variants[] (optional): more shapes of the same species, same LOD keys; use by a hash of the position.';
+}
+
+const man = JSON.parse(readFileSync(MANIFEST, 'utf8'));
+if (doing('trees')) await trees(man);
+writeFileSync(MANIFEST, JSON.stringify(man, null, 1) + '\n');
+console.table(report);

@@ -1,0 +1,33 @@
+<!doctype html><html><head><style>html,body{margin:0;background:#bcd3e6}</style>
+<script type="importmap">{"imports":{"three":"/tool/node_modules/three/build/three.module.js","three/addons/":"/tool/node_modules/three/examples/jsm/"}}</script></head>
+<body><script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const q = new URLSearchParams(location.search);
+const files = q.get('f').split(',');
+const W = +q.get('w') || 1200, Hh = +q.get('h') || 700;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, Hh); r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(r.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#bcd3e6');
+scene.add(new THREE.HemisphereLight('#d8e8ff', '#6b5f48', 1.1));
+const sun = new THREE.DirectionalLight('#fff3dc', 2.6); sun.position.set(-12, 22, 14); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, far: 80 }); scene.add(sun);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: '#a89a82', roughness: 1 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+// human scale reference: 1.75 m post
+const man = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 1.75, 8), new THREE.MeshStandardMaterial({ color: '#c0392b' })); man.castShadow = true;
+const loader = new GLTFLoader();
+const gltfs = await Promise.all(files.map((f) => loader.loadAsync(f)));
+const spacing = +q.get('sp') || 12;
+let maxH = 0;
+gltfs.forEach((g, i) => { g.scene.position.x = (i - (gltfs.length - 1) / 2) * spacing; g.scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; if (q.get('wire')) o.material.wireframe = true; } }); scene.add(g.scene);
+  const b = new THREE.Box3().setFromObject(g.scene); maxH = Math.max(maxH, b.max.y); });
+man.position.set((-(gltfs.length - 1) / 2) * spacing - spacing * 0.45, 0.875, 2); scene.add(man);
+const cam = new THREE.PerspectiveCamera(+q.get('fov') || 40, W / Hh, 0.1, 500);
+const dist = +q.get('d') || 30, el = +q.get('el') || 8, az = (+q.get('az') || 0) * Math.PI / 180, ty = +q.get('ty') || maxH / 2;
+cam.position.set(Math.sin(az) * dist, el, Math.cos(az) * dist); cam.lookAt(0, ty, 0);
+r.render(scene, cam);
+window.done = true;
+</script></body></html>
