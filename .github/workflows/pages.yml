@@ -22,7 +22,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      # The GovMap token (domain-locked by GovMap) goes only into the built dev page; never echoed.
       - run: npm run build
+        env:
+          VITE_GOVMAP_TOKEN: ${{ secrets.GOVMAP_TOKEN }}
       - run: test -f dist/chunks/index.json
       - uses: actions/upload-pages-artifact@v3
         with:

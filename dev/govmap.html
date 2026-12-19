@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>GovMap API (dev)</title>
+  <!-- Hidden dev page for headless scripts (not linked from the game). GovMap's API needs jQuery first. -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://www.govmap.gov.il/govmap/api/govmap.api.js"></script>
+</head>
+<body>
+  <div id="map" style="width: 640px; height: 480px"></div>
+  <pre id="status">loading…</pre>
+  <script type="module" src="./govmap.ts"></script>
+</body>
+</html>

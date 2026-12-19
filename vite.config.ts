@@ -10,6 +10,8 @@ const chunks = resolve(import.meta.dirname, 'data/chunks');
 // GitHub Pages project site: https://alonvdev.github.io/GrandEvenYehuda/
 export default defineConfig(({ command, isPreview }) => ({
   base: command === 'build' || isPreview ? '/GrandEvenYehuda/' : '/',
+  // Second page: the hidden GovMap API dev page (dev/govmap.html), not linked from the game.
+  build: { rollupOptions: { input: { main: resolve(import.meta.dirname, 'index.html'), govmap: resolve(import.meta.dirname, 'dev/govmap.html') } } },
   plugins: [wasm(), {
     name: 'chunks',
     configureServer(server) {
