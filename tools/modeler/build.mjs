@@ -5,6 +5,8 @@ import { atlas, leafClumpSVG, barkSVG, pinnateSVG, fanSVG, palmTrunkSVG } from '
 import { writeGLB } from './lib/glb.mjs';
 import * as BL from './trees/broadleaf.mjs';
 import * as CP from './trees/conifer_palm.mjs';
+import * as ST from './props/street.mjs';
+import { palette } from './lib/tex.mjs';
 
 const ROOT = new URL('../../public/models/', import.meta.url).pathname;
 const MANIFEST = ROOT + 'manifest.json';
@@ -70,7 +72,27 @@ async function trees(man) {
   man.trees._note = 'Own models (tools/modeler). near = desktop LOD0, phone = phone LOD0, far = mid band and the impostor source. One mesh, one material (WebP atlas, alpha MASK 0.45, double-sided), trunk foot at the origin. variants[] (optional): more shapes of the same species, same LOD keys; use by a hash of the position.';
 }
 
+async function props(man) {
+  mkdirSync(ROOT + 'props', { recursive: true });
+  const pal = await palette(ST.KEYS.map((k) => ST.PALETTE[k]), 80);
+  const C = (name) => pal.cell(ST.KEYS.indexOf(name));
+  man.props = man.props && typeof man.props === 'object' ? man.props : {};
+  for (const [key, P] of Object.entries(ST.PROPS)) {
+    const lods = {}; let heads = [], h = 0;
+    for (const lod of LODS) {
+      const { mesh, heads: hd } = P.make(lod, C), bb = mesh.bbox();
+      const r = await writeGLB(`${ROOT}props/${key}_${lod}.glb`, mesh, { name: `${key}_${lod}`, texture: pal.webp, roughness: 0.6, metalness: 0.3, doubleSided: true });
+      lods[lod] = { file: `props/${key}_${lod}.glb`, tris: r.tris, kb: Math.round(r.kb * 10) / 10 };
+      heads = hd.map((p) => p.map((x) => +x.toFixed(3))); h = +bb.mx[1].toFixed(2);
+      report.push({ model: `${key}_${lod}`, tris: r.tris, kb: r.kb });
+    }
+    man.props[key] = { label: P.label, lods, scaleToMeters: 1, targetHeightM: h, front: P.front, ...(heads.length ? { heads } : {}), credit: CREDIT, source: 'tools/modeler/props/street.mjs', basedOn: P.basedOn };
+  }
+  man.props._note = 'Own models (tools/modeler), metres, base at the origin, one mesh, one material (palette atlas). front: "x+" = lamp arm along +X (heads = lamp positions in model metres), "z+" = front side toward +Z. street_light_gooseneck is new: the map\'s lights[] style picks it (old centre, residential streets) over street_light_single (main roads).';
+}
+
 const man = JSON.parse(readFileSync(MANIFEST, 'utf8'));
 if (doing('trees')) await trees(man);
+if (doing('props')) await props(man);
 writeFileSync(MANIFEST, JSON.stringify(man, null, 1) + '\n');
 console.table(report);

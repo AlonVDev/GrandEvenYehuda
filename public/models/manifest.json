@@ -85,7 +85,321 @@
   "sidewalk": "concrete",
   "plaza": "paving"
  },
- "props": {},
+ "props": {
+  "street_light_single": {
+   "label": "Galvanised single-arm street light, 8 m (main roads)",
+   "lods": {
+    "near": {
+     "file": "props/street_light_single_near.glb",
+     "tris": 268,
+     "kb": 9.6
+    },
+    "phone": {
+     "file": "props/street_light_single_phone.glb",
+     "tris": 172,
+     "kb": 6.9
+    },
+    "far": {
+     "file": "props/street_light_single_far.glb",
+     "tris": 104,
+     "kb": 4.9
+    }
+   },
+   "scaleToMeters": 1,
+   "targetHeightM": 8.14,
+   "front": "x+",
+   "heads": [
+    [
+     2.15,
+     7.98,
+     0
+    ]
+   ],
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/props/street.mjs",
+   "basedOn": "KartaView 2025 road photos (plain grey poles with a short arm); owner: galvanised on main roads"
+  },
+  "street_light_gooseneck": {
+   "label": "Dark-green curved single-arm street light (\"gooseneck\"), 6.8 m (old centre, residential streets)",
+   "lods": {
+    "near": {
+     "file": "props/street_light_gooseneck_near.glb",
+     "tris": 952,
+     "kb": 25.9
+    },
+    "phone": {
+     "file": "props/street_light_gooseneck_phone.glb",
+     "tris": 576,
+     "kb": 16.9
+    },
+    "far": {
+     "file": "props/street_light_gooseneck_far.glb",
+     "tris": 300,
+     "kb": 9.8
+    }
+   },
+   "scaleToMeters": 1,
+   "targetHeightM": 6.77,
+   "front": "x+",
+   "heads": [
+    [
+     1.4,
+     6.3,
+     0
+    ]
+   ],
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/props/street.mjs",
+   "basedOn": "data/photos/street_features.json, KartaView 2622791529 and others (2025); owner: old centre and residential streets"
+  },
+  "street_light_double": {
+   "label": "Galvanised two-arm median light, 10 m",
+   "lods": {
+    "near": {
+     "file": "props/street_light_double_near.glb",
+     "tris": 444,
+     "kb": 14.7
+    },
+    "phone": {
+     "file": "props/street_light_double_phone.glb",
+     "tris": 284,
+     "kb": 10.3
+    },
+    "far": {
+     "file": "props/street_light_double_far.glb",
+     "tris": 160,
+     "kb": 6.7
+    }
+   },
+   "scaleToMeters": 1,
+   "targetHeightM": 10.14,
+   "front": "x+",
+   "heads": [
+    [
+     2.15,
+     9.98,
+     0
+    ],
+    [
+     -2.15,
+     9.98,
+     0
+    ]
+   ],
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/props/street.mjs",
+   "basedOn": "common Israeli median lights; no local photo yet"
+  },
+  "traffic_light": {
+   "label": "Traffic signal pole with vehicle head",
+   "lods": {
+    "near": {
+     "file": "props/traffic_light_near.glb",
+     "tris": 696,
+     "kb": 23.9
+    },
+    "phone": {
+     "file": "props/traffic_light_phone.glb",
+     "tris": 456,
+     "kb": 17.5
+    },
+    "far": {
+     "file": "props/traffic_light_far.glb",
+     "tris": 192,
+     "kb": 7.8
+    }
+   },
+   "scaleToMeters": 1,
+   "targetHeightM": 4.15,
+   "front": "z+",
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/props/street.mjs",
+   "basedOn": "KartaView 2545898553 (signal on the Hadassim road); Israeli yellow-black pole foot"
+  },
+  "ped_light": {
+   "label": "Pedestrian signal pole",
+   "lods": {
+    "near": {
+     "file": "props/ped_light_near.glb",
+     "tris": 612,
+     "kb": 21
+    },
+    "phone": {
+     "file": "props/ped_light_phone.glb",
+     "tris": 396,
+     "kb": 15.3
+    },
+    "far": {
+     "file": "props/ped_light_far.glb",
+     "tris": 156,
+     "kb": 6.7
+    }
+   },
+   "scaleToMeters": 1,
+   "targetHeightM": 2.85,
+   "front": "z+",
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/props/street.mjs",
+   "basedOn": "Israeli two-lens pedestrian signal"
+  },
+  "bus_shelter": {
+   "label": "Bus shelter with orange-red curved roof and bench",
+   "lods": {
+    "near": {
+     "file": "props/bus_shelter_near.glb",
+     "tris": 132,
+     "kb": 10.6
+    },
+    "phone": {
+     "file": "props/bus_shelter_phone.glb",
+     "tris": 132,
+     "kb": 10.6
+    },
+    "far": {
+     "file": "props/bus_shelter_far.glb",
+     "tris": 102,
+     "kb": 8.5
+    }
+   },
+   "scaleToMeters": 1,
+   "targetHeightM": 2.61,
+   "front": "z+",
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/props/street.mjs",
+   "basedOn": "KartaView 2545898553 (Hadassim shelter, 2025)"
+  },
+  "bus_pole": {
+   "label": "Bus stop pole with sign plate (no logos)",
+   "lods": {
+    "near": {
+     "file": "props/bus_pole_near.glb",
+     "tris": 72,
+     "kb": 4.6
+    },
+    "phone": {
+     "file": "props/bus_pole_phone.glb",
+     "tris": 54,
+     "kb": 4.1
+    },
+    "far": {
+     "file": "props/bus_pole_far.glb",
+     "tris": 42,
+     "kb": 3.3
+    }
+   },
+   "scaleToMeters": 1,
+   "targetHeightM": 3,
+   "front": "z+",
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/props/street.mjs",
+   "basedOn": "generic Israeli stop pole"
+  },
+  "bench": {
+   "label": "Municipal bench, wooden slats on steel legs",
+   "lods": {
+    "near": {
+     "file": "props/bench_near.glb",
+     "tris": 108,
+     "kb": 8.9
+    },
+    "phone": {
+     "file": "props/bench_phone.glb",
+     "tris": 108,
+     "kb": 8.9
+    },
+    "far": {
+     "file": "props/bench_far.glb",
+     "tris": 72,
+     "kb": 6.5
+    }
+   },
+   "scaleToMeters": 1,
+   "targetHeightM": 0.9,
+   "front": "z+",
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/props/street.mjs",
+   "basedOn": "generic municipal bench; no local photo yet"
+  },
+  "bin_green": {
+   "label": "Green 360 l wheelie bin",
+   "lods": {
+    "near": {
+     "file": "props/bin_green_near.glb",
+     "tris": 144,
+     "kb": 6.8
+    },
+    "phone": {
+     "file": "props/bin_green_phone.glb",
+     "tris": 144,
+     "kb": 6.8
+    },
+    "far": {
+     "file": "props/bin_green_far.glb",
+     "tris": 96,
+     "kb": 5
+    }
+   },
+   "scaleToMeters": 1,
+   "targetHeightM": 1.06,
+   "front": "z+",
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/props/street.mjs",
+   "basedOn": "council photo 1 (Commons 2021)"
+  },
+  "bollard": {
+   "label": "Dark-green bollard",
+   "lods": {
+    "near": {
+     "file": "props/bollard_near.glb",
+     "tris": 160,
+     "kb": 5.9
+    },
+    "phone": {
+     "file": "props/bollard_phone.glb",
+     "tris": 96,
+     "kb": 4.3
+    },
+    "far": {
+     "file": "props/bollard_far.glb",
+     "tris": 50,
+     "kb": 3
+    }
+   },
+   "scaleToMeters": 1,
+   "targetHeightM": 0.85,
+   "front": "z+",
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/props/street.mjs",
+   "basedOn": "KartaView 2622791559 (dark green short bollards, 2025)"
+  },
+  "railing": {
+   "label": "Dark-green tubular railing section, 2 m",
+   "lods": {
+    "near": {
+     "file": "props/railing_near.glb",
+     "tris": 114,
+     "kb": 6.7
+    },
+    "phone": {
+     "file": "props/railing_phone.glb",
+     "tris": 114,
+     "kb": 6.7
+    },
+    "far": {
+     "file": "props/railing_far.glb",
+     "tris": 24,
+     "kb": 2.6
+    }
+   },
+   "scaleToMeters": 1,
+   "targetHeightM": 1.02,
+   "front": "z+",
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/props/street.mjs",
+   "basedOn": "council spec w1083211542 (dark green tubular railings)"
+  },
+  "_note": "Own models (tools/modeler), metres, base at the origin, one mesh, one material (palette atlas). front: \"x+\" = lamp arm along +X (heads = lamp positions in model metres), \"z+\" = front side toward +Z. street_light_gooseneck is new: the map's lights[] style picks it (old centre, residential streets) over street_light_single (main roads)."
+ },
  "credits": [
   {
    "pack": "ambientCG",
