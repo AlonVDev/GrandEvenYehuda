@@ -264,3 +264,6 @@ Every answer from the owner, newest last. Read before starting work.
 
 ## 2026-12-17: Graphify
 - The owner installed Graphify on the repo (indexed: AlonVDev/GrandEvenYehuda). Every agent uses the Graphify tools for code questions (definitions, callers, impact, tests, how something works) before reading or grepping files, to save tokens. Added to every agent file in .claude/agents/ and their copies in prompts.md.
+
+## 2026-12-19: Next work
+- The owner: GovMap API work first (coder wires the GOVMAP_TOKEN secret into the build and a small hidden page on the live site; map teammate reads GovMap's building outlines, floors/heights and plots town-wide through it), then the modeler hold is lifted for the council street (own trees, bus shelter, benches, bins, landmark details, with the answers kept in the 2026-12-16 entry).

@@ -47,7 +47,7 @@ something. Whoever adds a decision to the log updates the matching line here.
   generator is the default.
 - Models: all our own, made by script (modeler). Sketchfab and other
   model-site models are removed; code-built trees and props stand in. The
-  modeler plan is ON HOLD until the owner says go (its answers are in the log).
+  modeler starts after the GovMap API work (2026-12-19), council street first (its answers are in the log).
 - Shop signs: removed for good. Street-name poles stay. Protected ids stay,
   and nothing may target a real named business, person or place.
 - Real scale: player, buildings, trees and ground match real proportions
