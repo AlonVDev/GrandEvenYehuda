@@ -65,7 +65,11 @@ const startSettings = JSON.parse(localStorage.getItem('settings') ?? '{}') as Pa
 const highQuality = startSettings.quality === 'high' || ((startSettings.quality ?? 'auto') === 'auto' && !matchMedia('(pointer: coarse)').matches);
 const bmat = createBuildingMaterial(highQuality);
 if (manifest) bmat.load(manifest, modelsUrl).catch((e) => console.warn('building textures', e));
-const world = new World(index, base, scene, physics, renderer, { gen, layers: layersOf(manifest) });
+// Landmark parts (flags, pergolas, antennas…) per building id from the modeler's manifest section.
+const lmManifest = manifest as unknown as { landmarks?: Record<string, { items?: unknown[] } | string>; landmarkParts?: Record<string, unknown> } | null;
+const partNames = Object.keys(lmManifest?.landmarkParts ?? {}).sort();
+const landmarks = Object.fromEntries(Object.entries(lmManifest?.landmarks ?? {}).filter(([k, v]) => !k.startsWith('_') && typeof v === 'object').map(([k, v]) => [k, (v as { items?: unknown[] }).items ?? []]));
+const world = new World(index, base, scene, physics, renderer, { gen, layers: layersOf(manifest), landmarks, partNames });
 world.buildingMat = bmat.material;
 world.roadMat = createRoadMaterial(highQuality);
 world.highQuality = highQuality;
@@ -78,7 +82,7 @@ const treeSys = new TreeSystem(highQuality, highQuality);
 scene.add(treeSys.group);
 const propSys = new PropSystem(highQuality);
 scene.add(propSys.group);
-if (manifest) propSys.load(manifest as never, modelsUrl).catch((e) => console.warn('props', e));
+if (manifest) propSys.load({ ...(manifest as object), partNames } as never, modelsUrl).catch((e) => console.warn('props', e));
 // Grass near the player (S8): phones get fewer clumps and a shorter radius (owner, 2026-12-15).
 const grass = new GrassSystem(highQuality ? 35 : 15, highQuality ? 1 : 0.45);
 scene.add(grass.mesh);

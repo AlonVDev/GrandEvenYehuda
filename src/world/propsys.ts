@@ -41,8 +41,17 @@ export class PropSystem {
     this.group.add(this.glow);
   }
 
-  async load(manifest: { props?: Record<string, unknown> }, modelsUrl: string) {
+  async load(manifest: { props?: Record<string, unknown>; landmarkParts?: Record<string, PropEntry>; partNames?: string[] }, modelsUrl: string) {
     const loader = new GLTFLoader();
+    // Landmark parts: near (phone on Low) model only, so they are drawn within the near band; placed as is.
+    await Promise.all((manifest.partNames ?? []).map(async (name, k) => {
+      const e = manifest.landmarkParts?.[name];
+      if (!e?.lods) return;
+      try {
+        const g = await loader.loadAsync(modelsUrl + (e.lods[this.high ? 'near' : 'phone'] ?? e.lods.near).file);
+        this.kinds[PROP_TYPES.length + k] = { near: model(g.scene, this.high, { ...e, front: 'z+', scaleToMeters: 1, heads: [] }), far: null, meshes: new Map() };
+      } catch (err) { console.warn('landmark part', name, err); }
+    }));
     await Promise.all(PROP_TYPES.map(async (type, i) => {
       if (type === 'street_light_double') { this.kinds[i] = { near: doubleLight(), far: doubleLight(), meshes: new Map() }; return; }
       if (type === 'bus_pole') { this.kinds[i] = { near: busPole(), far: busPole(), meshes: new Map() }; return; }

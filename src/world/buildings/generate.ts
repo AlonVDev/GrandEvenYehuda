@@ -67,14 +67,19 @@ export function rectangles(ring: XY[]): { c: XY; u: XY; a: number; b: number }[]
   return out.length ? out : null;
 }
 
-export interface GenContext { layers?: Layers; pois?: Poi[]; plot?: Plot; detail?: BSoup | null; /** false: no window sills or shutter boxes (phones, tiles around the player's own) */ ledges?: boolean; /** Collects plot-wall triangle positions (Three.js frame) for the collider; small detail parts get none. */ walls?: number[] }
+export interface GenContext { layers?: Layers; pois?: Poi[]; plot?: Plot; detail?: BSoup | null; /** Filled with each spec part's roof-slab height (z, parapet not included), by part id ('main' for one-part buildings). */ tops?: Map<string, number>; /** false: no window sills or shutter boxes (phones, tiles around the player's own) */ ledges?: boolean; /** Collects plot-wall triangle positions (Three.js frame) for the collider; small detail parts get none. */ walls?: number[] }
 
 /** Generate one building into `mass` (and `ctx.detail`). Returns the resolved description (for tests and stats). */
 export function generate(b: Building, hAt: Height, mass: BSoup, ctx: GenContext = {}): Resolved {
   const foot = ccw(b.ring, true), holes = (b.holes ?? []).map((h) => ccw(h, false));
   const parts = b.spec?.parts ?? [];
   const simple = parts.length <= 1 && !(parts[0]?.area && parts[0].area !== 'all') && !parts[0]?.on_part;
-  if (simple) return genPart(b, foot, holes, hAt, mass, ctx, 0, null, true);
+  if (simple) {
+    const R = genPart(b, foot, holes, hAt, mass, ctx, 0, null, true);
+    const [cx, cy] = centroid(foot);
+    ctx.tops?.set(parts[0]?.id ?? 'main', hAt(cx, cy) + R.wallTop);
+    return R;
+  }
   // Several volumes (spec parts): each its own outline (area ring, circle or the footprint), parts on a part start
   // on its top, inset; the first ground part also gets the plot walls and the door.
   const done = new Map<string, { ring: XY[]; top: number }>();
@@ -90,7 +95,8 @@ export function generate(b: Building, hAt: Height, mass: BSoup, ctx: GenContext 
     if (!parent) groundDone = true;
     first ??= R;
     const [cx, cy] = centroid(ring);
-    done.set(part.id ?? `p${i}`, { ring, top: (parent ? parent.top : hAt(cx, cy)) + R.wallTop + (R.roof.form === 'flat' ? 0 : 0) });
+    done.set(part.id ?? `p${i}`, { ring, top: (parent ? parent.top : hAt(cx, cy)) + R.wallTop });
+    ctx.tops?.set(part.id ?? `p${i}`, done.get(part.id ?? `p${i}`)!.top);
   }
   return first ?? genPart(b, foot, holes, hAt, mass, ctx, 0, null, true);
 }

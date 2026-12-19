@@ -113,7 +113,7 @@ export class World {
   ledgesOwnTileOnly = false;
 
   constructor(readonly index: TileIndex, readonly base: string, private scene: THREE.Scene, private physics: Physics, private renderer: THREE.WebGLRenderer,
-    options: { gen?: boolean; layers?: Record<string, number> } = {}) {
+    options: { gen?: boolean; layers?: Record<string, number>; landmarks?: unknown; partNames?: string[] } = {}) {
     for (const e of index.tiles) this.entries.set(key(e.ix, e.iy), e);
     this.minIx = Math.min(...index.tiles.map((t) => t.ix));
     this.minIy = Math.min(...index.tiles.map((t) => t.iy));
@@ -121,7 +121,7 @@ export class World {
     this.mask = new THREE.DataTexture(new Uint8Array(w * h), w, h, THREE.RedFormat);
     this.mask.needsUpdate = true;
     scene.add(this.root);
-    this.worker.postMessage({ type: 'base', base, gen: options.gen, layers: options.layers });
+    this.worker.postMessage({ type: 'base', base, gen: options.gen, layers: options.layers, landmarks: options.landmarks, partNames: options.partNames });
     this.worker.onmessage = (ev) => this.onMessage(ev.data);
   }
 

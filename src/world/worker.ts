@@ -8,7 +8,7 @@ import { BSoup, type BuildingArrays, buildingTransfer } from './buildings/bsoup.
 import { roadRibbons, roadTransfer } from './streets/roads.ts';
 import { surfTransfer, surfaces } from './streets/surfaces.ts';
 import { grassPoints } from './grass.ts';
-import { propList } from './props.ts';
+import { type LandmarkItem, landmarkProps, propList } from './props.ts';
 import { groundClasses } from './groundcls.ts';
 import { DEFAULT_LAYERS, type Layers, generate } from './buildings/generate.ts';
 
@@ -16,6 +16,7 @@ let base = '';
 let lang: Lang = 'he';
 /** Building generator on (default) or the old boxes (?gen=0); texture layers from the manifest. */
 let gen = true;
+let landmarks: Record<string, LandmarkItem[]> = {}, partNames: string[] = [];
 let layers: Layers = DEFAULT_LAYERS;
 // A few parsed tiles kept for the detail pass, which comes soon after the tile itself.
 const cache = new Map<string, Promise<TileData>>();
@@ -55,7 +56,11 @@ function meshTile(t: TileData): { mesh: TileMesh; transfer: Transferable[] } {
   const hAt = terrainFn(t);
   const rd = roadRibbons(t.roads, hAt);
   const sf = surfaces(t, hAt, layers);
-  const props = propList(t, hAt);
+  // Landmark parts: roof heights come from the generator (parts' roof slabs) for the buildings that have them.
+  const lmIds = t.buildings.filter((b) => landmarks[b.id]);
+  const tops = new Map<string, Map<string, number>>();
+  for (const b of lmIds) { const m = new Map<string, number>(); try { generate(b, hAt, new BSoup(), { layers, pois: t.pois, tops: m }); } catch { /* keep ground */ } tops.set(b.id, m); }
+  const props = new Float32Array([...propList(t, hAt), ...landmarkProps(t, hAt, landmarks, partNames, (id, part) => tops.get(id)?.get(part))]);
   const t0 = performance.now();
   const bld = gen ? genBuildings(t, hAt, null).out() : oldBuildings(t, hAt);
   const ms = performance.now() - t0;
@@ -84,7 +89,7 @@ const yieldToUrgent = async () => { while (urgent) await urgentDone; };
 self.onmessage = async (ev: MessageEvent) => {
   const m = ev.data;
   try {
-    if (m.type === 'base') { base = m.base; gen = m.gen ?? true; layers = m.layers ?? DEFAULT_LAYERS; }
+    if (m.type === 'base') { base = m.base; gen = m.gen ?? true; layers = m.layers ?? DEFAULT_LAYERS; landmarks = m.landmarks ?? {}; partNames = m.partNames ?? []; }
     else if (m.type === 'lang') lang = m.lang;
     else if (m.type === 'tile') {
       const t = await load(m.entry);

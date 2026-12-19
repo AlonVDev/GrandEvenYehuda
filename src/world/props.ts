@@ -11,6 +11,20 @@ export type PropType = (typeof PROP_TYPES)[number];
 /** Floats per prop: type index, x, elevation, z (Three.js frame), yaw (Three.js rotation.y for the model's front), height m. */
 export const PROP_STRIDE = 6;
 
+/** Landmark parts (manifest landmarks/landmarkParts): per building id, parts placed on the ground or on a part's roof. */
+export interface LandmarkItem { part: string; x: number; y: number; yawDeg: number; on: 'ground' | 'roof'; roofPart?: string }
+/** Props for landmark parts: type = PROP_TYPES.length + index of the part name; yaw is the model's own rotation.y. */
+export function landmarkProps(t: TileData, hAt: Height, items: Record<string, LandmarkItem[]>, partNames: string[], roofTop: (buildingId: string, part: string) => number | undefined): number[] {
+  const out: number[] = [];
+  for (const b of t.buildings) for (const it of items[b.id] ?? []) {
+    const k = partNames.indexOf(it.part);
+    if (k < 0) continue;
+    const z = it.on === 'roof' ? roofTop(b.id, it.roofPart ?? 'main') ?? hAt(it.x, it.y) : hAt(it.x, it.y);
+    out.push(PROP_TYPES.length + k, it.x, z, -it.y, (it.yawDeg * Math.PI) / 180, 0);
+  }
+  return out;
+}
+
 type Height = (x: number, y: number) => number;
 interface Light { x: number; y: number; h: number; arms: number; facing: number; kind: string; ring?: boolean; style?: string }
 interface Junction { x: number; y: number; signal?: boolean; legs: { dir: XY; width: number; drive: boolean }[]; ring_zone?: boolean }
