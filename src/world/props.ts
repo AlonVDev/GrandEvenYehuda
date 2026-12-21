@@ -83,10 +83,9 @@ export function propList(t: TileData & { lights?: Light[]; junctions?: Junction[
       for (const s of [-1, 1]) put(type, ob.c[0] + ux * e * s, ob.c[1] + uy * e * s, -ux * s, -uy * s, type === 'football_goal' ? 2 : 3.5);
     } else if (a.kind === 'pool') {
       // On the water's edge at deck height, near a corner of the longest side (not a side cut by the tile border).
-      const { ring, inner, z } = poolDeck(a, hAt), S = t.bounds ? [t.bounds[0], t.bounds[2]] : [], T = t.bounds ? [t.bounds[1], t.bounds[3]] : [];
-      const cut = (p: XY, q: XY) => S.some((s) => Math.abs(p[0] - s) < 0.1 && Math.abs(q[0] - s) < 0.1) || T.some((s) => Math.abs(p[1] - s) < 0.1 && Math.abs(q[1] - s) < 0.1);
+      const { inner, z, cut } = poolDeck(a, hAt, t.bounds);
       let best = -1, len = 0;
-      inner.forEach((p, i) => { const k = (i + 1) % inner.length, q = inner[k], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l > len && !cut(ring[i], ring[k])) { len = l; best = i; } });
+      inner.forEach((p, i) => { const k = (i + 1) % inner.length, q = inner[k], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l > len && !cut[i]) { len = l; best = i; } });
       if (best < 0) continue;
       const p = inner[best], q = inner[(best + 1) % inner.length], sx = (q[0] - p[0]) / len, sy = (q[1] - p[1]) / len, d = Math.min(1.2, len / 2);
       out.push(PROP_TYPES.indexOf('pool_ladder'), p[0] + sx * d, z, -(p[1] + sy * d), yawFor(-sy, sx), 0.9); // ccw: water on the left

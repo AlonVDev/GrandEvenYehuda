@@ -21,7 +21,7 @@ export interface Building {
 /** Approximate plot outline per building (data/scripts/add_plots.py); one tag per edge. */
 export interface Plot { id: string; ring: XY[]; holes?: XY[][]; edges: ('street' | 'side' | 'back')[]; area_m2?: number }
 /** `ring` is the outline here, so areas outside the play area use `ring_zone`. */
-export interface Area { id: string; kind: string; ring: XY[]; holes?: XY[][]; name?: string; ring_zone?: boolean }
+export interface Area { /** pools: deck height, m above sea level, shared by the halves of a split pool */ deck_z?: number; id: string; kind: string; ring: XY[]; holes?: XY[][]; name?: string; ring_zone?: boolean }
 export interface Poi { id: string; kind: string; x: number; y: number; name?: string; name_en?: string; ring?: boolean; protected?: boolean }
 export interface TileData {
   v: number; ix: number; iy: number; bounds: [number, number, number, number];

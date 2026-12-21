@@ -40,3 +40,21 @@ test('pools in the data: the deck face reaches below the ground all round, the b
   }
   assert.ok(n > 0);
 });
+
+test('a pool split by the tile border: one deck height, open at the cut; without deck_z it stays closed', () => {
+  const h = (x: number, y: number) => 40 + y * 0.02 + x * 0;
+  const half = (iy: number, y: number, deck_z?: number) => ({ ...base, iy, bounds: [0, iy * 256, 256, iy * 256 + 256], areas: [{ id: 'p', kind: 'pool', ring: sq(100, y, 20, 10), deck_z }] }) as unknown as TileData;
+  const tiles = [half(0, 246, 47), half(1, 256, 47)];
+  // Triangles lying in the border plane (three z = -256): the wall across the pool.
+  const inCut = (t: TileData) => { const p = surfaces(t, h).surf.pos; let n = 0; for (let i = 0; i < p.length; i += 9) if ([2, 5, 8].every((k) => Math.abs(p[i + k] + 256) < 1e-3)) n++; return n; };
+  for (const t of tiles) {
+    const { water } = surfaces(t, h), z = [...water.pos].filter((_, i) => i % 3 === 2), y = [...water.pos].filter((_, i) => i % 3 === 1);
+    assert.ok(y.every((v) => Math.abs(v - 46.8) < 1e-4), 'same water level');
+    assert.ok(z.some((v) => Math.abs(v + 256) < 1e-4), 'water reaches the border');
+    const xs = [...water.pos].filter((_, i) => i % 3 === 0);
+    assert.ok(Math.abs(Math.min(...xs) - 100.6) < 1e-3 && Math.abs(Math.max(...xs) - 119.4) < 1e-3);
+    assert.equal(inCut(t), 0);
+  }
+  assert.ok(inCut(half(0, 246)) > 0);
+  assert.ok(Math.abs(poolDeck({ ring: sq(0, 0, 10, 10) }, () => 40).z - 40.15) < 1e-9);
+});

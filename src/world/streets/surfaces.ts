@@ -17,15 +17,19 @@ export interface SurfArrays { pos: Float32Array; normal: Float32Array; color: Fl
 export interface WaterArrays { pos: Float32Array; uv: Float32Array; /** pools light blue, ponds dark */ color: Float32Array }
 
 /** Pool deck height (top of the coping), the pool's inner outline, where the water starts, and the foot of the
- * deck's outer face: below the lowest ground along the outline (sampled every <= 1 m), so nothing floats on a slope. */
-export function poolDeck(a: { ring: XY[] }, hAt: (x: number, y: number) => number) {
+ * deck's outer face: below the lowest ground along the outline (sampled every <= 1 m), so nothing floats on a slope.
+ * A pool split by a tile border: `cut` marks the edges on the border; with the data's shared deck height (deck_z, m)
+ * both halves meet there, so those edges are `open` (no deck, no walls); without it they stay closed. */
+export function poolDeck(a: { ring: XY[]; deck_z?: number }, hAt: (x: number, y: number) => number, bounds?: readonly number[]) {
   const ring = ccw(a.ring);
+  const cut = ring.map((p, i) => { const q = ring[(i + 1) % ring.length]; return (bounds ?? []).some((v, k) => Math.abs(p[k % 2] - v) < 0.1 && Math.abs(q[k % 2] - v) < 0.1); });
+  const open = cut.map((c) => c && a.deck_z != null);
   let lo = Infinity, hi = -Infinity;
   ring.forEach((p, i) => {
     const q = ring[(i + 1) % ring.length], n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1])));
     for (let k = 0; k < n; k++) { const h = hAt(p[0] + ((q[0] - p[0]) * k) / n, p[1] + ((q[1] - p[1]) * k) / n); lo = Math.min(lo, h); hi = Math.max(hi, h); }
   });
-  return { ring, z: hi + 0.15, inner: inset(ring, 0.6), foot: lo - 0.3 };
+  return { ring, cut, open, z: a.deck_z ?? hi + 0.15, inner: inset(ring, open.map((o) => (o ? 0 : 0.6))), foot: lo - 0.3 };
 }
 
 const POOL = rgb('#58b9cf'), POND = rgb('#2b5a66');
@@ -58,13 +62,16 @@ function triangulate(ring: XY[], holes: XY[][] = []) {
   return ShapeUtils.triangulateShape(v(ring), holes.map(v)).map(([a, b, c]) => [all[a], all[b], all[c]] as [XY, XY, XY]);
 }
 
-/** Inset a CCW ring by d (miter, capped). */
-function inset(r: XY[], d: number): XY[] {
+/** Inset a CCW ring by d[i] on the edge from corner i to i + 1 (miter, capped). */
+function inset(r: XY[], d: number[]): XY[] {
   const n = r.length;
   return r.map((p, i) => {
-    const a = r[(i - 1 + n) % n], b = r[(i + 1) % n];
+    const h = (i - 1 + n) % n, a = r[h], b = r[(i + 1) % n];
     const n1 = norm([p[1] - a[1], -(p[0] - a[0])]), n2 = norm([b[1] - p[1], -(b[0] - p[0])]);
-    const m = norm([n1[0] + n2[0], n1[1] + n2[1]]), k = d / Math.max(0.35, m[0] * n1[0] + m[1] * n1[1]);
+    const det = n1[0] * n2[1] - n1[1] * n2[0];
+    // Different distances (a cut edge stays on the tile border): where the two moved edges meet.
+    if (d[h] !== d[i] && Math.abs(det) > 0.2) return [p[0] - (d[h] * n2[1] - d[i] * n1[1]) / det, p[1] - (n1[0] * d[i] - n2[0] * d[h]) / det];
+    const m = norm([n1[0] + n2[0], n1[1] + n2[1]]), k = Math.max(d[h], d[i]) / Math.max(0.35, m[0] * n1[0] + m[1] * n1[1]);
     return [p[0] - m[0] * k, p[1] - m[1] * k];
   });
 }
@@ -103,11 +110,12 @@ export function surfaces(t: TileData, hAt: Height, layers: Layers = DEFAULT_LAYE
       const k = hash(a.id), col = rgb(k < 0.4 ? '#b5523f' : k < 0.7 ? '#4f8a4a' : '#3f6d9c');
       slab(o, a, hAt, 0.05, col, L('playground_rubber'));
     } else if (a.kind === 'pool') {
-      const { ring, z, inner, foot } = poolDeck(a, hAt), deep = z - 1.5;
+      const { ring, z, inner, foot, open } = poolDeck(a, hAt, t.bounds), deep = z - 1.5;
       o.walls = true;
       const coping = rgb('#e8e2d6'), tiles = rgb('#ffffff');
       // Coping strip, basin walls, floor, water.
       ring.forEach((p, i) => {
+        if (open[i]) return;
         const q = ring[(i + 1) % ring.length], pi = inner[i], qi = inner[(i + 1) % inner.length];
         o.tri([p[0], p[1], z], [q[0], q[1], z], [qi[0], qi[1], z], coping, L('paving_slab'));
         o.tri([p[0], p[1], z], [qi[0], qi[1], z], [pi[0], pi[1], z], coping, L('paving_slab'));
