@@ -64,8 +64,11 @@ def main():
         if kind == "median": return "double"
         if math.hypot(xy[0] - 850.0, xy[1] - 195.0) < 500 or e["kind"] in LOW: return "gooseneck"      # old centre and residential streets: green curved
         return "galvanised"      # main roads: galvanised poles
+    CLEAR = (855.0, 196.0, 9.0)      # keep the first view of the game free: start point (850,195), camera about 8.5 m east of it
+    def in_clear(p): return math.hypot(p[0] - CLEAR[0], p[1] - CLEAR[1]) <= CLEAR[2]
     def place(e, ls, s, side_sgn, off, h, arms, kind, target=None):
-        for dd in (0, 1, -1, 2, -2, 3, -3):
+        first = ls.interpolate(s); shift = (9, -9, 10, -10, 11, -11, 12, -12) if in_clear((first.x, first.y)) else ()
+        for dd in shift or (0, 1, -1, 2, -2, 3, -3):
             ss = s + dd
             if not 0 <= ss <= ls.length: continue
             p = ls.interpolate(ss); q = ls.interpolate(min(ls.length, ss + 1)); p0 = ls.interpolate(max(0, ss - 1))
@@ -74,7 +77,7 @@ def main():
                 t = nearest_points(p, target)[1]; xy = ((p.x + t.x) / 2, (p.y + t.y) / 2); face = math.degrees(math.atan2(ny, nx))
             else:
                 o_ = off[side_sgn] if isinstance(off, dict) else off; xy = (p.x + nx * o_ * side_sgn, p.y + ny * o_ * side_sgn); face = math.degrees(math.atan2(-ny * side_sgn, -nx * side_sgn))
-            if not ok(xy) or any(math.hypot(xy[0] - a, xy[1] - b) < 8.0 for a, b in placed[-400:] if abs(a - xy[0]) < 9 and abs(b - xy[1]) < 9): continue
+            if in_clear(xy) or not ok(xy) or any(math.hypot(xy[0] - a, xy[1] - b) < 8.0 for a, b in placed[-400:] if abs(a - xy[0]) < 9 and abs(b - xy[1]) < 9): continue
             placed.append(xy); lights.append({"x": rnd(xy[0]), "y": rnd(xy[1]), "h": h, "arms": arms, "facing": round(face, 1), "kind": kind, "style": style_of(e, kind, xy), "road": e["way"], "src": "rule", "conf": "guess"}); tag[kind + str(h)] += 1; return
         tag["dropped"] += 1
     for e in sorted(edges, key=lambda e: e["id"]):

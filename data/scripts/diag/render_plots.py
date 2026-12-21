@@ -12,12 +12,15 @@ for e in idx["tiles"]:
     if e["ix"] * 256 > cx + h + 30 or (e["ix"] + 1) * 256 < cx - h - 30 or e["iy"] * 256 > cy + h + 30 or (e["iy"] + 1) * 256 < cy - h - 30: continue
     T = json.load(open(f"{D}/chunks/{e['file']}"))
     for r in T["roads"]: ax.plot(*zip(*r["pts"]), color="#8e8e92", lw=r["w"] * 0.9 * 72 * 11 / (2 * h) / 1.0 * 0.12 * 8, solid_capstyle="butt", zorder=1)
-    for r in T["sidewalks"]: ax.plot(*zip(*r["pts"]), color="#d9d4c8", lw=2, zorder=1)
+    for r in T["sidewalks"]: ax.plot(*zip(*r["pts"]), color="#d9d4c8", lw=max(1, r["w"] * 11 * 72 / (2 * h)), zorder=1, solid_capstyle="butt")
+    for o in T.get("bus_stops", []): ax.plot([o["x"]], [o["y"]], "*", color="#ff6f00", ms=18, zorder=8)
+    for o in T.get("lights", []): ax.plot([o["x"]], [o["y"]], "o", color="#ffd600", mec="k", ms=7, zorder=8)
+    for o in T.get("bollards", []): ax.plot([o["x"]], [o["y"]], "s", color="#000", ms=3, zorder=8)
     for b in T["buildings"]: ax.add_patch(MP(b["ring"], fc="#c9b9a8", ec="#5d5248", lw=0.7, zorder=3))
     for p in T.get("plots", []):
         ax.add_patch(MP(p["ring"], fc="none", ec="#999", lw=0.3, zorder=2))
         r = p["ring"]
         for i, t in enumerate(p["edges"]):
             a, b = r[i], r[(i + 1) % len(r)]; ax.plot([a[0], b[0]], [a[1], b[1]], color=COL[t], lw=1.6, zorder=4)
-ax.set_xlim(cx - h, cx + h); ax.set_ylim(cy - h, cy + h); ax.set_aspect("equal"); ax.set_title(f"Plot outlines, centre ({cx:.0f},{cy:.0f}). red = street edge, blue = side, green = back")
-out = D + "/review/plots-1.png"; fig.savefig(out, bbox_inches="tight"); print(out)
+ax.set_xlim(cx - h, cx + h); ax.set_ylim(cy - h, cy + h); ax.set_aspect("equal"); ax.set_title(f"Plot outlines, centre ({cx:.0f},{cy:.0f}). red = street edge, blue = side, green = back; star = bus stop, yellow = light, black = bollard")
+out = D + "/review/" + (os.environ.get("PLOT_OUT") or "plots-1.png"); fig.savefig(out, bbox_inches="tight"); print(out)

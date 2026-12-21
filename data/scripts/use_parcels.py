@@ -3,7 +3,7 @@
 Input: raw/govmap/api/identify_all.json (govmap_parcels.py all all, then node govmap_identify.mjs all; cached, dev only). Without it the approximate plots stay.
 For each building: the parcel (WKT in ITM, converted to the local frame) that contains the building's representative point, else the parcel with the largest overlap. One plot per parcel:
   - buildings sharing a parcel: the largest footprint owns the plot (`plot.buildings` lists all ids on it); the others get no plot record (the game draws one garden wall per parcel);
-  - plot = parcel polygon minus the road asphalt (unioned with the footprints so the building stays inside), largest part if it falls apart, with holes kept;
+  - plot = parcel polygon cut back to the outer sidewalk edge (and 0.9 m beyond the asphalt) (unioned with the footprints so the building stays inside), largest part if it falls apart, with holes kept;
   - format as before {id (owner building), ring, holes?, edges[], area_m2} plus new fields `src: "parcel"`, `parcel {gush, parcel, legal_area_m2}`, `buildings[]` (when shared), `plan` (planning plot land use text);
   - edge tags per edge i = ring[i] -> ring[i+1]: side = within 0.4 m of another parcel that carries buildings; street = within 8 m of the road asphalt (the frontage line sits behind the sidewalk, and road or open parcels lie across it); back = the rest.
 Buildings with no parcel found keep their approximate plot (`src` absent). Report: reports/parcels_plots.md"""
@@ -37,6 +37,8 @@ def main():
     B = [(k, b, Polygon(b["ring"], b.get("holes") or []).buffer(0)) for k, T in tiles.items() for b in T["buildings"]]
     asph = unary_union([L.asphalt(r) for T in tiles.values() for r in T["roads"] if r["kind"] in CAR and not r.get("tunnel") and not r.get("bridge")])
     surf = unary_union([asph] + [LineString(s["pts"]).buffer(s["w"] / 2) for T in tiles.values() for s in T["sidewalks"]])
+    # plots stop at the outer sidewalk edge, and at least 0.9 m beyond the asphalt so kerb-side poles stay in the street
+    keep_out = unary_union([asph.buffer(0.9)] + [LineString(s["pts"]).buffer(s["w"] / 2 + 0.05) for T in tiles.values() for s in T["sidewalks"]])
     sb = surf.boundary
     bfp = [fp for _, _, fp in B]; bid_of = [b['id'] for _, b, _ in B]; btree = STRtree(bfp)
     owner = {}; groups = collections.defaultdict(list); nopar = 0
@@ -53,7 +55,7 @@ def main():
     all_geoms = [parcels[i][0] for i in pids]; stat = collections.Counter(); areas = []
     for pid, bl in groups.items():
         bl.sort(key=lambda t: -t[2].area); k, b, fp = bl[0]; P = parcels[pid][0]
-        g = unary_union([P.difference(asph)] + [x[2] for x in bl]).buffer(0)
+        g = unary_union([P.difference(keep_out)] + [x[2] for x in bl]).buffer(0)
         parts = polys(g)
         if not parts: continue
         g = max(parts, key=lambda x: x.intersection(fp).area)

@@ -159,3 +159,6 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 ## Light styles, bollards, railings (2026-12-19)
 - `lights[].style`: `gooseneck` (within 500 m of the start point and on residential/living/unclassified streets: 1,453), `galvanised` (tertiary and up elsewhere: 563), `double` (median double-arm: 93).
 - `bollards[] {x, y, src: rule}` (139: every 3 m along plaza/pedestrian edges facing car roads, and 4 around each crossing within 300 m of the start) and `railings[] {pts, src: rule}` (none yet: the only plaza edge facing a road is too short). `scripts/add_street_furniture.py`.
+
+## Plots end at the sidewalk (2026-12-21)
+- `use_parcels.py` cuts each plot back to the outer sidewalk edge and at least 0.9 m beyond the asphalt; buildings stay (`fit_sidewalks.py` narrows the sidewalk where a building is in the way, 108 pieces). `keep_off_plots.py` moves any light, bus stop or bollard still inside a plot, and `check_plots.py` fails the pipeline if any of them or a sidewalk centre line is inside one. Street lights keep 9 m clear of the start view (`add_lights.py`).
