@@ -5,7 +5,7 @@ Per building (centroid inside the pilot box; footprint moved by the measured shi
 and panel pixels dropped) the tile building gets `aerial: {src: "govmap", year: 2026, form: flat|hipped|gable|unknown, form_conf, color, roof_material, parapet, parapet_conf,
  pv_pct (share of the roof that is dark-blue solar panels), pv_blobs, heater_candidates, ac_candidates, extension (share of the 0.5-2 m ring outside the footprint that looks like the
  same roof), over_vegetation (share of the footprint that is green), conf}`.
-It becomes the building's look (roof, roof_color, roof_material, `roof_src: "govmap"`, `roof_conf`) only if conf >= 0.6 and the building has no photo, osm or spec roof (those stay
+A reading by eye (config/roof_eye.json, `roof_method: "eye"`) replaces the program's reading; unsure and mixed eye readings leave the rule roof. Otherwise it becomes the building's look (roof, roof_color, roof_material, `roof_src: "govmap"`, `roof_conf`) only if conf >= 0.6 and the building has no photo, osm or spec roof (those stay
 above GovMap). Form: red-tile pixels on >= 50% of the roof -> pitched clay tile; hipped vs gable from the brightness difference between the two halves along the long axis
 (gable: the same difference along the whole ridge; hipped: it fades at both ends); else flat (concrete or bitumen by brightness), parapet if the 0.15-0.55 m edge band differs in
 brightness from the interior. The missing-building list (reports/aerial_missing_candidates.csv) is from the pilot run and is no longer rewritten.
@@ -125,6 +125,16 @@ def mosaic_for(poly):
             img[(y - ty0) * 256:(y - ty0 + 1) * 256, (x - tx0) * 256:(x - tx0 + 1) * 256] = t
     return img, np.ones((H, W), bool), tx0, ty0
 
+EYE = json.load(open(L.D + "/config/roof_eye.json")) if os.path.exists(L.D + "/config/roof_eye.json") else {}
+def apply_eye(b, e):
+    """a roof read by eye (config/roof_eye.json) beats the program's reading; only photo, spec and OSM stay above it"""
+    if e["conf"] < 0.6 or e["form"] not in ("flat", "hipped", "gable"): return False
+    b["roof"], b["roof_src"], b["roof_conf"], b["roof_method"] = e["form"], "govmap", e["conf"], "eye"
+    col = (b.get("aerial") or {}).get("color") or {"red": "#A85A48", "brown": "#8A6A58", "dark": "#6E6C68", "grey": "#A8A39A", "white": "#D4CFC4"}.get(e["colour"])
+    if col: b["roof_color"] = col
+    b["roof_material"] = ("clay_tile" if e["colour"] in ("red", "brown") else "metal") if e["form"] != "flat" else ("concrete" if e["colour"] == "white" else "bitumen")
+    b.pop("style_rule", None); return True
+
 def main():
     if not os.path.isdir(ORTHO): print("skip: no captured GovMap tiles (raw/govmap/ortho)"); return
     import improve_defaults; improve_defaults.main()      # reset rule looks first (a former GovMap roof is restyled by the rules), so a re-run starts clean
@@ -138,7 +148,10 @@ def main():
             else:
                 r = analyse(poly, *mos)
                 if r is None: skipped += 1; continue
-            b.pop("roof_conf", None); b["aerial"] = r; done += 1; byid[b["id"]] = b; stat[r.get("form")] = stat.get(r.get("form"), 0) + 1
+            b.pop("roof_conf", None); b.pop("roof_method", None); b["aerial"] = r; done += 1; byid[b["id"]] = b; stat[r.get("form")] = stat.get(r.get("form"), 0) + 1
+            e = EYE.get(b["id"])
+            if e and b.get("roof_src") not in ("photo", "osm") and b["id"] not in SPEC:
+                changed_form += e["form"] in ("flat", "hipped", "gable") and b["roof"] != e["form"]; applied += apply_eye(b, e); continue      # eye read: the program's reading is not used
             if r.get("conf", 0) >= 0.6 and r.get("form") in ("flat", "hipped", "gable") and b.get("roof_src") not in ("photo", "osm") and b["id"] not in SPEC:
                 changed_form += b["roof"] != r["form"]
                 b["roof"], b["roof_src"], b["roof_conf"] = r["form"], "govmap", r["conf"]
@@ -151,7 +164,7 @@ def main():
         for rr in R["buildings"]:
             b = byid.get(rr["id"])
             if not b or b.get("roof_src") != "govmap": continue
-            rr["roof"] = {"v": b["roof"], "src": "govmap", "conf": b["roof_conf"], "color": b.get("roof_color"), "material": b.get("roof_material")}; dirty = True
+            rr["roof"] = {"v": b["roof"], "src": "govmap", "method": b.get("roof_method", "program"), "conf": b["roof_conf"], "color": b.get("roof_color"), "material": b.get("roof_material")}; dirty = True
         if dirty: json.dump(R, open(f, "w"), ensure_ascii=False, separators=(",", ":"))
     msg = f"analysed {done} buildings (no imagery: {skipped}); forms {stat}; roof applied from GovMap on {applied} (form differs from the rule on {changed_form})"
     open(L.D + "/reports/aerial_roofs.md", "w").write("# Roofs from the aerial photo (roof_from_aerial.py)\n" + msg + "\n"); print(msg)
