@@ -132,3 +132,9 @@ One line per building: id, what is wrong (read by eye; no footprint was changed)
 - w1083141750: outline lies across the edge of a large metal hall and paving, not a building of its own
 - w1083141787: no building (bare sand beside a wall)
 - w1083211317: outline offset about 4 m north of the roof
+- w1083115930: outline offset about 3 m north-east of the roof
+- w1083141842: outline offset about 3 m north of the roof
+- w1082637124: building much larger than the outline (roof continues about 4 m south)
+- w1082901578: outline offset about 3 m south-east of the roof
+- w1082901576: outline offset about 3 m south-east of the roof
+- w1082901582: outline offset about 3 m south-east of the roof
