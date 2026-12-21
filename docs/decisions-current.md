@@ -34,9 +34,9 @@ something. Whoever adds a decision to the log updates the matching line here.
   (token in the GOVMAP_TOKEN repo secret, saved 2026-12-17; domains
   alonvdev.github.io and grandevenyehuda.test) needs no pacing; still cache. GovMap has no
   building/floors layer here; real parcels replace our approximate plots
-  (2026-12-19). Live mini-map aerial later. Only the
-  council-street pilot is captured; the full play-area capture waits for the
-  owner ("not now", ask again later).
+  (2026-12-19). Live mini-map aerial later. The full
+  aerial capture runs through the API since 2026-12-21: one tile at a time,
+  about 1,500 requests a day, main streets first.
 - Not used: Google Street View, Apple Look Around, scraping Google Images,
   Mapillary (no coverage in town). Anything paid (zero spending).
 
@@ -70,7 +70,7 @@ something. Whoever adds a decision to the log updates the matching line here.
 
 ## On hold or later
 - M3 driving: on hold until the owner is happy with the map.
-- Full GovMap capture, owner's photo walk, bus feed, weather,
+- Owner's photo walk, bus feed, weather,
   parcels, real-phone frame rates, device checklist: later.
 - Waiting on the owner's uploads: canopy ZIP and the Quaternius character pack
   to a GitHub release.
