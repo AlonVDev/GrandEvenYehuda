@@ -7,7 +7,7 @@ const mix = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t);
 
 /** A leaf cluster in a square cell of size S: twigs from the lower centre, small elliptic leaves along them.
  *  leaf: { len, wid } in px; colours: { top, under, twig } RGB arrays; shade multiplies everything (AO variants). */
-export function leafClusterSVG(S, seed, { len = 26, wid = 12, top = [47, 92, 40], under = [92, 128, 70], twig = [96, 88, 72], shade = 1, twigs = 9, leavesPerTwig = 34, light = [0, 0] } = {}) {
+export function leafClusterSVG(S, seed, { len = 26, wid = 12, top = [47, 92, 40], under = [92, 128, 70], twig = [96, 88, 72], shade = 1, twigs = 9, leavesPerTwig = 34, light = [0, 0], bloom = 0, flower = [134, 108, 196] } = {}) {
   const r = rng(seed); let out = '';
   const sh = (c) => hex(c.map((x) => x * shade));
   for (let t = 0; t < twigs; t++) {
@@ -18,6 +18,7 @@ export function leafClusterSVG(S, seed, { len = 26, wid = 12, top = [47, 92, 40]
     const pt = (u) => { const a = a0 + bend * u; return [x0 + Math.cos(a) * L * u, y0 + Math.sin(a) * L * u]; };
     const [x1, y1] = pt(0.5), [x2, y2] = pt(1);
     out += `<path d="M${x0.toFixed(1)},${y0.toFixed(1)} Q${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}" stroke="${sh(twig)}" stroke-width="${(2.2 * S / 512).toFixed(2)}" fill="none" stroke-linecap="round"/>`;
+    const fl = t >= twigs - bloom; // the last twigs carry flowers instead of leaves (drawn on top)
     for (let k = 0; k < leavesPerTwig; k++) {
       const u = 0.15 + 0.85 * (k / leavesPerTwig) + r.range(-0.03, 0.03);
       const [px, py] = pt(u);
@@ -26,7 +27,7 @@ export function leafClusterSVG(S, seed, { len = 26, wid = 12, top = [47, 92, 40]
       const l = len * s, w = wid * s * r.range(0.85, 1.1);
       // seen from above or below: mix of top and underside colours, plus per-leaf variation
       const under_ = r() < 0.22, tint = r.range(-0.12, 0.12);
-      let c = under_ ? under : top; c = c.map((x) => x * (1 + tint));
+      let c = fl ? flower : under_ ? under : top; c = c.map((x) => x * (1 + tint));
       // light from the upper-left of the card: brighter leaves there
       const lx = (px / S - 0.5) * light[0] + (0.5 - py / S) * light[1]; c = c.map((x) => x * (1 + 0.25 * lx));
       const cx = px + Math.cos(ang * Math.PI / 180) * l * 0.55, cy = py + Math.sin(ang * Math.PI / 180) * l * 0.55;

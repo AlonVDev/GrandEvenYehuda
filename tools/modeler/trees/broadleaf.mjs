@@ -11,6 +11,12 @@ export const SPECIES = {
   olive: { height: 5.6, crownR: 3.1, crownBottom: 1.3, trunkH: 0.9, trunkR: 0.22, limbs: 3, limbSpread: 0.9, attr: 420, holes: 0.5, lean: 0.2, gnarl: 0.14, cards: { near: 780, phone: 300, far: 95 }, cardSize: 1.0, flat: 0.62, clumps: 38, clumpR: 0.27, twoSided: true },
   // Citrus (sour orange, the town's street and garden citrus): short trunk, dense round low crown to near the ground.
   citrus: { height: 4.2, crownR: 2.3, crownBottom: 0.7, trunkH: 0.55, trunkR: 0.11, limbs: 3, limbSpread: 0.6, attr: 600, holes: 0.0, lean: 0.05, gnarl: 0.03, cards: { near: 850, phone: 360, far: 100 }, cardSize: 0.9, flat: 0.75 },
+  // Jacaranda mimosifolia: short trunk forking wide into a vase, light open umbrella crown.
+  jacaranda: { height: 8.5, crownR: 4.4, crownBottom: 3.0, trunkH: 1.8, trunkR: 0.2, limbs: 3, limbSpread: 0.85, attr: 480, holes: 0.3, lean: 0.08, gnarl: 0.05, cards: { near: 800, phone: 310, far: 95 }, cardSize: 1.35, flat: 0.6, clumps: 40, clumpR: 0.4, twoSided: true },
+  // Pinus halepensis (Aleppo pine): leaning bare trunk, high irregular crown of separate needle tufts.
+  pine: { height: 11, crownR: 3.6, crownBottom: 4.6, trunkH: 4.0, trunkR: 0.22, limbs: 3, limbSpread: 0.7, attr: 420, holes: 0.4, lean: 0.14, gnarl: 0.06, cards: { near: 800, phone: 310, far: 95 }, cardSize: 1.25, flat: 0.62, clumps: 34, clumpR: 0.38, twoSided: true },
+  // Eucalyptus camaldulensis (river red gum): tall, pale mottled trunk, high open crown of hanging leaf masses.
+  eucalyptus: { height: 17, crownR: 4.8, crownBottom: 6.0, trunkH: 4.6, trunkR: 0.36, limbs: 3, limbSpread: 0.45, attr: 480, holes: 0.4, lean: 0.07, gnarl: 0.05, cards: { near: 850, phone: 330, far: 100 }, cardSize: 1.9, flat: 0.6, clumps: 36, clumpR: 0.6, twoSided: true },
 };
 
 export function skeleton(P, seed = 1) {

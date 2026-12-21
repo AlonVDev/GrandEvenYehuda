@@ -6,6 +6,7 @@ import { writeGLB } from './lib/glb.mjs';
 import * as BL from './trees/broadleaf.mjs';
 import * as CP from './trees/conifer_palm.mjs';
 import * as ST from './props/street.mjs';
+import * as SP from './props/sports.mjs';
 import { palette } from './lib/tex.mjs';
 import * as LP from './landmarks/parts.mjs';
 import { LANDMARKS } from './landmarks/placements.mjs';
@@ -28,16 +29,28 @@ const leafAtlas = (o, bark, seed) => atlas(S, quad4(
   leafClumpSVG(H, seed, { ...o, shade: 1.0, light: [0.4, 0.6] }), leafClumpSVG(H, seed + 1, { ...o, shade: 0.9, light: [0.3, 0.4] }),
   leafClumpSVG(H, seed + 2, { ...o, shade: 0.74, light: [0, 0] }), barkSVG(H, seed, bark)), { fill: o.top, outSizes: [1024, 512, 256] });
 
+/** Leaf spray atlas (ragged twigs, for open crowns): lit / mid / shade + bark. */
+const sprayAtlas = (o, bark, seed) => atlas(S, quad4(leafClusterSVG(H, seed, { ...o, light: [0.4, 0.6] }), leafClusterSVG(H, seed + 1, { ...o, shade: 0.9 }), leafClusterSVG(H, seed + 2, { ...o, shade: 0.78 }), barkSVG(H, seed, bark)), { fill: o.top, outSizes: [1024, 512, 256] });
+
 const TREES = {
   ficus: { species: 'Ficus microcarpa (Chinese banyan)', basedOn: 'GovMap 2026 aerial (dense round crowns, council car park), council photo 1 (Commons 2021): low split grey trunk, dense dome pruned flat below', variants: [3, 21],
     tex: () => leafAtlas({ n: 300, len: 40, wid: 18, top: [58, 104, 44], under: [104, 134, 78] }, { base: [132, 128, 116], dark: [92, 88, 80], light: [170, 166, 152] }, 11),
     make: (lod, cells, seed) => BL.build(BL.skeleton(BL.SPECIES.ficus, seed), lod, cells, seed + 4) },
   olive: { species: 'Olea europaea (olive)', basedOn: 'common Israeli street/garden olive: gnarled leaning trunk, open irregular crown, silvery narrow leaves; crown sizes from the canopy data', variants: [5, 17],
-    tex: () => { const o = { len: 40, wid: 10, twigs: 17, leavesPerTwig: 34, top: [104, 120, 84], under: [162, 170, 146] }; return atlas(S, quad4(leafClusterSVG(H, 31, { ...o, light: [0.4, 0.6] }), leafClusterSVG(H, 32, { ...o, shade: 0.9 }), leafClusterSVG(H, 33, { ...o, shade: 0.78 }), barkSVG(H, 31, { base: [104, 98, 86], dark: [62, 58, 50], light: [140, 134, 120] })), { fill: o.top, outSizes: [1024, 512, 256] }); },
+    tex: () => sprayAtlas({ len: 40, wid: 10, twigs: 17, leavesPerTwig: 34, top: [104, 120, 84], under: [162, 170, 146] }, { base: [104, 98, 86], dark: [62, 58, 50], light: [140, 134, 120] }, 31),
     make: (lod, cells, seed) => BL.build(BL.skeleton(BL.SPECIES.olive, seed), lod, cells, seed + 4) },
   sour_orange: { species: 'Citrus aurantium (sour orange)', basedOn: 'street and garden citrus of the old centre (museum photo: orange tree behind the wall): dense round low crown, dark glossy leaves, fruit', variants: [7],
     tex: () => leafAtlas({ n: 320, len: 36, wid: 17, top: [44, 84, 34], under: [90, 118, 62], fruit: 10 }, { base: [110, 104, 88], dark: [74, 70, 58], light: [140, 136, 120] }, 41),
     make: (lod, cells, seed) => BL.build(BL.skeleton(BL.SPECIES.citrus, seed), lod, cells, seed + 4) },
+  jacaranda: { species: 'Jacaranda mimosifolia', basedOn: 'generic street jacaranda, no local photo: vase of wide limbs, light feathery crown, part in violet bloom', variants: [9],
+    tex: () => sprayAtlas({ len: 19, wid: 7, twigs: 24, leavesPerTwig: 60, bloom: 6, top: [92, 128, 62], under: [122, 150, 88] }, { base: [122, 112, 98], dark: [78, 70, 60], light: [156, 146, 130] }, 81),
+    make: (lod, cells, seed) => BL.build(BL.skeleton(BL.SPECIES.jacaranda, seed), lod, cells, seed + 4) },
+  pine: { species: 'Pinus halepensis (Aleppo pine)', basedOn: 'generic Aleppo pine; pine trunk seen behind the synagogue (photo 1): leaning bare trunk, high irregular crown of needle tufts', variants: [12],
+    tex: () => sprayAtlas({ len: 46, wid: 3.6, twigs: 22, leavesPerTwig: 75, top: [86, 118, 62], under: [116, 142, 82] }, { base: [118, 92, 74], dark: [66, 50, 42], light: [158, 128, 106] }, 91),
+    make: (lod, cells, seed) => BL.build(BL.skeleton(BL.SPECIES.pine, seed), lod, cells, seed + 4) },
+  eucalyptus: { species: 'Eucalyptus camaldulensis (river red gum)', basedOn: 'generic Israeli roadside eucalyptus, no local photo: tall pale mottled trunk, high open crown of hanging narrow leaves', variants: [15],
+    tex: () => sprayAtlas({ len: 58, wid: 10, twigs: 17, leavesPerTwig: 30, top: [98, 118, 82], under: [128, 142, 108] }, { base: [186, 176, 158], dark: [138, 124, 106], light: [218, 210, 194] }, 101),
+    make: (lod, cells, seed) => BL.build(BL.skeleton(BL.SPECIES.eucalyptus, seed), lod, cells, seed + 4) },
   cypress: { species: 'Cupressus sempervirens (Mediterranean cypress)', basedOn: 'council photo 1 and KartaView road photos: narrow dark columnar "flame" shape', variants: [5],
     tex: () => atlas(S, quad4(leafClumpSVG(H, 51, { n: 1500, len: 30, wid: 11, fill: 0.48, top: [44, 72, 38], under: [62, 90, 50], shade: 1, taper: 0.55 }), leafClumpSVG(H, 52, { n: 1500, len: 30, wid: 11, fill: 0.48, top: [44, 72, 38], under: [62, 90, 50], shade: 0.86, taper: 0.55 }),
       leafClumpSVG(H, 53, { n: 1500, len: 30, wid: 11, fill: 0.48, top: [40, 64, 34], under: [52, 78, 44], shade: 0.7, taper: 0.55 }), barkSVG(H, 54, { base: [100, 84, 68], dark: [64, 52, 42], light: [130, 112, 92] })), { fill: [44, 70, 38], outSizes: [1024, 512, 256] }),
@@ -80,7 +93,7 @@ async function props(man) {
   const pal = await palette(ST.KEYS.map((k) => ST.PALETTE[k]), 80);
   const C = (name) => pal.cell(ST.KEYS.indexOf(name));
   man.props = man.props && typeof man.props === 'object' ? man.props : {};
-  for (const [key, P] of Object.entries(ST.PROPS)) {
+  for (const [key, P] of Object.entries({ ...ST.PROPS, ...SP.PROPS })) {
     const lods = {}; let heads = [], h = 0;
     for (const lod of LODS) {
       const { mesh, heads: hd } = P.make(lod, C), bb = mesh.bbox();
@@ -89,7 +102,7 @@ async function props(man) {
       heads = hd.map((p) => p.map((x) => +x.toFixed(3))); h = +bb.mx[1].toFixed(2);
       report.push({ model: `${key}_${lod}`, tris: r.tris, kb: r.kb });
     }
-    man.props[key] = { label: P.label, lods, scaleToMeters: 1, targetHeightM: h, front: P.front, ...(heads.length ? { heads } : {}), credit: CREDIT, source: 'tools/modeler/props/street.mjs', basedOn: P.basedOn };
+    man.props[key] = { label: P.label, lods, scaleToMeters: 1, targetHeightM: h, front: P.front, ...(P.lengthM ? { lengthM: P.lengthM } : {}), ...(P.footprintM ? { footprintM: P.footprintM } : {}), ...(heads.length ? { heads } : {}), credit: CREDIT, source: `tools/modeler/props/${SP.PROPS[key] ? 'sports' : 'street'}.mjs`, basedOn: P.basedOn };
   }
   man.props._note = 'Own models (tools/modeler), metres, base at the origin, one mesh, one material (palette atlas). front: "x+" = lamp arm along +X (heads = lamp positions in model metres), "z+" = front side toward +Z. street_light_gooseneck is new: the map\'s lights[] style picks it (old centre, residential streets) over street_light_single (main roads).';
 }
