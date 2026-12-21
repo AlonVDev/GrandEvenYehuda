@@ -30,6 +30,20 @@ class SpecGlossFallback {
   }
 }
 
+/** The models switch specular off with KHR_materials_specular, which makes the loader pick MeshPhysicalMaterial,
+ * the dearest one, for thousands of leaf cards. Same look for less: Lambert (no specular at all) on Low, and on
+ * High a MeshStandardMaterial whose specular terms are zeroed in the shader, so the pale sheen stays off. */
+function cheap(m: THREE.MeshStandardMaterial, high: boolean): THREE.Material {
+  const base = { name: m.name, map: m.map, color: m.color, alphaTest: m.alphaTest, side: m.side, vertexColors: m.vertexColors, normalMap: m.normalMap, flatShading: m.flatShading };
+  if (!high) return new THREE.MeshLambertMaterial(base);
+  const s = new THREE.MeshStandardMaterial({ ...base, roughness: m.roughness, metalness: 0 });
+  s.onBeforeCompile = (sh) => {
+    sh.fragmentShader = sh.fragmentShader.replace('#include <lights_physical_fragment>', `#include <lights_physical_fragment>
+material.specularColor = vec3(0.0); material.specularColorBlended = vec3(0.0); material.specularF90 = 0.0;`);
+  };
+  return s;
+}
+
 export class TreeSystem {
   readonly group = new THREE.Group();
   ready = false;
@@ -59,9 +73,10 @@ export class TreeSystem {
       if (!entry || typeof entry === 'string') {
         // No model for this species (2026-12-16: model-site models removed): a tree built in code, with the
         // species' rough shape and colour, drawn through the same bands and impostor.
-        const c = codeTree(sp);
+        const c = codeTree(sp), m = codeTree(sp, true);
+        if (!this.high) for (const p of [...c.parts, ...m.parts]) p.mat = edgeFog(cheap(p.mat as THREE.MeshStandardMaterial, false));
         const imp = this.bakeImpostor(c.parts, c.rho, renderer);
-        per[i] = [{ rho: c.rho, near: { parts: c.parts, count: 0 }, mid: { parts: codeTree(sp, true).parts, count: 0 }, imp: { parts: [imp.part], count: 0 }, impSize: imp.size }];
+        per[i] = [{ rho: c.rho, near: { parts: c.parts, count: 0 }, mid: { parts: m.parts, count: 0 }, imp: { parts: [imp.part], count: 0 }, impSize: imp.size }];
         return;
       }
       // The species' own model plus its variants (manifest variants[]), each a full set of bands.
@@ -137,7 +152,7 @@ export class TreeSystem {
     });
     const tex = new THREE.CanvasTexture(cv);
     tex.flipY = false; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-    const mat = new THREE.MeshStandardMaterial({ map: tex, alphaTest: alpha ? 0.4 : 0, side: THREE.DoubleSide, roughness: 0.85, metalness: 0 });
+    const mat = cheap(new THREE.MeshStandardMaterial({ map: tex, alphaTest: alpha ? 0.4 : 0, side: THREE.DoubleSide, roughness: 0.85, metalness: 0 }), this.high);
     const geo = mergeGeometries(geos)!;
     geo.computeBoundingSphere();
     return { geo, mat: edgeFog(mat), mesh: null };
@@ -162,7 +177,7 @@ export class TreeSystem {
         if (mean < 80) m.color.multiplyScalar(Math.min(3, (80 / Math.max(10, mean)) ** 2.2));
       } catch { /* image not readable: leave it */ }
     }
-    return edgeFog(m);
+    return edgeFog(cheap(m, this.high));
   }
 
   /** Render the light model once from the side into a texture, for a camera-facing card far away. */
