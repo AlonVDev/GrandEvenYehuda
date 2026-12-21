@@ -83,3 +83,14 @@ One line per building: id, what is wrong (read by eye; no footprint was changed)
 - w1083141749: no building visible (dark bare ground)
 - w1083141854: outline offset about 3 m north of the roof
 - w1083141849: outline lies under a large tree, no roof visible
+- w1083211360: outline offset about 3 m north-east of the roof
+- w1083211356: outline offset about 4 m north of the roof
+- w1083211347: outline offset about 5 m north of the roof
+- w1083211339: empty lot (bare earth), no building
+- w1082637161: outline offset about 3 m north of the roof
+- w1083115947: outline offset about 3 m south of the roof
+- w1083115970: outline offset about 3 m south-east of the roof
+- w1083211383: outline offset about 4 m north of the roof
+- w1083211380: outline offset about 5 m north of the roof
+- w1083211385: outline offset about 3 m west of the roof
+- w1083211381: outline offset about 3 m north of the roof
