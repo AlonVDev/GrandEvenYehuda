@@ -7,7 +7,7 @@ export const PALETTE = {
   green: '#2f4a3a', greenDark: '#24382c', glass: '#e9e2c8', darkMetal: '#3a3f3c', lamp: '#fff4d6',
   galv: '#9aa0a3', galvDark: '#7d8386', black: '#1c1d1e', red: '#8a1a14', amber: '#a8701a', go: '#1f7a4a',
   yellow: '#e0b81c', roof: '#c4502e', panel: '#9fb4bf', wood: '#8a5a34', bin: '#2e6b3a', white: '#e8e8e4',
-  blue: '#1f4fa0', concrete: '#b0aca4', rubber: '#2a2a2a',
+  blue: '#1f4fa0', concrete: '#b0aca4', rubber: '#2a2a2a', woodGrey: '#8a8074',
 };
 export const KEYS = Object.keys(PALETTE);
 

@@ -130,7 +130,7 @@
     "phone": {
      "file": "props/street_light_gooseneck_phone.glb",
      "tris": 576,
-     "kb": 16.9
+     "kb": 17
     },
     "far": {
      "file": "props/street_light_gooseneck_far.glb",
@@ -222,7 +222,7 @@
     "near": {
      "file": "props/ped_light_near.glb",
      "tris": 612,
-     "kb": 21
+     "kb": 21.1
     },
     "phone": {
      "file": "props/ped_light_phone.glb",
@@ -258,7 +258,7 @@
     "far": {
      "file": "props/bus_shelter_far.glb",
      "tris": 102,
-     "kb": 8.5
+     "kb": 8.6
     }
    },
    "scaleToMeters": 1,
@@ -305,7 +305,7 @@
     "phone": {
      "file": "props/bench_phone.glb",
      "tris": 108,
-     "kb": 8.9
+     "kb": 9
     },
     "far": {
      "file": "props/bench_far.glb",
@@ -352,7 +352,7 @@
     "near": {
      "file": "props/bollard_near.glb",
      "tris": 160,
-     "kb": 5.9
+     "kb": 6
     },
     "phone": {
      "file": "props/bollard_phone.glb",
@@ -398,7 +398,7 @@
    "source": "tools/modeler/props/street.mjs",
    "basedOn": "council spec w1083211542 (dark green tubular railings)"
   },
-  "_note": "Own models (tools/modeler), metres, base at the origin, one mesh, one material (palette atlas). front: \"x+\" = lamp arm along +X (heads = lamp positions in model metres), \"z+\" = front side toward +Z. street_light_gooseneck is new: the map's lights[] style picks it (old centre, residential streets) over street_light_single (main roads).",
+  "_note": "Own models (tools/modeler), metres, base at the origin, one mesh, one material (palette atlas). front: \"x+\" = lamp arm along +X (heads = lamp positions in model metres), \"z+\" = front side toward +Z. street_light_gooseneck is new: the map's lights[] style picks it (old centre, residential streets) over street_light_single (main roads). wires (power poles): cable attachment points in model metres, the line runs along X; join equal indices of neighbouring poles. lengthM: section length along X, tile end to end.",
   "football_goal": {
    "label": "Small-sided football goal 3 x 2 m with net (open side +Z)",
    "lods": {
@@ -467,7 +467,7 @@
     "far": {
      "file": "props/pool_ladder_far.glb",
      "tris": 92,
-     "kb": 4.7
+     "kb": 4.8
     }
    },
    "scaleToMeters": 1,
@@ -590,6 +590,133 @@
    "credit": "Grand Even Yehuda (own model, built by script)",
    "source": "tools/modeler/props/sports.mjs",
    "basedOn": "generic, no local photo"
+  },
+  "power_pole": {
+   "label": "Wooden electricity pole, 8.5 m, one bundle cable",
+   "lods": {
+    "near": {
+     "file": "props/power_pole_near.glb",
+     "tris": 126,
+     "kb": 6
+    },
+    "phone": {
+     "file": "props/power_pole_phone.glb",
+     "tris": 90,
+     "kb": 5
+    },
+    "far": {
+     "file": "props/power_pole_far.glb",
+     "tris": 31,
+     "kb": 2.6
+    }
+   },
+   "scaleToMeters": 1,
+   "targetHeightM": 8.58,
+   "front": "z+",
+   "wires": [
+    {
+     "p": [
+      0,
+      8.05,
+      0.17
+     ],
+     "kind": "bundle"
+    }
+   ],
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/props/power.mjs",
+   "basedOn": "KartaView 2622791529 (2025)"
+  },
+  "power_pole_mv": {
+   "label": "Tall electricity pole, 11.5 m: crossarm with 3 wires, 4 low-voltage wires, street lamp",
+   "lods": {
+    "near": {
+     "file": "props/power_pole_mv_near.glb",
+     "tris": 620,
+     "kb": 21.5
+    },
+    "phone": {
+     "file": "props/power_pole_mv_phone.glb",
+     "tris": 608,
+     "kb": 21.1
+    },
+    "far": {
+     "file": "props/power_pole_mv_far.glb",
+     "tris": 143,
+     "kb": 8.3
+    }
+   },
+   "scaleToMeters": 1,
+   "targetHeightM": 11.75,
+   "front": "z+",
+   "heads": [
+    [
+     0,
+     7.1,
+     1.75
+    ]
+   ],
+   "wires": [
+    {
+     "p": [
+      0,
+      11.7,
+      -1
+     ],
+     "kind": "mv"
+    },
+    {
+     "p": [
+      0,
+      11.75,
+      0
+     ],
+     "kind": "mv"
+    },
+    {
+     "p": [
+      0,
+      11.7,
+      1
+     ],
+     "kind": "mv"
+    },
+    {
+     "p": [
+      0,
+      7.87,
+      0.27
+     ],
+     "kind": "lv"
+    },
+    {
+     "p": [
+      0,
+      8.2,
+      0.27
+     ],
+     "kind": "lv"
+    },
+    {
+     "p": [
+      0,
+      8.53,
+      0.27
+     ],
+     "kind": "lv"
+    },
+    {
+     "p": [
+      0,
+      8.86,
+      0.27
+     ],
+     "kind": "lv"
+    }
+   ],
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/props/power.mjs",
+   "basedOn": "KartaView 2622791508 (2025)"
   }
  },
  "credits": [

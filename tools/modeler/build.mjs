@@ -7,6 +7,7 @@ import * as BL from './trees/broadleaf.mjs';
 import * as CP from './trees/conifer_palm.mjs';
 import * as ST from './props/street.mjs';
 import * as SP from './props/sports.mjs';
+import * as PW from './props/power.mjs';
 import { palette } from './lib/tex.mjs';
 import * as LP from './landmarks/parts.mjs';
 import { LANDMARKS } from './landmarks/placements.mjs';
@@ -93,18 +94,18 @@ async function props(man) {
   const pal = await palette(ST.KEYS.map((k) => ST.PALETTE[k]), 80);
   const C = (name) => pal.cell(ST.KEYS.indexOf(name));
   man.props = man.props && typeof man.props === 'object' ? man.props : {};
-  for (const [key, P] of Object.entries({ ...ST.PROPS, ...SP.PROPS })) {
-    const lods = {}; let heads = [], h = 0;
+  for (const [key, P] of Object.entries({ ...ST.PROPS, ...SP.PROPS, ...PW.PROPS })) {
+    const lods = {}; let heads = [], wires, h = 0;
     for (const lod of LODS) {
-      const { mesh, heads: hd } = P.make(lod, C), bb = mesh.bbox();
+      const { mesh, heads: hd, wires: wr } = P.make(lod, C), bb = mesh.bbox();
       const r = await writeGLB(`${ROOT}props/${key}_${lod}.glb`, mesh, { name: `${key}_${lod}`, texture: pal.webp, roughness: 0.6, metalness: 0.3, doubleSided: true });
       lods[lod] = { file: `props/${key}_${lod}.glb`, tris: r.tris, kb: Math.round(r.kb * 10) / 10 };
-      heads = hd.map((p) => p.map((x) => +x.toFixed(3))); h = +bb.mx[1].toFixed(2);
+      heads = hd.map((p) => p.map((x) => +x.toFixed(3))); h = +bb.mx[1].toFixed(2); wires = wr;
       report.push({ model: `${key}_${lod}`, tris: r.tris, kb: r.kb });
     }
-    man.props[key] = { label: P.label, lods, scaleToMeters: 1, targetHeightM: h, front: P.front, ...(P.lengthM ? { lengthM: P.lengthM } : {}), ...(P.footprintM ? { footprintM: P.footprintM } : {}), ...(heads.length ? { heads } : {}), credit: CREDIT, source: `tools/modeler/props/${SP.PROPS[key] ? 'sports' : 'street'}.mjs`, basedOn: P.basedOn };
+    man.props[key] = { label: P.label, lods, scaleToMeters: 1, targetHeightM: h, front: P.front, ...(P.lengthM ? { lengthM: P.lengthM } : {}), ...(P.footprintM ? { footprintM: P.footprintM } : {}), ...(heads.length ? { heads } : {}), ...(wires ? { wires } : {}), credit: CREDIT, source: `tools/modeler/props/${SP.PROPS[key] ? 'sports' : PW.PROPS[key] ? 'power' : 'street'}.mjs`, basedOn: P.basedOn };
   }
-  man.props._note = 'Own models (tools/modeler), metres, base at the origin, one mesh, one material (palette atlas). front: "x+" = lamp arm along +X (heads = lamp positions in model metres), "z+" = front side toward +Z. street_light_gooseneck is new: the map\'s lights[] style picks it (old centre, residential streets) over street_light_single (main roads).';
+  man.props._note = 'Own models (tools/modeler), metres, base at the origin, one mesh, one material (palette atlas). front: "x+" = lamp arm along +X (heads = lamp positions in model metres), "z+" = front side toward +Z. street_light_gooseneck is new: the map\'s lights[] style picks it (old centre, residential streets) over street_light_single (main roads). wires (power poles): cable attachment points in model metres, the line runs along X; join equal indices of neighbouring poles. lengthM: section length along X, tile end to end.';
 }
 
 /** Landmark atlas (512): Israeli flag, council flag, palette, chain-link mesh. Flag images: tools/modeler/assets/. */

@@ -1,4 +1,4 @@
-# Own models plan (modeler, 2026-12-16) – waiting for the owner's approval
+# Own models plan (modeler, 2026-12-16) – approved; steps 1-4 done 2026-12-19, step 5 in progress
 
 Every tree, street prop and landmark detail is built by script in `tools/modeler/` and exported as GLB into
 `public/models/`. No model-site models. CC0 textures (ambientCG, Poly Haven) may be used as materials; the test
@@ -85,3 +85,8 @@ To improve before shipping: multi-limb low split of the ficus trunk, brighter to
 - M4 Council flags and crest: Israeli flag + plain orange council flag, crest as a plain disc (recommended) / draw the council emblem / leave out.
 - M5 Variants: 2 variants for ficus and olive, one for the rest (recommended, +2 draw calls per band) / one per species.
 - M6 Wooden electricity poles and overhead wires (very visible in the road photos): later, phase 5 (recommended) / never.
+
+## Step 5 status (2026-12-21)
+- Done: olive, palm and ficus fixes; football goal, basketball hoop, pool ladder, playground slide and swing, guardrail, wire field fence; jacaranda, Aleppo pine (`pine`), eucalyptus; wooden electricity poles (`power_pole`, `power_pole_mv`, with `wires` attachment points).
+- Waiting for positions or species codes in the map data and for keys in the game: the playground set, guardrail, field fence, the three new species, the poles and their wires.
+- Check any placed model in the running game with `tools/modeler/preview/look.mjs`.
