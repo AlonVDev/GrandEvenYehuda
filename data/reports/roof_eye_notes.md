@@ -49,3 +49,11 @@ One line per building: id, what is wrong (read by eye; no footprint was changed)
 - w1083211522: no building visible (tree canopy and a pool cover)
 - w1083211521: outline offset about 5 m north of the roof
 - w1083141802: outline offset about 3 m north of the roof
+- w1083141877: outline offset about 3 m north of the roof
+- w1083211519: outline offset about 3.5 m north of the roof
+- w1083211520: outline offset about 4 m north of the roof
+- w1082637131: outline offset about 3 m north of the roof
+- w1083211481: outline offset about 3 m north-east of the roof
+- w1083513347: outline offset about 5 m north of the roof
+- w1083689771: empty lot (bare ground), no building
+- w1242495341: outline offset about 4 m north of the roof
