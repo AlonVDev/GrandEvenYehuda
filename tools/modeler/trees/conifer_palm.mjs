@@ -27,7 +27,7 @@ export function cypress(lod, cells, seed = 5, P = CYPRESS) {
 
 // ---------------- palms
 export const WASHINGTONIA = { height: 12, trunkR: [0.3, 0.2, 0.15], fronds: { near: 26, phone: 18, far: 16 }, skirt: { near: 26, phone: 14, far: 6 }, frondLen: 1.1, fan: 1.35, sides: { near: 9, phone: 7, far: 4 } };
-export const CANARY = { height: 6, trunkR: [0.5, 0.42, 0.44], fronds: { near: 80, phone: 44, far: 22 }, frondLen: 3.6, sides: { near: 12, phone: 8, far: 5 }, segs: { near: 6, phone: 4, far: 3 } };
+export const CANARY = { height: 6, trunkR: [0.5, 0.42, 0.44], fronds: { near: 68, phone: 40, far: 22 }, frondLen: 3.6, sides: { near: 12, phone: 8, far: 5 }, segs: { near: 6, phone: 4, far: 3 } };
 
 export function washingtonia(lod, cells, seed = 9, P = WASHINGTONIA) {
   const r = rng(seed), m = new Mesh(), H = P.height, top = H - 1.1;
@@ -52,12 +52,14 @@ export function washingtonia(lod, cells, seed = 9, P = WASHINGTONIA) {
     if (lod !== 'far') m.tube([base, tip], [0.035, 0.02], 3, cells.trunk, { period: 3 });
     const fdir = v3.norm(v3.add(dir, [0, -0.35, 0])), [lat] = frame(fdir), up = v3.norm(v3.cross(lat, fdir));
     const cell = el < 0 ? cells.leaf[1] : cells.leaf[0];
+    const i0 = m.idx.length;
     for (const s of [-1, 1]) {
       const ax = v3.norm(v3.add(lat, v3.mul(up, 0.45 * s)));
       const half = v3.add(tip, v3.mul(ax, s * P.fan * 0.5));
       const hz = v3.norm([dir[0], 0, dir[2]]);
       m.card(v3.add(half, v3.mul(fdir, P.fan * 0.5)), v3.mul(ax, 1), fdir, P.fan * 0.5, P.fan * 0.55, s < 0 ? { ...cell, u1: (cell.u0 + cell.u1) / 2 } : { ...cell, u0: (cell.u0 + cell.u1) / 2 }, v3.norm(v3.add(hz, [0, 0.7, 0])), v3.add(hz, [0, -0.6, 0]));
     }
+    m.backSide(i0);
   }
   return m;
 }
@@ -77,6 +79,7 @@ export function canary(lod, cells, seed = 13, P = CANARY) {
     for (let i = 0; i < n; i++) { dir = v3.norm(v3.add(dir, [0, -0.13 - 0.06 * i / n, 0])); p = v3.add(p, v3.mul(dir, seg)); spine.push(p); }
     const cell = el < 0.1 ? cells.leaf[1] : cells.leaf[0];
     // two ribbons in a V (leaflets rise from the rachis)
+    const i0 = m.idx.length;
     for (const s of [-1, 1]) {
       const vi = [];
       for (let i = 0; i <= n; i++) {
@@ -89,6 +92,7 @@ export function canary(lod, cells, seed = 13, P = CANARY) {
       const F = v3.add(v3.norm([dir[0], 0, dir[2]]), [0, -0.7, 0]);
       for (let i = 0; i < n; i++) m.quadFacing(vi[i][0], vi[i][1], vi[i + 1][1], vi[i + 1][0], F);
     }
+    if (lod !== 'far') m.backSide(i0);
   }
   return m;
 }

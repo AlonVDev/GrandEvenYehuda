@@ -1,7 +1,7 @@
 // Build Grand Even Yehuda's own models into public/models/ and merge their entries into manifest.json.
 // Usage: node build.mjs [trees] [props] [landmarks]   (no argument = all)
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { atlas, leafClumpSVG, barkSVG, pinnateSVG, fanSVG, palmTrunkSVG } from './lib/tex.mjs';
+import { atlas, leafClumpSVG, leafClusterSVG, barkSVG, pinnateSVG, fanSVG, palmTrunkSVG } from './lib/tex.mjs';
 import { writeGLB } from './lib/glb.mjs';
 import * as BL from './trees/broadleaf.mjs';
 import * as CP from './trees/conifer_palm.mjs';
@@ -33,7 +33,7 @@ const TREES = {
     tex: () => leafAtlas({ n: 300, len: 40, wid: 18, top: [58, 104, 44], under: [104, 134, 78] }, { base: [132, 128, 116], dark: [92, 88, 80], light: [170, 166, 152] }, 11),
     make: (lod, cells, seed) => BL.build(BL.skeleton(BL.SPECIES.ficus, seed), lod, cells, seed + 4) },
   olive: { species: 'Olea europaea (olive)', basedOn: 'common Israeli street/garden olive: gnarled leaning trunk, open irregular crown, silvery narrow leaves; crown sizes from the canopy data', variants: [5, 17],
-    tex: () => leafAtlas({ n: 650, len: 40, wid: 11, top: [92, 108, 74], under: [150, 158, 132], underShare: 0.3, taper: 0.5 }, { base: [104, 98, 86], dark: [62, 58, 50], light: [140, 134, 120] }, 31),
+    tex: () => { const o = { len: 40, wid: 10, twigs: 17, leavesPerTwig: 34, top: [104, 120, 84], under: [162, 170, 146] }; return atlas(S, quad4(leafClusterSVG(H, 31, { ...o, light: [0.4, 0.6] }), leafClusterSVG(H, 32, { ...o, shade: 0.9 }), leafClusterSVG(H, 33, { ...o, shade: 0.78 }), barkSVG(H, 31, { base: [104, 98, 86], dark: [62, 58, 50], light: [140, 134, 120] })), { fill: o.top, outSizes: [1024, 512, 256] }); },
     make: (lod, cells, seed) => BL.build(BL.skeleton(BL.SPECIES.olive, seed), lod, cells, seed + 4) },
   sour_orange: { species: 'Citrus aurantium (sour orange)', basedOn: 'street and garden citrus of the old centre (museum photo: orange tree behind the wall): dense round low crown, dark glossy leaves, fruit', variants: [7],
     tex: () => leafAtlas({ n: 320, len: 36, wid: 17, top: [44, 84, 34], under: [90, 118, 62], fruit: 10 }, { base: [110, 104, 88], dark: [74, 70, 58], light: [140, 136, 120] }, 41),
@@ -61,7 +61,7 @@ async function trees(man) {
       for (const lod of LODS) {
         const m = T.make(lod, CELLS, seed), bb = m.bbox();
         const name = `${key}${vi ? '_' + String.fromCharCode(97 + vi) : ''}_${lod}`;
-        const r = await writeGLB(`${ROOT}trees/${name}.glb`, m, { name, texture: tex[TEX[lod]].webp, alpha: 'MASK', cutoff: 0.45, doubleSided: true, roughness: 0.8 });
+        const r = await writeGLB(`${ROOT}trees/${name}.glb`, m, { name, texture: tex[TEX[lod]].webp, alpha: 'MASK', cutoff: 0.45, doubleSided: true, roughness: 1, matte: true });
         lods[lod] = { file: `trees/${name}.glb`, tris: r.tris, kb: Math.round(r.kb) };
         hM = bb.mx[1]; rM = Math.max(bb.mx[0] - bb.mn[0], bb.mx[2] - bb.mn[2]) / 2;
         report.push({ model: name, tris: r.tris, kb: r.kb });

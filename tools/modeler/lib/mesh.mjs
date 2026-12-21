@@ -29,6 +29,17 @@ export class Mesh {
   vert(p, n, uv) { this.pos.push(p[0], p[1], p[2]); this.nrm.push(n[0], n[1], n[2]); this.uv.push(uv[0], uv[1]); return this.vcount - 1; }
   tri(a, b, c) { this.idx.push(a, b, c); }
   quad(a, b, c, d) { this.idx.push(a, b, c, a, c, d); }
+  /** Two-sided thin sheet: a copy of the triangles from `from` on, reversed and pushed back 3 cm, same normals.
+   *  Whichever side is seen is a front face, so three.js never flips the normal to the dark side. */
+  backSide(from) {
+    const map = new Map(), n0 = this.idx.length;
+    for (let i = from; i < n0; i += 3) {
+      const t = this.idx.slice(i, i + 3), P = (k) => this.pos.slice(k * 3, k * 3 + 3);
+      const n = v3.norm(v3.cross(v3.sub(P(t[1]), P(t[0])), v3.sub(P(t[2]), P(t[0]))));
+      for (const k of t) if (!map.has(k)) map.set(k, this.vert(v3.add(P(k), v3.mul(n, -0.03)), this.nrm.slice(k * 3, k * 3 + 3), this.uv.slice(k * 2, k * 2 + 2)));
+      this.tri(map.get(t[0]), map.get(t[2]), map.get(t[1]));
+    }
+  }
   /** Quad whose front face looks toward F (double-sided cards: the front gets the lit normal). */
   quadFacing(a, b, c, d, F) {
     const P = (i) => [this.pos[i * 3], this.pos[i * 3 + 1], this.pos[i * 3 + 2]];

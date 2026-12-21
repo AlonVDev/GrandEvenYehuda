@@ -467,8 +467,8 @@
      "kb": 66
     }
    },
-   "modelHeightM": 9.68,
-   "crownRadiusM": 5.8,
+   "modelHeightM": 10.12,
+   "crownRadiusM": 5.73,
    "scaleToDefault": 1,
    "variants": [
     {
@@ -481,7 +481,7 @@
       "phone": {
        "file": "trees/ficus_b_phone.glb",
        "tris": 2424,
-       "kb": 209
+       "kb": 210
       },
       "far": {
        "file": "trees/ficus_b_far.glb",
@@ -489,8 +489,8 @@
        "kb": 66
       }
      },
-     "modelHeightM": 10.28,
-     "crownRadiusM": 5.84
+     "modelHeightM": 11,
+     "crownRadiusM": 5.63
     }
    ],
    "credit": "Grand Even Yehuda (own model, built by script)",
@@ -503,44 +503,44 @@
    "lods": {
     "near": {
      "file": "trees/olive_near.glb",
-     "tris": 5378,
-     "kb": 427
+     "tris": 6154,
+     "kb": 423
     },
     "phone": {
      "file": "trees/olive_phone.glb",
-     "tris": 1998,
-     "kb": 228
+     "tris": 2262,
+     "kb": 201
     },
     "far": {
      "file": "trees/olive_far.glb",
-     "tris": 478,
-     "kb": 68
+     "tris": 608,
+     "kb": 64
     }
    },
-   "modelHeightM": 6.74,
-   "crownRadiusM": 4.12,
+   "modelHeightM": 7.26,
+   "crownRadiusM": 3.48,
    "scaleToDefault": 1,
    "variants": [
     {
      "lods": {
       "near": {
        "file": "trees/olive_b_near.glb",
-       "tris": 4996,
-       "kb": 417
+       "tris": 6006,
+       "kb": 419
       },
       "phone": {
        "file": "trees/olive_b_phone.glb",
-       "tris": 1762,
-       "kb": 220
+       "tris": 2140,
+       "kb": 197
       },
       "far": {
        "file": "trees/olive_b_far.glb",
-       "tris": 478,
-       "kb": 68
+       "tris": 590,
+       "kb": 64
       }
      },
-     "modelHeightM": 6.6,
-     "crownRadiusM": 4.07
+     "modelHeightM": 6.81,
+     "crownRadiusM": 3.92
     }
    ],
    "credit": "Grand Even Yehuda (own model, built by script)",
@@ -567,8 +567,8 @@
      "kb": 53
     }
    },
-   "modelHeightM": 5.28,
-   "crownRadiusM": 3.08,
+   "modelHeightM": 5.67,
+   "crownRadiusM": 3.06,
    "scaleToDefault": 1,
    "credit": "Grand Even Yehuda (own model, built by script)",
    "source": "tools/modeler/build.mjs",
@@ -607,21 +607,21 @@
    "lods": {
     "near": {
      "file": "trees/washingtonia_near.glb",
-     "tris": 420,
-     "kb": 120
+     "tris": 524,
+     "kb": 128
     },
     "phone": {
      "file": "trees/washingtonia_phone.glb",
-     "tris": 292,
-     "kb": 73
+     "tris": 364,
+     "kb": 78
     },
     "far": {
      "file": "trees/washingtonia_far.glb",
-     "tris": 124,
-     "kb": 28
+     "tris": 188,
+     "kb": 32
     }
    },
-   "modelHeightM": 13.5,
+   "modelHeightM": 13.52,
    "crownRadiusM": 2.75,
    "scaleToDefault": 1,
    "credit": "Grand Even Yehuda (own model, built by script)",
@@ -634,18 +634,18 @@
    "lods": {
     "near": {
      "file": "trees/canary_palm_near.glb",
-     "tris": 2088,
-     "kb": 225
+     "tris": 3432,
+     "kb": 282
     },
     "phone": {
      "file": "trees/canary_palm_phone.glb",
-     "tris": 816,
-     "kb": 123
+     "tris": 1392,
+     "kb": 149
     },
     "far": {
      "file": "trees/canary_palm_far.glb",
      "tris": 334,
-     "kb": 45
+     "kb": 46
     }
    },
    "modelHeightM": 7.08,
