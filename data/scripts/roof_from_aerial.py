@@ -163,7 +163,10 @@ def main():
         R = json.load(open(f)); dirty = False
         for rr in R["buildings"]:
             b = byid.get(rr["id"])
-            if not b or b.get("roof_src") != "govmap": continue
+            if not b: continue
+            if b.get("roof_src") != "govmap":
+                if (rr.get("roof") or {}).get("src") != "govmap": continue
+                rr["roof"] = {"v": b["roof"], "src": b["roof_src"], "conf": "guess", "color": b.get("roof_color")}; dirty = True; continue      # a reading that no longer applies: back to the rule roof
             rr["roof"] = {"v": b["roof"], "src": "govmap", "method": b.get("roof_method", "program"), "conf": b["roof_conf"], "color": b.get("roof_color"), "material": b.get("roof_material")}; dirty = True
         if dirty: json.dump(R, open(f, "w"), ensure_ascii=False, separators=(",", ":"))
     msg = f"analysed {done} buildings (no imagery: {skipped}); forms {stat}; roof applied from GovMap on {applied} (form differs from the rule on {changed_form})"
