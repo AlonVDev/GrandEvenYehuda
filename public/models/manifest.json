@@ -848,7 +848,88 @@
    "licence": "own",
    "basedOn": "common avenue palm in Israeli towns: thick trunk with diamond leaf bases, round crown of arching pinnate fronds"
   },
-  "_note": "Own models (tools/modeler). near = desktop LOD0, phone = phone LOD0, far = mid band and the impostor source. One mesh, one material (WebP atlas, alpha MASK 0.45, double-sided), trunk foot at the origin. variants[] (optional): more shapes of the same species, same LOD keys; use by a hash of the position."
+  "_note": "Own models (tools/modeler). near = desktop LOD0, phone = phone LOD0, far = mid band and the impostor source. One mesh, one material (WebP atlas, alpha MASK 0.45, double-sided), trunk foot at the origin. variants[] (optional): more shapes of the same species, same LOD keys; use by a hash of the position.",
+  "jacaranda": {
+   "species": "Jacaranda mimosifolia",
+   "lods": {
+    "near": {
+     "file": "trees/jacaranda_near.glb",
+     "tris": 6372,
+     "kb": 402
+    },
+    "phone": {
+     "file": "trees/jacaranda_phone.glb",
+     "tris": 2277,
+     "kb": 167
+    },
+    "far": {
+     "file": "trees/jacaranda_far.glb",
+     "tris": 640,
+     "kb": 53
+    }
+   },
+   "modelHeightM": 9.81,
+   "crownRadiusM": 5.32,
+   "scaleToDefault": 1,
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/build.mjs",
+   "licence": "own",
+   "basedOn": "generic street jacaranda, no local photo: vase of wide limbs, light feathery crown, part in violet bloom"
+  },
+  "pine": {
+   "species": "Pinus halepensis (Aleppo pine)",
+   "lods": {
+    "near": {
+     "file": "trees/pine_near.glb",
+     "tris": 5316,
+     "kb": 425
+    },
+    "phone": {
+     "file": "trees/pine_phone.glb",
+     "tris": 2166,
+     "kb": 186
+    },
+    "far": {
+     "file": "trees/pine_far.glb",
+     "tris": 648,
+     "kb": 58
+    }
+   },
+   "modelHeightM": 12.86,
+   "crownRadiusM": 4.87,
+   "scaleToDefault": 1,
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/build.mjs",
+   "licence": "own",
+   "basedOn": "generic Aleppo pine; pine trunk seen behind the synagogue (photo 1): leaning bare trunk, high irregular crown of needle tufts"
+  },
+  "eucalyptus": {
+   "species": "Eucalyptus camaldulensis (river red gum)",
+   "lods": {
+    "near": {
+     "file": "trees/eucalyptus_near.glb",
+     "tris": 6674,
+     "kb": 423
+    },
+    "phone": {
+     "file": "trees/eucalyptus_phone.glb",
+     "tris": 2397,
+     "kb": 176
+    },
+    "far": {
+     "file": "trees/eucalyptus_far.glb",
+     "tris": 770,
+     "kb": 57
+    }
+   },
+   "modelHeightM": 19.03,
+   "crownRadiusM": 6.5,
+   "scaleToDefault": 1,
+   "credit": "Grand Even Yehuda (own model, built by script)",
+   "source": "tools/modeler/build.mjs",
+   "licence": "own",
+   "basedOn": "generic Israeli roadside eucalyptus, no local photo: tall pale mottled trunk, high open crown of hanging narrow leaves"
+  }
  },
  "ground": {
   "dir": "ground/",

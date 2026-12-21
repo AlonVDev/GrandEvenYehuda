@@ -30,7 +30,7 @@ const leafAtlas = (o, bark, seed) => atlas(S, quad4(
   leafClumpSVG(H, seed + 2, { ...o, shade: 0.74, light: [0, 0] }), barkSVG(H, seed, bark)), { fill: o.top, outSizes: [1024, 512, 256] });
 
 /** Leaf spray atlas (ragged twigs, for open crowns): lit / mid / shade + bark. */
-const sprayAtlas = (o, bark, seed) => atlas(S, quad4(leafClusterSVG(H, seed, { ...o, light: [0.4, 0.6] }), leafClusterSVG(H, seed + 1, { ...o, shade: 0.9 }), leafClusterSVG(H, seed + 2, { ...o, shade: 0.78 }), barkSVG(H, seed, bark)), { fill: o.top, outSizes: [1024, 512, 256] });
+const sprayAtlas = (o, bark, seed, quality) => atlas(S, quad4(leafClusterSVG(H, seed, { ...o, light: [0.4, 0.6] }), leafClusterSVG(H, seed + 1, { ...o, shade: 0.9 }), leafClusterSVG(H, seed + 2, { ...o, shade: 0.78 }), barkSVG(H, seed, bark)), { fill: o.top, outSizes: [1024, 512, 256], quality });
 
 const TREES = {
   ficus: { species: 'Ficus microcarpa (Chinese banyan)', basedOn: 'GovMap 2026 aerial (dense round crowns, council car park), council photo 1 (Commons 2021): low split grey trunk, dense dome pruned flat below', variants: [3, 21],
@@ -43,13 +43,13 @@ const TREES = {
     tex: () => leafAtlas({ n: 320, len: 36, wid: 17, top: [44, 84, 34], under: [90, 118, 62], fruit: 10 }, { base: [110, 104, 88], dark: [74, 70, 58], light: [140, 136, 120] }, 41),
     make: (lod, cells, seed) => BL.build(BL.skeleton(BL.SPECIES.citrus, seed), lod, cells, seed + 4) },
   jacaranda: { species: 'Jacaranda mimosifolia', basedOn: 'generic street jacaranda, no local photo: vase of wide limbs, light feathery crown, part in violet bloom', variants: [9],
-    tex: () => sprayAtlas({ len: 19, wid: 7, twigs: 24, leavesPerTwig: 60, bloom: 6, top: [92, 128, 62], under: [122, 150, 88] }, { base: [122, 112, 98], dark: [78, 70, 60], light: [156, 146, 130] }, 81),
+    tex: () => sprayAtlas({ len: 19, wid: 7, twigs: 24, leavesPerTwig: 60, bloom: 6, top: [92, 128, 62], under: [122, 150, 88] }, { base: [122, 112, 98], dark: [78, 70, 60], light: [156, 146, 130] }, 81, 62),
     make: (lod, cells, seed) => BL.build(BL.skeleton(BL.SPECIES.jacaranda, seed), lod, cells, seed + 4) },
   pine: { species: 'Pinus halepensis (Aleppo pine)', basedOn: 'generic Aleppo pine; pine trunk seen behind the synagogue (photo 1): leaning bare trunk, high irregular crown of needle tufts', variants: [12],
-    tex: () => sprayAtlas({ len: 46, wid: 3.6, twigs: 22, leavesPerTwig: 75, top: [86, 118, 62], under: [116, 142, 82] }, { base: [118, 92, 74], dark: [66, 50, 42], light: [158, 128, 106] }, 91),
+    tex: () => sprayAtlas({ len: 46, wid: 3.6, twigs: 22, leavesPerTwig: 75, top: [86, 118, 62], under: [116, 142, 82] }, { base: [118, 92, 74], dark: [66, 50, 42], light: [158, 128, 106] }, 91, 62),
     make: (lod, cells, seed) => BL.build(BL.skeleton(BL.SPECIES.pine, seed), lod, cells, seed + 4) },
   eucalyptus: { species: 'Eucalyptus camaldulensis (river red gum)', basedOn: 'generic Israeli roadside eucalyptus, no local photo: tall pale mottled trunk, high open crown of hanging narrow leaves', variants: [15],
-    tex: () => sprayAtlas({ len: 58, wid: 10, twigs: 17, leavesPerTwig: 30, top: [98, 118, 82], under: [128, 142, 108] }, { base: [186, 176, 158], dark: [138, 124, 106], light: [218, 210, 194] }, 101),
+    tex: () => sprayAtlas({ len: 58, wid: 10, twigs: 17, leavesPerTwig: 30, top: [98, 118, 82], under: [128, 142, 108] }, { base: [186, 176, 158], dark: [138, 124, 106], light: [218, 210, 194] }, 101, 62),
     make: (lod, cells, seed) => BL.build(BL.skeleton(BL.SPECIES.eucalyptus, seed), lod, cells, seed + 4) },
   cypress: { species: 'Cupressus sempervirens (Mediterranean cypress)', basedOn: 'council photo 1 and KartaView road photos: narrow dark columnar "flame" shape', variants: [5],
     tex: () => atlas(S, quad4(leafClumpSVG(H, 51, { n: 1500, len: 30, wid: 11, fill: 0.48, top: [44, 72, 38], under: [62, 90, 50], shade: 1, taper: 0.55 }), leafClumpSVG(H, 52, { n: 1500, len: 30, wid: 11, fill: 0.48, top: [44, 72, 38], under: [62, 90, 50], shade: 0.86, taper: 0.55 }),

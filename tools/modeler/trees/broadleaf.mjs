@@ -16,7 +16,7 @@ export const SPECIES = {
   // Pinus halepensis (Aleppo pine): leaning bare trunk, high irregular crown of separate needle tufts.
   pine: { height: 11, crownR: 3.6, crownBottom: 4.6, trunkH: 4.0, trunkR: 0.22, limbs: 3, limbSpread: 0.7, attr: 420, holes: 0.4, lean: 0.14, gnarl: 0.06, cards: { near: 800, phone: 310, far: 95 }, cardSize: 1.25, flat: 0.62, clumps: 34, clumpR: 0.38, twoSided: true },
   // Eucalyptus camaldulensis (river red gum): tall, pale mottled trunk, high open crown of hanging leaf masses.
-  eucalyptus: { height: 17, crownR: 4.8, crownBottom: 6.0, trunkH: 4.6, trunkR: 0.36, limbs: 3, limbSpread: 0.45, attr: 480, holes: 0.4, lean: 0.07, gnarl: 0.05, cards: { near: 850, phone: 330, far: 100 }, cardSize: 1.9, flat: 0.6, clumps: 36, clumpR: 0.6, twoSided: true },
+  eucalyptus: { height: 17, crownR: 4.8, crownBottom: 6.0, trunkH: 4.6, trunkR: 0.36, limbs: 3, limbSpread: 0.45, attr: 380, holes: 0.4, lean: 0.07, gnarl: 0.05, cards: { near: 740, phone: 270, far: 70 }, cardSize: 2.0, flat: 0.6, clumps: 36, clumpR: 0.6, twoSided: true },
 };
 
 export function skeleton(P, seed = 1) {

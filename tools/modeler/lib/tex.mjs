@@ -51,7 +51,7 @@ export function barkSVG(S, seed, { base = [128, 124, 112], dark = [92, 88, 80], 
 
 /** Compose cells into one atlas. cells: [{x, y, w, h, svg (inner), opaque?}] in px of the full-size atlas.
  *  Transparent texels get the average leaf colour (no dark fringes when mipmapped). Returns {webp, png}. */
-export async function atlas(size, cells, { fill = [52, 88, 44], outSizes = [size] } = {}) {
+export async function atlas(size, cells, { fill = [52, 88, 44], outSizes = [size], quality = 82 } = {}) {
   const body = cells.map((c) => `<svg x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" viewBox="0 0 ${c.vw ?? c.w} ${c.vh ?? c.h}">${c.svg}</svg>`).join('');
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">${body}</svg>`;
   const { data, info } = await sharp(Buffer.from(svg)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -59,7 +59,7 @@ export async function atlas(size, cells, { fill = [52, 88, 44], outSizes = [size
   const out = {};
   for (const s of outSizes) {
     const img = sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } }).resize(s, s, { kernel: 'lanczos3' });
-    out[s] = { webp: await img.clone().webp({ quality: 82, alphaQuality: 90, effort: 6 }).toBuffer(), png: await img.clone().png().toBuffer() };
+    out[s] = { webp: await img.clone().webp({ quality, alphaQuality: quality + 8, effort: 6 }).toBuffer(), png: await img.clone().png().toBuffer() };
   }
   return out;
 }
