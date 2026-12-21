@@ -9,7 +9,7 @@ import { edgeFog } from './edgefog.ts';
 import { SPECIES, TREE_STRIDE } from './mesher.ts';
 
 /** Data species code -> manifest key. */
-const MODEL_KEY: Record<string, string> = { ficus: 'ficus', washingtonia: 'washingtonia', canary: 'canary_palm', olive: 'olive', cypress: 'cypress', citrus: 'sour_orange', jacaranda: 'jacaranda' };
+const MODEL_KEY: Record<string, string> = { ficus: 'ficus', washingtonia: 'washingtonia', canary: 'canary_palm', olive: 'olive', cypress: 'cypress', citrus: 'sour_orange', jacaranda: 'jacaranda', pine: 'pine', eucalyptus: 'eucalyptus' };
 
 interface Part { geo: THREE.BufferGeometry; mat: THREE.Material; mesh: THREE.InstancedMesh | null }
 interface Band { parts: Part[]; count: number }

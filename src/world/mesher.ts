@@ -156,10 +156,13 @@ const TREE_DENSITY: Record<string, number> = { forest: 1 / 60, park: 1 / 220, ce
 /** Floats per tree in trees(): x, elevation, z (Three.js frame), crown radius m, height m, rotation, species index. */
 export const TREE_STRIDE = 7;
 /** Species codes (data `trees_sp`, data/README.md "Tree species") in index order. */
-export const SPECIES = ['ficus', 'washingtonia', 'canary', 'olive', 'cypress', 'citrus', 'jacaranda'] as const;
+export const SPECIES = ['ficus', 'washingtonia', 'canary', 'olive', 'cypress', 'citrus', 'jacaranda', 'pine', 'eucalyptus'] as const;
 export type Species = (typeof SPECIES)[number];
 
 const hash = (x: number, y: number, k: number) => Math.abs((Math.sin(x * 12.9898 + y * 78.233 + k * 37.719) * 43758.5453) % 1);
+
+/** Own height range (m) of the tall species: taller within it for a wider crown, with a fixed spread. */
+const TALL: Partial<Record<Species, [number, number]>> = { jacaranda: [7, 10], pine: [9, 14], eucalyptus: [14, 20] };
 
 /** Crown radius and height (m) for a tree of a species with the data's canopy radius, with a fixed spread so
  * neighbours differ. Broadleaf trees: height from the crown (3.5 m crown -> about 7.8 m); palms and cypresses
@@ -169,11 +172,17 @@ export function treeSize(x: number, y: number, r: number, sp: Species = 'ficus')
   if (sp === 'washingtonia') return [1.8 * (0.85 + 0.3 * b), 12 * (0.7 + 0.6 * a)];
   if (sp === 'canary') return [Math.min(3.2, Math.max(2, r * 0.8)) * (0.9 + 0.2 * b), 6 * (0.7 + 0.6 * a)];
   if (sp === 'cypress') return [Math.min(1.3, Math.max(0.7, r * 0.3)) * (0.9 + 0.2 * b), Math.min(15, 6 + r * 1.6) * (0.85 + 0.3 * a)];
+  const tall = TALL[sp];
+  if (tall) {
+    // The crown follows the data, within the species' proportions (no 14 m tree with a 1.5 m crown).
+    const h = tall[0] + (tall[1] - tall[0]) * (0.5 * a + 0.5 * Math.min(1, r / 6));
+    return [Math.min(h * 0.6, Math.max(h * 0.25, r)) * (0.92 + 0.16 * b), h];
+  }
   const height = Math.min(14, Math.max(3.5, 2.5 + 1.5 * r)) * (0.88 + 0.24 * a);
   return [r * (0.92 + 0.16 * b), sp === 'olive' || sp === 'citrus' ? Math.min(height, 2 + r * 1.3) : height];
 }
 
-const PLACEHOLDER: Record<string, Species[]> = { forest: ['cypress', 'olive', 'ficus'], park: ['ficus', 'jacaranda', 'olive'], cemetery: ['cypress'], nature: ['olive'], scrub: ['olive'] };
+const PLACEHOLDER: Record<string, Species[]> = { forest: ['pine', 'pine', 'cypress', 'eucalyptus'], park: ['ficus', 'jacaranda', 'olive', 'pine'], cemetery: ['cypress', 'pine'], nature: ['olive', 'pine', 'eucalyptus'], scrub: ['olive', 'olive', 'pine'] };
 
 /** Real trees (trees_v2 with crown radius and trees_sp species, plus ring trees outside the edge as decor) and,
  * only on tiles without full canopy data (`trees_complete`), placeholders scattered by area kind (seeded). */

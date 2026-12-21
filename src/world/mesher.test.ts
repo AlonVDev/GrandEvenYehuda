@@ -143,3 +143,8 @@ test('sign boards: only signs written in a building spec, no shop or POI boards'
   assert.ok(s.length >= withSpec && s.every((p) => p.kind === 'spec:sign'));
   assert.ok(!s.some((p) => t.pois.some((q) => q.id === p.id)), 'no POI from the tile');
 });
+
+test('jacaranda, pine and eucalyptus keep their own height range', () => {
+  for (const [sp, lo, hi] of [['jacaranda', 7, 10], ['pine', 9, 14], ['eucalyptus', 14, 20]] as const)
+    for (let i = 0; i < 60; i++) { const [cr, h] = treeSize(i * 7.3, i * 3.1, 0.5 + i / 5, sp); assert.ok(h >= lo && h <= hi && cr > h * 0.2 && cr < h * 0.7); }
+});
