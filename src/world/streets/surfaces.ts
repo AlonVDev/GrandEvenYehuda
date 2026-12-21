@@ -16,6 +16,12 @@ export const SPORT: Record<string, number> = { football: 1, soccer: 1, basketbal
 export interface SurfArrays { pos: Float32Array; normal: Float32Array; color: Float32Array; uv: Float32Array; layer: Float32Array; pitch: Float32Array; sport: Float32Array }
 export interface WaterArrays { pos: Float32Array; uv: Float32Array }
 
+/** Pool deck height (top of the coping) and the pool's inner outline, where the water starts. */
+export function poolDeck(a: { ring: XY[] }, hAt: (x: number, y: number) => number) {
+  const ring = ccw(a.ring);
+  return { ring, z: Math.max(...ring.map((p) => hAt(p[0], p[1]))) + 0.15, inner: inset(ring, 0.6) };
+}
+
 class Out {
   pos: number[] = []; nor: number[] = []; col: number[] = []; uv: number[] = []; layer: number[] = []; pitch: number[] = []; sport: number[] = [];
   tri(a: V3, b: V3, c: V3, col: [number, number, number], layer: number, local?: (p: V3) => [number, number], ext: [number, number] = [0, 0], sport = 0) {
@@ -87,7 +93,7 @@ export function surfaces(t: TileData, hAt: Height, layers: Layers = DEFAULT_LAYE
       const k = hash(a.id), col = rgb(k < 0.4 ? '#b5523f' : k < 0.7 ? '#4f8a4a' : '#3f6d9c');
       slab(o, a, hAt, 0.05, col, L('playground_rubber'));
     } else if (a.kind === 'pool') {
-      const ring = ccw(a.ring), hs = ring.map((p) => hAt(p[0], p[1])), z = Math.max(...hs) + 0.15, inner = inset(ring, 0.6), deep = z - 1.5;
+      const { ring, z, inner } = poolDeck(a, hAt), deep = z - 1.5;
       const coping = rgb('#e8e2d6'), tiles = rgb('#ffffff');
       // Coping strip, basin walls, floor, water.
       ring.forEach((p, i) => {

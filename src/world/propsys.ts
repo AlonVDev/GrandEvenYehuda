@@ -5,10 +5,13 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { edgeFog } from './edgefog.ts';
-import { LIGHT_TYPES, PROP_STRIDE, PROP_TYPES } from './props.ts';
+import { LIGHT_TYPES, PROP_STRIDE, PROP_TYPES, SECTION_M } from './props.ts';
 import { NIGHT } from './buildings/material.ts';
 
 const NLAMPS = 24;
+/** Models placed by their own origin instead of the centre of their feet. */
+const OWN_ORIGIN = new Set<string>(['pool_ladder', 'playground_slide', 'playground_swing', 'guardrail', 'fence_wire']);
+const Z = new THREE.Vector3(0, 0, 1);
 /** Nearest street lamps to the camera (x, data y, radius, on 0/1) for the ground, road and surface shaders. */
 export const LAMPS = { uLamps: { value: Array.from({ length: NLAMPS }, () => new THREE.Vector4(1e9, 1e9, 1, 0)) }, uNight: NIGHT };
 /** GLSL: warm light from the nearest lamps at data-frame point p (multiply by the surface colour). */
@@ -28,7 +31,7 @@ export class PropSystem {
   private kinds: (Kind | null)[] = PROP_TYPES.map(() => null);
   private glow: THREE.InstancedMesh;
   private since = 1; private last = new THREE.Vector3(1e9, 0, 0);
-  private m = new THREE.Matrix4(); private q = new THREE.Quaternion(); private s = new THREE.Vector3(); private p = new THREE.Vector3();
+  private m = new THREE.Matrix4(); private q = new THREE.Quaternion(); private tilt = new THREE.Quaternion(); private s = new THREE.Vector3(); private p = new THREE.Vector3();
   private up = new THREE.Vector3(0, 1, 0);
   private high: boolean;
 
@@ -64,7 +67,7 @@ export class PropSystem {
       }
       try {
         const [n, f] = await Promise.all([this.high ? 'near' : 'phone', 'far'].map((l) => loader.loadAsync(modelsUrl + e.lods[l].file)));
-        this.kinds[i] = { near: model(n.scene, this.high, e), far: model(f.scene, this.high, e), meshes: new Map() };
+        this.kinds[i] = { near: model(n.scene, this.high, e, OWN_ORIGIN.has(type)), far: model(f.scene, this.high, e, OWN_ORIGIN.has(type)), meshes: new Map() };
       } catch (err) { console.warn('prop', type, err); }
     }));
     this.ready = true; this.since = 1;
@@ -107,6 +110,8 @@ export class PropSystem {
           // Lights take the data height; other metric models keep their size; railings stretch to the segment.
           const sc = LIGHT_TYPES.has(k) || !model.metric ? arr[i + 5] / model.height : 1;
           this.p.set(arr[i + 1], arr[i + 2], arr[i + 3]); this.q.setFromAxisAngle(this.up, arr[i + 4] - model.front);
+          const sec = SECTION_M[PROP_TYPES[k] as keyof typeof SECTION_M]; // tiled sections follow the slope
+          if (sec) this.q.multiply(this.tilt.setFromAxisAngle(Z, Math.atan(arr[i + 5] / sec)));
           if (PROP_TYPES[k] === 'railing' && model.length) this.s.set(arr[i + 5] / model.length, 1, 1); else this.s.setScalar(sc);
           this.m.compose(this.p, this.q, this.s); mesh.setMatrixAt(j, this.m);
           if (band === 'near' && LIGHT_TYPES.has(k)) for (const h of model.heads) {
@@ -126,7 +131,7 @@ export class PropSystem {
 
 /** A glTF prop as one part: parts merged, colour maps in an atlas, base at the origin (centred on its lowest
  * vertices, e.g. a pole's foot), front = +Z unless it is a lamp (front = the arm's direction). */
-function model(root: THREE.Object3D, high: boolean, entry?: PropEntry): Model {
+function model(root: THREE.Object3D, high: boolean, entry?: PropEntry, ownOrigin = false): Model {
   root.updateMatrixWorld(true);
   const parts: { geo: THREE.BufferGeometry; mat: THREE.MeshStandardMaterial }[] = [];
   root.traverse((o) => {
@@ -165,7 +170,7 @@ function model(root: THREE.Object3D, high: boolean, entry?: PropEntry): Model {
   const bb = geo.boundingBox!, h = bb.max.y - bb.min.y || 1, pos = geo.attributes.position;
   let bx = 0, bz = 0, bn = 0;
   for (let k = 0; k < pos.count; k++) if (pos.getY(k) < bb.min.y + h * 0.03) { bx += pos.getX(k); bz += pos.getZ(k); bn++; }
-  const ox = bx / Math.max(1, bn), oy = bb.min.y, oz = bz / Math.max(1, bn);
+  const ox = ownOrigin ? 0 : bx / Math.max(1, bn), oy = bb.min.y, oz = ownOrigin ? 0 : bz / Math.max(1, bn);
   geo.translate(-ox, -oy, -oz);
   // Lamp arm: from the pole axis to the highest far-out vertices.
   let ax = 0, az = 0, an = 0;

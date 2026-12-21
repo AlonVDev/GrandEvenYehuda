@@ -2,13 +2,17 @@
 // traffic lights at signalised junctions, pedestrian signals at signalised crossings, bus shelters and stop
 // poles (data bus_stops[]), benches and bins, football goals, basketball hoops and pool ladders.
 import { orientedBox } from './geom.ts';
+import { poolDeck } from './streets/surfaces.ts';
 import type { TileData, XY } from './types.ts';
 
-export const PROP_TYPES = ['street_light_single', 'street_light_double', 'traffic_light', 'ped_light', 'bus_shelter', 'bus_pole', 'bench', 'bin_green', 'football_goal', 'basketball_hoop', 'pool_ladder', 'street_light_gooseneck', 'bollard', 'railing'] as const;
+export const PROP_TYPES = ['street_light_single', 'street_light_double', 'traffic_light', 'ped_light', 'bus_shelter', 'bus_pole', 'bench', 'bin_green', 'football_goal', 'basketball_hoop', 'pool_ladder', 'street_light_gooseneck', 'bollard', 'railing', 'playground_slide', 'playground_swing', 'guardrail', 'fence_wire'] as const;
+/** Section length (m, manifest lengthM) of the types tiled end to end along a line; their height slot is the rise over the section. */
+export const SECTION_M = { guardrail: 4, fence_wire: 3 } as const;
 /** Street-light types: the first three entries and the gooseneck (lit at night, lamps in LAMPS). */
 export const LIGHT_TYPES = new Set([0, 1, 11]);
 export type PropType = (typeof PROP_TYPES)[number];
-/** Floats per prop: type index, x, elevation, z (Three.js frame), yaw (Three.js rotation.y for the model's front), height m. */
+/** Floats per prop: type index, x, elevation, z (Three.js frame), yaw (Three.js rotation.y for the model's front), height m
+ * (railing: segment length; SECTION_M types: rise from the section's start to its end). */
 export const PROP_STRIDE = 6;
 
 /** Landmark parts (manifest landmarks/landmarkParts): per building id, parts placed on the ground or on a part's roof. */
@@ -34,7 +38,7 @@ interface Crossing { x: number; y: number; ang: number; road_w: number; kind: st
 /** Three.js yaw that turns a model's front (+Z) to face data-frame direction (dx, dy). */
 export const yawFor = (dx: number, dy: number) => Math.atan2(dx, -dy);
 
-export function propList(t: TileData & { lights?: Light[]; junctions?: Junction[]; bus_stops?: BusStop[]; crossings?: Crossing[]; bollards?: { x: number; y: number }[]; railings?: { pts: XY[] }[] }, hAt: Height): Float32Array {
+export function propList(t: TileData & { lights?: Light[]; junctions?: Junction[]; bus_stops?: BusStop[]; crossings?: Crossing[]; bollards?: { x: number; y: number }[]; railings?: { pts: XY[] }[]; guardrails?: { pts: XY[] }[]; wire_fences?: { pts: XY[] }[]; play_equipment?: { type: string; x: number; y: number; facing: number }[] }, hAt: Height): Float32Array {
   const out: number[] = [];
   const put = (type: PropType, x: number, y: number, dx: number, dy: number, h: number) => out.push(PROP_TYPES.indexOf(type), x, hAt(x, y), -y, yawFor(dx, dy), h);
   const deg = (a: number): XY => [Math.cos((a * Math.PI) / 180), Math.sin((a * Math.PI) / 180)];
@@ -77,8 +81,14 @@ export function propList(t: TileData & { lights?: Light[]; junctions?: Junction[
       const type: PropType = a.sport_guess === 'football' ? 'football_goal' : 'basketball_hoop', e = ob.a - (type === 'football_goal' ? 1.6 : 1.2);
       for (const s of [-1, 1]) put(type, ob.c[0] + ux * e * s, ob.c[1] + uy * e * s, -ux * s, -uy * s, type === 'football_goal' ? 2 : 3.5);
     } else if (a.kind === 'pool') {
-      const e = ob.a - 0.7;
-      put('pool_ladder', ob.c[0] + ux * e, ob.c[1] + uy * e, -ux, -uy, 1.2);
+      // On the water's edge at deck height, near a corner of the longest side (not a side cut by the tile border).
+      const { ring, inner, z } = poolDeck(a, hAt), S = t.bounds ? [t.bounds[0], t.bounds[2]] : [], T = t.bounds ? [t.bounds[1], t.bounds[3]] : [];
+      const cut = (p: XY, q: XY) => S.some((s) => Math.abs(p[0] - s) < 0.1 && Math.abs(q[0] - s) < 0.1) || T.some((s) => Math.abs(p[1] - s) < 0.1 && Math.abs(q[1] - s) < 0.1);
+      let best = -1, len = 0;
+      inner.forEach((p, i) => { const k = (i + 1) % inner.length, q = inner[k], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l > len && !cut(ring[i], ring[k])) { len = l; best = i; } });
+      if (best < 0) continue;
+      const p = inner[best], q = inner[(best + 1) % inner.length], sx = (q[0] - p[0]) / len, sy = (q[1] - p[1]) / len, d = Math.min(1.2, len / 2);
+      out.push(PROP_TYPES.indexOf('pool_ladder'), p[0] + sx * d, z, -(p[1] + sy * d), yawFor(-sy, sx), 0.9); // ccw: water on the left
     }
   }
   for (const b of t.bollards ?? []) put('bollard', b.x, b.y, 0, -1, 0.85);
@@ -89,5 +99,41 @@ export function propList(t: TileData & { lights?: Light[]; junctions?: Junction[
     const sx = (bx - ax) / l, sy = (by - ay) / l;
     put('railing', (ax + bx) / 2, (ay + by) / 2, sy, -sx, l);
   }
+  for (const e of t.play_equipment ?? []) {
+    const [dx, dy] = deg(e.facing);
+    if (e.type === 'slide' || e.type === 'swing') put(`playground_${e.type}`, e.x, e.y, dx, dy, e.type === 'slide' ? 3.2 : 2.3);
+  }
+  const line = (type: keyof typeof SECTION_M, pts: XY[]) => {
+    for (const [a, b] of sections(pts, SECTION_M[type])) put(type, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, b[1] - a[1], a[0] - b[0], hAt(b[0], b[1]) - hAt(a[0], a[1]));
+  };
+  for (const g of t.guardrails ?? []) line('guardrail', g.pts);
+  for (const f of t.wire_fences ?? []) line('fence_wire', f.pts);
   return new Float32Array(out);
 }
+
+/** Start and end of each fixed-length section along a line: runs between sharp corners (> 25 degrees) are filled
+ * end to end, the sections overlapping a little when the run is not a whole number of them (never stretched). */
+export function sections(pts: XY[], L: number): [XY, XY][] {
+  const p = pts.filter((q, i) => !i || Math.hypot(q[0] - pts[i - 1][0], q[1] - pts[i - 1][1]) > 0.01), out: [XY, XY][] = [];
+  for (let i = 0; i < p.length - 1;) {
+    const s = [0]; let j = i;
+    do { j++; s.push(s[s.length - 1] + Math.hypot(p[j][0] - p[j - 1][0], p[j][1] - p[j - 1][1])); }
+    while (j < p.length - 1 && Math.abs(turn(p[j - 1], p[j], p[j + 1])) < 0.44);
+    const T = s[s.length - 1], n = Math.max(1, Math.ceil(T / L - 0.02)), run = i;
+    const at = (d: number): XY => {
+      let k = 1; while (k < s.length - 1 && s[k] < d) k++;
+      const f = (d - s[k - 1]) / (s[k] - s[k - 1]), a = p[run + k - 1], b = p[run + k];
+      return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+    };
+    if (T >= L / 2) for (let k = 0; k < n; k++) {
+      const d = n > 1 ? ((T - L) * k) / (n - 1) : (T - L) / 2; // d < 0 or past the end: runs on straight
+      out.push([at(d), at(d + L)]);
+    }
+    i = j;
+  }
+  return out;
+}
+const turn = (a: XY, b: XY, c: XY) => {
+  const ux = b[0] - a[0], uy = b[1] - a[1], vx = c[0] - b[0], vy = c[1] - b[1];
+  return Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy);
+};
