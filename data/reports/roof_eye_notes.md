@@ -144,3 +144,17 @@ One line per building: id, what is wrong (read by eye; no footprint was changed)
 - w1083438459: outline offset about 3 m north of the roof
 - w1083513433: outline offset about 4 m south-east of the roof
 - w1083438481: outline offset about 4 m north of the roof
+- w1083513411: outline lies on paving, only partly over a flat structure, offset over 4 m
+- w1083438691: outline offset about 3 m north of the roof
+- w1083438718: outline offset about 3 m north-east of the roof
+- w1083438489: outline offset about 4 m north of the roof
+- w1083466430: building much larger than the outline
+- w1083438715: outline offset about 3 m north of the roof
+- w1083466465: outline offset about 3 m north of the roof
+- w1083466497: outline straddles two neighbouring roofs, shape differs
+- w1086910381: no building (yard with stored materials)
+- w1083116035: outline offset about 3 m north of the roof
+- w1083115975: outline offset about 3 m north of the roof
+- w1083115976: outline offset about 3 m north of the roof
+- w1083141836: outline offset about 3 m north of the roof
+- w1083211307: outline offset about 4 m north of the roof
