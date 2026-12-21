@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Pipeline check: no bus stop, street light, bollard or sidewalk centre line may lie inside a garden plot (plots[].ring minus holes), or walls would cut them off from the
-street. Exit 1 if any does. `--count` only prints the numbers. A point counts as inside when it is more than 0.15 m inside the outline (coordinates are rounded to 0.1 m);
+street. Exit 1 if any does. `--count` only prints the numbers. A point counts as inside when it is inside a plot or within 0.1 m of its outline (coordinates are rounded to 0.1 m);
 sidewalk centre lines are sampled every 1 m and counted per piece."""
 import os, sys
 from shapely.geometry import LineString, Point, Polygon
@@ -8,9 +8,10 @@ from shapely.strtree import STRtree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tilelib as L
 def plot_geoms(tiles):
-    g = [Polygon(p["ring"], p.get("holes") or []).buffer(0).buffer(-0.15) for T in tiles.values() for p in T["plots"]]
+    g = [Polygon(p["ring"], p.get("holes") or []).buffer(0) for T in tiles.values() for p in T["plots"]]
     return g, STRtree(g)
-def inside(g, t, p): return any(g[j].contains(p) for j in t.query(p))
+TOL = 0.1          # a point ON an outline counts as inside: walls are built on the line, and other point-in-polygon tests call it inside
+def inside(g, t, p): return any(g[j].distance(p) < TOL for j in t.query(p.buffer(TOL)))
 def counts(tiles):
     g, t = plot_geoms(tiles); out = {}
     for key in ("bus_stops", "lights", "bollards"):

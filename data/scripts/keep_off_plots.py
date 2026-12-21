@@ -15,15 +15,16 @@ def main():
     bl = [Polygon(b["ring"]) for T in tiles.values() for b in T["buildings"]]
     pt, at, bt = STRtree(plots), STRtree(asph), STRtree(bl)
     def hits(geoms, tree, p): return any(geoms[j].contains(p) for j in tree.query(p))
+    def near(p, d): return any(plots[j].distance(p) < d for j in pt.query(p.buffer(d)))
     moved = {"lights": 0, "bus_stops": 0, "bollards": 0}; stuck = []
     for k, T in tiles.items():
         for key in moved:
             for o in T.get(key, []):
                 p = Point(o["x"], o["y"])
-                if not hits(plots, pt, p): continue
+                if not near(p, 0.1): continue
                 for r in (x * 0.3 for x in range(1, 200)):
                     cand = [(o["x"] + r * math.cos(a * math.pi / 12), o["y"] + r * math.sin(a * math.pi / 12)) for a in range(24)]
-                    ok = [c for c in cand if not hits(plots, pt, Point(rnd(c[0]), rnd(c[1]))) and not hits(asph, at, Point(rnd(c[0]), rnd(c[1]))) and not hits(bl, bt, Point(rnd(c[0]), rnd(c[1])))]
+                    ok = [c for c in cand if not near(Point(rnd(c[0]), rnd(c[1])), 0.3) and not hits(asph, at, Point(rnd(c[0]), rnd(c[1]))) and not hits(bl, bt, Point(rnd(c[0]), rnd(c[1])))]
                     if ok: o["x"], o["y"] = rnd(ok[0][0]), rnd(ok[0][1]); o["moved"] = True; moved[key] += 1; break
                 else: stuck.append((key, o["x"], o["y"]))
     L.save_tiles(idx, tiles); print("moved out of plots:", moved, "| no free spot within 60 m:", len(stuck), stuck[:5])
