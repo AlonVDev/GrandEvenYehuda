@@ -798,6 +798,20 @@
 ],
 "form": "flat"
 },
+"w1083115955": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [],
+"form": "flat"
+},
+"w1083115956": {
+"colour": "red",
+"conf": 0.9,
+"extras": [
+"panels"
+],
+"form": "hipped"
+},
 "w1083115957": {
 "colour": "grey",
 "conf": 0.9,
@@ -833,6 +847,12 @@
 "form": "hipped"
 },
 "w1083115962": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [],
+"form": "flat"
+},
+"w1083115963": {
 "colour": "grey",
 "conf": 0.9,
 "extras": [],
@@ -890,6 +910,18 @@
 },
 "w1083116009": {
 "colour": "other",
+"conf": 0.75,
+"extras": [],
+"form": "flat"
+},
+"w1083116021": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [],
+"form": "flat"
+},
+"w1083116022": {
+"colour": "white",
 "conf": 0.75,
 "extras": [],
 "form": "flat"
@@ -988,6 +1020,38 @@
 "conf": 0.9,
 "extras": [],
 "form": "mixed"
+},
+"w1083141802": {
+"colour": "red",
+"conf": 0.9,
+"extras": [],
+"form": "gable"
+},
+"w1083141803": {
+"colour": "red",
+"conf": 0.9,
+"extras": [],
+"form": "gable"
+},
+"w1083141807": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [],
+"form": "flat"
+},
+"w1083141808": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"panels"
+],
+"form": "flat"
+},
+"w1083141815": {
+"colour": "brown",
+"conf": 0.4,
+"extras": [],
+"form": "unsure"
 },
 "w1083141865": {
 "colour": "brown",
@@ -1580,6 +1644,18 @@
 "extras": [],
 "form": "mixed"
 },
+"w1083211521": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [],
+"form": "gable"
+},
+"w1083211522": {
+"colour": "other",
+"conf": 0.4,
+"extras": [],
+"form": "unsure"
+},
 "w1083211523": {
 "colour": "red",
 "conf": 0.9,
@@ -1954,6 +2030,12 @@
 "extras": [],
 "form": "flat"
 },
+"w1083438619": {
+"colour": "brown",
+"conf": 0.75,
+"extras": [],
+"form": "gable"
+},
 "w1083438620": {
 "colour": "red",
 "conf": 0.4,
@@ -1998,6 +2080,48 @@
 "extras": [],
 "form": "hipped"
 },
+"w1083466402": {
+"colour": "red",
+"conf": 0.9,
+"extras": [],
+"form": "hipped"
+},
+"w1083466403": {
+"colour": "red",
+"conf": 0.9,
+"extras": [],
+"form": "hipped"
+},
+"w1083466517": {
+"colour": "grey",
+"conf": 0.75,
+"extras": [],
+"form": "flat"
+},
+"w1083466533": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [],
+"form": "flat"
+},
+"w1083466534": {
+"colour": "other",
+"conf": 0.4,
+"extras": [],
+"form": "unsure"
+},
+"w1083466535": {
+"colour": "red",
+"conf": 0.9,
+"extras": [],
+"form": "gable"
+},
+"w1083466536": {
+"colour": "red",
+"conf": 0.9,
+"extras": [],
+"form": "gable"
+},
 "w1083466537": {
 "colour": "red",
 "conf": 0.75,
@@ -2005,6 +2129,32 @@
 "panels"
 ],
 "form": "gable"
+},
+"w1083466538": {
+"colour": "white",
+"conf": 0.9,
+"extras": [],
+"form": "flat"
+},
+"w1083466539": {
+"colour": "brown",
+"conf": 0.9,
+"extras": [],
+"form": "hipped"
+},
+"w1083466540": {
+"colour": "red",
+"conf": 0.9,
+"extras": [
+"panels"
+],
+"form": "mixed"
+},
+"w1083466541": {
+"colour": "red",
+"conf": 0.9,
+"extras": [],
+"form": "hipped"
 },
 "w1083466544": {
 "colour": "other",
@@ -2058,14 +2208,46 @@
 "extras": [],
 "form": "hipped"
 },
+"w1083513309": {
+"colour": "white",
+"conf": 0.9,
+"extras": [],
+"form": "flat"
+},
 "w1083513310": {
 "colour": "red",
 "conf": 0.75,
 "extras": [],
 "form": "mixed"
 },
+"w1083513311": {
+"colour": "white",
+"conf": 0.9,
+"extras": [],
+"form": "flat"
+},
+"w1083513312": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"panels"
+],
+"form": "mixed"
+},
 "w1083513315": {
 "colour": "white",
+"conf": 0.9,
+"extras": [],
+"form": "flat"
+},
+"w1083513316": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [],
+"form": "flat"
+},
+"w1083513317": {
+"colour": "grey",
 "conf": 0.9,
 "extras": [],
 "form": "flat"
@@ -2227,6 +2409,26 @@
 "conf": 0.9,
 "extras": [],
 "form": "mixed"
+},
+"w1083513365": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"panels"
+],
+"form": "flat"
+},
+"w1083513366": {
+"colour": "red",
+"conf": 0.9,
+"extras": [],
+"form": "hipped"
+},
+"w1083513367": {
+"colour": "brown",
+"conf": 0.75,
+"extras": [],
+"form": "gable"
 },
 "w1083513369": {
 "colour": "white",
@@ -2436,6 +2638,12 @@
 "extras": [],
 "form": "hipped"
 },
+"w1083513443": {
+"colour": "red",
+"conf": 0.9,
+"extras": [],
+"form": "hipped"
+},
 "w1083513444": {
 "colour": "red",
 "conf": 0.9,
@@ -2448,6 +2656,12 @@
 "extras": [],
 "form": "hipped"
 },
+"w1083513449": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [],
+"form": "flat"
+},
 "w1083513451": {
 "colour": "red",
 "conf": 0.75,
@@ -2456,6 +2670,12 @@
 },
 "w1083513452": {
 "colour": "dark",
+"conf": 0.9,
+"extras": [],
+"form": "hipped"
+},
+"w1083513453": {
+"colour": "brown",
 "conf": 0.9,
 "extras": [],
 "form": "hipped"
@@ -2517,6 +2737,12 @@
 "panels"
 ],
 "form": "hipped"
+},
+"w1083513473": {
+"colour": "brown",
+"conf": 0.75,
+"extras": [],
+"form": "gable"
 },
 "w1083689762": {
 "colour": "red",
@@ -3240,6 +3466,12 @@
 "extras": [],
 "form": "hipped"
 },
+"w1087157971": {
+"colour": "white",
+"conf": 0.9,
+"extras": [],
+"form": "gable"
+},
 "w1087157972": {
 "colour": "brown",
 "conf": 0.9,
@@ -3251,6 +3483,44 @@
 "conf": 0.9,
 "extras": [],
 "form": "gable"
+},
+"w1087158134": {
+"colour": "brown",
+"conf": 0.9,
+"extras": [],
+"form": "gable"
+},
+"w1087158135": {
+"colour": "brown",
+"conf": 0.9,
+"extras": [],
+"form": "mixed"
+},
+"w1087158136": {
+"colour": "brown",
+"conf": 0.75,
+"extras": [],
+"form": "gable"
+},
+"w1087158137": {
+"colour": "white",
+"conf": 0.75,
+"extras": [],
+"form": "gable"
+},
+"w1087158138": {
+"colour": "grey",
+"conf": 0.75,
+"extras": [
+"panels"
+],
+"form": "flat"
+},
+"w1087158139": {
+"colour": "grey",
+"conf": 0.4,
+"extras": [],
+"form": "unsure"
 },
 "w1087158140": {
 "colour": "red",
@@ -3344,6 +3614,12 @@
 ],
 "form": "hipped"
 },
+"w1087158157": {
+"colour": "red",
+"conf": 0.9,
+"extras": [],
+"form": "gable"
+},
 "w1087158158": {
 "colour": "brown",
 "conf": 0.9,
@@ -3368,6 +3644,12 @@
 "extras": [],
 "form": "hipped"
 },
+"w1087158162": {
+"colour": "grey",
+"conf": 0.75,
+"extras": [],
+"form": "mixed"
+},
 "w1242495323": {
 "colour": "white",
 "conf": 0.9,
@@ -3382,6 +3664,30 @@
 "extras": [],
 "form": "gable"
 },
+"w1242495325": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [],
+"form": "flat"
+},
+"w1242495335": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [],
+"form": "flat"
+},
+"w1242495336": {
+"colour": "white",
+"conf": 0.9,
+"extras": [],
+"form": "flat"
+},
+"w1242495340": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [],
+"form": "flat"
+},
 "w1242495350": {
 "colour": "red",
 "conf": 0.9,
@@ -3393,6 +3699,12 @@
 "conf": 0.9,
 "extras": [],
 "form": "hipped"
+},
+"w1246002415": {
+"colour": "white",
+"conf": 0.9,
+"extras": [],
+"form": "flat"
 },
 "w1558367281": {
 "colour": "grey",

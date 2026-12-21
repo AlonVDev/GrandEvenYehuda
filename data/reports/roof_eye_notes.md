@@ -33,3 +33,19 @@ One line per building: id, what is wrong (read by eye; no footprint was changed)
 - w1083689792: outline offset about 3.5 m north of the roof
 - w1083513462: outline offset about 3 m south of the roof
 - w1083513451: outline mostly on the parking south of the roof, offset about 6 m
+- w1083513453: outline offset about 4 m south of the roof
+- w1083513317: outline offset about 3.5 m north of the roof
+- w1083513366: outline offset about 3 m south-east of the roof
+- w1242495325: outline offset about 4 m north of the roof
+- w1083513449: outline offset about 3 m south of the roof
+- w1242495335: outline offset about 3 m north-west of the roof
+- w1242495336: outline offset about 3.5 m north-west of the roof
+- w1242495340: outline offset about 5 m north-west of the roof
+- w1083466534: outline lies under trees beside a grey roof, offset or different building
+- w1083466535: outline offset about 3 m north-east of the roof
+- w1246002415: outline offset about 4 m north of the roof
+- w1087158139: outline mostly on trees, only partly over two small roofs
+- w1083141803: outline offset about 4 m north of the roof
+- w1083211522: no building visible (tree canopy and a pool cover)
+- w1083211521: outline offset about 5 m north of the roof
+- w1083141802: outline offset about 3 m north of the roof
