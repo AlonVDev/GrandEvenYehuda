@@ -166,3 +166,6 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 ## Rural props and more tree species (2026-12-21; `add_rural_props.py`, `add_tree_species.py`)
 - All `src: rule`, `conf: guess`: `poles[] {id, x, y, yaw, kind plain|mv, line, seq}` (829 plain, 274 mv on 229 lines; lamps face their road, one side per line; no wire crosses a building, none over 60 m), `play_equipment[] {type slide|swing, x, y, facing}` (19 playgrounds, 38 items), `guardrails[] {pts}` (90, trunk road edges, road on the right of pts), `wire_fences[] {pts}` (106, farmland next to roads).
 - `trees_sp` gained `pine` (682: forests, big park trees), `eucalyptus` (432: fields, main roads outside the centre) and `jacaranda` (219); nothing within 300 m of the start point changed.
+
+## Pool deck height (`scripts/add_pool_deck.py`)
+- Every `pool` area record has `deck_z` (metres above sea level): the highest terrain along the outline of all its pieces + 0.15 m, one value per pool, so a pool cut by a tile border has one deck. The game should use it instead of computing its own per piece.

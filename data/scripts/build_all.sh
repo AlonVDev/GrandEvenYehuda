@@ -36,6 +36,7 @@ $PY scripts/add_rural_props.py
 $PY scripts/add_tree_species.py
 if [ -f raw/landcover.json ]; then $PY scripts/add_landcover.py; else echo "skip add_landcover (run fetch_landcover.py)"; fi
 $PY scripts/add_plazas.py
+$PY scripts/add_pool_deck.py
 $PY scripts/keep_off_plots.py
 $PY scripts/check_plots.py
 $PY scripts/build_skyline.py
