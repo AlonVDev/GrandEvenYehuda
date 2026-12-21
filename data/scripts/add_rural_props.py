@@ -6,7 +6,7 @@ no source says where any of these stand.
    road, degrees counter-clockwise from east. Clear of gates, crossings, lights, trees, buildings, junctions and plots; a wire (consecutive seq) never crosses a building and is
    never longer than 60 m: otherwise a new `line` starts.
  play_equipment[] {type slide|swing, x, y, facing}: one of each in every playground with room (0.8 m inside the edge, 4 m apart, clear of trees).
- guardrails[] {pts}: both edges of trunk roads, away from junctions (bridges have their own parapets; no embankment data exists).
+ guardrails[] {pts}: both edges of trunk roads (road on the right walking along pts), away from junctions and other roads (bridges have their own parapets; no embankment data exists).
  wire_fences[] {pts}: farmland edges within 6 m of a road's asphalt, 0.5 m into the field."""
 import collections, hashlib, math, os, re, sys
 from shapely.geometry import LineString, MultiLineString, Point, Polygon
@@ -45,6 +45,16 @@ def main():
         if any(blds[j].distance(p) < 0.6 for j in bt.query(p.buffer(0.6))) or any(junc[j].contains(p) for j in jt.query(p)): return False
         if asph.contains(p): return False
         return not (near(gates, p, 2.5) or near(cross, p, 4.0) or near(lights, p, 2.5) or near(trees, p, 1.2))
+    car_lines = [LineString(r["pts"]) for r in roads]; car_way = [r["id"].split("_p")[0] for r in roads]; rt = STRtree(car_lines)
+    def toward_road(p, way):
+        """unit vector from p to the nearest car-road centreline, or None when another road is nearer than the pole's own (between carriageways, at a junction)"""
+        near_ = [(car_lines[j].distance(p), j) for j in rt.query(p.buffer(40))]
+        own = [t for t in near_ if car_way[t[1]] == way]
+        if not own: return None
+        d_own, j = min(own)
+        if min(near_)[0] < d_own - 0.01: return None
+        q = car_lines[j].interpolate(car_lines[j].project(p)); vx, vy = q.x - p.x, q.y - p.y; n_ = math.hypot(vx, vy)
+        return (vx / n_, vy / n_) if n_ > 0.1 else None
     def wire_ok(a, b):
         w = LineString([a, b])
         return w.length <= 60 and not any(blds[j].distance(w) < 0.5 for j in bt.query(w.buffer(0.5)))
@@ -83,9 +93,11 @@ def main():
                     p = ls.interpolate(ss); a = ls.interpolate(max(0, ss - 1)); b = ls.interpolate(min(ls.length, ss + 1))
                     tx, ty = b.x - a.x, b.y - a.y; tl = math.hypot(tx, ty) or 1; nx, ny = -ty / tl * sgn, tx / tl * sgn
                     q = Point(p.x + nx * off, p.y + ny * off)
-                    if tile_of(q.x, q.y) in tiles and clear(Point(rnd(q.x), rnd(q.y))): got = {"x": rnd(q.x), "y": rnd(q.y), "yaw": round(math.degrees(math.atan2(-ny, -nx)), 1), "kind": ptype, "src": "rule", "conf": "guess"}; break
+                    q = Point(rnd(q.x), rnd(q.y)); v = toward_road(q, way)
+                    if v and tile_of(q.x, q.y) in tiles and clear(q): got = {"x": q.x, "y": q.y, "yaw": round(math.degrees(math.atan2(v[1], v[0])), 1), "kind": ptype, "src": "rule", "conf": "guess"}; break
                 if got:
-                    if run and not wire_ok((run[-1]["x"], run[-1]["y"]), (got["x"], got["y"])): flush()
+                    turn_ = run and abs((got["yaw"] - run[-1]["yaw"] + 180) % 360 - 180) > 90      # the line turned back on itself: no cable across
+                    if run and (turn_ or not wire_ok((run[-1]["x"], run[-1]["y"]), (got["x"], got["y"]))): flush()
                     run.append(got)
                 else: flush()
                 s += step
@@ -129,7 +141,14 @@ def main():
         for side, sgn in (("left", 1), ("right", -1)):
             try: o = ls.offset_curve(sgn * (L.edge_off(r, side) + 0.6))
             except Exception: continue
-            n_rail += add_lines("guardrails", o.difference(jall.buffer(3)).difference(other))
+            cut = o.difference(jall.buffer(3)).difference(other)
+            for ln in lines_of(cut):
+                m = ln.interpolate(0.5, normalized=True); a_ = ln.interpolate(max(0, ln.length / 2 - 1)); b_ = ln.interpolate(min(ln.length, ln.length / 2 + 1))
+                q = ls.interpolate(ls.project(m))
+                jn = min(rt.query(m.buffer(40)), key=lambda j: car_lines[j].distance(m), default=None)
+                if jn is None or car_way[jn] != r["id"].split("_p")[0]: continue      # another road is nearer: a rail facing one of them turns its back on the other
+                if (b_.x - a_.x) * (q.y - m.y) - (b_.y - a_.y) * (q.x - m.x) > 0: ln = LineString(list(ln.coords)[::-1])      # the rail face is on the right of pts: put the road there
+                n_rail += add_lines("guardrails", ln)
     n_fence = 0
     zone = asph.buffer(6.0)
     for k, T in tiles.items():

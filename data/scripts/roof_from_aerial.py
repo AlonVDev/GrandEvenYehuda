@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Roof details from the cached GovMap orthophoto (Survey of Israel, 2026-11-11, zoom 20, ~0.126 m/px) for the PILOT area only. Re-runnable; reads only the local cache
-(raw/govmap/cache), never the network. Buildings without full imagery coverage are skipped. Raw imagery stays in raw/ (gitignored); only derived values are stored.
+"""Roof details from the cached GovMap orthophoto (Survey of Israel, 2026-11-11, zoom 20, ~0.126 m/px) for every building with complete imagery. Re-runnable; reads only the captured tiles
+(raw/govmap/ortho), never the network. A building without imagery keeps its earlier `aerial` result. Raw imagery stays in raw/ (gitignored); only derived values are stored.
 Per building (centroid inside the pilot box; footprint moved by the measured shift (-0.75 E, -1.25 N) m so it fits the image; roof = footprint eroded 0.5 m; shadow, vegetation
 and panel pixels dropped) the tile building gets `aerial: {src: "govmap", year: 2026, form: flat|hipped|gable|unknown, form_conf, color, roof_material, parapet, parapet_conf,
  pv_pct (share of the roof that is dark-blue solar panels), pv_blobs, heater_candidates, ac_candidates, extension (share of the 0.5-2 m ring outside the footprint that looks like the
@@ -8,7 +8,7 @@ and panel pixels dropped) the tile building gets `aerial: {src: "govmap", year: 
 It becomes the building's look (roof, roof_color, roof_material, `roof_src: "govmap"`, `roof_conf`) only if conf >= 0.6 and the building has no photo, osm or spec roof (those stay
 above GovMap). Form: red-tile pixels on >= 50% of the roof -> pitched clay tile; hipped vs gable from the brightness difference between the two halves along the long axis
 (gable: the same difference along the whole ridge; hipped: it fades at both ends); else flat (concrete or bitumen by brightness), parapet if the 0.15-0.55 m edge band differs in
-brightness from the interior. Red-tile blobs of 25 m2 or more with no footprint within 1.5 m go to reports/aerial_missing_candidates.csv (a list, nothing is added).
+brightness from the interior. The missing-building list (reports/aerial_missing_candidates.csv) is from the pilot run and is no longer rewritten.
 A heuristic with a confidence, not a survey; low-confidence cases go to the surveyor."""
 import csv, glob, json, math, os, re, sys
 import numpy as np
@@ -101,21 +101,44 @@ def analyse(poly, img, cov, tx0, ty0):
     out["conf"] = round(fconf * (1 - out["over_vegetation"]) * min(1.0, ok.sum() / 120), 2)
     return out
 
+ORTHO = L.D + "/raw/govmap/ortho"; _tiles = {}
+def tile_img(x, y):
+    """captured orthophoto tile (orto2026me, zoom 20) or None"""
+    if (x, y) not in _tiles:
+        p = f"{ORTHO}/{LAYER}/{Z}/{x}/{y}.jpg"
+        if len(_tiles) > 600: _tiles.clear()
+        _tiles[(x, y)] = np.asarray(Image.open(p).convert("RGB")) if os.path.exists(p) else None
+    return _tiles[(x, y)]
+
+def mosaic_for(poly):
+    """mosaic of the tiles round one building, or None when any of them is missing"""
+    x0, y0, x1, y1 = translate(poly, *SHIFT).buffer(3.0).bounds
+    (lo1, la1), (lo2, la2) = loc2ll.transform(x0, y0), loc2ll.transform(x1, y1); (xa, yb), (xb, ya) = px(lo1, la1), px(lo2, la2)
+    tx0, tx1, ty0, ty1 = int(xa // 256), int(xb // 256), int(ya // 256), int(yb // 256)
+    W, H = (tx1 - tx0 + 1) * 256, (ty1 - ty0 + 1) * 256; img = np.zeros((H, W, 3), np.uint8)
+    for x in range(tx0, tx1 + 1):
+        for y in range(ty0, ty1 + 1):
+            t = tile_img(x, y)
+            if t is None: return None
+            img[(y - ty0) * 256:(y - ty0 + 1) * 256, (x - tx0) * 256:(x - tx0 + 1) * 256] = t
+    return img, np.ones((H, W), bool), tx0, ty0
+
 def main():
-    mos = load_mosaic()
-    if mos is None: print("skip: no cached GovMap tiles (raw/govmap)"); return
-    img, cov, tx0, ty0 = mos
+    if not os.path.isdir(ORTHO): print("skip: no captured GovMap tiles (raw/govmap/ortho)"); return
     import improve_defaults; improve_defaults.main()      # reset rule looks first (a former GovMap roof is restyled by the rules), so a re-run starts clean
-    idx = L.load_index(); tiles = L.load_tiles(idx); done = skipped = applied = 0; stat = {}; byid = {}
+    idx = L.load_index(); tiles = L.load_tiles(idx); done = skipped = applied = 0; stat = {}; byid = {}; changed_form = 0
     for T in tiles.values():
         for b in T["buildings"]:
-            b.pop("aerial", None); b.pop("roof_conf", None)
-            c = Polygon(b["ring"]).centroid
-            if not (BOX[0] <= c.x <= BOX[2] and BOX[1] <= c.y <= BOX[3]): continue
-            r = analyse(Polygon(b["ring"]), img, cov, tx0, ty0)
-            if r is None: skipped += 1; continue
-            b["aerial"] = r; done += 1; byid[b["id"]] = b; stat[r.get("form")] = stat.get(r.get("form"), 0) + 1
+            poly = Polygon(b["ring"]); mos = mosaic_for(poly)
+            if mos is None:        # no imagery: keep any earlier result (the raw cache is not in git, the derived data is what survives)
+                if "aerial" not in b: skipped += 1; continue
+                r = b["aerial"]
+            else:
+                r = analyse(poly, *mos)
+                if r is None: skipped += 1; continue
+            b.pop("roof_conf", None); b["aerial"] = r; done += 1; byid[b["id"]] = b; stat[r.get("form")] = stat.get(r.get("form"), 0) + 1
             if r.get("conf", 0) >= 0.6 and r.get("form") in ("flat", "hipped", "gable") and b.get("roof_src") not in ("photo", "osm") and b["id"] not in SPEC:
+                changed_form += b["roof"] != r["form"]
                 b["roof"], b["roof_src"], b["roof_conf"] = r["form"], "govmap", r["conf"]
                 if r.get("color"): b["roof_color"] = r["color"]
                 if r.get("roof_material"): b["roof_material"] = r["roof_material"]
@@ -128,21 +151,7 @@ def main():
             if not b or b.get("roof_src") != "govmap": continue
             rr["roof"] = {"v": b["roof"], "src": "govmap", "conf": b["roof_conf"], "color": b.get("roof_color"), "material": b.get("roof_material")}; dirty = True
         if dirty: json.dump(R, open(f, "w"), ensure_ascii=False, separators=(",", ":"))
-    hsv = rgb_to_hsv(img.astype(float) / 255); red = ((hsv[..., 0] < 0.11) | (hsv[..., 0] > 0.96)) & (hsv[..., 1] > 0.35) & (hsv[..., 2] > 0.35) & cov
-    fpm = np.zeros(cov.shape, bool)
-    for T in tiles.values():
-        for b in T["buildings"]:
-            c = Polygon(b["ring"]).centroid
-            if BOX[0] - 30 <= c.x <= BOX[2] + 30 and BOX[1] - 30 <= c.y <= BOX[3] + 30: fpm |= mask_of(translate(Polygon(b["ring"]), *SHIFT).buffer(1.5), tx0, ty0, cov.shape)
-    red = ndi.binary_opening(red & ~fpm, iterations=2); lab, nb = ndi.label(red); rows = []
-    for i in range(1, nb + 1):
-        m = lab == i; a_ = m.sum() * MPP * MPP
-        if a_ < 25: continue
-        yy, xx = np.nonzero(m); X, Y = xx.mean() + tx0 * 256, yy.mean() + ty0 * 256; n_ = 2 ** Z * 256
-        lon = X / n_ * 360 - 180; lat = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * Y / n_)))); x, y = ll2loc.transform(lon, lat)
-        rows.append({"x": round(x - SHIFT[0], 1), "y": round(y - SHIFT[1], 1), "area_m2": round(a_)})
-    with open(L.D + "/reports/aerial_missing_candidates.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, ["x", "y", "area_m2"]); w.writeheader(); w.writerows(rows)
-    print(f"analysed {done} buildings (skipped {skipped} without imagery); forms {stat}; roof applied from GovMap on {applied}; missing-building red-roof candidates {len(rows)}")
+    msg = f"analysed {done} buildings (no imagery: {skipped}); forms {stat}; roof applied from GovMap on {applied} (form differs from the rule on {changed_form})"
+    open(L.D + "/reports/aerial_roofs.md", "w").write("# Roofs from the aerial photo (roof_from_aerial.py)\n" + msg + "\n"); print(msg)
 
 if __name__ == "__main__": main()

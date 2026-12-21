@@ -14,7 +14,7 @@ $PY scripts/apply_photo_facts.py
 $PY scripts/improve_heights.py
 if [ -f raw/gba_crop.json ]; then $PY scripts/improve_heights_gba.py; else echo "skip improve_heights_gba (run fetch_gba.py)"; fi
 $PY scripts/improve_defaults.py
-if [ -d raw/govmap/cache ]; then $PY scripts/roof_from_aerial.py; else echo "skip roof_from_aerial (no cached GovMap tiles)"; fi
+$PY scripts/roof_from_aerial.py
 if [ -f raw/overture_places.json ]; then $PY scripts/add_overture_places.py && $PY scripts/add_overture_english.py; else echo "skip add_overture_places (run fetch_overture_places.py)"; fi
 if [ -f raw/ring_overture.json ]; then $PY scripts/fill_ring_tiles.py; else echo "skip fill_ring_tiles (run fetch_ring_overture.py)"; fi
 $PY scripts/add_street_edges.py
