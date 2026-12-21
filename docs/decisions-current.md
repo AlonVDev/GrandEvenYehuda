@@ -46,9 +46,9 @@ something. Whoever adds a decision to the log updates the matching line here.
 - Buildings: as close to real as possible: exact footprints, specs from photos
   and facts (photos describe, never pasted on as textures). The building
   generator is the default.
-- Models: all our own, made by script (modeler). Sketchfab and other
-  model-site models are removed; code-built trees and props stand in. The
-  modeler starts after the GovMap API work (2026-12-19), council street first (its answers are in the log).
+- Models: all our own, made by script (modeler, tools/modeler/). Council
+  street done and live (trees, street furniture, landmark parts); step 5, the
+  rest of the town, started 2026-12-21. The council flag is a placeholder.
 - Shop signs: removed for good. Street-name poles stay. Protected ids stay,
   and nothing may target a real named business, person or place.
 - Real scale: player, buildings, trees and ground match real proportions
@@ -70,7 +70,7 @@ something. Whoever adds a decision to the log updates the matching line here.
 
 ## On hold or later
 - M3 driving: on hold until the owner is happy with the map.
-- Full GovMap capture, modeler plan, owner's photo walk, bus feed, weather,
+- Full GovMap capture, owner's photo walk, bus feed, weather,
   parcels, real-phone frame rates, device checklist: later.
 - Waiting on the owner's uploads: canopy ZIP and the Quaternius character pack
   to a GitHub release.
