@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tree species per tree by rule (realistic-world plan, map item 9). Re-runnable, after fix_tree_positions.py and add_plots.py.
-Tiles get `trees_sp` (parallel to `trees_v2`) and `ring_trees_sp` (parallel to `ring_trees_v2`): codes ficus, washingtonia (palm), canary (Canary Island date palm),
+Tiles get `trees_sp` (parallel to `trees_v2`) and `ring_trees_sp` (parallel to `ring_trees_v2`): codes ficus, washingtonia (palm), canary (Canary Island date palm), jacaranda, pine, eucalyptus (added 2026-12-21, see vary()),
 olive, cypress, citrus (garden fruit tree; the game may map it to olive if no citrus model ships). `trees_sp_src: "rule"` (all guesses, no species data exists).
 Context rules (hash of the tree position picks within a context; crown radius r from the canopy steers palms and cypress to small crowns):
 - avenue: within 9 m of the edge of a tertiary/secondary/primary/trunk road: r <= 2.6 -> washingtonia 45 canary 25 ficus 30; larger crowns -> ficus 80 olive 10 cypress 10;
@@ -40,6 +40,20 @@ def choose(ctx, rad, x, y):
         return pick([("ficus", 50), ("olive", 30), ("canary", 10), ("washingtonia", 10)], r)
     return pick([("ficus", 50), ("olive", 30), ("cypress", 20)], r)
 
+# Modest extra species (2026-12-21), rule only: no species evidence exists. The council street (300 m around the start point) is left as it was.
+def u2(x, y): return int(hashlib.md5(f"{x:.1f},{y:.1f}v".encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
+def kinds_of(areas, p): return {k for pg, k in areas if pg.contains(p)}
+def vary(s, ctx, rad, x, y, kinds):
+    d = ((x - 850) ** 2 + (y - 195) ** 2) ** 0.5
+    if d < 300: return s
+    r = u2(x, y)
+    if "forest" in kinds: return "pine" if r < 0.75 else "cypress" if r < 0.83 else "eucalyptus" if r < 0.92 else s
+    if "park" in kinds and rad >= 2.8: return "pine" if r < 0.25 else "jacaranda" if r < 0.32 else s
+    if ctx == "farm" and rad > 3.0: return "eucalyptus" if r < 0.30 else s
+    if ctx == "avenue" and d > 600 and rad > 3.0: return "eucalyptus" if r < 0.20 else s
+    if ctx in ("street", "avenue") and rad > 2.6: return "jacaranda" if r < 0.05 else s
+    return s
+
 def main():
     idx = L.load_index(); tiles = L.load_tiles(idx)
     roads = [(r, LineString(r["pts"])) for T in tiles.values() for r in T["roads"] if r["kind"] in CAR and not r.get("tunnel")]
@@ -62,7 +76,7 @@ def main():
                     kinds = {k for pg, k in areas if pg.contains(p)}
                     ctx = "cemetery" if "cemetery" in kinds else "park" if kinds & PARKISH else "wild" if kinds & WILD else "farm" if "farmland" in kinds else None
                 if ctx is None and any(plots[j].contains(p) for j in pt.query(p)): ctx = "garden"
-                s = choose(ctx or "other", rad, x, y); sp.append(s); cnt[s] += 1; ctxc[ctx or "other"] += 1
+                s = vary(choose(ctx or "other", rad, x, y), ctx or "other", rad, x, y, kinds_of(areas, p)); sp.append(s); cnt[s] += 1; ctxc[ctx or "other"] += 1
             T[out] = sp; T["trees_sp_src"] = "rule"
     L.save_tiles(idx, tiles); print(dict(cnt), dict(ctxc))
 

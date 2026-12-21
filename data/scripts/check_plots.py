@@ -14,7 +14,7 @@ TOL = 0.1          # a point ON an outline counts as inside: walls are built on 
 def inside(g, t, p): return any(g[j].distance(p) < TOL for j in t.query(p.buffer(TOL)))
 def counts(tiles):
     g, t = plot_geoms(tiles); out = {}
-    for key in ("bus_stops", "lights", "bollards"):
+    for key in ("bus_stops", "lights", "bollards", "poles"):
         items = [o for T in tiles.values() for o in T.get(key, [])]
         out[key] = (sum(inside(g, t, Point(o["x"], o["y"])) for o in items), len(items))
     sw = [s for T in tiles.values() for s in T["sidewalks"]]; bad = 0

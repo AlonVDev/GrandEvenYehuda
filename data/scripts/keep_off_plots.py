@@ -16,7 +16,7 @@ def main():
     pt, at, bt = STRtree(plots), STRtree(asph), STRtree(bl)
     def hits(geoms, tree, p): return any(geoms[j].contains(p) for j in tree.query(p))
     def near(p, d): return any(plots[j].distance(p) < d for j in pt.query(p.buffer(d)))
-    moved = {"lights": 0, "bus_stops": 0, "bollards": 0}; stuck = []
+    moved = {"lights": 0, "bus_stops": 0, "bollards": 0}       # poles are placed clear of plots by add_rural_props.py; stuck = []
     for k, T in tiles.items():
         for key in moved:
             for o in T.get(key, []):

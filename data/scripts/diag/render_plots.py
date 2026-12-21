@@ -15,6 +15,10 @@ for e in idx["tiles"]:
     for r in T["sidewalks"]: ax.plot(*zip(*r["pts"]), color="#d9d4c8", lw=max(1, r["w"] * 11 * 72 / (2 * h)), zorder=1, solid_capstyle="butt")
     for o in T.get("bus_stops", []): ax.plot([o["x"]], [o["y"]], "*", color="#ff6f00", ms=18, zorder=8)
     for o in T.get("lights", []): ax.plot([o["x"]], [o["y"]], "o", color="#ffd600", mec="k", ms=7, zorder=8)
+    for o in T.get("poles", []): ax.plot([o["x"]], [o["y"]], "^", color="#6d4c41", ms=9, mec="k", zorder=8)
+    for o in T.get("poles", []):
+        for q in T.get("poles", []):
+            if q["line"] == o["line"] and q["seq"] == o["seq"] + 1: ax.plot([o["x"], q["x"]], [o["y"], q["y"]], color="#6d4c41", lw=0.8, zorder=7)
     for o in T.get("bollards", []): ax.plot([o["x"]], [o["y"]], "s", color="#000", ms=3, zorder=8)
     for b in T["buildings"]: ax.add_patch(MP(b["ring"], fc="#c9b9a8", ec="#5d5248", lw=0.7, zorder=3))
     for p in T.get("plots", []):

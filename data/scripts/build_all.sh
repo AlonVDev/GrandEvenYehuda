@@ -32,6 +32,7 @@ $PY scripts/add_kerbs.py
 $PY scripts/add_lights.py
 $PY scripts/add_street_furniture.py
 $PY scripts/add_bus_stops.py
+$PY scripts/add_rural_props.py
 $PY scripts/add_tree_species.py
 if [ -f raw/landcover.json ]; then $PY scripts/add_landcover.py; else echo "skip add_landcover (run fetch_landcover.py)"; fi
 $PY scripts/add_plazas.py
