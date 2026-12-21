@@ -57,3 +57,16 @@ One line per building: id, what is wrong (read by eye; no footprint was changed)
 - w1083513347: outline offset about 5 m north of the roof
 - w1083689771: empty lot (bare ground), no building
 - w1242495341: outline offset about 4 m north of the roof
+- w1083513465: outline offset about 3 m south of the roof
+- w1083513464: outline offset about 3 m south of the roof
+- w1083513467: no building (empty pool or tank and bare ground)
+- w1242495337: outline offset about 4 m north of the roof
+- w1242495338: outline offset about 4 m north-east of the roof
+- w1242495339: outline offset about 5 m north-west of the roof
+- w1087158236: outline mostly on vegetation around a small white shed
+- w1087158238: outline offset about 3 m south-west and misses the east wing
+- w1083116051: outline offset about 3 m north-east of the roof
+- w1083116049: outline offset about 3 m north-west of the roof, trees over it
+- w1083116007: outline offset about 3 m north of the roof
+- w1083116004: outline offset about 3 m north of the roof
+- w1083116040: outline offset about 4 m north-west of the roof
