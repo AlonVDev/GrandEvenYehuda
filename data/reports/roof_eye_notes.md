@@ -158,3 +158,25 @@ One line per building: id, what is wrong (read by eye; no footprint was changed)
 - w1083115976: outline offset about 3 m north of the roof
 - w1083141836: outline offset about 3 m north of the roof
 - w1083211307: outline offset about 4 m north of the roof
+- w1083211299: outline offset about 3 m north of the roof
+- w1083211304: outline offset about 3 m north of the roof
+- w1083211310: outline offset about 3 m north-east of the roof, roof larger than outline
+- w1083211389: outline offset about 4 m north of the roof
+- w1083211300: outline offset about 3 m north of the roof
+- w1083211303: outline offset about 4 m north of the roof
+- w1082901588: outline offset about 3 m south-east of the roof
+- w1082901593: outline offset about 3 m south of the roof
+- w1242495328: outline offset about 4 m north of the roof
+- w1242495330: outline offset about 4 m north of the roof
+- w1242495329: outline offset about 4 m north of the roof
+- w1083513429: building under construction (open walls), roof not final
+- w1083438688: building under construction (steel frame), no roof yet
+- w1083438681: outline offset about 3 m north of the roof
+- w1083438682: outline offset about 3 m north of the roof
+- w1083513476: outline offset about 4 m north of the roof
+- w1083466504: sheds under a tree, outline shape differs
+- w1086910379: outline offset about 3 m north of the roof
+- w1242495331: outline offset about 5 m north of the roof
+- w1242495349: outline offset about 6 m north, mostly over the gap between two buildings
+- w1242495343: outline offset about 4 m north of the roof
+- w1242495342: outline offset about 5 m north of the roof
