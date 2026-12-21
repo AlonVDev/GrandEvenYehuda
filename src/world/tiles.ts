@@ -59,7 +59,7 @@ const NONE = new Float32Array(0);
 function stripMesh(m: TileMesh) {
   const r = m.roads, s = m.surfaces;
   m.roads = { pos: NONE, normal: NONE, color: NONE, uv: NONE, road: NONE, road2: NONE } as typeof r;
-  m.surfaces = { surf: { ...s.surf, normal: NONE, color: NONE, uv: NONE, layer: NONE, pitch: NONE, sport: NONE }, water: { pos: NONE, uv: NONE } };
+  m.surfaces = { surf: { ...s.surf, normal: NONE, color: NONE, uv: NONE, layer: NONE, pitch: NONE, sport: NONE }, water: { pos: NONE, uv: NONE, color: NONE } };
   m.buildings = { ...m.buildings, normal: NONE, color: NONE, uv: NONE, layer: NONE, win: NONE, win2: NONE };
   m.ground = { ...m.ground, uv: NONE as unknown as Float32Array, cls: undefined };
   if (m.signs) m.signs = { ...m.signs, pos: NONE, uv: NONE };
@@ -105,7 +105,7 @@ export class World {
   /** Road material (streets/material.ts), set by main. */
   roadMat: THREE.Material = new THREE.MeshLambertMaterial({ vertexColors: true });
   surfMat: THREE.Material = new THREE.MeshLambertMaterial({ vertexColors: true });
-  waterMat: THREE.Material = new THREE.MeshLambertMaterial({ color: '#2b5a66' });
+  waterMat: THREE.Material = new THREE.MeshLambertMaterial({ vertexColors: true });
   /** Worker ms for buildings, last tile and last detail pass (?debug). */
   workerMs = { tile: 0, detail: 0, grass: 0 };
   private detailInflight = new Set<string>();
@@ -242,7 +242,7 @@ export class World {
     if (m.roads.pos.length) add(new THREE.Mesh(geometry(m.roads.pos, { normal: [m.roads.normal, 3], color: [m.roads.color, 3], aRUv: [m.roads.uv, 2], aRoad: [m.roads.road, 4], aRoad2: [m.roads.road2, 2] }), this.roadMat));
     const sf = m.surfaces.surf, wt = m.surfaces.water;
     if (sf.pos.length) add(new THREE.Mesh(geometry(sf.pos, { normal: [sf.normal, 3], color: [sf.color, 3], aUvm: [sf.uv, 2], aLayer: [sf.layer, 1], aPitch: [sf.pitch, 4], aSport: [sf.sport, 1] }), this.surfMat));
-    if (wt.pos.length) { const wg = geometry(wt.pos, { uv: [wt.uv, 2] }); wg.computeVertexNormals(); add(new THREE.Mesh(wg, this.waterMat)); }
+    if (wt.pos.length) { const wg = geometry(wt.pos, { uv: [wt.uv, 2], color: [wt.color, 3] }); wg.computeVertexNormals(); add(new THREE.Mesh(wg, this.waterMat)); }
     const bmesh = m.buildings.pos.length ? add(new THREE.Mesh(buildingGeometry(m.buildings), this.buildingMat), false) : undefined;
     if (m.buildMs != null) this.workerMs.tile = m.buildMs;
     let smesh: THREE.Mesh | undefined;

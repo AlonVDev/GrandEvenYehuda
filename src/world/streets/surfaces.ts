@@ -14,23 +14,33 @@ type V3 = [number, number, number];
 export const SPORT: Record<string, number> = { football: 1, soccer: 1, basketball: 2, tennis: 3 };
 
 export interface SurfArrays { pos: Float32Array; normal: Float32Array; color: Float32Array; uv: Float32Array; layer: Float32Array; pitch: Float32Array; sport: Float32Array }
-export interface WaterArrays { pos: Float32Array; uv: Float32Array }
+export interface WaterArrays { pos: Float32Array; uv: Float32Array; /** pools light blue, ponds dark */ color: Float32Array }
 
-/** Pool deck height (top of the coping) and the pool's inner outline, where the water starts. */
+/** Pool deck height (top of the coping), the pool's inner outline, where the water starts, and the foot of the
+ * deck's outer face: below the lowest ground along the outline (sampled every <= 1 m), so nothing floats on a slope. */
 export function poolDeck(a: { ring: XY[] }, hAt: (x: number, y: number) => number) {
   const ring = ccw(a.ring);
-  return { ring, z: Math.max(...ring.map((p) => hAt(p[0], p[1]))) + 0.15, inner: inset(ring, 0.6) };
+  let lo = Infinity, hi = -Infinity;
+  ring.forEach((p, i) => {
+    const q = ring[(i + 1) % ring.length], n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1])));
+    for (let k = 0; k < n; k++) { const h = hAt(p[0] + ((q[0] - p[0]) * k) / n, p[1] + ((q[1] - p[1]) * k) / n); lo = Math.min(lo, h); hi = Math.max(hi, h); }
+  });
+  return { ring, z: hi + 0.15, inner: inset(ring, 0.6), foot: lo - 0.3 };
 }
+
+const POOL = rgb('#58b9cf'), POND = rgb('#2b5a66');
 
 class Out {
   pos: number[] = []; nor: number[] = []; col: number[] = []; uv: number[] = []; layer: number[] = []; pitch: number[] = []; sport: number[] = [];
+  /** Texture steep faces by height (else they take the ground plan's coordinates and smear). */
+  walls = false;
   tri(a: V3, b: V3, c: V3, col: [number, number, number], layer: number, local?: (p: V3) => [number, number], ext: [number, number] = [0, 0], sport = 0) {
     const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
     let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
     const l = Math.hypot(nx, ny, nz); if (l < 1e-9) return; nx /= l; ny /= l; nz /= l;
     for (const p of [a, b, c]) {
       this.pos.push(p[0], p[2], -p[1]); this.nor.push(nx, nz, -ny); this.col.push(...col);
-      this.uv.push(p[0], p[1] + p[2] * 0.0); this.layer.push(layer);
+      if (this.walls && Math.abs(nz) < 0.3) this.uv.push(p[0] * -ny + p[1] * nx, p[2]); else this.uv.push(p[0], p[1]); this.layer.push(layer);
       const lp = local ? local(p) : [0, 0]; this.pitch.push(lp[0], lp[1], ext[0], ext[1]); this.sport.push(sport);
     }
   }
@@ -76,7 +86,7 @@ const shade = (c: [number, number, number], k: number): [number, number, number]
 const hash = (s: string) => { let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) | 0; return Math.abs(h % 1000) / 1000; };
 
 export function surfaces(t: TileData, hAt: Height, layers: Layers = DEFAULT_LAYERS): { surf: SurfArrays; water: WaterArrays } {
-  const o = new Out(), wpos: number[] = [], wuv: number[] = [];
+  const o = new Out(), wpos: number[] = [], wuv: number[] = [], wcol: number[] = [];
   const L = (k: string) => layers[k] ?? 0;
   const white: [number, number, number] = [1, 1, 1];
   for (const a of t.areas as (Area & { surface?: string; sport_guess?: string })[]) {
@@ -93,34 +103,36 @@ export function surfaces(t: TileData, hAt: Height, layers: Layers = DEFAULT_LAYE
       const k = hash(a.id), col = rgb(k < 0.4 ? '#b5523f' : k < 0.7 ? '#4f8a4a' : '#3f6d9c');
       slab(o, a, hAt, 0.05, col, L('playground_rubber'));
     } else if (a.kind === 'pool') {
-      const { ring, z, inner } = poolDeck(a, hAt), deep = z - 1.5;
+      const { ring, z, inner, foot } = poolDeck(a, hAt), deep = z - 1.5;
+      o.walls = true;
       const coping = rgb('#e8e2d6'), tiles = rgb('#ffffff');
       // Coping strip, basin walls, floor, water.
       ring.forEach((p, i) => {
         const q = ring[(i + 1) % ring.length], pi = inner[i], qi = inner[(i + 1) % inner.length];
         o.tri([p[0], p[1], z], [q[0], q[1], z], [qi[0], qi[1], z], coping, L('paving_slab'));
         o.tri([p[0], p[1], z], [qi[0], qi[1], z], [pi[0], pi[1], z], coping, L('paving_slab'));
-        o.tri([p[0], p[1], z - 0.6], [q[0], q[1], z - 0.6], [q[0], q[1], z], shade(coping, 0.85), L('paving_slab'));
-        o.tri([p[0], p[1], z - 0.6], [q[0], q[1], z], [p[0], p[1], z], shade(coping, 0.85), L('paving_slab'));
+        o.tri([p[0], p[1], foot], [q[0], q[1], foot], [q[0], q[1], z], shade(coping, 0.85), L('paving_slab'));
+        o.tri([p[0], p[1], foot], [q[0], q[1], z], [p[0], p[1], z], shade(coping, 0.85), L('paving_slab'));
         // basin wall faces inwards
         o.tri([qi[0], qi[1], deep], [pi[0], pi[1], deep], [pi[0], pi[1], z], tiles, L('pool_tiles'));
         o.tri([qi[0], qi[1], deep], [pi[0], pi[1], z], [qi[0], qi[1], z], tiles, L('pool_tiles'));
       });
       for (const [p, q, r] of triangulate(inner)) o.tri([p[0], p[1], deep], [q[0], q[1], deep], [r[0], r[1], deep], tiles, L('pool_tiles'));
-      for (const [p, q, r] of triangulate(inner)) for (const s of [p, q, r]) { wpos.push(s[0], z - 0.2, -s[1]); wuv.push(s[0], s[1]); }
+      for (const [p, q, r] of triangulate(inner)) for (const s of [p, q, r]) { wpos.push(s[0], z - 0.2, -s[1]); wuv.push(s[0], s[1]); wcol.push(...POOL); }
+      o.walls = false;
     } else if (a.kind === 'water') {
       const ring = ccw(a.ring), z = Math.min(...ring.map((p) => hAt(p[0], p[1]))) + 0.05;
-      for (const [p, q, r] of triangulate(ring, a.holes)) for (const s of [p, q, r]) { wpos.push(s[0], z, -s[1]); wuv.push(s[0], s[1]); }
+      for (const [p, q, r] of triangulate(ring, a.holes)) for (const s of [p, q, r]) { wpos.push(s[0], z, -s[1]); wuv.push(s[0], s[1]); wcol.push(...POND); }
     }
   }
   sidewalksAndKerbs(o, t, hAt, L);
   crossingsAndIslands(o, t, hAt, L);
   void centroid;
-  return { surf: o.out(), water: { pos: new Float32Array(wpos), uv: new Float32Array(wuv) } };
+  return { surf: o.out(), water: { pos: new Float32Array(wpos), uv: new Float32Array(wuv), color: new Float32Array(wcol) } };
 }
 
 export const surfTransfer = (s: { surf: SurfArrays; water: WaterArrays }) =>
-  [...Object.values(s.surf).map((a) => a.buffer), s.water.pos.buffer, s.water.uv.buffer];
+  [...Object.values(s.surf).map((a) => a.buffer), s.water.pos.buffer, s.water.uv.buffer, s.water.color.buffer];
 
 /** Points every <= 3 m along a polyline, with the distance along it. */
 function resample(pts: XY[], step = 3) {

@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
+import { pointInRing } from '../geom.ts';
+import { terrainFn } from '../mesher.ts';
 import type { TileData } from '../types.ts';
-import { surfaces } from './surfaces.ts';
+import { poolDeck, surfaces } from './surfaces.ts';
 
 const base = { v: 1, ix: 0, iy: 0, bounds: [0, 0, 256, 256], roads: [], sidewalks: [], buildings: [], pois: [], terrain: { n: 33, cm: new Array(33 * 33).fill(5000) } } as unknown as TileData;
 const sq = (x: number, y: number, w: number, h: number): [number, number][] => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
@@ -20,4 +23,20 @@ test('pitch, playground, pool and water make finite surfaces; the pool has a bas
   assert.ok(Math.min(...ys) < 49, 'basin floor under the ground');
   assert.ok(surf.sport.some((s) => s === 1), 'football lines');
   for (let i = 0; i < surf.normal.length; i += 3) assert.ok(Math.abs(Math.hypot(surf.normal[i], surf.normal[i + 1], surf.normal[i + 2]) - 1) < 1e-4);
+});
+
+test('pools in the data: the deck face reaches below the ground all round, the basin stays inside the deck', () => {
+  const dir = new URL('../../../data/chunks/', import.meta.url);
+  let n = 0;
+  for (const f of readdirSync(dir).filter((x) => /^c_/.test(x))) {
+    const t = JSON.parse(readFileSync(new URL(f, dir), 'utf8')) as TileData, h = terrainFn(t);
+    for (const a of t.areas) if (a.kind === 'pool') {
+      n++;
+      const { ring, inner, z, foot } = poolDeck(a, h);
+      ring.forEach((p, i) => { const q = ring[(i + 1) % ring.length]; for (let k = 0; k <= 20; k++) { const g = h(p[0] + ((q[0] - p[0]) * k) / 20, p[1] + ((q[1] - p[1]) * k) / 20); assert.ok(foot < g - 0.1 && z > g, `${f} ${a.id}`); } });
+      for (const p of inner) assert.ok(pointInRing(p[0], p[1], ring), `${f} ${a.id} basin corner ${p} outside the deck`);
+      if (process.env.POOLS) console.log(f, a.id, 'deck above lowest ground', (z - foot - 0.3).toFixed(2), 'm');
+    }
+  }
+  assert.ok(n > 0);
 });

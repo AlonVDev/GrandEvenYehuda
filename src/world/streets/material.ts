@@ -127,7 +127,7 @@ float ln(float x, float w) { float px = fwidth(x) * 0.75 + 1e-4; return 1.0 - sm
 
 /** Water: dark green-blue, glossy, with a moving normal map (call tick each frame). */
 export function createWaterMaterial(modelsUrl: string, high: boolean) {
-  const mat = new THREE.MeshStandardMaterial({ color: '#2b5a66', roughness: 0.06, metalness: 0.1, side: THREE.DoubleSide });
+  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.06, metalness: 0.1, side: THREE.DoubleSide });
   new THREE.TextureLoader().load(`${modelsUrl}ground/${high ? 512 : 256}/water_n.jpg`, (t) => {
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 6, 1 / 6);
     mat.normalMap = t; mat.normalScale.set(0.5, 0.5); mat.needsUpdate = true;
