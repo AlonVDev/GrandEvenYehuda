@@ -3,6 +3,11 @@
 The coder never edits data/. Each request has a priority and the milestone that needs it.
 
 ## Open
+9. **Tile fields for the new props** (2026-12-21). The game already reads these; each is optional, positions in local metres, angles in degrees counter-clockwise from east (like `bus_stops[].facing`), `src: "rule"` where guessed.
+   - `play_equipment[] {type: "slide"|"swing", x, y, facing}`: facing = where the slide runs down to / the swing swings. Footprint: slide 1.6 x 4.6 m, swing 3.5 x 1.6 m.
+   - `guardrails[] {pts}`: tiled in 4 m sections, the rail face is on the RIGHT walking along `pts` (put the road on that side).
+   - `wire_fences[] {pts}`: tiled in 3 m sections. Lines or straight runs shorter than half a section are skipped.
+   - `poles[] {id, x, y, yaw, kind: "plain"|"mv", line, seq}`: yaw = where the lamp side faces, so square to the line and towards the road; keep it on the same side along a line, or the cables cross. Consecutive `seq` on one `line` are joined, also across tile borders, up to 120 m. Each pole goes in one tile only.
 
 ## Done
 8. **English names for Overture shop signs** (done 2026-12-14, `add_overture_english.py`): 92 Hebrew-only POIs checked against Overture rules/common/brand names and nearby OSM name:en; only 3 had a real English name (`name_en` + `name_en_src`), 89 stay Hebrew (no invented translations).
