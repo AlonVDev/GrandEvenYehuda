@@ -6,11 +6,13 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { edgeFog } from './edgefog.ts';
 import { LIGHT_TYPES, PROP_STRIDE, PROP_TYPES, SECTION_M } from './props.ts';
+import { type Pole, type WirePoint, spans, wireLines } from './wires.ts';
 import { NIGHT } from './buildings/material.ts';
 
 const NLAMPS = 24;
 /** Models placed by their own origin instead of the centre of their feet. */
-const OWN_ORIGIN = new Set<string>(['pool_ladder', 'playground_slide', 'playground_swing', 'guardrail', 'fence_wire']);
+const OWN_ORIGIN = new Set<string>(['pool_ladder', 'playground_slide', 'playground_swing', 'guardrail', 'fence_wire', 'power_pole', 'power_pole_mv']);
+const MV = PROP_TYPES.indexOf('power_pole_mv');
 const Z = new THREE.Vector3(0, 0, 1);
 /** Nearest street lamps to the camera (x, data y, radius, on 0/1) for the ground, road and surface shaders. */
 export const LAMPS = { uLamps: { value: Array.from({ length: NLAMPS }, () => new THREE.Vector4(1e9, 1e9, 1, 0)) }, uNight: NIGHT };
@@ -21,7 +23,7 @@ vec3 lampLight(vec2 p) { float s = 0.0; for (int i = 0; i < ${NLAMPS}; i++) { ve
 `;
 
 interface Model { geo: THREE.BufferGeometry; mat: THREE.Material; height: number; heads: THREE.Vector3[]; front: number; /** metric model (manifest scaleToMeters 1): drawn at its own size */ metric?: boolean; /** length along x (railings are stretched to their segment) */ length?: number }
-interface PropEntry { lods: Record<string, { file: string }>; scaleToMeters?: number; front?: string; heads?: number[][] }
+interface PropEntry { lods: Record<string, { file: string }>; scaleToMeters?: number; front?: string; heads?: number[][]; wires?: WirePoint[] }
 interface Kind { near: Model | null; far: Model | null; meshes: Map<Model, THREE.InstancedMesh> }
 
 export class PropSystem {
@@ -34,6 +36,10 @@ export class PropSystem {
   private m = new THREE.Matrix4(); private q = new THREE.Quaternion(); private tilt = new THREE.Quaternion(); private s = new THREE.Vector3(); private p = new THREE.Vector3();
   private up = new THREE.Vector3(0, 1, 0);
   private high: boolean;
+  /** Cables: one line mesh per tile, owned by the tile of each span's first pole; rebuilt when a neighbour tile adds spans. */
+  private wires = new Map<Pole[], { mesh: THREE.LineSegments; n: number; box: THREE.Box3 }>();
+  private wirePoints: Record<Pole['kind'], WirePoint[]> = { plain: [], mv: [] };
+  private wireMat = edgeFog(new THREE.LineBasicMaterial({ color: '#1c1d1f' }));
 
   constructor(high: boolean) {
     this.high = high;
@@ -45,7 +51,8 @@ export class PropSystem {
   }
 
   async load(manifest: { props?: Record<string, unknown>; landmarkParts?: Record<string, PropEntry>; partNames?: string[] }, modelsUrl: string) {
-    const loader = new GLTFLoader();
+    const loader = new GLTFLoader(), pp = manifest.props as Record<string, PropEntry> | undefined;
+    this.wirePoints = { plain: pp?.power_pole?.wires ?? [], mv: pp?.power_pole_mv?.wires ?? [] };
     // Landmark parts: near (phone on Low) model only, so they are drawn within the near band; placed as is.
     await Promise.all((manifest.partNames ?? []).map(async (name, k) => {
       const e = manifest.landmarkParts?.[name];
@@ -73,12 +80,13 @@ export class PropSystem {
     this.ready = true; this.since = 1;
   }
 
-  update(dt: number, camera: THREE.Vector3, tiles: Iterable<Float32Array>) {
+  update(dt: number, camera: THREE.Vector3, tiles: Iterable<Float32Array>, poles: Iterable<Pole[]> = []) {
     if (!this.ready) return;
     this.glow.visible = NIGHT.value > 0.02;
     this.since += dt;
     if (this.since < 0.3 && camera.distanceToSquared(this.last) < 9) return;
     this.since = 0; this.last.copy(camera);
+    this.updateWires(camera, [...poles]);
     const n2 = this.nearDist ** 2, f2 = this.farDist ** 2;
     const lists = this.kinds.map(() => ({ near: [] as number[], far: [] as number[] }));
     const src: Float32Array[] = [], lamps: { d: number; x: number; y: number; r: number }[] = [];
@@ -88,7 +96,7 @@ export class PropSystem {
         const k = arr[i] | 0, dx = arr[i + 1] - camera.x, dz = arr[i + 3] - camera.z, d2 = dx * dx + dz * dz;
         if (!this.kinds[k] || d2 > f2) continue;
         (d2 < n2 ? lists[k].near : lists[k].far).push(a, i);
-        if (LIGHT_TYPES.has(k)) lamps.push({ d: d2, x: arr[i + 1], y: -arr[i + 3], r: arr[i + 5] * 1.6 });
+        if (LIGHT_TYPES.has(k)) lamps.push({ d: d2, x: arr[i + 1], y: -arr[i + 3], r: (k === MV ? 7 : arr[i + 5]) * 1.6 }); // its lamp hangs at 7 m
       }
     }
     let glows = 0;
@@ -108,7 +116,7 @@ export class PropSystem {
         for (let j = 0; j < n; j++) {
           const arr = src[list[j * 2]], i = list[j * 2 + 1];
           // Lights take the data height; other metric models keep their size; railings stretch to the segment.
-          const sc = LIGHT_TYPES.has(k) || !model.metric ? arr[i + 5] / model.height : 1;
+          const sc = (LIGHT_TYPES.has(k) && k !== MV) || !model.metric ? arr[i + 5] / model.height : 1;
           this.p.set(arr[i + 1], arr[i + 2], arr[i + 3]); this.q.setFromAxisAngle(this.up, arr[i + 4] - model.front);
           const sec = SECTION_M[PROP_TYPES[k] as keyof typeof SECTION_M]; // tiled sections follow the slope
           if (sec) this.q.multiply(this.tilt.setFromAxisAngle(Z, Math.atan(arr[i + 5] / sec)));
@@ -126,6 +134,26 @@ export class PropSystem {
     this.glow.count = glows; this.glow.instanceMatrix.needsUpdate = true;
     lamps.sort((a, b) => a.d - b.d);
     LAMPS.uLamps.value.forEach((v, i) => { const l = lamps[i]; if (l) v.set(l.x, l.y, l.r, 1); else v.set(1e9, 1e9, 1, 0); });
+  }
+
+  private updateWires(camera: THREE.Vector3, lists: Pole[][]) {
+    const owner = new Map<Pole, Pole[]>();
+    if (!lists.length && !this.wires.size) return;
+    for (const l of lists) for (const p of l) owner.set(p, l);
+    const per = new Map<Pole[], [Pole, Pole][]>();
+    for (const s of spans(owner.keys())) { const o = owner.get(s[0])!; per.set(o, [...(per.get(o) ?? []), s]); }
+    for (const [k, w] of this.wires) if (!per.has(k)) { this.group.remove(w.mesh); w.mesh.geometry.dispose(); this.wires.delete(k); }
+    for (const [l, list] of per) {
+      let w = this.wires.get(l);
+      if (!w || w.n !== list.length) {
+        if (w) { this.group.remove(w.mesh); w.mesh.geometry.dispose(); }
+        const geo = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(wireLines(list, this.wirePoints, this.high ? 8 : 5), 3));
+        geo.computeBoundingBox(); geo.computeBoundingSphere();
+        w = { mesh: new THREE.LineSegments(geo, this.wireMat), n: list.length, box: geo.boundingBox! };
+        this.wires.set(l, w); this.group.add(w.mesh);
+      }
+      w.mesh.visible = w.box.distanceToPoint(camera) < this.nearDist;
+    }
   }
 }
 

@@ -179,7 +179,7 @@ renderer.setAnimationLoop((now) => {
   follow.update(dt, a, player.model.position);
   treeSys.update(dt, camera.position, world.treeArrays());
   grass.update(dt, camera.position, world.grassArrays());
-  propSys.update(dt, camera.position, world.propArrays());
+  propSys.update(dt, camera.position, world.propArrays(), world.poleLists());
   player.model.visible = !follow.firstPerson; // first person: no body in the way
   skyDome.position.copy(camera.position);
   sun.target.position.copy(player.model.position);

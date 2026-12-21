@@ -93,6 +93,8 @@ export class World {
   *grassArrays() { for (const t of this.loaded.values()) if (t.grass && t.group.visible) yield t.grass; }
   /** Street furniture of the tiles in view (propsys.ts). */
   *propArrays() { for (const t of this.loaded.values()) if (t.group.visible && t.mesh.props?.length) yield t.mesh.props; }
+  /** Electricity poles per tile in view (cables: propsys.ts). */
+  *poleLists() { for (const t of this.loaded.values()) if (t.group.visible && t.mesh.poles.length) yield t.mesh.poles; }
   *treeArrays() { for (const t of this.loaded.values()) if (t.group.visible && t.mesh.trees.length) yield t.mesh.trees; }
   /** Tiles within this distance get the near-player building details (generator L0). */
   detailRadius = 1;

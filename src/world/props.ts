@@ -4,12 +4,13 @@
 import { orientedBox } from './geom.ts';
 import { poolDeck } from './streets/surfaces.ts';
 import type { TileData, XY } from './types.ts';
+import type { Pole, PoleData } from './wires.ts';
 
-export const PROP_TYPES = ['street_light_single', 'street_light_double', 'traffic_light', 'ped_light', 'bus_shelter', 'bus_pole', 'bench', 'bin_green', 'football_goal', 'basketball_hoop', 'pool_ladder', 'street_light_gooseneck', 'bollard', 'railing', 'playground_slide', 'playground_swing', 'guardrail', 'fence_wire'] as const;
+export const PROP_TYPES = ['street_light_single', 'street_light_double', 'traffic_light', 'ped_light', 'bus_shelter', 'bus_pole', 'bench', 'bin_green', 'football_goal', 'basketball_hoop', 'pool_ladder', 'street_light_gooseneck', 'bollard', 'railing', 'playground_slide', 'playground_swing', 'guardrail', 'fence_wire', 'power_pole', 'power_pole_mv'] as const;
 /** Section length (m, manifest lengthM) of the types tiled end to end along a line; their height slot is the rise over the section. */
 export const SECTION_M = { guardrail: 4, fence_wire: 3 } as const;
-/** Street-light types: the first three entries and the gooseneck (lit at night, lamps in LAMPS). */
-export const LIGHT_TYPES = new Set([0, 1, 11]);
+/** Street-light types: single, double, gooseneck, and the tall electricity pole with its lamp (lit at night, lamps in LAMPS). */
+export const LIGHT_TYPES = new Set((['street_light_single', 'street_light_double', 'street_light_gooseneck', 'power_pole_mv'] as const).map((k) => PROP_TYPES.indexOf(k)));
 export type PropType = (typeof PROP_TYPES)[number];
 /** Floats per prop: type index, x, elevation, z (Three.js frame), yaw (Three.js rotation.y for the model's front), height m
  * (railing: segment length; SECTION_M types: rise from the section's start to its end). */
@@ -38,7 +39,7 @@ interface Crossing { x: number; y: number; ang: number; road_w: number; kind: st
 /** Three.js yaw that turns a model's front (+Z) to face data-frame direction (dx, dy). */
 export const yawFor = (dx: number, dy: number) => Math.atan2(dx, -dy);
 
-export function propList(t: TileData & { lights?: Light[]; junctions?: Junction[]; bus_stops?: BusStop[]; crossings?: Crossing[]; bollards?: { x: number; y: number }[]; railings?: { pts: XY[] }[]; guardrails?: { pts: XY[] }[]; wire_fences?: { pts: XY[] }[]; play_equipment?: { type: string; x: number; y: number; facing: number }[] }, hAt: Height): Float32Array {
+export function propList(t: TileData & { lights?: Light[]; junctions?: Junction[]; bus_stops?: BusStop[]; crossings?: Crossing[]; bollards?: { x: number; y: number }[]; railings?: { pts: XY[] }[]; guardrails?: { pts: XY[] }[]; wire_fences?: { pts: XY[] }[]; poles?: PoleData[]; play_equipment?: { type: string; x: number; y: number; facing: number }[] }, hAt: Height): Float32Array {
   const out: number[] = [];
   const put = (type: PropType, x: number, y: number, dx: number, dy: number, h: number) => out.push(PROP_TYPES.indexOf(type), x, hAt(x, y), -y, yawFor(dx, dy), h);
   const deg = (a: number): XY => [Math.cos((a * Math.PI) / 180), Math.sin((a * Math.PI) / 180)];
@@ -103,6 +104,7 @@ export function propList(t: TileData & { lights?: Light[]; junctions?: Junction[
     const [dx, dy] = deg(e.facing);
     if (e.type === 'slide' || e.type === 'swing') put(`playground_${e.type}`, e.x, e.y, dx, dy, e.type === 'slide' ? 3.2 : 2.3);
   }
+  for (const p of t.poles ?? []) { const [dx, dy] = deg(p.yaw); put(p.kind === 'mv' ? 'power_pole_mv' : 'power_pole', p.x, p.y, dx, dy, p.kind === 'mv' ? 11.75 : 8.58); }
   const line = (type: keyof typeof SECTION_M, pts: XY[]) => {
     for (const [a, b] of sections(pts, SECTION_M[type])) put(type, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, b[1] - a[1], a[0] - b[0], hAt(b[0], b[1]) - hAt(a[0], a[1]));
   };
@@ -110,6 +112,12 @@ export function propList(t: TileData & { lights?: Light[]; junctions?: Junction[
   for (const f of t.wire_fences ?? []) line('fence_wire', f.pts);
   return new Float32Array(out);
 }
+
+/** The tile's electricity poles for the cables (wires.ts), placed and turned like their props. */
+export const polesOf = (t: TileData & { poles?: PoleData[] }, hAt: Height): Pole[] => (t.poles ?? []).map((p) => {
+  const a = (p.yaw * Math.PI) / 180;
+  return { x: p.x, y: hAt(p.x, p.y), z: -p.y, rot: yawFor(Math.cos(a), Math.sin(a)), kind: p.kind, line: p.line, seq: p.seq };
+});
 
 /** Start and end of each fixed-length section along a line: runs between sharp corners (> 25 degrees) are filled
  * end to end, the sections overlapping a little when the run is not a whole number of them (never stretched). */

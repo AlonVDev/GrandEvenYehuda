@@ -52,6 +52,8 @@ export interface TileMesh {
   roads: import('./streets/roads.ts').RoadArrays;
   /** Street furniture instances (props.ts PROP_STRIDE). */
   props: Float32Array;
+  /** Electricity poles, for the cables between them (wires.ts). */
+  poles: import('./wires.ts').Pole[];
   /** Pitches, playgrounds, pools and water (streets/surfaces.ts). */
   surfaces: { surf: import('./streets/surfaces.ts').SurfArrays; water: import('./streets/surfaces.ts').WaterArrays };
   /** Generated building massing (also the collider); details come separately near the player. */
