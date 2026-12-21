@@ -273,3 +273,5 @@ Every answer from the owner, newest last. Read before starting work.
 ## 2026-12-21: Rest of the town
 - The owner: the council street is done, go on with the rest of the town by the priority list. First the modeler's step 5 (docs/plans/models.md): fix the olive crown and Washingtonia fronds, more species, sports and playground props, fences.
 - State before starting: 2,690 of 2,755 roofs and 2,671 heights are still rule guesses; 9 buildings have a spec. The full GovMap aerial capture is what would replace the roof guesses, so the owner is asked about it again.
+- Power poles and overhead wires: yes, placed by rule along older residential streets, marked as guesses.
+- Aerial route, checked by the lead (2026-12-21, two page loads): GovMap's official API also shows the aerial. On the dev page, gm.call('setBackground', 1) and gm.call('zoomToXY', {x, y, level: 10}) loaded orto2025me_update tiles with HTTP 200, so the public viewer isn't needed. Not checked: zoom 20 (level 10 gave zoom 17), and how to select orto2026me, which the pilot used. The tiles come from the same server (basemaps.govmap.gov.il) either way. The capture itself still waits for the owner.
