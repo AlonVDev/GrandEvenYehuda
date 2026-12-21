@@ -94,6 +94,8 @@ def analyse(poly, img, cov, tx0, ty0):
         edge = ndi.binary_erosion(full, iterations=max(1, int(0.15 / MPP))) & ~ndi.binary_erosion(full, iterations=max(2, int(0.55 / MPP)))
         if edge.sum() > 30:
             le = float((img[edge].astype(float) / 255 @ LUM).mean()); out["parapet"] = bool(abs(le - float(np.median(lum[ok]))) > 0.10); out["parapet_conf"] = 0.5
+    # warm beige, brown or terracotta roofs that miss the red-tile test are usually pitched: a warm "flat" roof is not trusted (found by the 2026-12-21 hand check)
+    if form == "flat" and (med[0] - med[2]) / max(med[0], 1e-3) > 0.19: form, fconf = "unknown", 0.3; out.pop("parapet", None); out.pop("parapet_conf", None)
     out["form"], out["form_conf"] = form, round(fconf, 2)
     outer = ndi.binary_dilation(full, iterations=int(2.0 / MPP)) & ~ndi.binary_dilation(full, iterations=int(0.5 / MPP)) & cov
     if outer.sum() > 50:

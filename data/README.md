@@ -169,3 +169,6 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 
 ## Pool deck height (`scripts/add_pool_deck.py`)
 - Every `pool` area record has `deck_z` (metres above sea level): the highest terrain along the outline of all its pieces + 0.15 m, one value per pool, so a pool cut by a tile border has one deck. The game should use it instead of computing its own per piece.
+
+## Aerial roofs beyond the pilot (2026-12-21)
+- `roof_from_aerial.py` now runs on every building with complete captured imagery (`raw/govmap/ortho`, capture: `govmap_targets.py`, `govmap_capture.mjs`, progress `reports/aerial_capture.md`). Warm beige or brown "flat" roofs are not trusted. Hand check of 20 applied roofs: 13 right before that rule, 17 of a fresh 20 after it (misses: pitched grey or dark roofs read as flat). In practice almost only flat roofs reach the confidence cut.
