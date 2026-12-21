@@ -100,3 +100,12 @@ One line per building: id, what is wrong (read by eye; no footprint was changed)
 - w1082901604: outline offset about 3 m south-east of the roof
 - w1083116083: outline offset about 3 m north of the roof
 - w1083116056: outline offset about 3 m north of the roof, trees over it
+- w1083513455: outline offset about 4 m south of the roof
+- w1083513457: outline offset about 3 m south-east of the roof
+- w1083513456: outline offset about 3 m south of the roof
+- w1083513438: building much larger than the outline (roof extends about 4 m beyond)
+- w1083513435: outline offset about 4 m south-west of the roof
+- w1083513331: outline offset about 3 m north-east of the roof
+- w1083438474: outline offset about 4 m north of the roof
+- w1083438499: outline offset about 3 m north of the roof
+- w1083513399: outline offset about 4 m north of the roof
