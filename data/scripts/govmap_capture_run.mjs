@@ -30,6 +30,7 @@ export async function run(h) {
     const before = todo.length, tb = h.stats().nTiles;
     await h.call('zoomToXY', { ...centre(best.x0 + NX / 2, best.y0 + NX / 2), level: LEVEL, marker: false }); await h.quiet();
     moves++;
+    if (moves === 1 && !h.seenTiles.some((t) => t.startsWith(`${LAYER}/${z}/`))) h.setStop(`first move asked for no ${LAYER} zoom-${z} tiles (wrong level or layer): ${[...new Set(h.seenTiles.map((t) => t.split('/').slice(0, 2).join(' z')))].join(', ')}`);
     if (!have(fx, fy)) { skip.add(`${fx},${fy}`); if (h.stats().nTiles === tb) fails++; else fails = 0; } else fails = 0;
     if (fails >= 3) h.setStop('no tiles arriving after 3 map moves (check zoom level and layer)');
     if (moves % 3 === 0) { progress(); h.save(); }
