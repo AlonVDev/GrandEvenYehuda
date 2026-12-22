@@ -7,6 +7,7 @@ import { centroid, orientedBox, pointInRing, rgb, rng, signedArea } from '../geo
 import type { Building, Plot, Poi, XY } from '../types.ts';
 import { BSoup, type Paint, type RGB, type V3, type Win } from './bsoup.ts';
 import { type Awning, type Facade, type Resolved, compassOf, facades, resolve, streetNormal } from './spec.ts';
+import { plotWalls } from './gardens.ts';
 import { ROOM_H, type RoofExtra, flatExtras, roofRoom, roomSpot, slopeExtras } from './roofextras.ts';
 
 export type Height = (x: number, y: number) => number;
@@ -68,7 +69,7 @@ export function rectangles(ring: XY[]): { c: XY; u: XY; a: number; b: number }[]
   return out.length ? out : null;
 }
 
-export interface GenContext { layers?: Layers; pois?: Poi[]; plot?: Plot; detail?: BSoup | null; /** Filled with each spec part's roof-slab height (z, parapet not included), by part id ('main' for one-part buildings). */ tops?: Map<string, number>; /** Collects plot-wall triangle positions (Three.js frame) for the colliders; small detail parts get none. */ walls?: number[] }
+export interface GenContext { layers?: Layers; pois?: Poi[]; plot?: Plot; detail?: BSoup | null; /** Filled with each spec part's roof-slab height (z, parapet not included), by part id ('main' for one-part buildings). */ tops?: Map<string, number>; /** Collects plot-wall triangle positions (Three.js frame) for the colliders; small detail parts get none. */ walls?: number[]; /** High graphics: finer hedges. */ fine?: boolean }
 
 /** Generate one building into `mass` (and `ctx.detail`). Returns the resolved description (for tests and stats). */
 export function generate(b: Building, hAt: Height, mass: BSoup, ctx: GenContext = {}): Resolved {
@@ -188,7 +189,7 @@ function genPart(b: Building, ring: XY[], holes: XY[][], hAt: Height, mass: BSou
   if (!detail) return R;
   // Plot walls are near-player detail: about 2/3 of a tile's triangles would otherwise be garden walls far away.
   // A plot barely larger than the footprint (thin plot) has no garden to wall in.
-  if (ground && ctx.plot && Math.abs(signedArea(ctx.plot.ring)) > Math.abs(signedArea(b.ring)) + 12) { const from = detail.pos.length; plotWalls(detail, ctx.plot, hAt, R, wallCol, L, rand); if (ctx.walls) for (let i = from; i < detail.pos.length; i++) ctx.walls.push(detail.pos[i]); }
+  if (ground && ctx.plot && Math.abs(signedArea(ctx.plot.ring)) > Math.abs(signedArea(b.ring)) + 12) plotWalls(detail, ctx.plot, hAt, R, wallCol, L, ring, ctx.fine ?? true, ctx.walls);
   // --- detail: sills, shutter boxes, bars, door/entrances, awnings, balconies, AC units, roof equipment ---
   const frame: Paint = { col: rgb('#e9e6df'), layer: L.flat };
   const shutter: Paint = { col: rgb('#d8d4cc'), layer: L.flat };
@@ -429,80 +430,6 @@ function roofEquipment(s: BSoup, ring: XY[], top: number, R: Resolved, L: Layers
     s.box(x, y, u, 0.55, 0.55, top, top + 0.3, { col: rgb('#c9c6bf'), layer: L.concrete });
     s.cylinder(x, y, 0.5, top + 0.3, top + 1.8, rand() < 0.6 ? black : white);
   }
-}
-
-function plotWalls(s: BSoup, plot: Plot, hAt: Height, R: Resolved, wallCol: RGB, L: Layers, rand: () => number) {
-  if (R.kind === 'shed' || R.kind === 'industrial') return;
-  const ccwRing = ccw(plot.ring, true), flip = ccwRing !== plot.ring;
-  const rawTags = flip ? [...plot.edges].reverse().map((_, i, arr) => arr[(i + 1) % arr.length]) : plot.edges;
-  const { ring, tags } = simplifyTagged(ccwRing, rawTags);
-  // Rule types (D4): homes get a plastered wall, half of them with a metal fence on top; blocks a low wall and hedge.
-  const home = R.kind === 'house' || R.kind === 'villa' || R.kind === 'terrace';
-  const streetH = home ? 1.0 : R.kind === 'apartment_block' ? 0.6 : 0.5, fence = home && rand() < 0.5;
-  const wallP: Paint = { col: shade(wallCol, 0.97), layer: L.plaster }, cap: Paint = { col: rgb('#d9d6cf'), layer: L.concrete };
-  const metal: Paint = { col: rgb('#2f4a3a'), layer: L.flat }, hedge: Paint = { col: rgb('#2e6b34'), layer: L.flat };
-  // The gate: in the longest street edge, facing the building.
-  let gi = -1, gl = 0;
-  ring.forEach((p, i) => { const l = len(p, ring[(i + 1) % ring.length]); if (tags[i] === 'street' && l > gl) { gl = l; gi = i; } });
-  ring.forEach((p, i) => {
-    const tag = tags[i];
-    if (tag === 'back') return;
-    const q = ring[(i + 1) % ring.length], l = len(p, q);
-    if (l < 0.5) return;
-    const u: XY = [(q[0] - p[0]) / l, (q[1] - p[1]) / l], inw: XY = [-u[1], u[0]];
-    const h = tag === 'street' ? streetH : home ? 1.6 : 0;
-    if (!h) return;
-    // A side edge is shared with the neighbour's plot: only the plot on its west (or south) side builds it.
-    if (tag === 'side' && (Math.abs(inw[0]) > 0.05 ? inw[0] < 0 : inw[1] < 0)) return;
-    const off = tag === 'side' ? 0.12 : 0.1;
-    const gaps: [number, number][] = [];
-    if (i === gi && l > 3) { gaps.push([l / 2 - 0.6, l / 2 + 0.6]); if (home && l > 12) gaps.push([l * 0.2 - 1.8, l * 0.2 + 1.8]); }
-    const segs: [number, number][] = [];
-    let t0 = 0;
-    for (const [a, b] of gaps.sort((x, y) => x[0] - y[0])) { if (a > t0) segs.push([t0, a]); t0 = b; }
-    if (t0 < l) segs.push([t0, l]);
-    for (const [a, b] of segs) {
-      const A: XY = [p[0] + u[0] * a + inw[0] * off, p[1] + u[1] * a + inw[1] * off], B: XY = [p[0] + u[0] * b + inw[0] * off, p[1] + u[1] * b + inw[1] * off];
-      wallSeg(s, A, B, inw, 0.1, h, hAt, wallP, cap);
-      if (tag === 'street' && fence) wallSeg(s, A, B, inw, 0.02, h + 0.5, hAt, metal, metal, h);
-      if (tag === 'street' && (R.kind === 'apartment_block' || (home && rand() < 0.5))) {
-        const C: XY = [A[0] + inw[0] * 0.6, A[1] + inw[1] * 0.6], D: XY = [B[0] + inw[0] * 0.6, B[1] + inw[1] * 0.6];
-        wallSeg(s, C, D, inw, 0.3, home ? 1.5 : 1.1, hAt, hedge, hedge);
-      }
-    }
-    for (const [a, b] of gaps) { // gates: dark metal, a little lower than the wall top
-      const m = (a + b) / 2, x = p[0] + u[0] * m + inw[0] * off, y = p[1] + u[1] * m + inw[1] * off, z = hAt(x, y);
-      s.box(x, y, u, (b - a) / 2 - 0.05, 0.03, z + 0.05, z + Math.max(1.2, h + 0.3), metal);
-      for (const t of [a, b]) { const px = p[0] + u[0] * t + inw[0] * off, py = p[1] + u[1] * t + inw[1] * off; s.box(px, py, u, 0.2, 0.2, z - 0.3, z + Math.max(1.4, h + 0.4), wallP); }
-    }
-  });
-}
-
-/** Merge runs of plot edges with the same tag that are nearly straight (Voronoi outlines have many tiny kinks). */
-export function simplifyTagged(ring: XY[], tags: string[]): { ring: XY[]; tags: string[] } {
-  const n = ring.length;
-  if (n < 4) return { ring, tags };
-  const keep = ring.map((p, i) => {
-    const a = ring[(i - 1 + n) % n], b = ring[(i + 1) % n];
-    if (tags[(i - 1 + n) % n] !== tags[i]) return true;
-    const ux = p[0] - a[0], uy = p[1] - a[1], vx = b[0] - p[0], vy = b[1] - p[1];
-    const lu = Math.hypot(ux, uy), lv = Math.hypot(vx, vy);
-    if (lu < 0.8 || lv < 0.8) return Math.min(lu, lv) >= 0.3 && Math.abs(ux * vy - uy * vx) / (lu * lv) > 0.5;
-    return Math.abs(ux * vy - uy * vx) / (lu * lv) > 0.2; // keep corners over ~12 degrees
-  });
-  const out: XY[] = [], t: string[] = [];
-  ring.forEach((p, i) => { if (keep[i]) { out.push(p); t.push(tags[i]); } });
-  return out.length >= 3 ? { ring: out, tags: t } : { ring, tags };
-}
-
-/** Garden wall piece from A to B, `t` half thick, following the ground; `from` = start height above ground. */
-function wallSeg(s: BSoup, A: XY, B: XY, inw: XY, t: number, h: number, hAt: Height, side: Paint, top: Paint, from = -0.3) {
-  const za = hAt(A[0], A[1]), zb = hAt(B[0], B[1]);
-  const o = (p: XY, k: number): XY => [p[0] - inw[0] * t * k, p[1] - inw[1] * t * k];
-  const Ao = o(A, 1), Bo = o(B, 1), Ai = o(A, -1), Bi = o(B, -1);
-  s.wall(Ao, Bo, za + from, za + h, za, side, zb + from, zb + h);
-  s.wall(Bi, Ai, zb + from, zb + h, zb, side, za + from, za + h);
-  s.quad([Ao[0], Ao[1], za + h], [Bo[0], Bo[1], zb + h], [Bi[0], Bi[1], zb + h], [Ai[0], Ai[1], za + h], Ao, Bo, Bi, Ai, top);
 }
 
 /** Arcade or colonnade along one edge: recessed wall, piers, and arches (round, pointed), lintels (flat) or

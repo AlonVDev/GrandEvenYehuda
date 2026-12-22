@@ -24,6 +24,9 @@ export class BSoup {
    * window ledges and window bars. 19 numbers each: 4 x 4 matrix (Three.js frame), linear colour. */
   ledges: number[] = [];
   bars: number[] = [];
+  /** Fence panels and gates, and loose hedge twigs (gardens.ts CARD_STRIDE), drawn by ../gardencards.ts. */
+  cards: number[] = [];
+  twigs: number[] = [];
 
   /** One triangle with explicit uvs (metres). Its face normal is used for all three vertices. */
   tri(a: V3, b: V3, c: V3, ua: XY, ub: XY, uc: XY, p: Paint) {
@@ -41,6 +44,14 @@ export class BSoup {
       this.layer.push(p.layer);
       this.win.push(w[0], w[1], w[2], w[3]);
       this.win2.push(w[4], w[5]);
+    }
+  }
+
+  /** One triangle with its own normals and colours per corner (hedges); no windows. */
+  smooth(a: V3, b: V3, c: V3, na: V3, nb: V3, nc: V3, ca: RGB, cb: RGB, cc: RGB, ua: XY, ub: XY, uc: XY, layer: number) {
+    for (const [q, n, k, t] of [[a, na, ca, ua], [b, nb, cb, ub], [c, nc, cc, uc]] as [V3, V3, RGB, XY][]) {
+      this.pos.push(q[0], q[2], -q[1]); this.nor.push(n[0], n[2], -n[1]); this.col.push(k[0], k[1], k[2]);
+      this.uv.push(t[0], t[1]); this.layer.push(layer); this.win.push(0, 0, 0, 0); this.win2.push(0, 0);
     }
   }
 

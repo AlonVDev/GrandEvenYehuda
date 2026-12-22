@@ -1,5 +1,5 @@
 // Build Grand Even Yehuda's own models into public/models/ and merge their entries into manifest.json.
-// Usage: node build.mjs [trees] [props] [landmarks]   (no argument = all)
+// Usage: node build.mjs [trees] [props] [garden] [landmarks]   (no argument = all)
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { atlas, leafClumpSVG, leafClusterSVG, barkSVG, pinnateSVG, fanSVG, palmTrunkSVG } from './lib/tex.mjs';
 import { writeGLB } from './lib/glb.mjs';
@@ -11,6 +11,7 @@ import * as PW from './props/power.mjs';
 import { palette } from './lib/tex.mjs';
 import * as LP from './landmarks/parts.mjs';
 import { LANDMARKS } from './landmarks/placements.mjs';
+import { garden } from './garden.mjs';
 import sharp from 'sharp';
 
 const ROOT = new URL('../../public/models/', import.meta.url).pathname;
@@ -153,6 +154,7 @@ async function landmarks(man) {
 const man = JSON.parse(readFileSync(MANIFEST, 'utf8'));
 if (doing('trees')) await trees(man);
 if (doing('props')) await props(man);
+if (doing('garden')) await garden(ROOT, man);
 if (doing('landmarks')) await landmarks(man);
 writeFileSync(MANIFEST, JSON.stringify(man, null, 1) + '\n');
 console.table(report);

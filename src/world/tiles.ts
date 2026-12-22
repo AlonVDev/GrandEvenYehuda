@@ -8,6 +8,7 @@ import { TILE } from './geom.ts';
 import type { BuildingArrays } from './buildings/bsoup.ts';
 import { type Box, type CellRange, type PartArrays, boxDist, ranges } from './cells.ts';
 import type { GrassCells } from './grass.ts';
+import type { GardenCards } from './gardencards.ts';
 import { TREE_STRIDE } from './mesher.ts';
 import { createGroundMaterial } from './groundmat.ts';
 import type { FarMesh, TileEntry, TileIndex, TileMesh } from './types.ts';
@@ -21,9 +22,9 @@ interface Loaded {
   group: THREE.Group; mesh: TileMesh; collider?: Collider; solids: Solid[]; bmesh?: THREE.Mesh; smesh?: THREE.Mesh;
   /** Pitches, sidewalks and kerbs: in cells for the tiles around the player, one mesh without the low side faces further out. */
   surfNear?: THREE.Group; surfFar?: THREE.Mesh;
-  detail?: THREE.Group; fine?: { mesh: THREE.InstancedMesh; box: Box; dist: number }[]; grass?: GrassCells; dispose: () => void;
+  detail?: THREE.Group; fine?: { mesh: THREE.InstancedMesh; box: Box; dist: number }[]; grass?: GrassCells; garden?: GardenCards; dispose: () => void;
 }
-interface DetailMessage { ix: number; iy: number; detail: BuildingArrays; ms: number; grass?: GrassCells; walls?: { pos: Float32Array; index: Uint32Array; cells: Float32Array }; ledges?: PartArrays; bars?: PartArrays }
+interface DetailMessage { ix: number; iy: number; detail: BuildingArrays; ms: number; grass?: GrassCells; garden?: GardenCards; walls?: { pos: Float32Array; index: Uint32Array; cells: Float32Array }; ledges?: PartArrays; bars?: PartArrays }
 /** Static collision exists within SOLID_IN metres of the player (the camera ray needs it too) and goes past SOLID_OUT. */
 const SOLID_IN = 75, SOLID_OUT = 110;
 
@@ -140,6 +141,8 @@ export class World {
   oldTrees = false;
   /** Grass clumps of the tiles next to the player (grass.ts). */
   *grassArrays() { for (const t of this.loaded.values()) if (t.grass && t.group.visible) yield t.grass; }
+  /** Fences, gates and hedge twigs of the tiles next to the player (gardencards.ts). */
+  *gardenCards() { for (const t of this.loaded.values()) if (t.garden && t.group.visible) yield t.garden; }
   /** Street furniture of the tiles in view (propsys.ts). */
   *propArrays() { for (const t of this.loaded.values()) if (t.group.visible && t.mesh.props?.length) yield t.mesh.props; }
   /** Electricity poles per tile in view (cables: propsys.ts). */
@@ -167,7 +170,7 @@ export class World {
   fineMat: THREE.Material = flatMat;
 
   constructor(readonly index: TileIndex, readonly base: string, private scene: THREE.Scene, private physics: Physics, private renderer: THREE.WebGLRenderer,
-    options: { gen?: boolean; layers?: Record<string, number>; landmarks?: unknown; partNames?: string[] } = {}) {
+    options: { gen?: boolean; layers?: Record<string, number>; landmarks?: unknown; partNames?: string[]; /** High graphics */ fine?: boolean } = {}) {
     for (const e of index.tiles) this.entries.set(key(e.ix, e.iy), e);
     this.minIx = Math.min(...index.tiles.map((t) => t.ix));
     this.minIy = Math.min(...index.tiles.map((t) => t.iy));
@@ -175,7 +178,7 @@ export class World {
     this.mask = new THREE.DataTexture(new Uint8Array(w * h), w, h, THREE.RedFormat);
     this.mask.needsUpdate = true;
     scene.add(this.root);
-    this.worker.postMessage({ type: 'base', base, gen: options.gen, layers: options.layers, landmarks: options.landmarks, partNames: options.partNames });
+    this.worker.postMessage({ type: 'base', base, gen: options.gen, layers: options.layers, landmarks: options.landmarks, partNames: options.partNames, fine: options.fine });
     this.worker.onmessage = (ev) => this.onMessage(ev.data);
   }
 
@@ -244,7 +247,7 @@ export class World {
     this.detailInflight.delete(k);
     this.workerMs.detail = m.ms;
     if (!t || t.detail) return;
-    t.grass = m.grass;
+    t.grass = m.grass; t.garden = m.garden; this.version++;
     // A tile with no buildings still gets an (empty) group, so it is not asked for again every frame.
     t.detail = new THREE.Group(); t.group.add(t.detail);
     if (arr.pos.length) {
@@ -272,7 +275,7 @@ export class World {
     if (!t.detail) return;
     t.group.remove(t.detail);
     for (const o of t.detail.children as THREE.Mesh[]) if ((o as THREE.InstancedMesh).isInstancedMesh) (o as THREE.InstancedMesh).dispose(); else o.geometry.dispose();
-    t.detail = undefined; t.fine = undefined; t.grass = undefined;
+    t.detail = undefined; t.fine = undefined; t.grass = undefined; t.garden = undefined; this.version++;
     for (const s of t.solids) if (s.walls && s.collider) this.physics.remove(s.collider);
     t.solids = t.solids.filter((s) => !s.walls);
   }

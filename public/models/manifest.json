@@ -1157,6 +1157,10 @@
     "normal": "decal_drain_grate_n.jpg",
     "alpha": true,
     "source": "Grate002 (ambientCG)"
+   },
+   "hedge": {
+    "color": "hedge.jpg",
+    "source": "own (tools/modeler/garden.mjs)"
    }
   }
  },

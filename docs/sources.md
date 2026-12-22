@@ -58,6 +58,7 @@ Licenses are CC BY 2.5 (PikiWiki Israel) and CC BY-SA 4.0/3.0 (other authors); l
 | 78401 https://commons.wikimedia.org/wiki/File%3APikiWiki_Israel_78401_beit_yechiel_museum_rishonim_even_yehuda.jpg | not used | no faces/plates; courtyard exhibits, no building information |
 | 78399 https://commons.wikimedia.org/wiki/File%3APikiWiki_Israel_78399_beit_yechiel_museum_rishonim_even_yehuda.jpg | UNUSABLE | info sign with archival crowd photo (identifiable faces) |
 | 78402 https://commons.wikimedia.org/wiki/File%3APikiWiki_Israel_78402_beit_yechiel_museum_rishonim_even_yehuda.jpg | UNUSABLE | museum interior with a portrait photo and an exhibit vehicle plate |
+| Garden textures: hedge leaves and loose twigs (`public/models/ground/*/hedge.jpg`, `public/models/garden/twigs.webp`) | `tools/modeler/garden.mjs` | own work, painted by script | 2026-12-22 | none | hedges and hedge twigs in the game; fence styles follow the KartaView street photos listed below |
 | 78403 https://commons.wikimedia.org/wiki/File%3APikiWiki_Israel_78403_beit_yechiel_museum_rishonim_even_yehuda.jpg | UNUSABLE | archival photo of people |
 | 94933 https://commons.wikimedia.org/wiki/File%3A94933_ibn_yehuda_center_PikiWiki_Israel.jpg | used (town style only) | night aerial; no faces; cars too small to read plates; shows flat-roofed blocks and red-tile pitched villas |
 | 94934 https://commons.wikimedia.org/wiki/File%3A94934_foundersamp39_square_PikiWiki_Israel.jpg | used | night aerial of Founders' Square drum; no faces/plates |

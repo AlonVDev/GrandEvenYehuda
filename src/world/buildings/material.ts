@@ -16,7 +16,7 @@ export interface Manifest { textureSets: Record<string, string>; materials: Reco
 const GROUND_TILE: Record<string, [number, boolean]> = {
   grass: [2.5, false], dry_grass: [2.5, false], soil: [3, false], ploughed: [4, false], sand: [3, false], gravel: [2, false],
   playground_rubber: [2, true], pool_tiles: [1, false], paving_behaton: [1.6, false], paving_slab: [2, false], cobble: [1.5, false],
-  curb_concrete: [1, false], asphalt_new: [4, false], asphalt_old: [4, true],
+  hedge: [1.1, true], curb_concrete: [1, false], asphalt_new: [4, false], asphalt_old: [4, true],
 };
 /** Ground textures as extra layers after the building/road ones, in name order (same on main thread and worker). */
 export function groundLayers(m: Manifest | null): (ManifestMat & { name: string })[] {

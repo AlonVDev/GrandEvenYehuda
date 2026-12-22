@@ -15,6 +15,7 @@ import { NIGHT, type Manifest, createBuildingMaterial, layersOf } from './world/
 import { createRoadMaterial, createSurfaceMaterial, createWaterMaterial } from './world/streets/material.ts';
 import { Sky } from './sky.ts';
 import { type TreeManifest, TreeSystem } from './world/treesys.ts';
+import { GardenCardSystem } from './world/gardencards.ts';
 import { GrassSystem } from './world/grass.ts';
 import { PropSystem } from './world/propsys.ts';
 import { setGroundLayers } from './world/groundmat.ts';
@@ -71,7 +72,7 @@ if (manifest) bmat.load(manifest, modelsUrl).catch((e) => console.warn('building
 const lmManifest = manifest as unknown as { landmarks?: Record<string, { items?: unknown[] } | string>; landmarkParts?: Record<string, unknown> } | null;
 const partNames = Object.keys(lmManifest?.landmarkParts ?? {}).sort();
 const landmarks = Object.fromEntries(Object.entries(lmManifest?.landmarks ?? {}).filter(([k, v]) => !k.startsWith('_') && typeof v === 'object').map(([k, v]) => [k, (v as { items?: unknown[] }).items ?? []]));
-const world = new World(index, base, scene, physics, renderer, { gen, layers: layersOf(manifest), landmarks, partNames });
+const world = new World(index, base, scene, physics, renderer, { gen, layers: layersOf(manifest), landmarks, partNames, fine: highQuality });
 world.buildingMat = bmat.material;
 world.fineMat = edgeFog(highQuality ? new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0 }) : new THREE.MeshLambertMaterial({ vertexColors: true }));
 world.roadMat = createRoadMaterial(highQuality);
@@ -88,6 +89,8 @@ scene.add(propSys.group);
 // Grass near the player (S8): phones get fewer clumps and a shorter radius (owner, 2026-12-15).
 const grass = new GrassSystem(highQuality ? 35 : 15, highQuality ? 1 : 0.45);
 scene.add(grass.mesh);
+const garden = new GardenCardSystem(highQuality, modelsUrl);
+scene.add(garden.mesh);
 world.oldTrees = !gen;
 /** Tree and prop models (3 MB) wait until Play is on, so they don't share the line with the first map tiles. */
 let modelsAsked = false;
@@ -199,6 +202,7 @@ renderer.setAnimationLoop((now) => {
   follow.update(dt, a, player.model.position);
   treeSys.update(camera, world.treeArrays(), world.version);
   grass.update(dt, camera.position, world.grassArrays());
+  garden.update(camera, world.gardenCards(), world.version);
   propSys.update(camera, world.propArrays(), world.poleLists(), world.version);
   player.model.visible = !follow.firstPerson; // first person: no body in the way
   skyDome.position.copy(camera.position);

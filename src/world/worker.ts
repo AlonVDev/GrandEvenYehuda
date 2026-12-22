@@ -19,6 +19,8 @@ let lang: Lang = 'he';
 let gen = true;
 let landmarks: Record<string, LandmarkItem[]> = {}, partNames: string[] = [];
 let layers: Layers = DEFAULT_LAYERS;
+/** High graphics: finer hedges. */
+let fine = true;
 // A few parsed tiles kept for the detail pass, which comes soon after the tile itself.
 const cache = new Map<string, Promise<TileData>>();
 const load = (e: TileEntry): Promise<TileData> => {
@@ -47,7 +49,7 @@ function oldBuildings(t: TileData, hAt: ReturnType<typeof terrainFn>): BuildingA
 function genBuildings(t: TileData, hAt: ReturnType<typeof terrainFn>, detail: BSoup | null, walls?: number[]) {
   const mass = new BSoup(), plots = new Map((t.plots ?? []).map((p) => [p.id, p]));
   for (const b of t.buildings) {
-    try { generate(b, hAt, mass, { layers, pois: t.pois, plot: plots.get(b.id), detail, walls }); }
+    try { generate(b, hAt, mass, { layers, pois: t.pois, plot: plots.get(b.id), detail, walls, fine }); }
     catch (err) { console.warn('building', b.id, err); }
   }
   return mass;
@@ -91,7 +93,7 @@ const yieldToUrgent = async () => { while (urgent) await urgentDone; };
 self.onmessage = async (ev: MessageEvent) => {
   const m = ev.data;
   try {
-    if (m.type === 'base') { base = m.base; gen = m.gen ?? true; layers = m.layers ?? DEFAULT_LAYERS; landmarks = m.landmarks ?? {}; partNames = m.partNames ?? []; }
+    if (m.type === 'base') { base = m.base; gen = m.gen ?? true; layers = m.layers ?? DEFAULT_LAYERS; landmarks = m.landmarks ?? {}; partNames = m.partNames ?? []; fine = m.fine ?? true; }
     else if (m.type === 'lang') lang = m.lang;
     else if (m.type === 'tile') {
       const t = await load(m.entry);
@@ -109,8 +111,9 @@ self.onmessage = async (ev: MessageEvent) => {
       const detail = d.out();
       Object.assign(detail, cellsOf(detail.pos, detail.index, 128, originOf(t)));
       const ledges = partCells(d.ledges, 64, 3, originOf(t)), bars = partCells(d.bars, 64, 3, originOf(t));
+      const garden = { cards: new Float32Array(d.cards), twigs: new Float32Array(d.twigs) };
       const t1 = performance.now(), grass = binGrass(grassPoints(t, terrainFn(t), 1.5), t.bounds[0], -t.bounds[3]);
-      postMessage({ type: 'detail', ledges, bars, ix: t.ix, iy: t.iy, detail, grass, walls, ms: t1 - t0, grassMs: performance.now() - t1 }, { transfer: [...buildingTransfer(detail), grass.pts.buffer, grass.start.buffer, walls.pos.buffer, walls.index.buffer, ...[ledges, bars].flatMap((p) => [p.mat.buffer, p.col.buffer])] });
+      postMessage({ type: 'detail', ledges, bars, ix: t.ix, iy: t.iy, detail, grass, garden, walls, ms: t1 - t0, grassMs: performance.now() - t1 }, { transfer: [...buildingTransfer(detail), garden.cards.buffer, garden.twigs.buffer, grass.pts.buffer, grass.start.buffer, walls.pos.buffer, walls.index.buffer, ...[ledges, bars].flatMap((p) => [p.mat.buffer, p.col.buffer])] });
     } else if (m.type === 'mapTile') {
       // Big map only: picture and labels, no meshing.
       const t = await load(m.entry), image = bakeMap(t, m.size);
