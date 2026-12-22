@@ -10,8 +10,9 @@ TYPE = {"P": "palm", "C": "cypress_columnar", "B": "broadleaf", "O": "olive_grey
 eye = {}
 for ln in open(O.OBS + "/readings/trees_eye.jsonl"): r = json.loads(ln); eye[r["cell"]] = r
 trees = []; stats = collections.Counter()
-for f in sorted(glob.glob(D + "/c*.json")):
-    name = os.path.basename(f)[:-5]; auto = json.load(open(f)); e = eye.get(name)
+files = {os.path.basename(f)[:-5]: f for f in glob.glob(D + "/c*.json")}
+for name in sorted(set(files) | set(eye)):                  # cells read by eye without an automatic pre-pass (partial imagery) count too
+    auto = json.load(open(files[name])) if name in files else []; e = eye.get(name)
     if not e: trees += [[x, y, d, t, "auto"] for x, y, d, t in auto]; continue
     stats["auto_in_checked"] += len(auto); false = set(e["false"]); stats["removed"] += len([n for n in false if n <= len(auto)]); stats["added"] += len(e["add"])
     for n, (x, y, d, t) in enumerate(auto, 1):
