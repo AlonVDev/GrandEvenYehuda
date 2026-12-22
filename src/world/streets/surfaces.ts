@@ -7,13 +7,10 @@ import { centroid, orientedBox, rgb, signedArea } from '../geom.ts';
 import type { Area, TileData, XY } from '../types.ts';
 import type { Layers } from '../buildings/generate.ts';
 import { DEFAULT_LAYERS } from '../buildings/generate.ts';
+import { type RoadTop, drawMarks, sheet } from './marks.ts';
 
 type Height = (x: number, y: number) => number;
-type V3 = [number, number, number];
-/** Height of the asphalt at a point (roads.ts roadTop). */
-type RoadTop = (x: number, y: number) => number | null;
-/** Painted markings lie this far above the asphalt (m). */
-const PAINT = 0.025;
+export type V3 = [number, number, number];
 
 /** Sports for the line painter: 0 none, 1 football, 2 basketball, 3 tennis, 4 generic (outline and halfway). */
 export const SPORT: Record<string, number> = { football: 1, soccer: 1, basketball: 2, tennis: 3 };
@@ -42,7 +39,7 @@ export function poolDeck(a: { ring: XY[]; deck_z?: number }, hAt: (x: number, y:
 
 const POOL = rgb('#58b9cf'), POND = rgb('#2b5a66');
 
-class Out {
+export class Out {
   pos: number[] = []; nor: number[] = []; col: number[] = []; uv: number[] = []; layer: number[] = []; pitch: number[] = []; sport: number[] = [];
   /** Texture steep faces by height (else they take the ground plan's coordinates and smear). */
   walls = false;
@@ -106,7 +103,7 @@ function slab(o: Out, a: Area, hAt: Height, lift: number, col: [number, number, 
 const shade = (c: [number, number, number], k: number): [number, number, number] => [c[0] * k, c[1] * k, c[2] * k];
 const hash = (s: string) => { let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) | 0; return Math.abs(h % 1000) / 1000; };
 
-export function surfaces(t: TileData, hAt: Height, layers: Layers = DEFAULT_LAYERS, road: RoadTop = () => null): { surf: SurfArrays; water: WaterArrays } {
+export function surfaces(t: TileData, hAt: Height, layers: Layers = DEFAULT_LAYERS, road: RoadTop = () => null, gAt: Height = hAt): { surf: SurfArrays; water: WaterArrays } {
   const o = new Out(), wpos: number[] = [], wuv: number[] = [], wcol: number[] = [];
   const L = (k: string) => layers[k] ?? 0;
   const white: [number, number, number] = [1, 1, 1];
@@ -148,7 +145,10 @@ export function surfaces(t: TileData, hAt: Height, layers: Layers = DEFAULT_LAYE
     }
   }
   sidewalksAndKerbs(o, t, hAt, L);
-  crossingsAndIslands(o, t, hAt, L, road);
+  /** The asphalt (roads.ts roadTop), else the drawn ground just beside it. */
+  const top = (x: number, y: number) => Math.max(road(x, y) ?? -Infinity, gAt(x, y) + 0.02);
+  crossingsAndIslands(o, t, hAt, L, top);
+  drawMarks(o, t.marks ?? [], top, L);
   void centroid;
   return { surf: o.out(originOf(t)), water: { pos: new Float32Array(wpos), uv: new Float32Array(wuv), color: new Float32Array(wcol) } };
 }
@@ -229,16 +229,14 @@ function sidewalksAndKerbs(o: Out, t: TileData & { kerbs?: { pts: XY[]; side?: s
 
 /** S5: zebra crossings (data crossings[]: OSM, footway, photo and rule ones) with stop lines at signalised ones,
  * painted in the shader (sport 5/6); roundabout islands as raised lawns with a kerb. */
-function crossingsAndIslands(o: Out, t: TileData & { crossings?: { x: number; y: number; ang: number; road_w: number; kind: string }[] }, hAt: Height, L: (k: string) => number, road: RoadTop) {
-  const white: [number, number, number] = [1, 1, 1];
+function crossingsAndIslands(o: Out, t: TileData & { crossings?: { x: number; y: number; ang: number; road_w: number; kind: string }[] }, hAt: Height, L: (k: string) => number, top: Height) {
   for (const c of t.crossings ?? []) {
     const a = (c.ang * Math.PI) / 180, u: XY = [Math.cos(a), Math.sin(a)], v: XY = [-u[1], u[0]];
     const hl = c.kind === 'signal' ? 3.4 : 1.6, hw = c.road_w / 2;
-    const P = (su: number, sv: number): V3 => { const x = c.x + u[0] * su + v[0] * sv, y = c.y + u[1] * su + v[1] * sv; return [x, y, (road(x, y) ?? hAt(x, y) + 0.11) + PAINT]; };
-    const local = (p: V3): [number, number] => [(p[0] - c.x) * u[0] + (p[1] - c.y) * u[1], (p[0] - c.x) * v[0] + (p[1] - c.y) * v[1]];
+    const P = (su: number, sv: number, h: number): V3 => { const x = c.x + u[0] * su + v[0] * sv, y = c.y + u[1] * su + v[1] * sv; return [x, y, top(x, y) + h]; };
     // Paint only: white bars across the road (0.5 m wide, 0.5 m gaps), and stop lines 1 m before signalised ones.
     const paint: [number, number, number] = [0.85, 0.85, 0.82], zl = Math.min(hl, 1.6);
-    const quad = (u0: number, u1: number, v0: number, v1: number) => { const a = P(u0, v0), b = P(u1, v0), cc = P(u1, v1), d = P(u0, v1); o.tri(a, b, cc, paint, L('flat'), local); o.tri(a, cc, d, paint, L('flat'), local); };
+    const quad = (u0: number, u1: number, v0: number, v1: number) => sheet(o, P, u0, u1, v0, v1, paint, L('flat'));
     for (let vv = -hw + 0.4; vv + 0.5 <= hw - 0.3; vv += 1) quad(-zl, zl, vv, vv + 0.5);
     if (c.kind === 'signal') { quad(zl + 1, zl + 1.4, 0, hw - 0.3); quad(-zl - 1.4, -zl - 1, -hw + 0.3, 0); }
   }

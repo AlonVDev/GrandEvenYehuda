@@ -7,6 +7,7 @@ import type { TileData, XY } from './types.ts';
 import { edgeFog } from './edgefog.ts';
 import { Raster } from './raster.ts';
 import { pointInRing } from './geom.ts';
+import { markRing } from './streets/marks.ts';
 import { parkingOf } from './streets/roads.ts';
 
 /** Floats per clump: x, elevation, z (Three.js frame), dry (0/1). */
@@ -23,6 +24,7 @@ export function grassPoints(t: TileData, hAt: (x: number, y: number) => number, 
   for (const p of t.plots ?? []) fill([p.ring, ...(p.holes ?? [])], 2);
   // Not on hard or wet ground: pitches, playgrounds, pools, water, parking, squares; buildings; roads and paths.
   for (const a of t.areas) if (['pitch', 'playground', 'pool', 'water', 'parking', 'square', 'pedestrian', 'plaza'].includes(a.kind)) fill([a.ring, ...(a.holes ?? [])], 0);
+  for (const m of t.marks ?? []) if (m.k === 'bays') { const r = markRing(m); fill([r], 0); stroke([...r, r[0]], 0.6); }
   for (const b of t.buildings) fill([b.ring, ...(b.holes ?? [])], 0);
   // The mask judges a cell by its centre: also clear cells within 1 m of every wall, so no clump lands in a
   // footprint's notch or pokes through a wall (and with the per-clump check below, none grows inside).

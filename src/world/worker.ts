@@ -56,7 +56,7 @@ function genBuildings(t: TileData, hAt: ReturnType<typeof terrainFn>, detail: BS
 function meshTile(t: TileData): { mesh: TileMesh; transfer: Transferable[] } {
   const hAt = terrainFn(t);
   const rd = roadRibbons(t.roads, hAt, groundFn(t));
-  const sf = surfaces(t, hAt, layers, roadTop(rd));
+  const sf = surfaces(t, hAt, layers, roadTop(rd), groundFn(t));
   // Landmark parts: roof heights come from the generator (parts' roof slabs) for the buildings that have them.
   const lmIds = t.buildings.filter((b) => landmarks[b.id]);
   const tops = new Map<string, Map<string, number>>();

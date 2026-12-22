@@ -25,6 +25,12 @@ export interface Plot { id: string; ring: XY[]; holes?: XY[][]; edges: ('street'
 /** `ring` is the outline here, so areas outside the play area use `ring_zone`. */
 export interface Area { /** pools: deck height, m above sea level, shared by the halves of a split pool */ deck_z?: number; id: string; kind: string; ring: XY[]; holes?: XY[][]; name?: string; ring_zone?: boolean }
 export interface Poi { id: string; kind: string; x: number; y: number; name?: string; name_en?: string; ring?: boolean; protected?: boolean }
+/** Street detail seen on the aerial (docs/requests.md, 11). a: degrees counter-clockwise from east; l: length along a, w: across it (m). */
+export interface StreetMark {
+  k: 'bump' | 'stop' | 'island' | 'bays'; x: number; y: number; a: number; l: number; w: number;
+  /** Bays in the row. */ n?: number; /** Bump on a one-way road: 1 = traffic along a, -1 = against it. */ o?: number;
+  /** Cut at a tile border: 1 = at its start, 2 = at its end, 3 = both. */ c?: number;
+}
 export interface TileData {
   v: number; ix: number; iy: number; bounds: [number, number, number, number];
   roads: Road[]; sidewalks: Road[]; buildings: Building[]; areas: Area[]; pois: Poi[];
@@ -32,6 +38,7 @@ export interface TileData {
   /** Trees outside the play area (decor). */
   ring_trees?: XY[]; ring_trees_v2?: [number, number, number][]; ring?: boolean;
   plots?: Plot[];
+  marks?: StreetMark[];
   /** Species per tree, parallel to trees_v2 / ring_trees_v2 (data/README.md "Tree species"). */
   trees_sp?: string[]; ring_trees_sp?: string[];
 }
