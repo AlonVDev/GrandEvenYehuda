@@ -86,6 +86,8 @@ def main():
                 nx, ny = q.x, q.y
                 if U.contains(Point(nx, ny)):   # on a shared border: step a hair outward
                     nx, ny = nx + (nx - x) * 0.02, ny + (ny - y) * 0.02
+                if based and Uc.intersects(Point(rnd(nx), rnd(ny))):      # still blocked: the nearest free spot around the old place
+                    nx, ny = next(((x + d_ * np.cos(t_), y + d_ * np.sin(t_)) for d_ in np.arange(0.5, 20, 0.5) for t_ in np.arange(0, 2 * np.pi, np.pi / 12) if not U.contains(Point(x + d_ * np.cos(t_), y + d_ * np.sin(t_)))), (nx, ny))
                 d = float(np.hypot(nx - x, ny - y)); moved += 1
                 if d > MAXMOVE: far.append((round(d, 1), k, round(x), round(y)))
                 nk = (int(nx // 256), int(ny // 256))

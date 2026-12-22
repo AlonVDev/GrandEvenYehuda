@@ -45,7 +45,7 @@ step add_pool_deck.py
 step keep_off_plots.py
 step check_plots.py
 step check_roofs.py
-step check_alignment.py --count
+step check_alignment.py
 step build_skyline.py
 step make_sample.py
 step coverage_report.py
