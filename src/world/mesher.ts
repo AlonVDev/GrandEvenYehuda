@@ -1,7 +1,7 @@
 // Turns one tile's JSON into geometry arrays. Pure (no DOM), so it runs in the worker and in node tests.
 import { ShapeUtils, Vector2 } from 'three';
 import {
-  GRID, STEP, Soup, centroid, closestOnSegment, heightAt, inPolygon, orientedBox, pointInRing, rgb, rng, signedArea,
+  GRID, STEP, Soup, centroid, closestOnSegment, heightAt, inPolygon, meshHeightAt, orientedBox, pointInRing, rgb, rng, signedArea,
 } from './geom.ts';
 import type { Building, MapLabel, Poi, Road, TileData, XY } from './types.ts';
 
@@ -23,6 +23,8 @@ const TILE_ROOFS = ['#b4553c', '#a84a35', '#c0613f', '#9c4634'];
 const HOME_TYPES = new Set(['yes', 'house', 'detached', 'apartments', 'residential', 'semidetached_house', 'terrace']);
 
 export const terrainFn = (t: TileData): Height => (x, y) => heightAt(t.terrain.cm, t.bounds[0], t.bounds[1], x, y);
+/** The drawn ground (terrain mesh), for things that must not sink into it. */
+export const groundFn = (t: TileData): Height => (x, y) => meshHeightAt(t.terrain.cm, t.bounds[0], t.bounds[1], x, y);
 
 function ccw(r: XY[], want: boolean): XY[] { return (signedArea(r) > 0) === want ? r : r.slice().reverse(); }
 

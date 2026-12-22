@@ -30,7 +30,9 @@ float dash(float u, float period, float on) { float px = fwidth(u) + 1e-4; float
   vec3 tr = texRatio(${ASPHALT_LAYER}.0, vWxy);
   diffuseColor.rgb *= mix(vec3(1.0), tr, 1.0);
   float u = vRUv.x, v = vRUv.y, hw = vRoad2.x;
-  int cls = int(vRoad.x + 0.5); float lanes = max(1.0, vRoad.y); bool one = vRoad.z > 0.5; float jd = vRoad.w;
+  int cls = int(vRoad.x + 0.5); 
+  // Rounded: a value carried across a triangle comes out as 1.9999 in some pixels, and lanes >= 2.0 then drew a speckled line.
+  float lanes = max(1.0, floor(vRoad.y + 0.5)); bool one = vRoad.z > 0.5; float jd = vRoad.w;
   float far = clamp(1.4 - fwidth(u) * 1.2, 0.0, 1.0);
   // Patches and tyre tracks.
   float patchy = smoothstep(0.62, 0.7, vnoise(vWxy * 0.07 + 13.0));
@@ -81,7 +83,8 @@ float dash(float u, float period, float on) { float px = fwidth(u) + 1e-4; float
 
 /** S7 surfaces: texture-array layer tinted (tintable layers) or as is, plus sports lines from the pitch frame. */
 export function createSurfaceMaterial(high: boolean) {
-  const opts = { vertexColors: true, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, side: THREE.DoubleSide };
+  // The same depth offset as the road: with less, the road came out on top of its own zebra paint further away.
+  const opts = { vertexColors: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, side: THREE.DoubleSide };
   const mat = high ? new THREE.MeshStandardMaterial({ ...opts, roughness: 0.9, metalness: 0 }) : new THREE.MeshLambertMaterial(opts);
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, TEX, LAMPS);

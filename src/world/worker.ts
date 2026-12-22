@@ -3,10 +3,10 @@ import { bakeGround, bakeMap, bakeOverview, bakeSigns } from './bake.ts';
 import { cellsOf, originOf, packNormals, partCells } from './cells.ts';
 import { farMesh } from './far.ts';
 import { Soup } from './geom.ts';
-import { type Lang, building, ground, junctions, mapLabels, nearestRoad, protectedIds, roads, signs, specSigns, terrainFn, trees } from './mesher.ts';
+import { type Lang, building, ground, groundFn, junctions, mapLabels, nearestRoad, protectedIds, roads, signs, specSigns, terrainFn, trees } from './mesher.ts';
 import type { Skyline, TileData, TileEntry, TileMesh } from './types.ts';
 import { BSoup, type BuildingArrays, buildingTransfer } from './buildings/bsoup.ts';
-import { roadRibbons, roadTransfer } from './streets/roads.ts';
+import { roadRibbons, roadTop, roadTransfer } from './streets/roads.ts';
 import { surfTransfer, surfaces } from './streets/surfaces.ts';
 import { binGrass, grassPoints } from './grass.ts';
 import { type LandmarkItem, landmarkProps, polesOf, propList } from './props.ts';
@@ -55,8 +55,8 @@ function genBuildings(t: TileData, hAt: ReturnType<typeof terrainFn>, detail: BS
 
 function meshTile(t: TileData): { mesh: TileMesh; transfer: Transferable[] } {
   const hAt = terrainFn(t);
-  const rd = roadRibbons(t.roads, hAt);
-  const sf = surfaces(t, hAt, layers);
+  const rd = roadRibbons(t.roads, hAt, groundFn(t));
+  const sf = surfaces(t, hAt, layers, roadTop(rd));
   // Landmark parts: roof heights come from the generator (parts' roof slabs) for the buildings that have them.
   const lmIds = t.buildings.filter((b) => landmarks[b.id]);
   const tops = new Map<string, Map<string, number>>();

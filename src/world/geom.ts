@@ -17,6 +17,15 @@ export function heightAt(cm: ArrayLike<number>, x0: number, y0: number, x: numbe
   return ((h(i, j) * (1 - fx) + h(i + 1, j) * fx) * (1 - fy) + (h(i, j + 1) * (1 - fx) + h(i + 1, j + 1) * fx) * fy) / 100;
 }
 
+/** Height of the drawn ground at (x, y): the terrain mesh has two flat triangles per grid square (split from its
+ * south-west to its north-east corner), so it can stand a few centimetres above heightAt() between grid points. */
+export function meshHeightAt(cm: ArrayLike<number>, x0: number, y0: number, x: number, y: number, n = GRID): number {
+  const step = TILE / (n - 1), gx = Math.min(n - 1, Math.max(0, (x - x0) / step)), gy = Math.min(n - 1, Math.max(0, (y - y0) / step));
+  const i = Math.min(n - 2, Math.floor(gx)), j = Math.min(n - 2, Math.floor(gy)), fx = gx - i, fy = gy - j;
+  const a = cm[j * n + i], b = cm[j * n + i + 1], c = cm[(j + 1) * n + i], d = cm[(j + 1) * n + i + 1];
+  return (fx >= fy ? a + (b - a) * fx + (d - b) * fy : a + (c - a) * fy + (d - c) * fx) / 100;
+}
+
 export function signedArea(r: XY[]): number {
   let a = 0;
   for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; a += p[0] * q[1] - q[0] * p[1]; }
