@@ -85,12 +85,30 @@
   "m204": {
    "type": null,
    "why": "lane lines"
+  },
+  "m249": {
+   "ends": [
+    [1046.0, -317.1],
+    [1056.0, -311.5]
+   ],
+   "why": "both kerb ends read (map, 2026-12-22)"
+  },
+  "m243": {
+   "ends": [
+    [151.5, -349.0],
+    [156.6, -352.0]
+   ],
+   "why": "west half only, both ends read in the shade (map, 2026-12-22); the east half is e1"
   }
  },
  "no_crossing": [
   {
    "at": [458.1, 265.4],
    "why": "looked at: no zebra; the real one of this arm is 27 m further down (faults f1)"
+  },
+  {
+   "at": [403.6, 239.3],
+   "why": "rule-made one behind the real zebras of the west arm at Dongi (faults f1)"
   }
  ],
  "no_tree": [
@@ -111,7 +129,8 @@
     [1046, -307.5],
     [1053, -300],
     [1062, -286],
-    [1067, -266]
+    [1067, -266],
+    [1071.1, -254.4]
    ],
    "w": 7.0,
    "why": "middle of the asphalt read by eye, the program could not fit it (faults f5)"
@@ -193,5 +212,18 @@
    ],
    "why": "drive beside the white roof, 0.4 m further west"
   }
- }
+ },
+ "extra_marks": [
+  {
+   "id": "e1",
+   "type": "crossing_zebra",
+   "ends": [
+    [158.4, -352.8],
+    [163.9, -353.6]
+   ],
+   "heading": 80,
+   "confidence": "sure",
+   "why": "east half of the north arm at the roundabout (154,-367), faults f1 'also'"
+  }
+ ]
 }

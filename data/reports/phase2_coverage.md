@@ -1,7 +1,7 @@
 # Phase 2 coverage (buildings inside the town boundary)
 Total buildings: 2822
-- Height from OSM (levels/height tag): 7; guessed from type and footprint: 2669
-- Roof shape from OSM: 0; guessed: 13
+- Height from OSM (levels/height tag): 7; guessed from type and footprint: 2668; floors read by eye on the aerial (a guess): 73
+- Roof shape from OSM: 0; guessed: 13; read on the aerial with the outline: 73
 - Colour known: 2801; named: 22
 - Provisional tiers: landmark 48, main street 452, rest 2322
 - Real visual information (photo-based): 0. No photos yet; every shape is an OSM footprint, everything else is a guess.

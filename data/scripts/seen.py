@@ -9,14 +9,17 @@ _p = L.D + "/config/seen_fixes.json"; FIX = json.load(open(_p)) if os.path.exist
 def _bumps():
     p = L.D + "/observed/faults.json"
     return [q for f in json.load(open(p))["faults"] for q in f.get("bumps", [])] if os.path.exists(p) else []
+def _middle(m): (x0, y0), (x1, y1) = m["ends"]; m["x"], m["y"], m["length_m"] = (x0 + x1) / 2, (y0 + y1) / 2, math.dist(*m["ends"]); return m
 def marks():
     out = []; fx = FIX.get("marks", {}); B = _bumps()
     for m in json.load(open(L.D + "/observed/street_marks.json"))["marks"]:
         f = fx.get(m["id"]) or {}; m = {**m, **{k: v for k, v in f.items() if k not in ("dx", "dy", "why")}}; m["x"] += f.get("dx", 0); m["y"] += f.get("dy", 0)
+        if "ends" in f: _middle(m)
         if m["type"] is None: continue
         if m["type"] == "speed_bump" and any(math.dist((m["x"], m["y"]), b["at"]) < (max(m["length_m"] or 0, 10) / 2 if (m["length_m"] or 0) > 9 else 5) for b in B): continue      # measured again below
         out.append(m)
-    return out + [{"id": f"b{i}", "type": "speed_bump", "x": b["at"][0], "y": b["at"][1], "heading": b["road_deg"], "length_m": None, "width_m": None, "confidence": "sure"} for i, b in enumerate(B)]
+    out += [_middle(dict(m)) for m in FIX.get("extra_marks", [])]
+    return [{"id": f"b{i}", "type": "speed_bump", "x": b["at"][0], "y": b["at"][1], "heading": b["road_deg"], "length_m": None, "width_m": None, "confidence": "sure"} for i, b in enumerate(B)] + out      # first: a rough one beside a measured one counts as the same bump
 def near(points, x, y, r):
     """is a game-frame point within r of one of the aerial-true `at` points of a list in seen_fixes.json"""
     return any(math.hypot(q["at"][0] + PAR[0] - x, q["at"][1] + PAR[1] - y) <= r for q in FIX.get(points, []))

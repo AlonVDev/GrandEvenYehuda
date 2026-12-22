@@ -35,6 +35,7 @@ def main():
     R0 = BM.rings() if BM.exists() else {}; pol = [Polygon(R0.get(b["id"], b["ring"])) for b in B]
     match = {}
     for i, p in enumerate(pol):
+        if B[i]["id"].startswith("w9000000"): continue      # added from the aerial: locked, and they must not change the guess of their neighbours
         best = (0.0, None)
         for j in gt.query(p):
             u = p.union(gp[j]).area; iou = p.intersection(gp[j]).area / u if u else 0
