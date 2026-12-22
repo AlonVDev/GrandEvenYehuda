@@ -1,0 +1,302 @@
+{
+ "v": 1,
+ "note": "Public buildings matched to OSM footprint ids (institutions only). Source of uses and addresses: council public-facilities programme June 2026 (docs/research/new-sources-2026-12-16.md 1b). Positions from data/chunks POIs (OSM, Overture) and the cached aerial. Not matched: the 21 kindergartens, mother-and-child clinic, youth house, seniors' centres, Bet Waldman, the other clinics, pools and most synagogues (no house numbers in the data).",
+ "buildings": [
+  {
+   "building": "w1082860989",
+   "use": "elementary_school",
+   "institution": "Beit Avi school",
+   "address": "HaAtzmaut (no number)",
+   "confidence": "sure",
+   "how": "OSM school point \"Beit Avi\" on the main block; aerial shows the school campus with courts; street HaAtzmaut/HaShomron"
+  },
+  {
+   "building": "w1082860990",
+   "use": "elementary_school",
+   "institution": "Beit Avi school",
+   "address": "HaAtzmaut (no number)",
+   "confidence": "sure",
+   "how": "OSM school point \"Beit Avi\" on the main block; aerial shows the school campus with courts; street HaAtzmaut/HaShomron"
+  },
+  {
+   "building": "w1558367281",
+   "use": "school",
+   "institution": "Beit Avi school campus, west block",
+   "address": "HaAtzmaut (no number)",
+   "confidence": "likely",
+   "how": "third school-typed block in the same compound (aerial)"
+  },
+  {
+   "building": "w1242495367",
+   "use": "elementary_school",
+   "institution": "Rishonim school",
+   "address": "HaAhuza 37",
+   "confidence": "likely",
+   "how": "OSM school name point matches the programme school; building typed school in OSM around it; no aerial tiles cached there yet, street number not checked"
+  },
+  {
+   "building": "w1242495366",
+   "use": "elementary_school",
+   "institution": "Rishonim school",
+   "address": "HaAhuza 37",
+   "confidence": "likely",
+   "how": "OSM school name point matches the programme school; building typed school in OSM around it; no aerial tiles cached there yet, street number not checked"
+  },
+  {
+   "building": "w1242495365",
+   "use": "elementary_school",
+   "institution": "Rishonim school",
+   "address": "HaAhuza 37",
+   "confidence": "likely",
+   "how": "OSM school name point matches the programme school; building typed school in OSM around it; no aerial tiles cached there yet, street number not checked"
+  },
+  {
+   "building": "w1242495368",
+   "use": "elementary_school",
+   "institution": "Rishonim school",
+   "address": "HaAhuza 37",
+   "confidence": "likely",
+   "how": "OSM school name point matches the programme school; building typed school in OSM around it; no aerial tiles cached there yet, street number not checked"
+  },
+  {
+   "building": "w1242495369",
+   "use": "elementary_school",
+   "institution": "Rishonim school",
+   "address": "HaAhuza 37",
+   "confidence": "likely",
+   "how": "OSM school name point matches the programme school; building typed school in OSM around it; no aerial tiles cached there yet, street number not checked"
+  },
+  {
+   "building": "w1242495364",
+   "use": "auditorium",
+   "institution": "Rishonim auditorium",
+   "address": "HaAhuza",
+   "confidence": "likely",
+   "how": "OSM theatre point \"Rishonim auditorium\" lies inside this footprint"
+  },
+  {
+   "building": "w1083141756",
+   "use": "elementary_school",
+   "institution": "Yehuda Bachar school",
+   "address": "HaShomron 43",
+   "confidence": "likely",
+   "how": "OSM school point Bachar; aerial shows classroom wings around a shared yard"
+  },
+  {
+   "building": "w1083141757",
+   "use": "elementary_school",
+   "institution": "Yehuda Bachar school",
+   "address": "HaShomron 43",
+   "confidence": "likely",
+   "how": "OSM school point Bachar; aerial shows classroom wings around a shared yard"
+  },
+  {
+   "building": "w1083141744",
+   "use": "elementary_school",
+   "institution": "Yehuda Bachar school",
+   "address": "HaShomron 43",
+   "confidence": "likely",
+   "how": "OSM school point Bachar; aerial shows classroom wings around a shared yard"
+  },
+  {
+   "building": "w1083141741",
+   "use": "sports_hall",
+   "institution": "Bachar school hall",
+   "address": "HaShomron 43",
+   "confidence": "unsure",
+   "how": "long pitched-roof hall beside the school courts (aerial); no name or address in data"
+  },
+  {
+   "building": "w314692254",
+   "use": "community_or_hall",
+   "institution": "unnamed community centre (OSM)",
+   "address": null,
+   "confidence": "unsure",
+   "how": "OSM amenity=community_centre area point; on the aerial a hall with a ribbed roof; which programme entry it is stays unknown"
+  },
+  {
+   "building": "w176754935",
+   "use": "sports_hall",
+   "institution": "Ralph Klein hall",
+   "address": "HaShomron 63",
+   "confidence": "sure",
+   "how": "OSM name on the footprint"
+  },
+  {
+   "building": "w176754934",
+   "use": "school_secondary",
+   "institution": "American International School",
+   "address": "HaShomron",
+   "confidence": "sure",
+   "how": "OSM school point and Overture place on these footprints"
+  },
+  {
+   "building": "w176754936",
+   "use": "school_secondary",
+   "institution": "American International School",
+   "address": "HaShomron",
+   "confidence": "sure",
+   "how": "OSM school point and Overture place on these footprints"
+  },
+  {
+   "building": "w176754943",
+   "use": "school_secondary",
+   "institution": "American International School",
+   "address": "HaShomron",
+   "confidence": "sure",
+   "how": "OSM school point and Overture place on these footprints"
+  },
+  {
+   "building": "w676764873",
+   "use": "school_secondary",
+   "institution": "Hadassim youth village",
+   "address": null,
+   "confidence": "likely",
+   "how": "school-typed OSM footprints by the OSM point \"Hadassim\"; other village buildings not listed"
+  },
+  {
+   "building": "w676764875",
+   "use": "school_secondary",
+   "institution": "Hadassim youth village",
+   "address": null,
+   "confidence": "likely",
+   "how": "school-typed OSM footprints by the OSM point \"Hadassim\"; other village buildings not listed"
+  },
+  {
+   "building": "w676764876",
+   "use": "school_secondary",
+   "institution": "Hadassim youth village",
+   "address": null,
+   "confidence": "likely",
+   "how": "school-typed OSM footprints by the OSM point \"Hadassim\"; other village buildings not listed"
+  },
+  {
+   "building": "w676764877",
+   "use": "school_secondary",
+   "institution": "Hadassim youth village",
+   "address": null,
+   "confidence": "likely",
+   "how": "school-typed OSM footprints by the OSM point \"Hadassim\"; other village buildings not listed"
+  },
+  {
+   "building": "w772663702",
+   "use": "school_secondary",
+   "institution": "Democratic school Lev HaSharon",
+   "address": null,
+   "confidence": "sure",
+   "how": "OSM footprints named as its wings, OSM school points beside them"
+  },
+  {
+   "building": "w772663703",
+   "use": "school_secondary",
+   "institution": "Democratic school Lev HaSharon",
+   "address": null,
+   "confidence": "sure",
+   "how": "OSM footprints named as its wings, OSM school points beside them"
+  },
+  {
+   "building": "w772663704",
+   "use": "school_secondary",
+   "institution": "Democratic school Lev HaSharon",
+   "address": null,
+   "confidence": "sure",
+   "how": "OSM footprints named as its wings, OSM school points beside them"
+  },
+  {
+   "building": "w805237689",
+   "use": "school",
+   "institution": "Dror education campus (not in the programme list)",
+   "address": null,
+   "confidence": "likely",
+   "how": "OSM school point and Overture places on these footprints"
+  },
+  {
+   "building": "w805237686",
+   "use": "school",
+   "institution": "Dror education campus (not in the programme list)",
+   "address": null,
+   "confidence": "likely",
+   "how": "OSM school point and Overture places on these footprints"
+  },
+  {
+   "building": "w805237688",
+   "use": "school",
+   "institution": "Dror education campus (not in the programme list)",
+   "address": null,
+   "confidence": "likely",
+   "how": "OSM school point and Overture places on these footprints"
+  },
+  {
+   "building": "w1083704067",
+   "use": "library",
+   "institution": "Municipal public library",
+   "address": "HaMeyasdim",
+   "confidence": "likely",
+   "how": "OSM library point 4 m and Overture place inside the footprint"
+  },
+  {
+   "building": "w1083689791",
+   "use": "clinic",
+   "institution": "Clalit clinic",
+   "address": "Assuta 4",
+   "confidence": "likely",
+   "how": "OSM clinic point inside the footprint, 18 m from Assuta street"
+  },
+  {
+   "building": "w1087158075",
+   "use": "clinic",
+   "institution": "Maccabi clinic",
+   "address": null,
+   "confidence": "likely",
+   "how": "OSM clinic point inside the footprint (HaLochamim street); programme address not determined"
+  },
+  {
+   "building": "w1086910194",
+   "use": "community_centre",
+   "institution": "community centre (likely Shabazi)",
+   "address": "Shabazi 1",
+   "confidence": "unsure",
+   "how": "Overture community centre place inside; 39 m from Shabazi street; house number not checked"
+  },
+  {
+   "building": "w1086910198",
+   "use": "synagogue",
+   "institution": "unnamed place of worship",
+   "address": "Shabazi",
+   "confidence": "unsure",
+   "how": "OSM place_of_worship point inside; 18 m from Shabazi street"
+  },
+  {
+   "building": "w1083704087",
+   "use": "synagogue",
+   "institution": "Main synagogue",
+   "address": "HaMeyasdim 68",
+   "confidence": "sure",
+   "how": "photos already confirmed in catalogue"
+  },
+  {
+   "building": "w1083211542",
+   "use": "council",
+   "institution": "Local council",
+   "address": "HaMeyasdim 53",
+   "confidence": "sure",
+   "how": "lettering on the facade in Commons photos"
+  },
+  {
+   "building": "w1083704041",
+   "use": "museum_and_event_hall",
+   "institution": "Beit HaRishonim / Beit Yechiel",
+   "address": "Ayelet HaShachar 1",
+   "confidence": "sure",
+   "how": "lettering on the facade in Commons photos"
+  },
+  {
+   "building": "w805237687",
+   "use": "community_centre",
+   "institution": "Eshkol Payis (not in the programme list)",
+   "address": null,
+   "confidence": "likely",
+   "how": "OSM community_centre point inside the footprint"
+  }
+ ]
+}
