@@ -7,7 +7,7 @@ Done: heights of 6 landmarks from Commons photos, shadow heights for buildings w
 - Shadow heights of ordinary houses are noisy but mostly lower than our 7.0-7.4 m guesses (see file, +-1.5 m); treat as a hint only.
 - Door 2.1 m, floor-to-floor ~3.0-3.3 m seen in photos; a 1.76 m player at a 2.1 m door is the right ratio, so the error is in building heights, not the player (not verified in game).
 - Sun from shadows: shadow azimuth ~80 deg, effective shadow/height ratio ~1.0 (+-0.2). This does not match the stated capture date 2026-11-11; recheck the date.
-- Aerial has building lean of ~0.25 h toward the east (west faces visible); roof outline is displaced from the wall base accordingly.
+- (2026-12-22: NOT confirmed town-wide, no lean correction needed; see `lean` in building-alignment.json.) Aerial has building lean of ~0.25 h toward the east (west faces visible); roof outline is displaced from the wall base accordingly.
 
 ## Update: full job (aerial widths, game ratios)
 Aerial measurements (0.126 m/px, cross-section strips, +-0.3 m; picture data/review/analyzer-council-street.png, gitignored):

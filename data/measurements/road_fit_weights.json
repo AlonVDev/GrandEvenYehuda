@@ -1,0 +1,1 @@
+{"about": "weights of the edge cues in road_fit.py (order: see NF there), learned from 151 hand-read edges on 84 road sections; the last four cues did not help and are off; lam = cost per 0.125 m step between neighbouring stations", "weights": [2.84, 1.16, 3.27, 1.24, -1.78, -1.38, 0.78, 0.89, -2.32, 2.3, 1.98, 0, 0, 0, 0], "lam": 0.12}

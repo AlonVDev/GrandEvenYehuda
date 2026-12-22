@@ -20,6 +20,9 @@ from align_lib import *
 DX, DS, ST, HALF = 0.125, 0.25, 4.0, 16.0        # across step, along step, station spacing, half width of the strip (m)
 OFF = np.arange(-HALF, HALF, DX) + DX / 2; NX = len(OFF); USUAL = np.array([-1.0, -1.7])
 
+NF = 15       # edge cues: colour step, surface run, bright kerb line, painted-kerb rhythm, past the parcel line, on the parcel line, any colour change, near our own edge, past the twin's middle, redder outside, greener outside, kerb line x colour step, rhythm x colour step, surface goes on 0.5-3 m outside, dark or light clutter (cars) just inside
+WT = np.array([1.3, 0.55, 0.9, 0.0, -1.6, 0.0, 0.0, 0.0, -1.6, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]); LAM = 0.10
+if os.path.exists(os.path.dirname(os.path.abspath(__file__)) + "/road_fit_weights.json"): _w = json.load(open(os.path.dirname(os.path.abspath(__file__)) + "/road_fit_weights.json")); WT, LAM = np.array(_w["weights"]), _w["lam"]
 def ways(G):
     """join the tile pieces of each way in order; pieces that do not touch stay apart (id, part)"""
     by = {}
@@ -61,11 +64,18 @@ def chain(S, lam, cap):
     for i in range(n - 1, 0, -1): out[i - 1] = B[i, out[i]]
     return out
 
+def marginal(S, lam, cap):
+    """probability of every offset at every station, neighbours taken into account (forward-backward on the same chain; windows overlap, so scores are damped by 0.6)"""
+    S = np.maximum(0.6 * S, -40); n, m = S.shape; k = np.arange(m); T = np.exp(-0.6 * lam * np.minimum(np.abs(k[:, None] - k[None]), cap)); E = np.exp(S - S.max(1, keepdims=True)); f = E.copy(); b = np.ones((n, m))
+    for i in range(1, n): f[i] = (f[i - 1] @ T) * E[i]; f[i] /= f[i].sum()
+    for i in range(n - 2, -1, -1): b[i] = T @ (b[i + 1] * E[i + 1]); b[i] /= b[i].sum()
+    p = f * b; return p / p.sum(1, keepdims=True)
+
 def tiles_near(ls):
     q = to_px(np.array([ls.interpolate(a).coords[0] for a in np.arange(0, ls.length + 1, 12)])); T = {(int(a), int(b)) for d in (-110, 0, 110) for f in (-110, 0, 110) for a, b in (q + (d, f)) // 256}
     return sum(os.path.exists(f"{R.ORTHO}/{R.LAYER}/{R.Z}/{x}/{y}.jpg") for x, y in T)
 
-def run_way(w):
+def run_way(w, dbg=False):
     ls = LineString(w["pts"]); s, p, t, nrm = frame(ls); xy = p[:, None] + OFF[None, :, None] * nrm[:, None]
     rgb, ok = sample(xy)
     cov = ok[:, np.abs(OFF) < 9].mean(1) > 0.98
@@ -122,7 +132,7 @@ def run_way(w):
     # surface likelihood with the learned colours, two rounds (the second round is centred on the first result)
     e = None
     for rnd in range(2):
-        A = np.zeros((n, NX)); V = np.zeros((n, NX)); K = np.zeros((n, NX)); Gd = np.zeros((n, NX)); model = np.zeros((n, 3))
+        A = np.zeros((n, NX)); V = np.zeros((n, NX)); K = np.zeros((n, NX)); Gd = np.zeros((n, NX)); model = np.zeros((n, 3)); ALT = np.zeros((n, NX)); MC = np.zeros((n, NX, 3))
         for i in range(n):
             half = 1.5 if e is None else float(np.clip((e[1][i] - e[0][i]) / 2 - 0.8, 1.2, 2.5)); c = seed[i] if e is None else (e[0][i] + e[1][i]) / 2
             W = slice(max(0, si[i] - int(16 / DS)), si[i] + int(16 / DS)); x = np.abs(OFF - c) < half
@@ -137,23 +147,36 @@ def run_way(w):
             V[i] = ul.mean(0); A[i] = (lk * ul).sum(0) / np.maximum(ul.sum(0), 1)
             l_ = np.where(ul, lum[W][N], np.nan)
             z = lum[W][N]; ridge = z - 0.5 * (np.roll(z, 4, 1) + np.roll(z, -4, 1)); K[i] = np.clip((ridge * ul).sum(0) / np.maximum(ul.sum(0), 1), -0.03, 0.1)
-        A = ndi.gaussian_filter1d(A, 1.0, axis=1); K = ndi.gaussian_filter1d(K, 1.0, axis=1)
+            ZZ = np.where(ul, ridge, 0) - np.where(ul, ridge, 0).mean(0); fr = np.fft.rfftfreq(len(ZZ), DS); P2 = np.abs(np.fft.rfft(ZZ, axis=0)) ** 2; bd = (fr > 0.40) & (fr < 1.1)
+            ALT[i] = np.sqrt(P2[bd].max(0)) / len(ZZ) * 40 if bd.any() else 0; MC[i] = (f[N] * ul[..., None]).sum(0) / np.maximum(ul.sum(0), 1)[:, None]
+        A = ndi.gaussian_filter1d(A, 1.0, axis=1); ALT = ndi.gaussian_filter1d(ALT, 1.0, axis=1); K = ndi.gaussian_filter1d(K, 1.0, axis=1)
         cs = np.cumsum(np.pad((A - 0.30) * np.minimum(V * 1.5, 1) * DX, ((0, 0), (1, 0))), 1)[:, 1:]
         def box_(M, a, b): c_ = np.cumsum(np.pad(M, ((0, 0), (1, 0))), 1); i0 = np.clip(np.arange(NX) + a, 0, NX); i1 = np.clip(np.arange(NX) + b, 0, NX); return (c_[:, i1] - c_[:, i0]) / np.maximum(i1 - i0, 1)
         VA = A * V; inR = box_(VA, -8, 0) / np.maximum(box_(V, -8, 0), .15); outR = box_(VA, 1, 9) / np.maximum(box_(V, 1, 9), .15)
         inL = box_(VA, 1, 9) / np.maximum(box_(V, 1, 9), .15); outL = box_(VA, -8, 0) / np.maximum(box_(V, -8, 0), .15)
-        res = []; con = []; ctr = seed if e is None else (e[0] + e[1]) / 2
+        res = []; con = []; ctr = seed if e is None else (e[0] + e[1]) / 2; feats = []
+        gm = np.abs(ndi.gaussian_filter1d(MC, 1.5, axis=1, order=1)).sum(-1) / DX; red = MC[..., 1] - model[:, None, 1]
         for sd_, (stp, sgn) in enumerate(((inL - outL, -1), (inR - outR, 1))):
-            Q = np.full((n, NX), -9.0)
-            for i in range(n):
-                k0 = int(np.argmin(np.abs(OFF - ctr[i]))); reach = (OFF - ctr[i]) * sgn; m = (reach >= 1.4) & (reach <= 10.5)
-                gain = (cs[i] - cs[i, k0]) * sgn; q = 0.55 * gain + 1.3 * np.clip(stp[i], -0.5, 1) * np.minimum(1, V[i] * 2) + 9.0 * K[i]
-                L_ = lim[i, sd_]
-                if np.isfinite(L_): q = q - 1.6 * np.clip((OFF - L_) * sgn - 0.3, 0, 4)
-                if np.isfinite(twin[i, sd_]): q = q - 1.6 * np.clip((OFF - twin[i, sd_] - exp_[i]) * sgn - 0.5, 0, 4)
-                Q[i, m] = q[m]
-            path = chain(Q, 0.10, 30); res.append(OFF[path]); con.append((stp[np.arange(n), path], K[np.arange(n), path], Q, path))
+            Fe = np.zeros((n, NX, NF), np.float32); reach = (OFF[None] - ctr[:, None]) * sgn; Q = np.full((n, NX), -30.0)
+            k0 = np.argmin(np.abs(OFF[None] - ctr[:, None]), 1); gain = (cs - cs[np.arange(n), k0][:, None]) * sgn; L_ = lim[:, sd_][:, None]; tw = (twin[:, sd_] + exp_)[:, None]; ew = (exp_ + sgn * w["w"] / 2)[:, None]
+            rin, rout = (box_(red, 1, 9), box_(red, -9, -1)) if sgn < 0 else (box_(red, -8, 0), box_(red, 1, 9)); vin, vout = (box_(1 - V, 1, 9), box_(1 - V, -9, -1)) if sgn < 0 else (box_(1 - V, -8, 0), box_(1 - V, 1, 9))
+            Fe[..., 0] = np.clip(stp, -.5, 1) * np.minimum(1, V * 2); Fe[..., 1] = gain; Fe[..., 2] = K * 10; Fe[..., 3] = ALT
+            Fe[..., 4] = np.where(np.isfinite(L_), np.clip((OFF - L_) * sgn - 0.3, 0, 4), 0); Fe[..., 5] = np.where(np.isfinite(L_), np.exp(-np.abs(OFF - L_) / 0.5), 0); Fe[..., 6] = np.minimum(gm, 1.5)
+            Fe[..., 7] = -np.log1p(((OFF - ew) / 2.0) ** 2); Fe[..., 8] = np.where(np.isfinite(tw), np.clip((OFF - tw) * sgn - 0.5, 0, 4), 0); Fe[..., 9] = np.clip(rout - rin, -0.2, 0.2) * 10; Fe[..., 10] = vout - vin
+            st0 = np.clip(stp, 0, 1); Fe[..., 11] = Fe[..., 2] * st0; Fe[..., 12] = Fe[..., 3] * st0; Fe[..., 13] = box_(A, -24, -4) if sgn < 0 else box_(A, 5, 25); Fe[..., 14] = box_(1 - A, 2, 14) if sgn < 0 else box_(1 - A, -13, -1)
+            m = (reach >= 1.4) & (reach <= 10.5); Q[m] = (Fe @ WT)[m]; feats.append((Fe, m))
+            path = chain(Q, LAM, 30); res.append(OFF[path]); con.append((stp[np.arange(n), path], K[np.arange(n), path], Q, path))
+        if rnd:      # third look: the road keeps its width, so a sure edge helps the unsure one opposite
+            pm = [marginal(c[2], LAM, 30) for c in con]; ps = [np.array([q[i][np.abs(OFF - r_[i]) <= 0.51].sum() for i in range(n)]) for q, r_ in zip(pm, res)]; both = (ps[0] > .7) & (ps[1] > .7)
+            if both.sum() >= 5:
+                W0 = float(np.median((res[1] - res[0])[both])); new = []
+                for sd_, sgn in ((0, -1), (1, 1)):
+                    Q = con[sd_][2] - np.where(ps[1 - sd_] > .7, 1.0, 0.0)[:, None] * 0.8 * np.log1p((((OFF[None] - res[1 - sd_][:, None]) * sgn - W0) / 0.7) ** 2)
+                    path = chain(Q, LAM, 30); new.append((OFF[path], (con[sd_][0], con[sd_][1], Q, path)))
+                res = [v[0] for v in new]; stps = [((inL - outL), (inR - outR))[k_][np.arange(n), v[1][3]] for k_, v in enumerate(new)]; con = [(stps[k_], K[np.arange(n), v[1][3]], v[1][2], v[1][3], marginal(v[1][2], LAM, 30)) for k_, v in enumerate(new)]
+            else: con = [(*c[:4], q) for c, q in zip(con, pm)]
         e = res
+    if dbg: return st, feats, V
     # confidence
     out = []; ntiles = tiles_near(ls)
     near = [JT[j] for j in JTREE.query(ls.buffer(14))]; ends = (Point(w["pts"][0]), Point(w["pts"][-1]))
@@ -163,10 +186,11 @@ def run_way(w):
         rec = {"s": round(float(st[i]), 1), "x": round(float(p[k, 0]), 1), "y": round(float(p[k, 1]), 1), "nx": round(float(nrm[k, 0]), 3), "ny": round(float(nrm[k, 1]), 3), "l": round(float(e[0][i]), 2), "r": round(float(e[1][i]), 2),
                "lim": [None if np.isnan(v) else round(float(v), 2) for v in lim[i]], "junction": junc, "twin": bool(np.isfinite(twin[i]).any()), "cov": bool(cov[max(0, k - 8):k + 8].all()), "surf": [round(float(v), 3) for v in model[i]]}
         for sd_, nm in enumerate("lr"):
-            stp, kb, Q, path = con[sd_]; j = path[i]; lo, hi = max(0, j - 6), min(NX, j + 7); vis = float(V[i, lo:hi].mean())
+            stp, kb, Q, path, pm = con[sd_]; j = path[i]; lo, hi = max(0, j - 6), min(NX, j + 7); vis = float(V[i, lo:hi].mean())
             far = np.abs(np.arange(NX) - j) > 10; mar = float(Q[i, j] - Q[i][far].max())
             w_ = path[max(0, i - 2):i + 3]; rough = float(np.abs(OFF[w_] - OFF[j]).mean())
             out_v = V[i, (j + 1):(j + 13)] if nm == "r" else V[i, max(0, j - 12):j]
+            rec["p" + nm] = round(float(pm[i][np.abs(OFF - OFF[j]) <= 0.51].sum()), 3)
             rec["q" + nm] = [round(float(stp[i]), 2), round(float(kb[i]), 3), round(vis, 2), round(mar, 2), round(rough, 2), round(float(out_v.mean()) if len(out_v) else 0, 2)]
         out.append(rec)
     # parked cars just outside the edge of the driving surface: a strip that is full of light/dark changes, up to the parcel line
