@@ -8,6 +8,7 @@ The coder never edits data/. Each request has a priority and the milestone that 
    - `guardrails[] {pts}`: tiled in 4 m sections, the rail face is on the RIGHT walking along `pts` (put the road on that side).
    - `wire_fences[] {pts}`: tiled in 3 m sections. Lines or straight runs shorter than half a section are skipped.
    - `poles[] {id, x, y, yaw, kind: "plain"|"mv", line, seq}`: yaw = where the lamp side faces, so square to the line and towards the road; keep it on the same side along a line, or the cables cross. Consecutive `seq` on one `line` are joined, also across tile borders, up to 120 m. Each pole goes in one tile only.
+10. **Roof extras seen on the aerial** (2026-12-22). `buildings[].roof_extras`: any of `"panels"`, `"solar_heater"`, `"pergola"`, `"roof_room"`. Written by `data/scripts/add_roof_extras.py` from `config/roof_eye.json`; run it after every tile rebuild. A tag adds the thing; a missing tag proves nothing (many readings skipped them), so flat homes keep their rule-made water heater. Only the kind is known: the game lays panels in rows on flat roofs and on the south-most slope of tiled ones.
 
 ## Done
 8. **English names for Overture shop signs** (done 2026-12-14, `add_overture_english.py`): 92 Hebrew-only POIs checked against Overture rules/common/brand names and nearby OSM name:en; only 3 had a real English name (`name_en` + `name_en_src`), 89 stay Hebrew (no invented translations).

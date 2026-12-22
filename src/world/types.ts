@@ -13,6 +13,8 @@ export interface Building {
   color?: string; roof_color?: string; name?: string; name_en?: string; tier?: string; addr?: string;
   /** Rule and source fields (data/README.md): guessed height rule, levels from OSM, materials, roof equipment. */
   height_rule?: string; levels?: number; wall_material?: string; roof_material?: string; solar_heaters?: number;
+  /** Seen on the roof on the aerial (docs/requests.md, 10). A missing one was not noted, which proves nothing. */
+  roof_extras?: import('./buildings/roofextras.ts').RoofExtra[];
   /** Edge i (ring[i] -> ring[i+1]) faces the nearest car road within 40 m; null when none. */
   street_edge?: { i: number; road?: string; d?: number } | null;
   /** Compact building spec merged at build time (data/scripts/merge_specs.py). */

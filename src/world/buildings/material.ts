@@ -3,6 +3,7 @@
 // per-vertex window pattern (bsoup.ts Win), so mid-distance facades are never blank and cost no triangles.
 // High quality: MeshStandardMaterial + 512 px set; Low: MeshLambertMaterial + 256 px set.
 import * as THREE from 'three';
+import { PV_L, PV_LAYER, PV_W } from './roofextras.ts';
 import { edgeFog } from '../edgefog.ts';
 import { DEFAULT_LAYERS, type Layers } from './generate.ts';
 
@@ -63,13 +64,23 @@ export function createBuildingMaterial(high: boolean) {
     sh.vertexShader = `attribute vec2 aUvm;\nattribute float aLayer;\nattribute vec4 aWin;\nattribute vec2 aWin2;
 varying vec2 vUvm;\nvarying float vLayer;\nvarying vec4 vWin;\nvarying vec2 vWin2;\nvarying float vWall;\n` +
       sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvUvm = aUvm; vLayer = aLayer; vWin = aWin; vWin2 = aWin2; vWall = 1.0 - abs(normal.y);');
-    sh.fragmentShader = TEX_GLSL + `uniform float uNight;\nvec3 gLit = vec3(0.0);\nvarying float vWall;\nvarying vec2 vUvm;\nvarying float vLayer;\nvarying vec4 vWin;\nvarying vec2 vWin2;\n` +
+    sh.fragmentShader = TEX_GLSL + `uniform float uNight;\nvec3 gLit = vec3(0.0);\nfloat gGloss = 0.0;\nvarying float vWall;\nvarying vec2 vUvm;\nvarying float vLayer;\nvarying vec4 vWin;\nvarying vec2 vWin2;\n` +
       sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
 {
   int li = int(vLayer + 0.5);
   vec4 info = uTexInfo[li];
   vec3 t = texture(uTex, vec3(vUvm / info.x, vLayer)).rgb;
   diffuseColor.rgb = info.y > 0.5 ? diffuseColor.rgb * mix(vec3(1.0), t / max(uTexAvg[li], vec3(0.02)), ${STRENGTH.toFixed(2)}) : t;
+  if (li == ${PV_LAYER}) {
+    // Solar panels: dark blue modules in thin light frames, six by ten faint cells; plain where the lines get too fine.
+    vec2 m = vec2(${PV_W}, ${PV_L}), px = fwidth(vUvm) + 1e-4, q = abs(mod(vUvm + m * 0.5, m) - m * 0.5);
+    vec2 cp = m / vec2(6.0, 10.0), c = abs(mod(vUvm + cp * 0.5, cp) - cp * 0.5);
+    vec2 f = (1.0 - smoothstep(vec2(0.025) - px * 0.5, vec2(0.025) + px * 0.5, q)) * clamp(1.5 - px * 3.0, 0.0, 1.0);
+    vec2 g = (1.0 - smoothstep(vec2(0.004), vec2(0.004) + px, c)) * clamp(1.0 - px * 25.0, 0.0, 1.0);
+    vec3 cell = vec3(0.012, 0.02, 0.045) * (0.85 + 0.3 * fract(sin(dot(floor(vUvm / m), vec2(12.99, 78.23))) * 437.58));
+    diffuseColor.rgb = mix(mix(cell, vec3(0.05, 0.07, 0.11), max(g.x, g.y)), vec3(0.42, 0.44, 0.46), max(f.x, f.y));
+    gGloss = 1.0;
+  }
   // Windows: floor height, bay, floors, floor-0 height; width share and shop-front flag (generate.ts sillOf/topOf).
   if (vWin.y > 0.0) {
     float fh = vWin.x, bay = vWin.y, hh = vUvm.y - vWin.w;
@@ -108,7 +119,7 @@ varying vec2 vUvm;\nvarying float vLayer;\nvarying vec4 vWin;\nvarying vec2 vWin
   }
   // Cheap ambient occlusion: walls darken towards the ground.
   diffuseColor.rgb *= mix(1.0, mix(0.72, 1.0, smoothstep(-0.3, 1.6, vUvm.y)), step(0.5, vWall));
-}`).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += gLit;');
+}`).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.25, gGloss);').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += gLit;');
   };
   edgeFog(mat);
   return {

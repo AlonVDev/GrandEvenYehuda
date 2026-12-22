@@ -7,6 +7,7 @@ import { centroid, orientedBox, pointInRing, rgb, rng, signedArea } from '../geo
 import type { Building, Plot, Poi, XY } from '../types.ts';
 import { BSoup, type Paint, type RGB, type V3, type Win } from './bsoup.ts';
 import { type Awning, type Facade, type Resolved, compassOf, facades, resolve, streetNormal } from './spec.ts';
+import { ROOM_H, type RoofExtra, flatExtras, roofRoom, roomSpot, slopeExtras } from './roofextras.ts';
 
 export type Height = (x: number, y: number) => number;
 /** Texture layer per material name (public/models/manifest.json). */
@@ -176,7 +177,13 @@ function genPart(b: Building, ring: XY[], holes: XY[][], hAt: Height, mass: BSou
   if (R.roof.form === 'dome') dome(mass, ring, top, roofCol, roofLayer);
   else if (R.roof.form === 'flat' || holes.length) {
     flatRoof(mass, ring, holes, top, R.roof.parapet, wallCol, wallLayer, roofCol, roofLayer, L);
-  } else pitchedRoof(mass, b, ring, top, R, wallCol, wallLayer, roofCol, roofLayer);
+  } else pitchedRoof(mass, ring, top, R, wallCol, wallLayer, roofCol, roofLayer);
+  // Read on the aerial: they go on the main volume only. The roof room is massing (it shows from afar).
+  const extras: RoofExtra[] = ground ? b.roof_extras ?? [] : [], rects = R.roof.form === 'flat' || R.roof.form === 'dome' || holes.length ? null : pitchRects(ring);
+  const flatTop = R.roof.form === 'flat' || (!!holes.length && R.roof.form !== 'dome') || (R.roof.form !== 'dome' && !rects && !isPyramid(ring));
+  const room = flatTop && extras.includes('roof_room') ? roomSpot(ring, offsetRing(ring, -0.8)) : null;
+  if (room && holes.length && holes.some((h) => pointInRing(room.x, room.y, h))) extras.splice(0);
+  else if (room) roofRoom(mass, room, top, { col: wallCol, layer: wallLayer }, { col: rgb('#d9d6cf'), layer: L.concrete });
 
   if (!detail) return R;
   // Plot walls are near-player detail: about 2/3 of a tile's triangles would otherwise be garden walls far away.
@@ -212,7 +219,10 @@ function genPart(b: Building, ring: XY[], holes: XY[][], hAt: Height, mass: BSou
   for (const a of R.awnings) awnings(detail, ring, is, g, R, a);
   balconies(detail, ring, fac, bays, g + floor0, R, L);
   acUnits(detail, ring, fac, bays, g + floor0, R, L, rand);
-  if (R.roof.form === 'flat' && !holes.length && ring.length < 20) roofEquipment(detail, ring, top, R, L, rand);
+  const busy: { x: number; y: number; r: number }[] = room ? [{ x: room.x, y: room.y, r: Math.hypot(room.hu, room.hv) }] : [];
+  if (R.roof.form === 'flat' && !holes.length && ring.length < 20) roofEquipment(detail, ring, top, R, L, rand, room, busy);
+  if (extras.length && flatTop && !holes.length) flatExtras(detail, extras, offsetRing(ring, -0.7), top, busy);
+  else if (extras.length && rects) slopeExtras(detail, extras, rects, R.roof.form, top, roofHeight(R));
   return R;
 }
 
@@ -245,24 +255,29 @@ function flatRoof(s: BSoup, ring: XY[], holes: XY[][], top: number, parapet: num
   }
 }
 
-function pitchedRoof(s: BSoup, b: Building, ring: XY[], eave: number, R: Resolved, wallCol: RGB, wallLayer: number, roofCol: RGB, roofLayer: number) {
-  const area = Math.abs(signedArea(ring)), ob = orientedBox(ring);
+/** Rectangles a pitched roof is built on, or null for a pyramid or an odd shape. */
+function pitchRects(ring: XY[]) {
+  const ob = orientedBox(ring), rects = rectangles(ring);
+  return rects ?? (Math.abs(signedArea(ring)) / (4 * ob.a * ob.b) > 0.8 ? [{ c: ob.c, u: ob.u, a: ob.a, b: ob.b }] : null);
+}
+const isPyramid = (ring: XY[]) => Math.abs(signedArea(ring)) / convexArea(ring) > 0.95;
+const roofHeight = (R: Resolved) => (half: number) => R.roof.height || Math.min(3.5, Math.max(1, Math.tan((28 * Math.PI) / 180) * half));
+
+function pitchedRoof(s: BSoup, ring: XY[], eave: number, R: Resolved, wallCol: RGB, wallLayer: number, roofCol: RGB, roofLayer: number) {
+  const area = Math.abs(signedArea(ring));
   const roof: Paint = { col: roofCol, layer: roofLayer }, gableP: Paint = { col: wallCol, layer: wallLayer };
   const fascia: Paint = { col: rgb('#efece6'), layer: 0 }, soffit: Paint = { col: shade(wallCol, 0.85), layer: wallLayer };
-  const height = (half: number) => R.roof.height || Math.min(3.5, Math.max(1, Math.tan((28 * Math.PI) / 180) * half));
+  const height = roofHeight(R);
   // Ceiling at the eave closes any gap where roof pieces meet.
   capRing(s, ring, [], eave - 0.02, soffit);
-  let rects = rectangles(ring);
-  if (!rects && area / (4 * ob.a * ob.b) > 0.8) rects = [{ c: ob.c, u: ob.u, a: ob.a, b: ob.b }];
+  const rects = pitchRects(ring);
   if (rects) {
     for (const r of rects) rectRoof(s, r, eave, height(r.b), R.roof.overhang, R.roof.form, roof, gableP, fascia, soffit);
     return;
   }
-  const hull = convexArea(ring);
-  if (area / hull > 0.95) { pyramid(s, ring, eave, height(Math.sqrt(area) / 2), R.roof.overhang, roof, fascia, soffit); return; }
+  if (isPyramid(ring)) { pyramid(s, ring, eave, height(Math.sqrt(area) / 2), R.roof.overhang, roof, fascia, soffit); return; }
   // Odd concave shape: flat with a parapet, in flat-roof colours (the tile colour would read as a red slab).
   flatRoof(s, ring, [], eave, 0.6, wallCol, wallLayer, rgb('#b3b0a8'), DEFAULT_LAYERS.bitumen, DEFAULT_LAYERS);
-  void b;
 }
 
 function rectRoof(s: BSoup, r: { c: XY; u: XY; a: number; b: number }, eave: number, h: number, o: number, form: string, roof: Paint, gable: Paint, fascia: Paint, soffit: Paint) {
@@ -387,19 +402,21 @@ function acUnits(s: BSoup, ring: XY[], fac: Facade[], bays: { n: number; bay: nu
   }
 }
 
-function roofEquipment(s: BSoup, ring: XY[], top: number, R: Resolved, L: Layers, rand: () => number) {
+function roofEquipment(s: BSoup, ring: XY[], top: number, R: Resolved, L: Layers, rand: () => number, room: ReturnType<typeof roomSpot> = null, busy: { x: number; y: number; r: number }[] = []) {
   const ob = orientedBox(ring), u = ob.u, v: XY = [-u[1], u[0]], inner = offsetRing(ring, -1.0);
   const spots: XY[] = [];
   for (let a = -ob.a; a <= ob.a; a += 2.3) for (let b = -ob.b; b <= ob.b; b += 2.6) {
     const x = ob.c[0] + u[0] * a + v[0] * b, y = ob.c[1] + u[1] * a + v[1] * b;
-    if ([[-1, -1], [1, -1], [1, 1], [-1, 1]].every(([du, dv]) => pointInRing(x + u[0] * du + v[0] * dv * 1.1, y + u[1] * du + v[1] * dv * 1.1, inner))) spots.push([x, y]);
+    if ([[-1, -1], [1, -1], [1, 1], [-1, 1]].every(([du, dv]) => pointInRing(x + u[0] * du + v[0] * dv * 1.1, y + u[1] * du + v[1] * dv * 1.1, inner)) && busy.every((b) => Math.hypot(b.x - x, b.y - y) > b.r + 1)) spots.push([x, y]);
   }
   const panel: Paint = { col: rgb('#2b3a4a'), layer: L.flat }, white: Paint = { col: rgb('#f2f2ee'), layer: L.flat }, black: Paint = { col: rgb('#2a2a2a'), layer: L.flat };
   // Panels face south: collector tilted ~30 degrees, tank above its top edge.
   const S: XY = [0, -1], E: XY = [1, 0];
-  for (let m = 0; m < R.solar && spots.length; m++) {
-    const [x, y] = spots.splice(Math.floor(rand() * Math.min(spots.length, 4)), 1)[0];
-    const z = top + 0.15;
+  for (let m = 0; m < R.solar && (spots.length || (room && !m)); m++) {
+    // The first heater stands on the roof room when there is one, as on most real roofs here.
+    const [x, y] = room && !m ? [room.x, room.y - 0.1] : spots.splice(Math.floor(rand() * Math.min(spots.length, 4)), 1)[0];
+    const z = top + 0.15 + (room && !m ? ROOM_H + 0.14 : 0);
+    if (!room || m) busy.push({ x, y, r: 0.9 });
     const a: V3 = [x - 0.6, y - 0.9, z], b: V3 = [x + 0.6, y - 0.9, z], c: V3 = [x + 0.6, y + 0.55, z + 0.9], d: V3 = [x - 0.6, y + 0.55, z + 0.9];
     s.quad(a, b, c, d, [0, 0], [1, 0], [1, 1], [0, 1], panel);
     s.quad(b, a, d, c, [0, 0], [1, 0], [1, 1], [0, 1], white); // back of the collector
@@ -408,6 +425,7 @@ function roofEquipment(s: BSoup, ring: XY[], top: number, R: Resolved, L: Layers
   }
   for (let m = 0; m < R.tanks && spots.length; m++) {
     const [x, y] = spots.splice(Math.floor(rand() * spots.length), 1)[0];
+    busy.push({ x, y, r: 0.6 });
     s.box(x, y, u, 0.55, 0.55, top, top + 0.3, { col: rgb('#c9c6bf'), layer: L.concrete });
     s.cylinder(x, y, 0.5, top + 0.3, top + 1.8, rand() < 0.6 ? black : white);
   }
