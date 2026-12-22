@@ -15,8 +15,9 @@ import tilelib as L
 ALIGN = (0.25, 0.24); BUMP_L = 3.7; T = 256
 CAR = {"motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link", "tertiary", "tertiary_link", "unclassified", "residential", "living_street", "service"}
 FIXES = {**{f"m{i}": {"type": "speed_bump"} for i in (186, 187, 188, 189, 190, 191, 193, 195, 196, 197, 200, 201, 202, 203, 207, 208)},
+         "m50": {"dy": 3.3},                                                                         # the median is 3 m further north (checked on the final map)
          "m194": {"dx": -8.0, "dy": 4.3, "confidence": "sure"},                                        # the line itself is by the zebra, 9 m from the noted point
-         **{i: {"type": None} for i in ("m13", "m23", "m24", "m192", "m199", "m204")}}                  # an arrow, a lane line, a roof, nothing, lane lines
+         **{i: {"type": None} for i in ("m109", "m13", "m23", "m24", "m192", "m199", "m204")}}                  # a row noted askew, an arrow, a lane line, a roof, nothing, lane lines
 r1 = lambda v: round(float(v), 1)
 
 def direction(g, s):

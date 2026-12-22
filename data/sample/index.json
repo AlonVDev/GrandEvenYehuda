@@ -516,8 +516,8 @@
    "iy": -1,
    "file": "c_-1_-1.json",
    "bytes": 164789,
-   "gzip_bytes": 29273,
-   "sha1": "7a707d79508c",
+   "gzip_bytes": 29277,
+   "sha1": "9c5807891506",
    "counts": {
     "roads": 29,
     "sidewalks": 54,
@@ -537,8 +537,8 @@
    "iy": 0,
    "file": "c_-1_0.json",
    "bytes": 131070,
-   "gzip_bytes": 23471,
-   "sha1": "d897a062a50b",
+   "gzip_bytes": 23479,
+   "sha1": "9955c468c68a",
    "counts": {
     "roads": 17,
     "sidewalks": 36,
@@ -558,8 +558,8 @@
    "iy": -1,
    "file": "c_0_-1.json",
    "bytes": 153174,
-   "gzip_bytes": 31391,
-   "sha1": "926f938acac3",
+   "gzip_bytes": 31393,
+   "sha1": "b4f46351c725",
    "counts": {
     "roads": 40,
     "sidewalks": 44,
@@ -579,8 +579,8 @@
    "iy": 0,
    "file": "c_0_0.json",
    "bytes": 151893,
-   "gzip_bytes": 29404,
-   "sha1": "a32853fac77f",
+   "gzip_bytes": 29409,
+   "sha1": "1acd7387a232",
    "counts": {
     "roads": 25,
     "sidewalks": 55,
