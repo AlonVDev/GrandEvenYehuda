@@ -806,8 +806,8 @@
    "road": "w1082637096",
    "should_be": "Middle of the asphalt at (980,-325), (985,-325.4), (1003,-320), (1010,-320.5), (1027,-315), (1046,-307.5), (1053,-300), (1062,-286), (1067,-266); asphalt about 7 m wide between the kerbs. The tile line is about 7.5 m south at its west end and up to about 9 m east in the bend.",
    "also": "Its crossing should be at (976.2,-325.9), walking about north-south, 7.5 m long (m246, noted right); x131 stands 7 m south only because the road does. Crossing m249 (1050.9,-314.3) is on the road going south, w537000159.",
-   "cause": "The OSM line itself is off here and the correction did not move this road; the street bends into the north-south road as one through road, OSM has a T-junction.",
-   "cause_conf": "guess",
+   "cause": "The tiles mark this road \"pos\": \"area\", which reads as moved with its surroundings and not fitted to its own kerbs. The OSM line also has a T-junction where the street really bends through.",
+   "cause_conf": "inferred",
    "conf": "known"
   },
   {
@@ -820,7 +820,7 @@
    "road": "w559142912",
    "should_be": "Lane about 7 m wide, y from about -217 to -224.5 at x = 1015 (the tile lane is 3.2 m). South: marked bays square to the road, 4.5 m deep, y -224.5 to -229, x from 1007 to 1029 and 1034 to 1051, with a planted bed at 1029-1034 (marks m108, m106). North: bays at the houses, y about -209 to -214. No sidewalk along the lane: it is one paved shared surface.",
    "note": "The lead gave (1019,-232); that point is the front garden wall and house, the bays start 3 m north of it.",
-   "cause": "add_street_marks.py left m108 out as lying on a sidewalk, but that sidewalk or lane is itself made by rule: the road has a rule width of 3.2 m with rule-made sidewalks on both sides.",
+   "cause": "add_street_marks.py left m108 out as lying on a sidewalk, but that sidewalk is made by rule (sidewalk_w_src \"rule\"). The road is only 3.2 m wide in the tiles (no source given there), so the rule-made sidewalks lie over the lane edge and the bays.",
    "conf": "known"
   },
   {
