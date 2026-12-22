@@ -78,3 +78,9 @@ Updated 2026-12-13 by the lead, after the first three performance fixes.
 - Optimizer (docs/perf/2026-12-15-realistic-world.md): top problems: 198 MB geometry in JS heap, 11 s to Play, 54-82 ms hitches per tile, 160-240 draw calls, near-tile download 823 KB.
 - On hold: modeler plan (owner), full GovMap capture (owner).
 - Team idle to save usage; next steps wait for the owner.
+
+## Update 2026-12-22 (morning): paused by the owner
+- Last job: the gabled-roof fix (0bf960f), pushed once its smoke test passes. No agents running after that.
+- Paused: the scheduled GovMap aerial batches 2 and 3 (2,015 tiles left; 1,512 buildings still have guessed roofs). Turn the scheduled task back on, or run `node data/scripts/govmap_capture.mjs run 1450` once a day for two days. The tiles so far are only in data/raw/govmap/ on this machine; the roof readings are safe in git.
+- Next when the owner says go: aerial batches, measure roads against the aerial, one plan for moving buildings, roads and sidewalks together.
+- Known: 178 outlines noted as not matching (data/reports/roof_eye_notes.md); the council flag is a placeholder; no real-phone speed measurement yet.
