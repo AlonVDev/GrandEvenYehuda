@@ -136,6 +136,19 @@ export function fanSVG(S, seed, { col = [82, 118, 52], shade = 1, n = 46, dead =
   return out;
 }
 
+/** A whole fan leaf seen from above: hub at 30 % of the height, segments joined for half their length, then split with loose tips. */
+export function fanLeafSVG(S, seed, { col = [98, 132, 62], shade = 1, n = 40 } = {}) {
+  const r = rng(seed), sh = (c, k = 1) => hex(c.map((x) => x * shade * k)), cx = S / 2, cy = S * 0.3, step = 230 / (n - 1); let out = '', ribs = '';
+  for (let i = 0; i < n; i++) {
+    const deg = 90 + (i / (n - 1) - 0.5) * 230, off = Math.abs(deg - 90) / 115, L = S * (0.65 - 0.25 * off) * r.range(0.92, 1.02), split = L * 0.5;
+    const at = (d, l) => { const a = d * Math.PI / 180; return `${(cx + Math.cos(a) * l).toFixed(1)},${(cy + Math.sin(a) * l).toFixed(1)}`; };
+    const c = col.map((x) => x * r.range(0.9, 1.12) * (i % 2 ? 1.04 : 0.84)), h = step * 0.56, tip = deg + r.gauss() * 1.2;
+    out += `<path d="M${cx},${cy} L${at(deg - h, split)} L${at(tip - h * 0.45, L * 0.8)} L${at(tip, L)} L${at(tip + h * 0.45, L * 0.8)} L${at(deg + h, split)}Z" fill="${sh(c)}"/>`;
+    ribs += `<path d="M${cx},${cy} L${at(deg, split * 1.15)}" stroke="${sh(c, 1.22)}" stroke-width="${(1.3 * S / 512).toFixed(1)}" opacity="0.7"/>`;
+  }
+  return out + ribs + `<circle cx="${cx}" cy="${cy}" r="${(S * 0.022).toFixed(1)}" fill="${sh([150, 150, 84])}"/>`;
+}
+
 /** Palm trunk: washingtonia (grey with horizontal rings) or canary (diamond leaf-base pattern). */
 export function palmTrunkSVG(S, seed, kind) {
   const r = rng(seed); let out = '';

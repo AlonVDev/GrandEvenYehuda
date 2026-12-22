@@ -26,39 +26,43 @@ export function cypress(lod, cells, seed = 5, P = CYPRESS) {
 }
 
 // ---------------- palms
-export const WASHINGTONIA = { height: 12, trunkR: [0.3, 0.2, 0.15], fronds: { near: 26, phone: 18, far: 16 }, skirt: { near: 26, phone: 14, far: 6 }, frondLen: 1.1, fan: 1.35, sides: { near: 9, phone: 7, far: 4 } };
+export const WASHINGTONIA = { height: 12, trunkR: [0.3, 0.19, 0.15], fronds: { near: 38, phone: 30, far: 22 }, skirt: { near: 34, phone: 16, far: 8 }, petiole: 1.0, blade: { near: 1.4, phone: 1.5, far: 1.65 }, rows: { near: [0, 0.3, 0.62, 1], phone: [0, 0.5, 1], far: [0, 1] }, sides: { near: 9, phone: 7, far: 4 } };
 export const CANARY = { height: 6, trunkR: [0.5, 0.42, 0.44], fronds: { near: 68, phone: 40, far: 22 }, frondLen: 3.6, sides: { near: 12, phone: 8, far: 5 }, segs: { near: 6, phone: 4, far: 3 } };
 
 export function washingtonia(lod, cells, seed = 9, P = WASHINGTONIA) {
-  const r = rng(seed), m = new Mesh(), H = P.height, top = H - 1.1;
+  const r = rng(seed), m = new Mesh(), H = P.height, top = H - 1.75;
   const bend = [r.gauss() * 0.25, 0, r.gauss() * 0.25];
   const pts = [], rad = [];
   for (let i = 0; i <= 6; i++) { const t = i / 6; pts.push([bend[0] * Math.sin(t * Math.PI * 0.8), t * top, bend[2] * Math.sin(t * Math.PI * 0.8)]); rad.push(t < 0.1 ? P.trunkR[0] - (P.trunkR[0] - P.trunkR[1]) * t * 10 : P.trunkR[1] - (P.trunkR[1] - P.trunkR[2]) * (t - 0.1) / 0.9); }
   m.tube(pts, rad, P.sides[lod], cells.trunk, { period: 3 });
-  const crown = pts[6];
-  // skirt of dead fronds hanging against the trunk below the crown
-  for (let k = 0; k < P.skirt[lod]; k++) {
-    const a = r() * Math.PI * 2, y = top - r.range(0.1, 1.6), out = [Math.cos(a), 0, Math.sin(a)];
-    const c = v3.add([crown[0], y, crown[2]], v3.mul(out, 0.28));
-    const down = v3.norm(v3.add([0, -1, 0], v3.mul(out, 0.18)));
-    const side = v3.norm(v3.cross(down, out));
-    m.card(v3.add(c, v3.mul(down, 0.5)), side, down, 0.5, 0.55, cells.dead, out, out);
-  }
-  // living fan fronds: petiole + fan folded in a V (two cards)
-  for (let k = 0; k < P.fronds[lod]; k++) {
-    const a = (k / P.fronds[lod]) * Math.PI * 2 + r.gauss() * 0.2, el = r.range(-0.5, 1.05);
-    const dir = v3.norm([Math.cos(a) * Math.cos(el), Math.sin(el), Math.sin(a) * Math.cos(el)]);
-    const base = v3.add(crown, [0, r.range(0, 0.4), 0]), tip = v3.add(base, v3.mul(dir, P.frondLen));
-    if (lod !== 'far') m.tube([base, tip], [0.035, 0.02], 3, cells.trunk, { period: 3 });
-    const fdir = v3.norm(v3.add(dir, [0, -0.35, 0])), [lat] = frame(fdir), up = v3.norm(v3.cross(lat, fdir));
-    const cell = el < 0 ? cells.leaf[1] : cells.leaf[0];
+  const crown = pts[6], ns = P.skirt[lod], nf = P.fronds[lod];
+  // Skirt: dry leaves folded down against the trunk, wide under the green head and narrowing below it.
+  for (let k = 0; k < ns; k++) {
+    const t = (k + 0.5) / ns, a = k * 2.399 + r.gauss() * 0.15, out = [Math.cos(a), 0, Math.sin(a)], L = r.range(0.75, 1.05) * (1 - 0.2 * t);
+    const from = v3.add([crown[0], crown[1] + 0.1 - 1.15 * t, crown[2]], v3.mul(out, 0.14)), down = v3.norm(v3.add([0, -1, 0], v3.mul(out, 0.5 - 0.36 * t)));
     const i0 = m.idx.length;
-    for (const s of [-1, 1]) {
-      const ax = v3.norm(v3.add(lat, v3.mul(up, 0.45 * s)));
-      const half = v3.add(tip, v3.mul(ax, s * P.fan * 0.5));
-      const hz = v3.norm([dir[0], 0, dir[2]]);
-      m.card(v3.add(half, v3.mul(fdir, P.fan * 0.5)), v3.mul(ax, 1), fdir, P.fan * 0.5, P.fan * 0.55, s < 0 ? { ...cell, u1: (cell.u0 + cell.u1) / 2 } : { ...cell, u0: (cell.u0 + cell.u1) / 2 }, v3.norm(v3.add(hz, [0, 0.7, 0])), v3.add(hz, [0, -0.6, 0]));
+    m.card(v3.add(from, v3.mul(down, L / 2)), v3.norm(v3.cross(down, out)), down, lod === 'far' ? 0.5 : 0.36, L / 2, cells.dead, v3.norm(v3.add(out, [0, 0.25, 0])), out);
+    if (lod !== 'near') continue;
+    m.backSide(i0);
+  }
+  // Round head: leaves spread evenly over a ball (golden angle), each a stalk with a folded fan whose tips droop.
+  const W = P.blade[lod], rows = P.rows[lod], HUB = 0.3;
+  for (let k = 0; k < nf; k++) {
+    const t = (k + 0.5) / nf, sin = 0.97 - 1.5 * t, el = Math.asin(sin) + r.gauss() * 0.06, a = k * 2.399 + r.gauss() * 0.12;
+    const dir = [Math.cos(a) * Math.cos(el), Math.sin(el), Math.sin(a) * Math.cos(el)], lat = [-Math.sin(a), 0, Math.cos(a)];
+    const base = v3.add(crown, [0, 0.25 + 0.2 * sin, 0]), tip = v3.add(base, v3.mul(dir, P.petiole * r.range(0.85, 1.1) * (0.35 + 0.65 * Math.min(1, t * 2.5))));
+    if (lod === 'near') m.tube([base, tip], [0.03, 0.018], 3, cells.trunk, { period: 3 });
+    // The blade leans down from its stalk, so from the street one looks at open fans.
+    const pitch = 0.2 + 0.4 * Math.cos(el) + r.gauss() * 0.12, up0 = v3.norm(v3.cross(lat, dir)), up = up0[1] < 0 ? v3.mul(up0, -1) : up0;
+    const f = v3.norm(v3.add(v3.mul(dir, Math.cos(pitch)), v3.mul(up, -Math.sin(pitch)))), n = v3.norm(v3.add(v3.mul(dir, Math.sin(pitch)), v3.mul(up, Math.cos(pitch))));
+    const roll = r.gauss() * 0.3, ax = v3.norm(v3.add(lat, v3.mul(n, roll))), size = W * r.range(0.88, 1.08);
+    const cell = sin < -0.05 ? cells.leaf[1] : cells.leaf[0], i0 = m.idx.length, V = [];
+    for (const v of rows) for (const u of [0, 0.5, 1]) {
+      const x = (u - 0.5) * size, y = (v - HUB) * size, d = Math.hypot(x, y) / size, z = 0.32 * Math.abs(x) - 0.45 * size * Math.max(0, d - 0.3) ** 1.5;
+      const p = v3.add(tip, v3.add(v3.mul(ax, x), v3.add(v3.mul(f, y), v3.mul(n, z))));
+      V.push(m.vert(p, v3.norm(v3.add(v3.sub(p, crown), [0, 0.5, 0])), [cell.u0 + (cell.u1 - cell.u0) * u, cell.v0 + (cell.v1 - cell.v0) * v]));
     }
+    for (let q = 0; q < rows.length - 1; q++) for (const c of [0, 1]) { const b = q * 3 + c; m.quadFacing(V[b], V[b + 1], V[b + 4], V[b + 3], n); }
     m.backSide(i0);
   }
   return m;

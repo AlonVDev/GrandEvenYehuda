@@ -926,27 +926,27 @@
    "lods": {
     "near": {
      "file": "trees/washingtonia_near.glb",
-     "tris": 524,
-     "kb": 128
+     "tris": 1384,
+     "kb": 155
     },
     "phone": {
      "file": "trees/washingtonia_phone.glb",
-     "tris": 364,
-     "kb": 78
+     "tris": 596,
+     "kb": 96
     },
     "far": {
      "file": "trees/washingtonia_far.glb",
-     "tris": 188,
-     "kb": 32
+     "tris": 240,
+     "kb": 39
     }
    },
-   "modelHeightM": 13.52,
-   "crownRadiusM": 2.75,
+   "modelHeightM": 11.92,
+   "crownRadiusM": 2.15,
    "scaleToDefault": 1,
    "credit": "Grand Even Yehuda (own model, built by script)",
    "source": "tools/modeler/build.mjs",
    "licence": "own",
-   "basedOn": "council photo 1 (fan palms behind the annex) and town photos: tall slim grey ringed trunk, fan crown, short dead-frond skirt"
+   "basedOn": "council photo 1 (fan palms behind the annex) and town photos: tall slim grey ringed trunk, round head of fan leaves, short skirt of dry leaves"
   },
   "canary_palm": {
    "species": "Phoenix canariensis (Canary Island date palm)",

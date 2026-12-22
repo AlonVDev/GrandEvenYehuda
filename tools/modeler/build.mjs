@@ -1,7 +1,7 @@
 // Build Grand Even Yehuda's own models into public/models/ and merge their entries into manifest.json.
 // Usage: node build.mjs [trees] [props] [garden] [landmarks]   (no argument = all)
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { atlas, leafClumpSVG, leafClusterSVG, barkSVG, pinnateSVG, fanSVG, palmTrunkSVG } from './lib/tex.mjs';
+import { atlas, leafClumpSVG, leafClusterSVG, barkSVG, pinnateSVG, fanSVG, fanLeafSVG, palmTrunkSVG } from './lib/tex.mjs';
 import { writeGLB } from './lib/glb.mjs';
 import * as BL from './trees/broadleaf.mjs';
 import * as CP from './trees/conifer_palm.mjs';
@@ -57,8 +57,8 @@ const TREES = {
     tex: () => atlas(S, quad4(leafClumpSVG(H, 51, { n: 1500, len: 30, wid: 11, fill: 0.48, top: [44, 72, 38], under: [62, 90, 50], shade: 1, taper: 0.55 }), leafClumpSVG(H, 52, { n: 1500, len: 30, wid: 11, fill: 0.48, top: [44, 72, 38], under: [62, 90, 50], shade: 0.86, taper: 0.55 }),
       leafClumpSVG(H, 53, { n: 1500, len: 30, wid: 11, fill: 0.48, top: [40, 64, 34], under: [52, 78, 44], shade: 0.7, taper: 0.55 }), barkSVG(H, 54, { base: [100, 84, 68], dark: [64, 52, 42], light: [130, 112, 92] })), { fill: [44, 70, 38], outSizes: [1024, 512, 256] }),
     make: (lod, cells, seed) => CP.cypress(lod, cells, seed) },
-  washingtonia: { species: 'Washingtonia robusta (Mexican fan palm)', basedOn: 'council photo 1 (fan palms behind the annex) and town photos: tall slim grey ringed trunk, fan crown, short dead-frond skirt', variants: [9],
-    tex: () => atlas(S, quad4(fanSVG(H, 61, {}), fanSVG(H, 62, { shade: 0.78 }), fanSVG(H, 63, { col: [150, 120, 80], dead: true }), palmTrunkSVG(H, 64, 'washingtonia')), { fill: [82, 118, 52], outSizes: [1024, 512, 256] }),
+  washingtonia: { species: 'Washingtonia robusta (Mexican fan palm)', basedOn: 'council photo 1 (fan palms behind the annex) and town photos: tall slim grey ringed trunk, round head of fan leaves, short skirt of dry leaves', variants: [9],
+    tex: () => atlas(S, quad4(fanLeafSVG(H, 61), fanLeafSVG(H, 62, { shade: 0.8 }), fanSVG(H, 63, { col: [160, 138, 106], dead: true }), palmTrunkSVG(H, 64, 'washingtonia')), { fill: [82, 118, 52], outSizes: [1024, 512, 256] }),
     make: (lod, cells, seed) => CP.washingtonia(lod, cells, seed) },
   canary_palm: { species: 'Phoenix canariensis (Canary Island date palm)', basedOn: 'common avenue palm in Israeli towns: thick trunk with diamond leaf bases, round crown of arching pinnate fronds', variants: [13],
     tex: () => atlas(S, quad4(pinnateSVG(H, 71, {}), pinnateSVG(H, 72, { shade: 0.78 }), pinnateSVG(H, 73, { col: [140, 118, 72], dead: true }), palmTrunkSVG(H, 74, 'canary')), { fill: [74, 112, 46], outSizes: [1024, 512, 256] }),
