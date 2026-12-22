@@ -56,9 +56,12 @@ something. Whoever adds a decision to the log updates the matching line here.
   rest by the priority list.
 - Roofs: read by eye from the 2026 aerial (data/config/roof_eye.json), below
   photo, spec, OSM and measured data; the rule only where nothing was read.
-- Outlines: the aerial is right and our OSM outlines are ~2.3 m off. Buildings,
-  roads and sidewalks move together (docs/plans/alignment.md). The owner
-  approved building and pushing it if every test and picture check passes.
+- Positions: buildings, roads and sidewalks stand at their measured places
+  (live since 2026-12-22). Every build starts from data/base/ (original
+  geometry) plus data/measurements/alignment-moves.json; never edit tiles by
+  hand. New aerial tiles: align_all.sh, then build_all.sh, then look at any FAIL.
+- Seen things (crossings, trees, roof extras, street marks) beat rules; a
+  missing note never proves something isn't there.
 - Heights: measured landmarks win (council 6.9 m, bank 6.5, synagogue 6.0,
   museum 4.3, Beit Yechiel hall 4.8 (both in w1083704041), guard house 8.2 (w9000000001), Carasso center 15.2 m /
   5 floors), locked; rule floors 3.0 m + 0.7 m roof/parapet.
