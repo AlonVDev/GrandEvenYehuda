@@ -15,6 +15,7 @@ def adiff(a, b): d = abs(a - b) % 180; return min(d, 180 - d)
 marks = []
 for ln in open(O.OBS + "/readings/marks.txt"):
     f = ln.split(); n = next((int(x[1:]) for x in f[7:] if x.startswith("+")), None)
+    e = "e" in f[8:]                                          # crossing read as true kerb-to-kerb END POINTS (obs_new_add.py)
     cell, k = f[0], f[1]; u1, v1, u2, v2, w = (float(a) for a in f[2:7]); conf = f[7]
     a, b = loc(cell, u1, v1), loc(cell, u2, v2); ln_ = math.dist(a, b)
     if ln_ < 0.5: continue                                   # placeholder notes, not marks
@@ -22,12 +23,13 @@ for ln in open(O.OBS + "/readings/marks.txt"):
     if k == "R": m.update(x=a[0], y=a[1], heading=None, length_m=2 * ln_, width_m=2 * ln_)     # size = diameter of the central island
     else:
         h = hd(b[0] - a[0], b[1] - a[1]); m.update(x=(a[0] + b[0]) / 2, y=(a[1] + b[1]) / 2, heading=(h + 90) % 180 if k in ACROSS else h, length_m=ln_, width_m=w * K if w else None, a=a, b=b)
+        if e: m["e"] = True
     if n: m["bays"] = n
     marks.append(m)
 
 # the same mark read in two overlapping cells: keep the longer reading
 rank = {"sure": 0, "likely": 1, "guess": 2}; out = []
-for m in sorted(marks, key=lambda m: (-m["length_m"], rank[m["conf"]])):
+for m in sorted(marks, key=lambda m: (not m.get("e"), -m["length_m"], rank[m["conf"]])):
     lim = {"R": 9.0, "O": 4.0, "K": 10.0, "P": 3.5, "I": 3.0}.get(m["k"], 2.8)
     if any(o["k"] == m["k"] and o["cell"] != m["cell"] and math.hypot(o["x"] - m["x"], o["y"] - m["y"]) <= lim and (m["heading"] is None or adiff(o["heading"], m["heading"]) < 35) for o in out): continue
     out.append(m)
@@ -43,10 +45,33 @@ joined = []
 for m in out:
     if not any(join(o, m) for o in joined): joined.append(m)
 out = joined
+# the surveyor's roundabout crossings (observed/faults.json f1: at, walk_deg, length_m). A zebra read with end points within 3 m wins; an older reading within 3 m is replaced by the surveyor's
+surveyor = {"added": 0, "already_read_with_ends": 0, "replaced_older": 0}
+for rb in json.load(open(O.OBS + "/faults.json"))["faults"][0]["roundabouts"]:
+    for c in rb["missing"]:
+        x, y = c["at"]; near = [m for m in out if m["k"] == "X" and math.hypot(m["x"] - x, m["y"] - y) <= 3.0]
+        if any(m.get("e") for m in near): surveyor["already_read_with_ends"] += 1; continue
+        surveyor["replaced_older"] += bool(near); surveyor["added"] += 1
+        out = [m for m in out if not any(m is o for o in near)]
+        out.append({"k": "X", "type": "crossing_zebra", "conf": "sure" if c["conf"] == "known" else "likely", "cell": f"c{math.floor(x / CELL)}_{math.floor(y / CELL)}", "x": x, "y": y,
+                    "heading": (c["walk_deg"] + 90) % 180, "length_m": c["length_m"], "width_m": None, "e": True, "by": "surveyor"})
+print("surveyor crossings:", surveyor)
 out.sort(key=lambda m: (m["k"], m["y"], m["x"]))
-def rec(i, m):
-    r = {"id": f"m{i}", "type": m["type"], "x": round(m["x"], 1), "y": round(m["y"], 1), "game_x": round(m["x"] - SX, 1), "game_y": round(m["y"] - SY, 1),
+# ids stay stable across rebuilds: a mark keeps the id of the nearest previous mark of its type (within 2.5 m), new ones are numbered after the last
+old = [r for f in ("/street_marks.json", "/extras.json") if os.path.exists(O.OBS + f) for r in json.load(open(O.OBS + f)).get("marks" if "marks" in f else "items", [])]
+nxt = {p: 1 + max([int(r["id"][1:]) for r in old if r["type"] not in ("pool", "sports_court")] + [-1]) for p in "m"}; used = set()
+for d, i, j in sorted((math.hypot(r["x"] - m["x"], r["y"] - m["y"]), i, j) for i, m in enumerate(out) for j, r in enumerate(old) if r["type"] == m["type"] and abs(r["x"] - m["x"]) <= 2.5 and abs(r["y"] - m["y"]) <= 2.5):
+    if d <= 2.5 and "id" not in out[i] and j not in used: out[i]["id"] = old[j]["id"]; used.add(j)
+last = max([int(r["id"][1:]) for r in old] + [-1])
+for m in out:
+    if "id" not in m: last += 1; m["id"] = f"m{last}"
+def rec(m):
+    r = {"id": m["id"], "type": m["type"], "x": round(m["x"], 1), "y": round(m["y"], 1), "game_x": round(m["x"] - SX, 1), "game_y": round(m["y"] - SY, 1),
          "heading": None if m["heading"] is None else round(m["heading"]), "length_m": round(m["length_m"], 1), "width_m": None if not m["width_m"] else round(m["width_m"], 1), "confidence": m["conf"], "cell": m["cell"]}
+    if m.get("e"):                                             # walking line, kerb to kerb
+        a = math.radians(m["heading"] + 90); dx, dy = math.cos(a) * m["length_m"] / 2, math.sin(a) * m["length_m"] / 2
+        r["ends"] = [[round(m["x"] - dx, 2), round(m["y"] - dy, 2)], [round(m["x"] + dx, 2), round(m["y"] + dy, 2)]]
+    if "by" in m: r["by"] = m["by"]
     if "bays" in m: r["bays_counted"] = m["bays"]
     return r
 done = sorted(set(open(O.OBS + "/readings/cells_done.txt").read().split()))
@@ -64,9 +89,9 @@ def car_len(cells_only):
     return round(seen / 1000, 1), round(tot / 1000, 1)
 cov["car_road_km_read"], cov["car_road_km_total"] = car_len(set(done))
 street = [m for m in out if m["k"] not in "OK"]; extra = [m for m in out if m["k"] in "OK"]
-meta = {"v": 1, "frame": "local metres as seen on the 2026 aerial (tile georeferencing, no shift); game_x/game_y = same point in the current game frame (x + 0.75, y + 1.25)", "heading": "degrees from +x (east), counter-clockwise, 0-179; crossings/lines/bumps: direction of the ROAD", "method": "read by eye", "coverage": cov}
-json.dump({**meta, "marks": [rec(i, m) for i, m in enumerate(street)]}, open(O.OBS + "/street_marks.json", "w"), separators=(",", ":"))
-json.dump({**{k: v for k, v in meta.items() if k != "coverage"}, "coverage": {"see": "street_marks.json (road cells only: pools and courts away from roads are not listed)"}, "items": [rec(i, m) for i, m in enumerate(extra)]}, open(O.OBS + "/extras.json", "w"), separators=(",", ":"))
+meta = {"v": 1, "frame": "local metres as seen on the 2026 aerial (tile georeferencing, no shift); game_x/game_y = same point in the current game frame (x - SHIFT: x + 0.25, y + 0.24); ends = the two kerb ends of the walking line (crossings, where recorded)", "heading": "degrees from +x (east), counter-clockwise, 0-179; crossings/lines/bumps: direction of the ROAD", "method": "read by eye", "coverage": cov}
+json.dump({**meta, "marks": [rec(m) for m in street]}, open(O.OBS + "/street_marks.json", "w"), separators=(",", ":"))
+json.dump({**{k: v for k, v in meta.items() if k != "coverage"}, "coverage": {"see": "street_marks.json (road cells only: pools and courts away from roads are not listed)"}, "items": [rec(m) for m in extra]}, open(O.OBS + "/extras.json", "w"), separators=(",", ":"))
 
 # crossings: join the two halves either side of a refuge island into one site
 sites = []
