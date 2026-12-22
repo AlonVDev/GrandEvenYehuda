@@ -198,6 +198,8 @@ def main():
                     j = min(bt.query(q.buffer(15)), key=lambda j: P[j].distance(q), default=None)
                     d = own[j] if j is not None and P[j].distance(q) <= 15 else local((p["x"], p["y"]))[0] if p["kind"] == "amenity:parking" else (0, 0)
                 p = {**p, "x": rnd(p["x"] + d[0]), "y": rnd(p["y"] + d[1])}; tiles.get(BM.tile_of(p["x"], p["y"]), tiles[min(tiles)])[key].append(p)
+    credit = "Positions, roofs, road marks and parcels: (c) Survey of Israel (the Mapping Center of Israel), GovMap, aerial photo of 2026, used with permission. https://www.govmap.gov.il"
+    old = [a for a in idx["attribution"] if not a.startswith("Positions, roofs, road marks")]; idx["attribution"] = old[:1] + [credit] + old[1:]
     L.save_tiles(idx, tiles); L.regroup_records(tiles)
     # ---- checks that belong here
     A = np.array(links); bend = kinks(chains, mv); jump = np.hypot(*(mv[A[:, 0]] - mv[A[:, 1]]).T); ln = np.hypot(*(X[A[:, 0]] - X[A[:, 1]]).T); stat["neighbouring road points within 15 m that move over 1.5 m differently"] = int(((jump > 1.5) & (ln < 15)).sum()); stat["new kinks"] = len(bend)

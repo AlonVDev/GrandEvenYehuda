@@ -505,6 +505,7 @@
  "margin_m": 200.0,
  "attribution": [
   "Map data (c) OpenStreetMap contributors, licensed under the Open Database License (ODbL) 1.0. https://www.openstreetmap.org/copyright",
+  "Positions, roofs, road marks and parcels: (c) Survey of Israel (the Mapping Center of Israel), GovMap, aerial photo of 2026, used with permission. https://www.govmap.gov.il",
   "Tree canopy: Survey of Israel (the Mapping Center of Israel), National Tree Canopy dataset from 2021 aerial photos (published 2023), via data.gov.il under its terms of use; used and modified by this project, not endorsed by the State of Israel. https://data.gov.il/dataset/nationalcanopytrees",
   "Contains modified Copernicus DEM GLO-30 data (c) European Union / ESA, provided free of charge. https://doi.org/10.5270/ESA-c5d3d65",
   "Shop names: places data (c) Overture Maps Foundation (release 2026-11-18.0), CDLA Permissive 2.0 (Meta, Microsoft and other sources). https://docs.overturemaps.org",
