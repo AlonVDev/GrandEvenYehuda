@@ -9,7 +9,8 @@
    flagged: the ring zone was cut from the old extract and holds only a few trees until the canopy is re-extracted.
    Tiles touching the play area that are not fully covered get `trees_complete` removed and are listed in the report.
 Since the map correction (2026-12-22), with data/base/ present: the trees start again from their ORIGINAL canopy positions every time, then the trees read by eye on the 2026 aerial (observed/trees.json, src "eye";
-aerial-true + 0.25, 0.24 m) are used: a canopy tree within 4 m of one moves onto it and takes its crown, an eye tree with no canopy tree is added. A canopy tree is never removed because no eye tree is near.
+aerial-true + 0.25, 0.24 m) are used: a canopy tree within 4 m of one moves onto it and takes its crown, an eye tree with no canopy tree is added. A canopy tree is never removed because no eye tree is near;
+only inside `tree_areas` of config/seen_fixes.json (roundabout islands, read tree by tree) do the listed trees replace all others.
 Trunks may not stand on asphalt, on a sidewalk, inside a building or in a pool: they move to the nearest free spot. `trees_obs` = one letter per tree of trees_v2: "." not read,
 b broadleaf, p palm, c cypress, o olive/grey, n bare, u unsure (add_tree_species.py uses it).
 Report: reports/trees_fix_a.md"""
@@ -48,6 +49,9 @@ def original_and_seen(tiles):
         if i in ui or j in uj: continue
         ui.add(i); uj.add(j); T0[i] = eye[j]
     add = [t for j, t in enumerate(eye) if j not in uj]
+    isl = SN.FIX.get("tree_areas", [])      # small places read tree by tree (roundabout islands): these trees and no others
+    out_ = lambda t: not any(np.hypot(t[0] - q["at"][0] - BM.PAR[0], t[1] - q["at"][1] - BM.PAR[1]) < q["r"] for q in isl)
+    T0 = [t for t in T0 if out_(t)] + [[t[0] + BM.PAR[0], t[1] + BM.PAR[1], t[2], t[3]] for q in isl for t in q["trees"]]; add = [t for t in add if out_(t)]
     for T in tiles.values():
         T["trees_v2"] = []; [T.pop(q, None) for q in ("ring_trees", "ring_trees_v2")]
     for k, v in base.items():

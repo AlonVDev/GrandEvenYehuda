@@ -46,6 +46,11 @@ def thin(co, tags, tol=0.2):
         k = j
     return out, otags
 
+def join(cells):
+    """union of the cells of one building; a Voronoi rounding error (seen once in 2800 buildings) is repaired on a 1 mm grid"""
+    try: return unary_union(cells)
+    except shapely.errors.GEOSException: return shapely.union_all([shapely.make_valid(c) for c in cells], grid_size=0.001)
+
 def main():
     idx = L.load_index(); tiles = L.load_tiles(idx)
     B = [(k, b) for k, T in tiles.items() for b in T["buildings"]]
@@ -69,7 +74,7 @@ def main():
     bt = STRtree(fp); plots = {}
     for i, p in enumerate(fp):
         if i not in cell_of: continue
-        cell = unary_union(cell_of[i]).intersection(p.buffer(CAP))
+        cell = join(cell_of[i]).intersection(p.buffer(CAP))
         for j in bt.query(cell):
             if j != i: cell = cell.difference(fp[j])
         cell = cell.difference(near_surf(cell))

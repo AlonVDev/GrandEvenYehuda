@@ -160,6 +160,8 @@ def main():
     L.save_graph(idx, g)
     # ---- buildings
     Bb = [b for v in BM.layer("buildings").values() for b in v]; P = [Polygon(b["ring"]).buffer(0) for b in Bb]; C = np.array([p.centroid.coords[0] for p in P]); ids_b = [b["id"] for b in Bb]
+    unknown = sorted(set(OV) - set(ids_b))
+    if unknown: sys.exit(f"alignment_overrides.json: ids that are not in data/base: {unknown}")
     PM = {b["id"]: b for b in MV["buildings"]}; ctr = {i: c for i, c in zip(ids_b, C)}
     sure = [i for i in ids_b if PM[i]["from"] == "sure"]; kt = cKDTree([ctr[i] for i in sure]); sm = np.array([PM[i]["move"] for i in sure])
     def local(xy):

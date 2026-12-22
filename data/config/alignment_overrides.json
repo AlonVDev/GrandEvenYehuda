@@ -5,7 +5,7 @@
    "verdict": "moved",
    "move": [
     0.5,
-    -2.9
+    -4.2
    ]
   },
   "w1082005583": {
@@ -79,7 +79,11 @@
    "verdict": "wrong shape (same building, extended or drawn too simply)"
   },
   "w1083141873": {
-   "verdict": "fits"
+   "verdict": "moved",
+   "move": [
+    -0.1,
+    -4.9
+   ]
   },
   "w1083141874": {
    "verdict": "fits"
@@ -115,7 +119,11 @@
    "verdict": "wrong shape (same building, extended or drawn too simply)"
   },
   "w1083211465": {
-   "verdict": "fits"
+   "verdict": "moved",
+   "move": [
+    0.1,
+    -2.9
+   ]
   },
   "w1083211468": {
    "verdict": "fits"
@@ -139,7 +147,11 @@
    "verdict": "hidden under trees"
   },
   "w1083211551": {
-   "verdict": "fits"
+   "verdict": "moved",
+   "move": [
+    1.0,
+    -1.2
+   ]
   },
   "w1083211565": {
    "verdict": "new building, other shape"
@@ -166,7 +178,11 @@
    "verdict": "new building, other shape"
   },
   "w1083438585": {
-   "verdict": "fits"
+   "verdict": "moved",
+   "move": [
+    -0.7,
+    -2.2
+   ]
   },
   "w1083438586": {
    "verdict": "fits"
@@ -181,7 +197,11 @@
    "verdict": "fits"
   },
   "w1083466408": {
-   "verdict": "fits"
+   "verdict": "moved",
+   "move": [
+    -0.5,
+    -2.9
+   ]
   },
   "w1083466425": {
    "verdict": "new building, other shape"
@@ -303,7 +323,11 @@
    "verdict": "demolished or empty plot"
   },
   "w1086946580": {
-   "verdict": "fits"
+   "verdict": "moved",
+   "move": [
+    -0.1,
+    3.1
+   ]
   },
   "w1086946587": {
    "verdict": "demolished or empty plot"
@@ -329,9 +353,6 @@
   },
   "w1087158268": {
    "verdict": "fits"
-  },
-  "w1087158281": {
-   "verdict": "frame or ruin"
   },
   "w1242495323": {
    "verdict": "moved",
@@ -554,9 +575,6 @@
   "w1242495333": {
    "verdict": "no imagery yet"
   },
-  "w1083466544": {
-   "verdict": "not a house outline: covers a large garden"
-  },
   "w1086910429": {
    "verdict": "fits"
   },
@@ -565,6 +583,265 @@
    "move": [
     -0.5,
     -2.5
+   ]
+  },
+  "w1083141743": {
+   "verdict": "moved",
+   "move": [
+    -0.1,
+    -3.4
+   ]
+  },
+  "w1083211364": {
+   "verdict": "moved",
+   "move": [
+    0.4,
+    -3.3
+   ]
+  },
+  "w1082637164": {
+   "verdict": "moved",
+   "move": [
+    0.55,
+    -4.71
+   ]
+  },
+  "w1082637168": {
+   "verdict": "moved",
+   "move": [
+    0.7,
+    -0.2
+   ]
+  },
+  "w1083115915": {
+   "verdict": "moved",
+   "move": [
+    -0.5,
+    -0.3
+   ]
+  },
+  "w1083115934": {
+   "verdict": "moved",
+   "move": [
+    -1.6,
+    0.2
+   ]
+  },
+  "w1083211298": {
+   "verdict": "moved",
+   "move": [
+    -4.0,
+    -1.4
+   ]
+  },
+  "w1083211317": {
+   "verdict": "moved",
+   "move": [
+    -0.58,
+    -3.21
+   ]
+  },
+  "w1083211519": {
+   "verdict": "moved",
+   "move": [
+    -0.08,
+    -4.21
+   ]
+  },
+  "w1082005636": {
+   "verdict": "moved",
+   "move": [
+    1.3,
+    0.7
+   ]
+  },
+  "w1083211463": {
+   "verdict": "moved",
+   "move": [
+    -0.2,
+    -2.9
+   ]
+  },
+  "w1083211449": {
+   "verdict": "moved",
+   "move": [
+    0.5,
+    -5.3
+   ]
+  },
+  "w1083513341": {
+   "verdict": "moved",
+   "move": [
+    -0.8,
+    -0.0
+   ]
+  },
+  "w1087141032": {
+   "verdict": "moved",
+   "move": [
+    -0.8,
+    1.7
+   ]
+  },
+  "w1083689761": {
+   "verdict": "moved",
+   "move": [
+    -1.41,
+    0.78
+   ]
+  },
+  "w1083513457": {
+   "verdict": "moved",
+   "move": [
+    -2.3,
+    0.9
+   ]
+  },
+  "w1083513317": {
+   "verdict": "moved",
+   "move": [
+    -0.8,
+    -5.0
+   ]
+  },
+  "w1242495338": {
+   "verdict": "moved",
+   "move": [
+    -0.89,
+    -4.92
+   ]
+  },
+  "w1083438551": {
+   "verdict": "moved",
+   "move": [
+    1.1,
+    -2.8
+   ]
+  },
+  "w1083513403": {
+   "verdict": "moved",
+   "move": [
+    -0.9,
+    -1.2
+   ]
+  },
+  "w1083513411": {
+   "verdict": "moved",
+   "move": [
+    -0.7,
+    -4.1
+   ]
+  },
+  "w1083513429": {
+   "verdict": "moved",
+   "move": [
+    -0.8,
+    -0.3
+   ]
+  },
+  "w1083438677": {
+   "verdict": "moved",
+   "move": [
+    -1.6,
+    -1.6
+   ]
+  },
+  "w1083466524": {
+   "verdict": "moved",
+   "move": [
+    -0.1,
+    -3.2
+   ]
+  },
+  "w1083438508": {
+   "verdict": "moved",
+   "move": [
+    -1.5,
+    -4.3
+   ]
+  },
+  "w1083438664": {
+   "verdict": "moved",
+   "move": [
+    -1.3,
+    -4.5
+   ]
+  },
+  "w1083438651": {
+   "verdict": "moved",
+   "move": [
+    -1.6,
+    -0.2
+   ]
+  },
+  "w1083438635": {
+   "verdict": "moved",
+   "move": [
+    -1.2,
+    -0.6
+   ]
+  },
+  "w1083438615": {
+   "verdict": "moved",
+   "move": [
+    -0.1,
+    -2.6
+   ]
+  },
+  "w1083736536": {
+   "verdict": "moved",
+   "move": [
+    -1.7,
+    -0.4
+   ]
+  },
+  "w1083438647": {
+   "verdict": "moved",
+   "move": [
+    -1.8,
+    -3.6
+   ]
+  },
+  "w1083466459": {
+   "verdict": "moved",
+   "move": [
+    -2.2,
+    -1.35
+   ]
+  },
+  "w1083115996": {
+   "verdict": "moved",
+   "move": [
+    -0.2,
+    -0.5
+   ]
+  },
+  "w1086910194": {
+   "verdict": "moved",
+   "move": [
+    0.58,
+    0.72
+   ]
+  },
+  "w1087158289": {
+   "verdict": "moved",
+   "move": [
+    0.2,
+    -4.0
+   ]
+  },
+  "w1082901563": {
+   "verdict": "moved",
+   "move": [
+    -3.4,
+    0.7
+   ]
+  },
+  "w1083513355": {
+   "verdict": "moved",
+   "move": [
+    -1.8,
+    -1.1
    ]
   }
  },

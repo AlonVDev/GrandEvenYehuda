@@ -13,7 +13,7 @@ import collections, hashlib, os, sys
 from shapely.geometry import LineString, Point, Polygon
 from shapely.strtree import STRtree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import tilelib as L
+import tilelib as L, seen as SN
 CAR = {"motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link", "tertiary", "tertiary_link", "unclassified", "residential", "living_street", "service"}
 MAIN = {"trunk", "primary", "secondary", "tertiary"}
 PARKISH = {"park", "playground", "pitch", "sports", "square", "education", "religious"}
@@ -54,8 +54,11 @@ def vary(s, ctx, rad, x, y, kinds):
     if ctx in ("street", "avenue") and rad > 2.6: return "jacaranda" if r < 0.05 else s
     return s
 
+NAMED = [(t[0] + SN.PAR[0], t[1] + SN.PAR[1], t[4]) for q in SN.FIX.get("tree_areas", []) for t in q["trees"] if len(t) > 4]      # species itself read on the aerial
 def seen(s, obs, rad, x, y):
     """a tree type read by eye on the aerial (trees_obs) limits the rule's choice"""
+    named = next((n for a, b, n in NAMED if (a - x) ** 2 + (b - y) ** 2 < 1), None)
+    if named: return named
     r = u2(x + 0.05, y)
     if obs == "p": return s if s in ("washingtonia", "canary") else "washingtonia" if rad <= 2.4 or r < 0.4 else "canary"
     if obs == "c": return "cypress"

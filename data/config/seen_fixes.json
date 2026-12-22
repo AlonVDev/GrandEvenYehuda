@@ -1,5 +1,5 @@
 {
- "about": "Corrections to what was read on the 2026 aerial and to roads the measuring program could not fit, all looked at again by eye. Aerial-true metres (tiles = + 0.25, + 0.24). Read by scripts/seen.py; the observed files themselves are never changed. Sources: observed/faults.json (surveyor, 2026-12-22) and the first round's checks. `points`: single road points (place in data/base -> middle of the driving lanes, aerial-true). `add_roads`: carriageways the map lacks; a, b = road graph nodes at its ends.",
+ "about": "Corrections to what was read on the 2026 aerial and to roads the measuring program could not fit, all looked at again by eye. Aerial-true metres (tiles = + 0.25, + 0.24). Read by scripts/seen.py; the observed files themselves are never changed. Sources: observed/faults.json (surveyor, 2026-12-22) and the first round's checks. `points`: single road points (place in data/base -> middle of the driving lanes, aerial-true). `add_roads`: carriageways the map lacks; a, b = road graph nodes at its ends. `tree_areas`: roundabout islands read tree by tree: inside r of `at` only these trees stand, [x, y, crown radius, letter as in trees_obs, species when it was seen itself].",
  "marks": {
   "about": "id -> fields to replace; dx, dy move it; type null = nothing there",
   "m186": {"type": "speed_bump"},
@@ -36,6 +36,22 @@
  "no_crossing": [
   {"at": [458.1, 265.4], "why": "looked at: no zebra; the real one of this arm is 27 m further down (faults f1)"},
   {"at": [403.6, 239.3], "why": "rule-made one behind the real zebras of the west arm at Dongi (faults f1)"}
+ ],
+ "tree_areas": [
+  {"at": [437.8, 224.8], "r": 5.5, "why": "Dongi: one big feather palm (date or Canary), not a fan palm", "trees": [[437.9, 225.1, 4.8, "p", "canary"]]},
+  {"at": [936.2, -603.2], "r": 9, "why": "one big feather palm and two bushes; the canopy layer had split the palm into four trees", "trees": [[936.6, -604.9, 4.7, "p", "canary"], [932.0, -597.0, 1.2, "b"], [936.9, -596.5, 1.3, "b"]]},
+  {"at": [153.6, -367.5], "r": 6.5, "why": "three young slender cypresses between low hedges", "trees": [[155.1, -365.0, 0.6, "c"], [158.4, -367.5, 0.6, "c"], [152.2, -371.7, 0.7, "c"]]},
+  {"at": [784.8, -514.5], "r": 5, "why": "one light green broadleaf tree", "trees": [[786.0, -514.9, 3.3, "b"]]},
+  {"at": [1049.7, 1471.6], "r": 5.5, "why": "olive and two bushes", "trees": [[1049.5, 1471.5, 1.8, "o"], [1047.2, 1468.6, 1.5, "b"], [1049.5, 1467.9, 1.6, "b"]]},
+  {"at": [-22.1, -351.5], "r": 7.5, "why": "two round light green trees on the middle circle", "trees": [[-25.2, -350.7, 2.4, "b"], [-19.6, -351.9, 1.6, "b"]]},
+  {"at": [553.5, 179.0], "r": 7.5, "why": "six clipped round bushes in a ring", "trees": [[550.8, 182.7, 1.8, "b"], [555.0, 183.6, 1.7, "b"], [548.9, 178.5, 1.8, "b"], [558.5, 179.2, 1.4, "b"], [551.4, 174.6, 1.6, "b"], [556.0, 174.6, 1.8, "b"]]},
+  {"at": [571.0, -425.0], "r": 7, "why": "two broadleaf trees and two slender cypresses (read from their shadows); north-west part has no imagery", "trees": [[565.2, -425.5, 2.2, "b"], [570.8, -431.7, 2, "b"], [567.9, -426.9, 0.6, "c"], [570.2, -428.9, 0.6, "c"]]},
+  {"at": [591.0, -14.8], "r": 5, "why": "olive", "trees": [[589.9, -14.1, 2.5, "o"]]},
+  {"at": [-191.6, 428.9], "r": 4, "why": "olive", "trees": [[-190.6, 428.6, 2.2, "o"]]},
+  {"at": [766.5, 627.9], "r": 4, "why": "one light green broadleaf tree", "trees": [[766.5, 627.0, 3.6, "b"]]},
+  {"at": [-18.6, -152.1], "r": 7, "why": "one round bush in the middle", "trees": [[-18.1, -151.9, 2.1, "b"]]},
+  {"at": [225.4, -194.0], "r": 6.5, "why": "one clipped round tree; the rest is ground cover", "trees": [[224.9, -194.2, 2, "b"]]},
+  {"at": [136.8, 359.0], "r": 6.5, "why": "one grey-green tree, most like an olive", "trees": [[136.9, 360.6, 2.6, "o"]]}
  ],
  "no_tree": [{"at": [445.2, 229.6], "why": "shadow of the palm on the roundabout island (faults f4)"}],
  "roads": {
