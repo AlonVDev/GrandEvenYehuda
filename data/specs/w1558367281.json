@@ -363,20 +363,7 @@
    }
   }
  ],
- "walls": {
-  "colour": {
-   "v": "#EFE6D4",
-   "src": "rule",
-   "conf": "guess",
-   "note": "Campus match: one rule colour for all Beit Avi blocks so they read as one school. Rule value, not observed."
-  },
-  "material": {
-   "v": "plaster",
-   "src": "rule",
-   "conf": "guess",
-   "note": "Campus match: one rule colour for all Beit Avi blocks so they read as one school. Rule value, not observed."
-  }
- },
+ "campus": "Beit Avi",
  "roof_equipment": {
   "solar_heaters": {
    "v": 0,

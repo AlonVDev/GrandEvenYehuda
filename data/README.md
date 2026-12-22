@@ -182,3 +182,4 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 - `crossings[].src: "aerial"` = seen on the picture (`mark` = its id in `observed/street_marks.json`); `road_w` is now kerb to kerb including parking strips, x, y the middle of it.
 - `trees_obs` = one letter per tree of `trees_v2`: `.` not read, b broadleaf, p palm, c cypress, o olive/grey, n bare, u unsure. About 6,400 trees have an eye-read position and crown.
 - `check_alignment.py` (in `build_all.sh`) stops the build on lost ids, broken roads, new kinks, or objects and houses on asphalt.
+- `roof_extras` (`add_roof_extras.py`) and `marks` (speed bumps, stop lines, islands, marked bays; `add_street_marks.py`) are written after `keep_off_plots.py`, when buildings and roads are final. Specs of one school share a `campus` name; the generator gives them one wall.

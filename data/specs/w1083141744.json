@@ -536,20 +536,7 @@
    }
   }
  ],
- "walls": {
-  "colour": {
-   "v": "#EBE2CC",
-   "src": "rule",
-   "conf": "guess",
-   "note": "Campus match: the rule colour of w1083141756 used for all Bachar blocks so they read as one school. Rule value, not observed."
-  },
-  "material": {
-   "v": "plaster",
-   "src": "rule",
-   "conf": "guess",
-   "note": "Campus match: the rule colour of w1083141756 used for all Bachar blocks so they read as one school. Rule value, not observed."
-  }
- },
+ "campus": "Bachar",
  "roof_equipment": {
   "solar_heaters": {
    "v": 0,

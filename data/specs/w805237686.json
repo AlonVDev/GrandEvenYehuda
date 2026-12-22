@@ -55,20 +55,7 @@
    }
   }
  ],
- "walls": {
-  "colour": {
-   "v": "#F1EDE2",
-   "src": "rule",
-   "conf": "guess",
-   "note": "Campus match: one rule colour for all Dror blocks so they read as one school. Rule value, not observed."
-  },
-  "material": {
-   "v": "plaster",
-   "src": "rule",
-   "conf": "guess",
-   "note": "Campus match: one rule colour for all Dror blocks so they read as one school. Rule value, not observed."
-  }
- },
+ "campus": "Dror",
  "roof_equipment": {
   "solar_heaters": {
    "v": 0,

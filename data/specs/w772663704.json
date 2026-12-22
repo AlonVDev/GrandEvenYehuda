@@ -55,20 +55,7 @@
    }
   }
  ],
- "walls": {
-  "colour": {
-   "v": "#EFE3D8",
-   "src": "rule",
-   "conf": "guess",
-   "note": "Campus match: one rule colour for all Democratic school blocks so they read as one school. Rule value, not observed."
-  },
-  "material": {
-   "v": "plaster",
-   "src": "rule",
-   "conf": "guess",
-   "note": "Campus match: one rule colour for all Democratic school blocks so they read as one school. Rule value, not observed."
-  }
- },
+ "campus": "Democratic school",
  "roof_equipment": {
   "solar_heaters": {
    "v": 0,

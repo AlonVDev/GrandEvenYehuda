@@ -43,6 +43,8 @@ if [ -f raw/landcover.json ]; then step add_landcover.py; else echo "skip add_la
 step add_plazas.py
 step add_pool_deck.py
 step keep_off_plots.py
+step add_roof_extras.py
+step add_street_marks.py
 step check_plots.py
 step check_roofs.py
 step check_alignment.py
