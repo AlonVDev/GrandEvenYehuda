@@ -29,12 +29,13 @@ await ctx.addInitScript((v) => { const add = () => { const s = document.createEl
 let chain = Promise.resolve(); const waiting = new Map();
 const settle = (req) => { const r = waiting.get(req); if (r) { waiting.delete(req); r(); } };
 ctx.on('requestfinished', settle);
-ctx.on('requestfailed', (req) => { if (waiting.has(req) && !stop && !/ABORTED/.test(req.failure()?.errorText || '')) stop = `request failed: ${req.url().slice(0, 140)} ${req.failure()?.errorText}`; settle(req); });
+ctx.on('requestfailed', (req) => { if (waiting.has(req) && !stop && !/ABORTED/.test(req.failure()?.errorText || '')) stop = `request failed: ${req.url().replace(/(token=)[^&]+/gi, '$1hidden').slice(0, 140)} ${req.failure()?.errorText}`; settle(req); });
 ctx.on('response', async (res) => {
   const req = res.request(), url = req.url(); if (!govmap(url) || !req._net) return;
+  const shown = url.replace(/(token=)[^&]+/gi, '$1hidden'); // the page address carries our API token: never log it
   const st = res.status(), ct = res.headers()['content-type'] || '';
-  appendFileSync(RAW + 'capture_log.jsonl', JSON.stringify({ t: new Date().toISOString(), st, url: url.slice(0, 200) }) + '\n');
-  if (st >= 400 && !(st === 401 && /\/api\/(users-management|personal-workspace)\//.test(url))) stop ||= `HTTP ${st} ${url.slice(0, 160)}`;
+  appendFileSync(RAW + 'capture_log.jsonl', JSON.stringify({ t: new Date().toISOString(), st, url: shown.slice(0, 200) }) + '\n');
+  if (st >= 400 && !(st === 401 && /\/api\/(users-management|personal-workspace)\//.test(url))) stop ||= `HTTP ${st} ${shown.slice(0, 160)}`;
   if (st !== 200) return;
   const m = url.match(TILE);
   if (!m && !STATIC.test(url)) return;          // live API answers are never cached

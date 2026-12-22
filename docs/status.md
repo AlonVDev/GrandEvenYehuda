@@ -86,5 +86,5 @@ Updated 2026-12-13 by the lead, after the first three performance fixes.
 - Known: 178 outlines noted as not matching (data/reports/roof_eye_notes.md); the council flag is a placeholder; no real-phone speed measurement yet.
 
 ## Update 2026-12-22 (17:40): aerial capture resumed by the owner
-- Running now: 900 requests (580 were already used today). The rest, about 1,100 tiles, runs 2026-12-23 at 22:40 by scheduled task. Then the last roofs are read by eye.
+- The 17:38 run stopped itself after 25 requests and 0 tiles: GovMap took over 10 s to answer. One retry at 21:10 today (up to about 875 requests), and the next batch on 2026-12-23 at 22:40, both scheduled. 2,015 tiles left. Then the last roofs are read by eye.
 - The owner is planning a new project based on Even Yehuda: docs/next-project/ has the guide and a starter CLAUDE.md.

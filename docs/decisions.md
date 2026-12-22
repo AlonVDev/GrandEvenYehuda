@@ -285,3 +285,5 @@ Every answer from the owner, newest last. Read before starting work.
 - The owner: move the building outlines to where the aerial shows them, but check roads and sidewalks the same way first and move everything together. Lead's order: measure the roads after the last aerial batch (2026-12-23, when the whole town has imagery), then bring the owner one plan covering buildings, roads, sidewalks, trees and everything placed along them.
 - Jacaranda: keep the purple bloom all year.
 - Bug (lead's miss): the aerial step wrote roof "gable" while the game and the schema use "gabled", so 184 gabled roofs draw flat in e660b6f. Being fixed, with a pipeline check on allowed roof words.
+
+- 2026-12-22, the owner: continue the aerial captures; all agents use the latest models. The agent files already name `opus` and `sonnet` without a version, which follow the newest release (checked: the last runs used the newest ones), so nothing had to change. Don't pin a version there.
