@@ -54,6 +54,11 @@ something. Whoever adds a decision to the log updates the matching line here.
 - Real scale: player, buildings, trees and ground match real proportions
   (player 1.76 m), measured by the analyzer. Council street first, then the
   rest by the priority list.
+- Roofs: read by eye from the 2026 aerial (data/config/roof_eye.json), below
+  photo, spec, OSM and measured data; the rule only where nothing was read.
+- Outlines: the aerial is right and our OSM outlines are ~2.3 m off. Buildings,
+  roads and sidewalks move together, after the roads are measured and the
+  owner approves one plan (after the last aerial batch, 2026-12-23).
 - Heights: measured landmarks win (council 6.9 m, bank 6.5, synagogue 6.0,
   museum 4.3, Beit Yechiel hall 4.8, guard house 8.2, Carasso center 15.2 m /
   5 floors), locked; rule floors 3.0 m + 0.7 m roof/parapet.
