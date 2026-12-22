@@ -1,0 +1,47 @@
+{
+ "trees": {
+  "cells": {
+   "c28_14": {
+    "recorded": 6,
+    "fresh": 11,
+    "agree": 6
+   },
+   "c16_5": {
+    "recorded": 7,
+    "fresh": 8,
+    "agree": 5
+   },
+   "c11_34": {
+    "recorded": 6,
+    "fresh": 13,
+    "agree": 5
+   },
+   "c29_4": {
+    "recorded": 7,
+    "fresh": 13,
+    "agree": 7
+   },
+   "c18_16": {
+    "recorded": 11,
+    "fresh": 15,
+    "agree": 8
+   },
+   "c27_16": {
+    "recorded": 14,
+    "fresh": 12,
+    "agree": 10
+   }
+  },
+  "recorded": 51,
+  "fresh": 72,
+  "agree": 41,
+  "share_of_records_found_again": 0.8,
+  "share_of_fresh_trees_on_record": 0.57
+ },
+ "zebra": {
+  "recorded_zebras": 30,
+  "seen_again": 30,
+  "spots_without": 10,
+  "seen_on_those": 0
+ }
+}

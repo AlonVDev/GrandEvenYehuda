@@ -27,13 +27,18 @@ Of the 263 game crossings, 116 lie in read cells:
 The aerial has 200 crossing sites, of which 143 are missing from the game. Both lists are in the file. A spot check of 12 "not on the aerial" cases showed no zebra at the spot (one had a zebra about 20 m away). Tree cover can hide a real one.
 
 ## trees.json
-Each tree is `[x, y, crown_diameter_m, type, checked]`. Types: palm, cypress_columnar, broadleaf, olive_grey, bare, unsure.
-- **The automatic detection is below the 80% bar.** On 5 fresh random areas, judged by eye: 31 correct, 18 false, 17 missed (precision about 63%, recall about 65%). False hits are mostly hedges, lawns and scrub. Misses are mostly dark crowns in shadow, joined canopies and bare trees.
-- `checked = 1`: 72 cells (main streets and landmarks first) corrected by eye: 106 of 581 automatic trees removed, 117 added. Not independently re-validated; small shrubs may remain.
-- `checked = 0`: raw automatic pre-pass. Use it for density only, not as single trees. Its type (broadleaf / olive_grey / unsure) is a weak guess; palms and bare trees are found only by eye.
-- Crown diameters are estimates (about 1-2 m).
+Each tree is `[x, y, crown_diameter_m, type, src]`. Types: palm, cypress_columnar, broadleaf, olive_grey, bare, unsure.
+- **`src = "eye"`**: the cell was read by eye (712 cells, every read road cell but a few without full imagery). Use these as exact positions.
+- **`src = "auto"`**: raw pre-pass outside those cells. Use for density only, never as single trees.
+- The automatic pre-pass alone scored 63% precision and 65% recall on 5 areas.
+- Re-validation of the eye records (6 random cells redrawn without marks and read fresh, `validation.json`): 41 of 51 recorded trees found again (80%), but only 41 of 72 freshly seen trees were on record (57%). So eye positions are mostly real, and many trees are **missing**, mainly small, shaded or merged crowns. Do not delete a game tree just because no eye tree is near it. The later sheets (16 cells each, small images) got lighter corrections than the first ones.
+- The fresh reading was by the same reader, so it is not a second opinion.
+- Types and crown sizes are rough and were not re-validated. Most trees are broadleaf by default.
+- `compare_with_trees_v2` in the file holds the current numbers against the game's trees.
 
-Against the game's `trees_v2` in the checked cells: game 445, observed 592, 217 matched within 4 m (median 2.5 m apart). So about half the game's trees have no observed tree within 4 m, and 374 observed trees have no game tree. Numbers for all covered cells are in the file, but they rest on the raw pre-pass.
+## streets_crossings.json
+Per road (OSM way): `read_share`, `zebra_marks`, `status`. `read_none_here` = whole way read, no zebra: safe for removing rule-made crossings (tree shade can still hide one). `partly_read_none_seen` and `not_read` are not safe.
+Zebra re-check (`validation.json`): 30 of 30 recorded zebras seen again, 0 seen on 10 road spots with none.
 
 ## extras.json
 Private pools and sports courts seen in road cells only (not a full survey). Solar panels are not repeated here: the tiles already hold `aerial.pv_pct` per building.
@@ -42,6 +47,6 @@ Private pools and sports courts seen in road cells only (not a full survey). Sol
 Scripts in `data/scripts/diag/` (need numpy, scipy, Pillow, shapely, pyproj, matplotlib):
 - `obs_road_sheets.py <label>`: contact sheets for cells not yet in `readings/cells_done.txt`, so new tiles give only new cells.
 - `obs_add.py <label-NN>`: record a sheet's readings. Then `obs_build.py`.
-- `obs_trees.py` (2 processes, caches per cell; delete `data/review/observed-trees` to redo all), `obs_tree_sheets.py <label> <n>`, `obs_tree_add.py`, `obs_trees_build.py`.
+- `obs_trees.py` (2 processes, caches per cell; delete `data/review/observed-trees` to redo all), `obs_tree_sheets.py <label> <n>`, `obs_tree_add.py`, `obs_trees_build.py`, `obs_streets.py`, `obs_validate.py`.
 
 No faces, plates or names are recorded.
