@@ -1,0 +1,148 @@
+{
+ "spec_version": 1,
+ "id": "w1082005628",
+ "status": "partial",
+ "updated": "2026-12-22",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only estimated by eye from shadows"
+  }
+ ],
+ "parts": [
+  {
+   "id": "main",
+   "area": {
+    "ring": [
+     [
+      -88.9,
+      -7.6
+     ],
+     [
+      -89.9,
+      -7.9
+     ],
+     [
+      -90.9,
+      -17.1
+     ],
+     [
+      -89.7,
+      -17.1
+     ],
+     [
+      -89.8,
+      -21.1
+     ],
+     [
+      -82.3,
+      -22.4
+     ],
+     [
+      -82.2,
+      -21.4
+     ],
+     [
+      -78.7,
+      -21.8
+     ],
+     [
+      -78.1,
+      -17.3
+     ],
+     [
+      -79.2,
+      -16.9
+     ],
+     [
+      -79.1,
+      -12.1
+     ],
+     [
+      -73.2,
+      -13.0
+     ],
+     [
+      -71.4,
+      -2.8
+     ],
+     [
+      -87.9,
+      -0.1
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 2,
+    "src": "aerial",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "estimated by eye from the shadow and the size (+-1 floor), not measured; no facade view"
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#C9C5BD",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "concrete",
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "aerial",
+      "conf": "inferred",
+      "refs": [
+       "a1"
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 2,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ],
+   "note": "count on the picture, +-1"
+  },
+  "pv_panels": {
+   "v": true,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ]
+  }
+ },
+ "notes": "semi-detached pair; the old outline had only the south house. Roof seen on the 2026 aerial only; walls and windows are rules. Rings are aerial-true."
+}

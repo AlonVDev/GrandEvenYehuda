@@ -1,0 +1,124 @@
+{
+ "spec_version": 1,
+ "id": "w9000000040",
+ "status": "partial",
+ "updated": "2026-12-22",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only estimated by eye from shadows"
+  }
+ ],
+ "parts": [
+  {
+   "id": "main",
+   "area": {
+    "ring": [
+     [
+      868.6,
+      1231.8
+     ],
+     [
+      872.1,
+      1228.4
+     ],
+     [
+      871.5,
+      1226.8
+     ],
+     [
+      875.5,
+      1224.8
+     ],
+     [
+      877.4,
+      1228.4
+     ],
+     [
+      878.5,
+      1228.2
+     ],
+     [
+      881.9,
+      1235.6
+     ],
+     [
+      873.8,
+      1239.5
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 1,
+    "src": "aerial",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "estimated by eye from the shadow and the size (+-1 floor), not measured; no facade view"
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#B5AEA4",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "concrete",
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "aerial",
+      "conf": "inferred",
+      "refs": [
+       "a1"
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 0,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ],
+   "note": "count on the picture, +-1"
+  },
+  "pv_panels": {
+   "v": false,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ]
+  }
+ },
+ "notes": "small building inside the public park, use not told. Roof seen on the 2026 aerial only; walls and windows are rules. Rings are aerial-true."
+}

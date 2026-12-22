@@ -1,0 +1,114 @@
+{
+ "spec_version": 1,
+ "id": "w9000000022",
+ "status": "partial",
+ "updated": "2026-12-22",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only estimated by eye from shadows"
+  }
+ ],
+ "parts": [
+  {
+   "id": "main",
+   "area": {
+    "ring": [
+     [
+      954.2,
+      491.6
+     ],
+     [
+      964.4,
+      481.5
+     ],
+     [
+      971.6,
+      490.1
+     ],
+     [
+      965.0,
+      495.9
+     ],
+     [
+      964.3,
+      495.6
+     ],
+     [
+      959.3,
+      499.7
+     ],
+     [
+      956.7,
+      497.2
+     ],
+     [
+      952.0,
+      492.5
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 2,
+    "src": "aerial",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "estimated by eye from the shadow and the size (+-1 floor), not measured; no facade view"
+   },
+   "roof": {
+    "form": {
+     "v": "hipped",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#5E6167",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "clay_tile",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    }
+   }
+  }
+ ],
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 1,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ],
+   "note": "count on the picture, +-1"
+  },
+  "pv_panels": {
+   "v": false,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ]
+  }
+ },
+ "notes": "north-east half of a joined pair with the white flat house beside it. Roof seen on the 2026 aerial only; walls and windows are rules. Rings are aerial-true."
+}

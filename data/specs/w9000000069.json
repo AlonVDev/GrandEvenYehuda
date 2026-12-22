@@ -1,0 +1,124 @@
+{
+ "spec_version": 1,
+ "id": "w9000000069",
+ "status": "partial",
+ "updated": "2026-12-22",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only estimated by eye from shadows"
+  }
+ ],
+ "kind": {
+  "v": "school",
+  "src": "aerial",
+  "conf": "guess",
+  "refs": [
+   "a1"
+  ],
+  "note": "stands inside the school campus"
+ },
+ "campus": "Bachar",
+ "parts": [
+  {
+   "id": "main",
+   "area": {
+    "ring": [
+     [
+      501.9,
+      -512.4
+     ],
+     [
+      523.1,
+      -520.4
+     ],
+     [
+      524.6,
+      -516.7
+     ],
+     [
+      533.8,
+      -519.6
+     ],
+     [
+      541.4,
+      -497.0
+     ],
+     [
+      511.8,
+      -486.6
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 1,
+    "src": "aerial",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "estimated by eye from the shadow and the size (+-1 floor), not measured; no facade view"
+   },
+   "roof": {
+    "form": {
+     "v": "shed",
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#B9BCC0",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "metal",
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    },
+    "pitch_deg": {
+     "v": 6,
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    }
+   }
+  }
+ ],
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 0,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ],
+   "note": "count on the picture, +-1"
+  },
+  "pv_panels": {
+   "v": false,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ]
+  }
+ },
+ "notes": "large hall of the school campus, most likely a sports hall. Roof seen on the 2026 aerial only; walls and windows are rules. Rings are aerial-true."
+}

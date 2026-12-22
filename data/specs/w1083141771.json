@@ -1,0 +1,120 @@
+{
+ "spec_version": 1,
+ "id": "w1083141771",
+ "status": "partial",
+ "updated": "2026-12-22",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only estimated by eye from shadows"
+  }
+ ],
+ "parts": [
+  {
+   "id": "main",
+   "area": {
+    "ring": [
+     [
+      641.8,
+      -485.4
+     ],
+     [
+      638.5,
+      -498.4
+     ],
+     [
+      647.8,
+      -502.5
+     ],
+     [
+      653.8,
+      -486.4
+     ],
+     [
+      651.5,
+      -485.2
+     ],
+     [
+      652.4,
+      -481.4
+     ],
+     [
+      644.2,
+      -478.3
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 2,
+    "src": "aerial",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "estimated by eye from the shadow and the size (+-1 floor), not measured; no facade view"
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#C9C9C9",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "concrete",
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "aerial",
+      "conf": "inferred",
+      "refs": [
+       "a1"
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 0,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ],
+   "note": "count on the picture, +-1"
+  },
+  "pv_panels": {
+   "v": false,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ]
+  }
+ },
+ "notes": "longer to the south than the old outline. Roof seen on the 2026 aerial only; walls and windows are rules. Rings are aerial-true."
+}

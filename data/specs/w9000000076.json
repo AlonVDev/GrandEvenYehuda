@@ -1,0 +1,108 @@
+{
+ "spec_version": 1,
+ "id": "w9000000076",
+ "status": "partial",
+ "updated": "2026-12-22",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only estimated by eye from shadows"
+  }
+ ],
+ "kind": {
+  "v": "school",
+  "src": "aerial",
+  "conf": "guess",
+  "refs": [
+   "a1"
+  ],
+  "note": "stands inside the school campus"
+ },
+ "campus": "Bachar",
+ "parts": [
+  {
+   "id": "main",
+   "area": {
+    "ring": [
+     [
+      540.2,
+      -484.1
+     ],
+     [
+      547.5,
+      -486.2
+     ],
+     [
+      557.1,
+      -458.3
+     ],
+     [
+      549.8,
+      -455.8
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 1,
+    "src": "aerial",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "estimated by eye from the shadow and the size (+-1 floor), not measured; no facade view"
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#E6E4DF",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "metal",
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    }
+   }
+  }
+ ],
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 0,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ],
+   "note": "count on the picture, +-1"
+  },
+  "pv_panels": {
+   "v": false,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ]
+  }
+ },
+ "notes": "long white roof beside the school court; portable classrooms or a covered stand, not told by the picture. Roof seen on the 2026 aerial only; walls and windows are rules. Rings are aerial-true."
+}

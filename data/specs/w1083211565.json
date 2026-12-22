@@ -10,7 +10,7 @@
    "kind": "other",
    "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
    "date": "2026",
-   "facade": "roof view; heights only from shadows (+-20% or +-1.5 m)"
+   "facade": "roof view; heights only estimated by eye from shadows"
   }
  ],
  "parts": [
@@ -92,7 +92,7 @@
     "refs": [
      "a1"
     ],
-    "note": "from the shadow length (+-1 floor); no facade view"
+    "note": "estimated by eye from the shadow and the size (+-1 floor), not measured; no facade view"
    },
    "roof": {
     "form": {

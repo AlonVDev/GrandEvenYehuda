@@ -1,0 +1,122 @@
+{
+ "spec_version": 1,
+ "id": "w9000000033",
+ "status": "partial",
+ "updated": "2026-12-22",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only estimated by eye from shadows"
+  }
+ ],
+ "parts": [
+  {
+   "id": "main",
+   "area": {
+    "ring": [
+     [
+      1090.1,
+      876.5
+     ],
+     [
+      1095.1,
+      871.3
+     ],
+     [
+      1110.1,
+      883.1
+     ],
+     [
+      1115.5,
+      887.7
+     ],
+     [
+      1108.8,
+      895.9
+     ],
+     [
+      1107.4,
+      893.8
+     ],
+     [
+      1106.5,
+      895.4
+     ],
+     [
+      1102.8,
+      894.2
+     ],
+     [
+      1096.2,
+      885.0
+     ],
+     [
+      1088.9,
+      882.7
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 2,
+    "src": "aerial",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "estimated by eye from the shadow and the size (+-1 floor), not measured; no facade view"
+   },
+   "roof": {
+    "form": {
+     "v": "hipped",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#7D7E80",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "clay_tile",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    }
+   }
+  }
+ ],
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 2,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ],
+   "note": "count on the picture, +-1"
+  },
+  "pv_panels": {
+   "v": false,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ]
+  }
+ },
+ "notes": "tiled deck on the south-west is partly inside the outline. Roof seen on the 2026 aerial only; walls and windows are rules. Rings are aerial-true."
+}

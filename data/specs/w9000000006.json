@@ -1,0 +1,126 @@
+{
+ "spec_version": 1,
+ "id": "w9000000006",
+ "status": "partial",
+ "updated": "2026-12-22",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only estimated by eye from shadows"
+  }
+ ],
+ "parts": [
+  {
+   "id": "main",
+   "area": {
+    "ring": [
+     [
+      467.2,
+      64.6
+     ],
+     [
+      477.3,
+      60.1
+     ],
+     [
+      478.9,
+      61.7
+     ],
+     [
+      482.3,
+      60.3
+     ],
+     [
+      484.7,
+      63.1
+     ],
+     [
+      486.8,
+      62.0
+     ],
+     [
+      489.7,
+      67.7
+     ],
+     [
+      486.8,
+      69.2
+     ],
+     [
+      475.5,
+      74.9
+     ],
+     [
+      475.2,
+      73.8
+     ],
+     [
+      472.6,
+      74.5
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 2,
+    "src": "aerial",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "estimated by eye from the shadow and the size (+-1 floor), not measured; no facade view"
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#9A9B9C",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "metal",
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    }
+   }
+  }
+ ],
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 1,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ],
+   "note": "count on the picture, +-1"
+  },
+  "pv_panels": {
+   "v": false,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ]
+  }
+ },
+ "notes": "house with low sloping grey roofs, slatted deck on the east. Roof seen on the 2026 aerial only; walls and windows are rules. Rings are aerial-true."
+}
