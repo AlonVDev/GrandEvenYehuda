@@ -186,3 +186,7 @@ One line per building: id, what is wrong (read by eye; no footprint was changed)
 - w1087158058: roof almost wholly under a tree
 - w1087158281: no roofed building (bare frames on a dirt lot)
 - w1087158285: blurry imagery, looks like low sheds or unfinished work
+- w1083466524: blurry imagery under trees, roof unclear
+- w1083438516: roof almost wholly under trees
+- w1083438515: no building visible (garden paving and plants)
+- w1082901618: round reservoir, outline matches
