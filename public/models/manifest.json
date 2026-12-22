@@ -1404,8 +1404,8 @@
     },
     {
      "part": "flagpole_ground_il",
-     "x": 752.3,
-     "y": 122.8,
+     "x": 754.1,
+     "y": 123.7,
      "yawDeg": -24,
      "on": "ground"
     },
@@ -1484,36 +1484,36 @@
     },
     {
      "part": "chain_link",
+     "x": 154,
+     "y": 393.4,
+     "yawDeg": 63,
+     "on": "ground"
+    },
+    {
+     "part": "chain_link",
+     "x": 155.1,
+     "y": 395.6,
+     "yawDeg": 63,
+     "on": "ground"
+    },
+    {
+     "part": "chain_link",
      "x": 156.3,
-     "y": 392.2,
+     "y": 397.8,
      "yawDeg": 63,
      "on": "ground"
     },
     {
      "part": "chain_link",
      "x": 157.4,
-     "y": 394.5,
+     "y": 400.1,
      "yawDeg": 63,
      "on": "ground"
     },
     {
      "part": "chain_link",
      "x": 158.5,
-     "y": 396.7,
-     "yawDeg": 63,
-     "on": "ground"
-    },
-    {
-     "part": "chain_link",
-     "x": 159.6,
-     "y": 399,
-     "yawDeg": 63,
-     "on": "ground"
-    },
-    {
-     "part": "chain_link",
-     "x": 160.7,
-     "y": 401.2,
+     "y": 402.3,
      "yawDeg": 63,
      "on": "ground"
     }

@@ -30,7 +30,7 @@ export const LANDMARKS = {
     items: [
       { part: 'flagpole_roof_il', x: cf.at(0.6, -0.5)[0], y: cf.at(0.6, -0.5)[1], yawDeg: cf.yaw, on: 'roof', roofPart: 'front' },
       { part: 'flagpole_roof_council', x: cf.at(9.5, -0.5)[0], y: cf.at(9.5, -0.5)[1], yawDeg: cf.yaw, on: 'roof', roofPart: 'front' },
-      { part: 'flagpole_ground_il', x: cf.at(0.8, 3.0)[0], y: cf.at(0.8, 3.0)[1], yawDeg: cf.yaw, on: 'ground' },
+      { part: 'flagpole_ground_il', x: cf.at(2.0, 1.4)[0], y: cf.at(2.0, 1.4)[1], yawDeg: cf.yaw, on: 'ground' },
       { part: 'crest_disc', x: cb.at(2.5, -0.4)[0], y: cb.at(2.5, -0.4)[1], yawDeg: cb.yaw, on: 'roof', roofPart: 'roof_box' },
       ...[0.3, 0.55, 0.8].map((t) => { const p = ce.at(t * 5.6, -0.4); return { part: 'antenna', x: p[0], y: p[1], yawDeg: ce.yaw, on: 'roof', roofPart: 'front' }; }),
       { part: 'pergola_wood', x: cf.at(12.5, 1.0)[0], y: cf.at(12.5, 1.0)[1], yawDeg: cf.yaw, on: 'ground' },
@@ -47,7 +47,7 @@ export const LANDMARKS = {
     label: 'Guard house (Beit HaShomer)', basedOn: 'Commons guard house photos 1-5 (2021): eave of battens and fibre-cement sheets hanging on the left side (seen from the road), sagging chain-link fence along the pavement; spec w9000000001',
     items: [
       { part: 'eave_battens', x: gw.at(3, 0)[0], y: gw.at(3, 0)[1], yawDeg: gw.yaw, on: 'roof', roofPart: 'main' },
-      ...[-1, 0, 1, 2, 3].map((k) => { const p = gs.at(3 + k * 2.5, 3.0); return { part: 'chain_link', x: p[0], y: p[1], yawDeg: gs.yaw, on: 'ground' }; }),
+      ...[-1, 0, 1, 2, 3].map((k) => { const p = gs.at(3 + k * 2.5, 0.5); return { part: 'chain_link', x: p[0], y: p[1], yawDeg: gs.yaw, on: 'ground' }; }),
     ],
   },
 };
