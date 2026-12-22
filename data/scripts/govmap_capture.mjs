@@ -59,7 +59,7 @@ await ctx.route('**/*', (route) => {
     const p = new Promise((r) => waiting.set(req, r));
     await route.continue().catch(() => settle(req));
     const r = await Promise.race([p, sleep(SLOW).then(() => 'slow')]);
-    if (r === 'slow') stop ||= `slow answer (over ${SLOW / 1000} s): ${url.slice(0, 160)}`;
+    if (r === 'slow') stop ||= `slow answer (over ${SLOW / 1000} s): ${url.replace(/(token=)[^&]+/gi, '$1hidden').slice(0, 160)}`;
     lastEnd = Date.now();
   });
   return chain;
