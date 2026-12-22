@@ -48,7 +48,7 @@ out = joined
 # the surveyor's roundabout crossings (observed/faults.json f1: at, walk_deg, length_m). A zebra read with end points within 3 m wins; an older reading within 3 m is replaced by the surveyor's
 # an older reading (no end points) of a zebra that was read again with end points goes
 ends = [m for m in out if m["k"] == "X" and m.get("e")]
-out = [m for m in out if m["k"] != "X" or m.get("e") or not any(math.hypot(m["x"] - o["x"], m["y"] - o["y"]) <= 3.0 and adiff(m["heading"], o["heading"]) < 50 for o in ends)]
+out = [m for m in out if m["k"] != "X" or m.get("e") or not any(math.hypot(m["x"] - o["x"], m["y"] - o["y"]) <= 3.0 for o in ends)]
 surveyor = {"added": 0, "already_read_with_ends": 0, "replaced_older": 0}
 for rb in json.load(open(O.OBS + "/faults.json"))["faults"][0]["roundabouts"]:
     for c in rb["missing"]:
