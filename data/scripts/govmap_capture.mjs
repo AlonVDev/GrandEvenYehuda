@@ -5,6 +5,7 @@
 //        node govmap_capture.mjs run [maxRequests] (needs raw/govmap/targets.json from govmap_targets.py)
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
+import { uptime } from 'node:os';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const MODE = process.argv[2] || 'probe';
@@ -20,6 +21,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const TILE = /basemaps\.govmap\.gov\.il\/tms\/(\w+)\/(\d+)\/(\d+)\/(\d+)\.jpg/;
 const tilePath = (l, z, x, y) => `${RAW}ortho/${l}/${z}/${x}/${y}.jpg`;
 const STATIC = /\/assets\/|\.(js|css|woff2?|ttf|png|jpg|jpeg|svg|gif)(\?|$)/;
+// Both runs that stopped on a "slow answer" (2026-12-22) began within a minute of the cloud machine waking up: let its network settle first.
+if (uptime() < 180) { console.log('machine just woke up: waiting before the first request'); await sleep((180 - uptime()) * 1000); }
 const t0 = Date.now(); let nNet = 0, nHit = 0, nTiles = 0, stop = null, lastEnd = 0, lastReq = Date.now();
 const seenTiles = []; const perKind = {};
 const govmap = (u) => /(^|\.)govmap\.gov\.il$/.test(new URL(u).hostname);

@@ -88,3 +88,4 @@ Updated 2026-12-13 by the lead, after the first three performance fixes.
 ## Update 2026-12-22 (17:40): aerial capture resumed by the owner
 - The 17:38 run stopped itself after 25 requests and 0 tiles: GovMap took over 10 s to answer. One retry at 21:10 today (up to about 875 requests), and the next batch on 2026-12-23 at 22:40, both scheduled. 2,015 tiles left. Then the last roofs are read by eye.
 - The owner is planning a new project based on Even Yehuda: docs/next-project/ has the guide and a starter CLAUDE.md.
+- 22:30 run: stopped after 24 requests, 0 tiles, at the same login step as 17:38. Likely our machine waking up, not GovMap; the script now waits 3 minutes after a wake-up. 1,710 tiles left; Wednesday's runs (02:30, 07:30, 12:30) can bring about 1,360 at most.
