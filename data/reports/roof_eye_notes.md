@@ -180,3 +180,9 @@ One line per building: id, what is wrong (read by eye; no footprint was changed)
 - w1242495349: outline offset about 6 m north, mostly over the gap between two buildings
 - w1242495343: outline offset about 4 m north of the roof
 - w1242495342: outline offset about 5 m north of the roof
+
+## 2026-12-22 reading (new full-imagery buildings)
+
+- w1087158058: roof almost wholly under a tree
+- w1087158281: no roofed building (bare frames on a dirt lot)
+- w1087158285: blurry imagery, looks like low sheds or unfinished work
