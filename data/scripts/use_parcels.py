@@ -16,7 +16,7 @@ from shapely.geometry.polygon import orient
 from shapely.ops import transform, unary_union
 from shapely.strtree import STRtree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import tilelib as L
+import tilelib as L, seen as SN
 CAR = {"motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link", "tertiary", "tertiary_link", "unclassified", "residential", "living_street", "service"}
 rnd = lambda v: round(float(v), 1)
 def polys(g):
@@ -38,7 +38,7 @@ def main():
     asph = unary_union([L.asphalt(r) for T in tiles.values() for r in T["roads"] if r["kind"] in CAR and not r.get("tunnel") and not r.get("bridge")])
     surf = unary_union([asph] + [LineString(s["pts"]).buffer(s["w"] / 2) for T in tiles.values() for s in T["sidewalks"]])
     # plots stop at the outer sidewalk edge, and at least 0.9 m beyond the asphalt so kerb-side poles stay in the street
-    keep_out = unary_union([asph.buffer(0.9)] + [LineString(s["pts"]).buffer(s["w"] / 2 + 0.05) for T in tiles.values() for s in T["sidewalks"]])
+    keep_out = unary_union([asph.buffer(0.9)] + [g.buffer(0.3, join_style=2) for g in SN.bay_areas(tiles)] + [LineString(s["pts"]).buffer(s["w"] / 2 + 0.05) for T in tiles.values() for s in T["sidewalks"]])
     sb = surf.boundary
     bfp = [fp for _, _, fp in B]; bid_of = [b['id'] for _, b, _ in B]; btree = STRtree(bfp)
     owner = {}; groups = collections.defaultdict(list); nopar = 0

@@ -20,7 +20,7 @@ from shapely.ops import unary_union
 from shapely.affinity import translate
 from shapely.strtree import STRtree
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "measurements")]
-import tilelib as L, basemap as BM, road_widths as RW
+import tilelib as L, basemap as BM, road_widths as RW, seen as SN
 from align_report import network
 FULL, NONE = 150.0, 350.0; fade = lambda d: np.clip((NONE - np.asarray(d, float)) / (NONE - FULL), 0, 1)
 SMALL = {"pool", "pitch", "sports", "playground", "parking"}; RAW = ("id", "kind", "w", "bridge", "layer", "tunnel", "name", "name_en", "oneway", "ring", "src")
@@ -43,7 +43,7 @@ def correct(X, links, sta, fixed):
 def main():
     idx = L.load_index(); tiles = L.load_tiles(idx); MV = json.load(open(L.D + "/measurements/alignment-moves.json")); AL = json.load(open(L.D + "/measurements/road-alignment.json"))["roads"]
     OV = json.load(open(L.D + "/config/alignment_overrides.json"))["buildings"] if os.path.exists(L.D + "/config/alignment_overrides.json") else {}
-    MARKS = json.load(open(L.D + "/observed/street_marks.json"))["marks"]; stat = collections.Counter()
+    MARKS = SN.marks(); LINES = {w: LineString(np.array(f["line"]) + BM.PAR) for w, f in SN.FIX.get("roads", {}).items() if f.get("line")}; stat = collections.Counter()
     # ---- road points
     base = BM.layer("roads"); G = BM.game(); X, node, links, ids = network(G); N = np.array([[n[1], n[2], n[3], n[4], n[5]] for n in MV["road_nodes"]]); far, near = cKDTree(N[:, :2]).query(X)
     osm = {n[0]: i for i, n in enumerate(MV["road_nodes"]) if n[0] is not None}; near = np.array([osm.get(i, k) for i, k in zip(ids, near)])
@@ -79,13 +79,22 @@ def main():
         if best[0] < 8: t = np.array([best[1]["x"] + BM.PAR[0] - cx, best[1]["y"] + BM.PAR[1] - cy]); island[way] = best[1]["length_m"]; stat["roundabouts placed on the seen island"] += 1
         for i in ns: fixed[i] = tuple(t - mv[i])
         stat["roundabouts"] += 1
+    for c in chains:      # roads whose middle was read by eye (config/seen_fixes.json): their points go onto that line, junctions included
+        g_ = LINES.get(c["id"].split("_p")[0])
+        for i in c["n"] if g_ else ():
+            p = Point(X[i]); s = g_.project(p)
+            if (0 < s < g_.length or p.distance(g_) < 12) and int(i) not in fixed: q = g_.interpolate(s); fixed[int(i)] = (q.x - X[i][0] - mv[i][0], q.y - X[i][1] - mv[i][1]); dist[i] = 0; stat["road points put on a line read by eye"] += 1
     mv = mv + correct(X, links, sta, fixed)
     Q = np.asarray(X, float) + mv; g_ = np.round(Q / BM.TS) * BM.TS; mv = mv + np.where(np.abs(Q - g_) < 0.7, g_ - Q, 0.0)      # a point next to a tile border goes onto it: a sliver of road beyond the border would be dropped and open the joint
     # ---- write the roads
     for T in tiles.values(): T["roads"] = []; T["sidewalks"] = []
-    st_of = {r["id"]: r["status"] for r in AL}
+    cutline = {}; st_of = {r["id"]: r["status"] for r in AL}
     for c in chains:
-        pts = (np.array(c["pts"]) + mv[c["n"]]).tolist(); d = dist[c["n"]].min(); pos = "aerial" if st_of.get(c["id"], "").startswith("measured") else "area" if F[c["n"]].max() > 0.02 else "osm"; stat["road ways " + pos] += 1
+        pts = (np.array(c["pts"]) + mv[c["n"]]).tolist(); d = dist[c["n"]].min(); pos = "aerial" if st_of.get(c["id"], "").startswith("measured") or c["id"].split("_p")[0] in LINES else "area" if F[c["n"]].max() > 0.02 else "osm"; stat["road ways " + pos] += 1
+        way = c["id"].split("_p")[0]; fx = SN.FIX.get("roads", {}).get(way, {})
+        if fx.get("gone"): stat["road ways taken out (seen: no longer there)"] += 1; continue
+        if fx.get("keep_to"):      # the rest of the road is built over
+            g_ = LineString(pts); s = g_.project(Point(np.array(fx["keep_to"]) + BM.PAR)); n_ = sum(g_.project(Point(p)) < s - 0.3 for p in pts); q = g_.interpolate(s); pts = pts[:n_] + [[q.x, q.y]]; c["nodes"] = c["nodes"][:n_] + [None]; cutline[way] = (g_, s)
         z = c["z"] and [float(v) for v in c["z"]]; pcs = BM.split(pts, [c["nodes"]] + ([z] if z else []))
         long_ = [p for p in pcs if LineString(p[1]).length >= 0.5 and p[0] in tiles]
         for k, p, ex in (long_ or [q for q in pcs if q[0] in tiles][:1]):
@@ -115,11 +124,20 @@ def main():
             if "w_class" in r: wmeas[r["id"].split("_p")[0]] = r["w"]
     def m_of(nid, x, y): return mv[at[nid]] if nid in at else move_at((x, y))[0]
     for n in g["nodes"]: d = m_of(n[0], n[1], n[2]); n[1], n[2] = rnd(n[1] + d[0]), rnd(n[2] + d[1])
-    npos = {n[0]: n[1:3] for n in g["nodes"]}
+    npos = {n[0]: n[1:3] for n in g["nodes"]}; ends_ = {}
     for e in g["edges"]:
         p = np.array(e["pts"]) + move_at(e["pts"]); p[0], p[-1] = npos[e["a"]], npos[e["b"]]; e["pts"], = BM.clean(p.tolist()); e["len"] = rnd(LineString(e["pts"]).length) if len(e["pts"]) > 1 else e["len"]
         if len(e["pts"]) < 2: e["pts"] = [npos[e["a"]], npos[e["b"]]]
         if e["way"] in wmeas: e["w"] = wmeas[e["way"]]
+    keep = []
+    for e in g["edges"]:
+        if SN.FIX.get("roads", {}).get(e["way"], {}).get("gone"): continue
+        if e["way"] in cutline:
+            ln_, s = cutline[e["way"]]; sa, sb = ln_.project(Point(e["pts"][0])), ln_.project(Point(e["pts"][-1]))
+            if min(sa, sb) >= s - 0.5: continue
+            if max(sa, sb) > s: q = ln_.interpolate(s); q = [rnd(q.x), rnd(q.y)]; b_ = sb > sa; p = [p for p in e["pts"] if ln_.project(Point(p)) < s - 0.3]; e["pts"] = p + [q] if b_ else [q] + p; e["len"] = rnd(LineString(e["pts"]).length); ends_[e["b" if b_ else "a"]] = q
+        keep.append(e)
+    if len(keep) < len(g["edges"]): used = {e[k] for e in keep for k in ("a", "b")}; g["edges"] = keep; g["nodes"] = [[n[0], *ends_.get(n[0], n[1:3]), *n[3:]] for n in g["nodes"] if n[0] in used]
     L.save_graph(idx, g)
     # ---- buildings
     Bb = [b for v in BM.layer("buildings").values() for b in v]; P = [Polygon(b["ring"]).buffer(0) for b in Bb]; C = np.array([p.centroid.coords[0] for p in P]); ids_b = [b["id"] for b in Bb]
@@ -145,6 +163,7 @@ def main():
     keep = [b for b in rec.values() if b["id"] not in ctr]      # our own added buildings: aerial-true, insert_outlines.py looks after them
     for T in tiles.values(): T["buildings"] = []
     for i, b in enumerate(Bb):
+        if b["id"] not in rec: rec[b["id"]] = {"tier": "rest", "type": "yes", "h": 6.7, "height_src": "guess", "roof": "flat", "roof_src": "guess", "conf": "guess", "outside_town": False, **b}      # taken out as "gone" before (insert_outlines.py): its look comes from the rules again
         r = rec[b["id"]]; f = lambda q: [[rnd(x + own[i][0]), rnd(y + own[i][1])] for x, y in q]; r["ring"] = f(b["ring"]); r["pos"] = src[i]; stat["buildings " + src[i]] += 1
         if b.get("holes"): r["holes"] = [f(h) for h in b["holes"]]
         L.put_building(tiles, r)

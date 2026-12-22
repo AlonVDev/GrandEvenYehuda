@@ -318,7 +318,11 @@
    "verdict": "fits"
   },
   "w1087158160": {
-   "verdict": "fits"
+   "verdict": "moved",
+   "move": [
+    -0.8,
+    -3.2
+   ]
   },
   "w1087158233": {
    "verdict": "fits"
@@ -555,6 +559,13 @@
   },
   "w1086910429": {
    "verdict": "fits"
+  },
+  "w1087158275": {
+   "verdict": "moved",
+   "move": [
+    -0.5,
+    -2.5
+   ]
   }
  },
  "touch_ok": {

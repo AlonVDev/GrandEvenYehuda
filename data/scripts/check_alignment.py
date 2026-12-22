@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Pipeline check of the map correction (docs/plans/alignment.md, "Checks before the push"). Exit 1 on a hard fault, `--count` only prints.
-Hard: ids as in data/base plus the added buildings; protected ids exist; car roads in as many separate pieces as in the base; no light, stop, bollard, pole or tree trunk on asphalt or in a building,
+Hard: ids as in data/base, less the `gone` ones, plus the added buildings; protected ids exist; car roads in as many separate pieces as in the base; no light, stop, bollard, pole or tree trunk on asphalt or in a building,
 no trunk in a pool; no plot wall more than 0.3 m into asphalt; no new kink; no house or tree at the start point (it lies on the main street, as before); no building over 0.5 m2 on asphalt or on a sidewalk unless config/alignment_overrides.json lists it under "touch_ok" (looked at by eye, with the reason; the same list excuses its plot wall).
 Counted: buildings that leave their parcel by over 5% (needs raw/govmap; limit 92 among the buildings with a proposed move)."""
 import collections, json, math, os, sys
@@ -8,7 +8,7 @@ import numpy as np
 from shapely import STRtree
 from shapely.geometry import LineString, Point, Polygon
 D0 = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [D0, D0 + "/../measurements"]
-import tilelib as L, basemap as BM
+import tilelib as L, basemap as BM, seen as SN
 CAR = {"motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link", "tertiary", "tertiary_link", "unclassified", "residential", "living_street", "service"}
 START = Point(850, 195)
 def comps(roads):
@@ -31,10 +31,10 @@ def kinks(roads):
 def run():
     idx = L.load_index(); T = L.load_tiles(idx); hard, info = {}, {}; get = lambda k: [o for t in T.values() for o in t.get(k, [])]
     ov = json.load(open(L.D + "/config/alignment_overrides.json")) if os.path.exists(L.D + "/config/alignment_overrides.json") else {}; ok = ov.get("touch_ok", {})
-    B, R0 = get("buildings"), BM.game(); add = {a["id"] for a in json.load(open(L.D + "/specs/added/outlines.json"))["add"]}; roads = get("roads")
-    ids = collections.Counter(b["id"] for b in B); want = {b["id"] for b in R0["buildings"]} | add
+    B, R0 = get("buildings"), BM.game(); J = json.load(open(L.D + "/specs/added/outlines.json")); add, gone = ({a["id"] for a in J[k]} for k in ("add", "gone")); roads = get("roads")
+    ids = collections.Counter(b["id"] for b in B); want = {b["id"] for b in R0["buildings"]} - gone | add
     hard["building ids missing, extra or double"] = [i for i in set(ids) ^ want] + [i for i, n in ids.items() if n > 1]
-    way = lambda rs: {r["id"].split("_p")[0] for r in rs}; hard["road ways missing or extra"] = sorted(way(roads) ^ way(R0["roads"]))
+    way = lambda rs: {r["id"].split("_p")[0] for r in rs}; hard["road ways missing or extra"] = sorted(way(roads) ^ (way(R0["roads"]) - {w for w, f in SN.FIX.get("roads", {}).items() if f.get("gone")}))
     have = set(ids) | {p["id"] for p in get("pois")}; hard["protected ids not in the tiles"] = [i for i in json.load(open(L.CH + "/protected_ids.json"))["ids"] if i not in have]
     car, car0 = ([r for r in q if r["kind"] in CAR] for q in (roads, R0["roads"])); n1, n0 = comps(car), comps(car0); hard["separate road pieces more than before"] = list(range(max(0, n1 - n0))); info["separate road pieces"] = f"{n1} (before {n0})"
     k1, k0 = kinks(car), kinks(car0); w1, w0 = collections.Counter(), collections.Counter(); [w1.update({i.split("_p")[0]: n}) for i, n in k1.items()]; [w0.update({i.split("_p")[0]: n}) for i, n in k0.items()]

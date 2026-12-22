@@ -60,8 +60,9 @@ def main():
                 if pitched: roof, rc, solar, why = "hipped", pick(TILE_ROOF, bid, "rc"), 1, f"{key} house: red-tile hipped roof ({int(PITCHED_SHARE[key]*100)}% local share)"
                 else: roof, rc, solar, why = "flat", pick(FLAT_ROOF, bid, "rc"), 1, f"{key} house: flat roof with parapet, solar heater and tank"
             else: continue   # named public types (school, synagogue...) keep their existing rule look
-            b["roof"], b["roof_src"], b["roof_color"] = roof, "rule", rc
-            b["roof_material"] = "clay_tile" if roof == "hipped" else "concrete" if why.startswith("apartment") else "metal" if why.startswith(("wide", "outbuilding")) else "bitumen"
+            if b.get("roof_src") == "aerial": roof = b["roof"]      # an added building: its roof was read with the outline, only walls and heaters are rules
+            else: b["roof"], b["roof_src"], b["roof_color"] = roof, "rule", rc
+            if b["roof_src"] == "rule": b["roof_material"] = "clay_tile" if roof == "hipped" else "concrete" if why.startswith("apartment") else "metal" if why.startswith(("wide", "outbuilding")) else "bitumen"
             b["color"], b["color_src"], b["wall_material"] = wall, "rule", mat
             if solar: b["solar_heaters"] = solar; b["equip_src"] = "rule"
             else: b.pop("solar_heaters", None); b.pop("equip_src", None)
@@ -74,9 +75,9 @@ def main():
         for r in R["buildings"]:
             b = chg.get(r["id"])
             if not b: continue
-            r["roof"] = {"v": b["roof"], "src": "rule", "conf": "guess", "color": b["roof_color"]}
+            r["roof"] = {"v": b["roof"], "src": b["roof_src"], "conf": "inferred" if b["roof_src"] == "aerial" else "guess", "color": b.get("roof_color")}
             r["color"] = {"v": b["color"], "src": "rule", "conf": "guess", "material": b["wall_material"]}
-            r["roof"]["material"] = b["roof_material"]
+            r["roof"]["material"] = b.get("roof_material")
             if b.get("solar_heaters"): r["solar_heaters"] = {"v": b["solar_heaters"], "src": "rule", "conf": "guess"}
             r["style_rule"] = b["style_rule"]; n += 1
         json.dump(R, open(f, "w"), ensure_ascii=False, separators=(",", ":"))

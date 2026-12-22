@@ -20,7 +20,7 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import tilelib as L, basemap as BM
+import tilelib as L, basemap as BM, seen as SN
 
 CAR = {"motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link", "tertiary", "tertiary_link",
        "unclassified", "residential", "living_street", "service"}
@@ -42,7 +42,7 @@ def original_and_seen(tiles):
     """trees_v2 = [x, y, r, letter] from the base and the eye readings; returns counts"""
     from scipy.spatial import cKDTree
     base = BM.layer("trees"); T0 = [list(t) + ["."] for v in base.values() for t in v.get("trees_v2", [])]
-    eye = [[t[0] + BM.PAR[0], t[1] + BM.PAR[1], round(t[2] / 2, 1), OBS[t[3]]] for t in json.load(open(L.D + "/observed/trees.json"))["trees"] if t[4] == "eye"]
+    eye = [[t[0] + BM.PAR[0], t[1] + BM.PAR[1], round(t[2] / 2, 1), OBS[t[3]]] for t in json.load(open(L.D + "/observed/trees.json"))["trees"] if t[4] == "eye" and not SN.near("no_tree", t[0] + BM.PAR[0], t[1] + BM.PAR[1], 1.5)]
     A, B = cKDTree([t[:2] for t in T0]), cKDTree([t[:2] for t in eye]); pairs = sorted((float(np.hypot(T0[i][0] - eye[j][0], T0[i][1] - eye[j][1])), i, j) for i, q in enumerate(A.query_ball_tree(B, 4.0)) for j in q); ui, uj = set(), set()
     for d, i, j in pairs:
         if i in ui or j in uj: continue
@@ -66,6 +66,7 @@ def main():
         if based: pool += [Polygon(a["ring"]).buffer(0.4) for a in T["areas"] if a["kind"] == "pool"]
         sw += [LineString(r["pts"]).buffer(r["w"] / 2) for r in T["sidewalks"]]
         bld += [Polygon(b["ring"]).buffer(0.3) for b in T["buildings"]]
+    if based: pool += SN.bay_areas(tiles)      # nor in a parking row seen from above
     U = unary_union(car + sw + bld + pool).buffer(MARGIN)       # forbidden for trunks (road/sidewalk/building plus margin)
     Uc = unary_union(car + sw + (bld + pool if based else []))                              # the surfaces trunks may not stand on
     U = unary_union([Polygon(g.exterior, [h for h in g.interiors if Polygon(h).area > 4]) for g in getattr(U, "geoms", [U])])      # slivers between a lane and its parking strip are no place for a tree

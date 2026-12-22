@@ -14,7 +14,8 @@ def main():
             p.pop("gate", None); tot += 1; b = bl.get(p["id"])
             if not b or b.get("street_edge") is None: continue
             rule = b.get("height_rule", "")
-            if not (rule.startswith(("villa", "house")) and not rule.startswith("villa_big")) or p["area_m2"] > 3000: continue
+            home = rule.startswith("read with the outline") and b["type"] == "yes" and b["tier"] != "landmark"      # an added house
+            if not ((home or rule.startswith(("villa", "house"))) and not rule.startswith("villa_big")) or p["area_m2"] > 3000: continue
             r = p["ring"]; best = None
             for i, t in enumerate(p["edges"]):
                 if t != "street": continue

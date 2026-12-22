@@ -10,14 +10,14 @@ Rule (src "rule"): sidewalk width by class (residential, living street, unclassi
 residential roads of 5.5 m or more (the side with a sidewalk, by hash when both have one) and, within 250 m of the start point, tertiary roads; none on living streets, service roads, links, roundabouts, bridges.
 Generated sidewalks (src generated) are rebuilt from the new widths: offset = asphalt edge + 0.3 m gap + width / 2, clipped by buildings (0.3 m) and the asphalt of other roads, pieces of 3 m or more.
 Since the map correction (2026-12-22): with data/base/ present, the measured asphalt between the kerbs (measurements/road-alignment.json, 5+ stations) replaces the class width: w = measured - parking (`w_src: "measured"`,
-`w_class` = the old class width); measured sidewalks (kerb to parcel line) win over the rule (src "aerial"), other sidewalks end at the private parcel line; parking rows seen by eye along 40% of a side count (src "seen").
+`w_class` = the old class width); measured sidewalks (kerb to parcel line) win over the rule (src "aerial"), other sidewalks end at the private parcel line; parking rows seen by eye along 40% of a side count (src "seen"); shorter rows are drawn as `marks` (add_street_marks.py) and cut the generated sidewalk, which goes behind the row where there is room.
 Report: reports/road_widths.md"""
 import collections, hashlib, json, math, os, re, sys
 from shapely.geometry import LineString, Point
-from shapely.ops import unary_union
+from shapely.ops import substring, unary_union
 from shapely.strtree import STRtree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import tilelib as L
+import tilelib as L, seen as SN
 CAR = {"motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link", "tertiary", "tertiary_link", "unclassified", "residential", "living_street", "service"}
 START = (850.0, 195.0); GAP = 0.3
 MEASURED = [  # (way, point, radius, {side: ...})
@@ -45,6 +45,8 @@ def measured():
         q = out.setdefault(r["id"], {"n": 0, "W": 0.0, "left": None, "right": None})
         if r["surface_width_m"] and r["width_stations"] >= 5: q["W"] = (q["W"] * q["n"] + r["surface_width_m"] * r["width_stations"]) / (q["n"] + r["width_stations"]); q["n"] += r["width_stations"]
         for s in ("left", "right"): q[s] = q[s] or r[f"sidewalk_{s}_m"]
+    for w, f in SN.FIX.get("roads", {}).items():      # read by eye where the program could not (config/seen_fixes.json)
+        if f.get("w"): out[w] = {**out.get(w, {"n": 0, "left": None, "right": None}), "n": 1, "W": f["w"], "eye": True}
     return {k: v for k, v in out.items() if v["n"] or v["left"] or v["right"]}
 def seen_parking(roads, marks):
     """parking rows read by eye (observed/street_marks.json) that cover at least 40% of one side of a road: {way id: {side: (type, depth)}}. roads = [(id, record, line)]"""
@@ -64,7 +66,7 @@ def seen_parking(roads, marks):
     return out
 def plan(r, ls, MEAS={}, SEEN={}):
     """(driving width, parking per side, its source, sidewalk width per side, its source) of one road piece, before anything is narrowed. `w_class` = the class width of a road that got a measured one."""
-    way = r["id"].split("_p")[0]; mid = ls.interpolate(0.5, normalized=True); ss = r.get("sidewalk_sides") or {"left": False, "right": False}; w0 = r.get("w_class", r["w"]); m = MEAS.get(r["id"]) or {}; W = m.get("W") or None
+    way = r["id"].split("_p")[0]; mid = ls.interpolate(0.5, normalized=True); ss = r.get("sidewalk_sides") or {"left": False, "right": False}; ss = {"left": False, "right": False} if SN.FIX.get("roads", {}).get(way, {}).get("sidewalks") is False else ss; w0 = r.get("w_class", r["w"]); m = MEAS.get(r["id"]) or {}; W = m.get("W") or None
     if r["kind"] == "service" and (W or 0) > 7.5: W = None      # a yard or car park, not a road
     centre = math.hypot(mid.x - START[0], mid.y - START[1]) < 250
     sw = {s: (SW_CLASS.get(r["kind"].replace("_link", ""), 0.0) + (0.5 if centre else 0.0)) if ss[s] else 0.0 for s in ("left", "right")}
@@ -90,7 +92,7 @@ def measure(r, ls, MEAS, SEEN):
     """put the measured driving width and the parking on a road record (apply_alignment.py)"""
     if r["kind"] not in CAR or r.get("tunnel") or r.get("bridge"): return
     w, pk, psrc, *_ = plan(r, ls, MEAS, SEEN)
-    if (MEAS.get(r["id"]) or {}).get("W"): r["w_class"] = r["w"]; r["w"] = rnd(w); r["w_src"] = "measured"
+    if (MEAS.get(r["id"]) or {}).get("W"): r["w_class"] = r["w"]; r["w"] = rnd(w); r["w_src"] = "observed" if MEAS[r["id"]].get("eye") else "measured"
     r["parking"] = {**pk, "src": psrc}
 def parcel_lines():
     """parcels that carry buildings, or None without the cached parcels"""
@@ -163,7 +165,7 @@ def main():
     for T in tiles.values():
         for r in T["roads"]:
             if r["kind"] in CAR and not r.get("tunnel") and not r.get("bridge"): surf.append(L.asphalt(r)); surf_way.append(r["id"].split("_p")[0])
-    st = STRtree(surf)
+    st = STRtree(surf); BAYS = [g.buffer(0.15, join_style=2) for g in SN.bay_areas(tiles)] if based else []; yt = STRtree(BAYS)      # a parking row seen from above beats a generated sidewalk
     for k, T in tiles.items():
         T["sidewalks"] = [s for s in T["sidewalks"] if s.get("src") != "generated"]; made = 0
         for r in T["roads"]:
@@ -177,14 +179,25 @@ def main():
                 except Exception: continue
                 if o.is_empty: continue
                 cut = unary_union([bl[j] for j in bt.query(o.buffer(0.1))] + [surf[j] for j in st.query(o.buffer(w_ / 2)) if surf_way[j] != way])
+                behind = []
+                if r["sidewalk_w_src"] != "measured" and BAYS:      # only the hand-measured council-street sidewalks stay: the others are a width on our line, a row is seen
+                    hit = [j for j in yt.query(o.buffer(w_ / 2, cap_style=2), predicate="intersects")]; stat["sidewalks cut for a seen parking row"] += bool(hit)
+                    for j in hit:      # behind the row, where the parcels leave room
+                        e = L.edge_off(r, side); q = room(ls, e, sgn) if ht is not None and not r.get("ring") else None; c = [ls.distance(Point(p)) for p in list(BAYS[j].exterior.coords)[:4]]; t = [ls.project(Point(p)) for p in list(BAYS[j].exterior.coords)[:4]]; free = w_ if q is None else e + q - max(c) - 0.1
+                        if min(c) > e + 1.5 or free < 1.2 or max(t) - min(t) < 3: continue
+                        nw = rnd(min(w_, free)); b = substring(ls, min(t), max(t)).offset_curve(sgn * (max(c) + 0.1 + nw / 2)); behind += [(nw, g) for g in lines_of(b.difference(unary_union([bl[k] for k in bt.query(b.buffer(nw / 2))] + [surf[k] for k in st.query(b.buffer(nw / 2))])))]
+                    cut = unary_union([cut] + [BAYS[j].buffer(w_ / 2, join_style=2) for j in hit])
                 for n, piece in enumerate(lines_of(o.difference(cut))):
                     if piece.length < 3.0: continue
                     d = {"id": f"g{r['id']}{side[0]}_{n}", "kind": "sidewalk", "w": w_, "pts": [[rnd(x), rnd(y)] for x, y in piece.coords], "src": "generated"}
                     if r.get("ring"): d["ring"] = True
                     T["sidewalks"].append(d); made += 1
+                for n, (nw, piece) in enumerate(behind):
+                    if piece.length < 3.0: continue
+                    T["sidewalks"].append({"id": f"g{r['id']}{side[0]}b{n}", "kind": "sidewalk", "w": nw, "pts": [[rnd(x), rnd(y)] for x, y in piece.coords], "src": "generated"}); made += 1; stat["sidewalks put behind a row"] += 1
         stat["sidewalk pieces"] += made
     L.save_tiles(idx, tiles)
-    rep = f"# Road widths (road_widths.py)\nRoad pieces {stat['roads']}; with parking {stat['with parking']}; sidewalk width narrowed to avoid buildings on {stat['narrowed']}; generated sidewalk pieces rebuilt {stat['sidewalk pieces']}.\nPieces with measured asphalt {stat['measured asphalt']}; parking seen by eye {stat['parking seen']}, measured {stat['parking measured']}, by rule {stat['parking rule']}; sidewalk widths from the aerial {stat['sidewalk widths aerial']}, by rule {stat['sidewalk widths rule']} (cut to the parcel line on {stat['sidewalks cut to the parcel line']} sides).\n"
+    rep = f"# Road widths (road_widths.py)\nRoad pieces {stat['roads']}; with parking {stat['with parking']}; sidewalk width narrowed to avoid buildings on {stat['narrowed']}; sidewalks cut for a parking row seen from above {stat['sidewalks cut for a seen parking row']} (put behind the row where the parcels leave room: {stat['sidewalks put behind a row']}); generated sidewalk pieces rebuilt {stat['sidewalk pieces']}.\nPieces with measured asphalt {stat['measured asphalt']}; parking seen by eye {stat['parking seen']}, measured {stat['parking measured']}, by rule {stat['parking rule']}; sidewalk widths from the aerial {stat['sidewalk widths aerial']}, by rule {stat['sidewalk widths rule']} (cut to the parcel line on {stat['sidewalks cut to the parcel line']} sides).\n"
     if based: rep += f"Buildings and asphalt kept apart (clear_roads.py): {cl}.\n"
     open(L.D + "/reports/road_widths.md", "w").write(rep); print(rep)
 

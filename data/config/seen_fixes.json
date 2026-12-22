@@ -1,0 +1,197 @@
+{
+ "about": "Corrections to what was read on the 2026 aerial and to roads the measuring program could not fit, all looked at again by eye. Aerial-true metres (tiles = + 0.25, + 0.24). Read by scripts/seen.py; the observed files themselves are never changed. Sources: observed/faults.json (surveyor, 2026-12-22) and the first round's checks.",
+ "marks": {
+  "about": "id -> fields to replace; dx, dy move it; type null = nothing there",
+  "m186": {
+   "type": "speed_bump"
+  },
+  "m187": {
+   "type": "speed_bump"
+  },
+  "m188": {
+   "type": "speed_bump"
+  },
+  "m189": {
+   "type": "speed_bump"
+  },
+  "m190": {
+   "type": "speed_bump"
+  },
+  "m191": {
+   "type": "speed_bump"
+  },
+  "m193": {
+   "type": "speed_bump"
+  },
+  "m195": {
+   "type": "speed_bump"
+  },
+  "m196": {
+   "type": "speed_bump"
+  },
+  "m197": {
+   "type": "speed_bump"
+  },
+  "m200": {
+   "type": "speed_bump"
+  },
+  "m201": {
+   "type": "speed_bump"
+  },
+  "m202": {
+   "type": "speed_bump"
+  },
+  "m203": {
+   "type": "speed_bump"
+  },
+  "m207": {
+   "type": "speed_bump"
+  },
+  "m208": {
+   "type": "speed_bump"
+  },
+  "m50": {
+   "dy": 3.3,
+   "why": "the median is 3 m further north"
+  },
+  "m194": {
+   "dx": -8.0,
+   "dy": 4.3,
+   "confidence": "sure",
+   "why": "the stop line itself is by the zebra"
+  },
+  "m109": {
+   "type": null,
+   "why": "a row noted askew"
+  },
+  "m13": {
+   "type": null,
+   "why": "an arrow"
+  },
+  "m23": {
+   "type": null,
+   "why": "a lane line"
+  },
+  "m24": {
+   "type": null,
+   "why": "a roof"
+  },
+  "m192": {
+   "type": null
+  },
+  "m199": {
+   "type": null
+  },
+  "m204": {
+   "type": null,
+   "why": "lane lines"
+  }
+ },
+ "no_crossing": [
+  {
+   "at": [458.1, 265.4],
+   "why": "looked at: no zebra; the real one of this arm is 27 m further down (faults f1)"
+  }
+ ],
+ "no_tree": [
+  {
+   "at": [445.2, 229.6],
+   "why": "shadow of the palm on the roundabout island (faults f4)"
+  }
+ ],
+ "roads": {
+  "w1082637096": {
+   "line": [
+    [968.5, -324.6],
+    [976.2, -325.2],
+    [985, -325.4],
+    [1003, -320],
+    [1010, -320.5],
+    [1027, -315],
+    [1046, -307.5],
+    [1053, -300],
+    [1062, -286],
+    [1067, -266]
+   ],
+   "w": 7.0,
+   "why": "middle of the asphalt read by eye, the program could not fit it (faults f5)"
+  },
+  "w559142912": {
+   "w": 7.0,
+   "sidewalks": false,
+   "why": "one paved shared surface with bays, no sidewalk (faults f6)",
+   "line": [
+    [1073.2, -221.7],
+    [1023.8, -220.8],
+    [991.8, -220.7],
+    [993.2, -256.2],
+    [994.2, -288.7]
+   ]
+  },
+  "w1083211430": {
+   "line": [
+    [522.8, 64.7],
+    [556.2, 71.7],
+    [563.1, 73.2]
+   ],
+   "why": "driveway between two hedges, read by eye; the map had it under the house north of it"
+  },
+  "w1086910389": {
+   "line": [
+    [1016.6, 1347.3],
+    [988.2, 1292.8],
+    [985.8, 1279.8],
+    [980.2, 1261.8],
+    [979.8, 1256.8],
+    [983.8, 1250.8],
+    [1007.6, 1238.3]
+   ],
+   "why": "dirt road of the building site, runs east of the new shell; north of y 1282 no picture, joined to the old line there"
+  },
+  "w1086910437": {
+   "line": [
+    [1112.0, 1439.8],
+    [1130.8, 1479.8]
+   ],
+   "why": "lane beside the store, 2 m further east"
+  },
+  "w1086910388": {
+   "keep_to": [1018.2, 1346.6],
+   "why": "the old track east of here is built over: rows of new shells stand on it (2026)"
+  },
+  "w37047320": {
+   "gone": true,
+   "why": "new walled complex stands on it (w1083141749, w1083141750)"
+  },
+  "w37047327": {
+   "gone": true,
+   "why": "lane of the former car park, now under the same complex and its yard"
+  },
+  "w37048153": {
+   "line": [
+    [868.0, -273.7],
+    [889.8, -273.9],
+    [919.8, -272.2]
+   ],
+   "w": 6.0,
+   "why": "lane read by eye, 5 m further south"
+  },
+  "w37151795": {
+   "line": [
+    [1049.2, -378.2],
+    [1020.8, -378.7],
+    [996.8, -379.6],
+    [988.2, -379.4]
+   ],
+   "w": 5.5,
+   "why": "lane read by eye, 4 to 5 m further south"
+  },
+  "w1083141860": {
+   "line": [
+    [610.8, -442.5],
+    [620.1, -415.2]
+   ],
+   "why": "drive beside the white roof, 0.4 m further west"
+  }
+ }
+}

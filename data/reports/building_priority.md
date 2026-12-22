@@ -2,7 +2,7 @@
 Full list: building_priority.csv (sorted by band A-E, then information + visibility score).
 
 Bands: A landmark with photo, B main street with photo, C other with photo, D main street without photo, E the rest.
-Counts: A 31, B 1, C 0, D 445, E 2281 (total 2758). With a Commons photo: 29; with photo_facts: 9; holding an OSM named place: 23; holding an Overture place: 50.
+Counts: A 31, B 1, C 0, D 459, E 2331 (total 2822). With a Commons photo: 29; with photo_facts: 9; holding an OSM named place: 23; holding an Overture place: 50.
 
 ## Top 30
 | # | id | band | tier | info | vis | photos | names | dist to start m |
@@ -19,8 +19,8 @@ Counts: A 31, B 1, C 0, D 445, E 2281 (total 2758). With a Commons photo: 29; wi
 | 10 | w1083704043 | A | landmark | 6 | 11.5 | 3 |  | 335 |
 | 11 | w9000000001 | A | landmark | 9 | 7.7 | 0 | Guard house (Beit HaShomer) | 727 |
 | 12 | w1083704047 | A | landmark | 4 | 11.2 | 2 |  | 372 |
-| 13 | w1083211544 | A | landmark | 2 | 12.4 | 1 |  | 111 |
-| 14 | w1087141032 | A | landmark | 6 | 8.2 | 9 |  | 741 |
+| 13 | w1087141032 | A | landmark | 6 | 8.2 | 9 |  | 741 |
+| 14 | w1083211544 | A | landmark | 2 | 12.1 | 1 |  | 112 |
 | 15 | w1083438587 | A | landmark | 6 | 7.6 | 4 |  | 793 |
 | 16 | w1082860942 | A | landmark | 2 | 11.3 | 1 |  | 423 |
 | 17 | w1083211396 | A | landmark | 2 | 11.3 | 1 |  | 330 |

@@ -42,10 +42,11 @@ def main():
     for k, T in tiles.items():
         for b in T["buildings"]: B.append((k, b))
     R0 = BM.rings() if BM.exists() else {}      # original outlines: moving a house must not change its guessed height
-    polys = [Polygon(R0.get(b["id"], b["ring"])) for _, b in B]; tree = STRtree(polys)
-    area = np.array([p.area for p in polys])
-    rect = np.array([a / max(p.minimum_rotated_rectangle.area, 1e-6) for a, p in zip(area, polys)])
-    cen = [p.centroid for p in polys]
+    J = json.load(open(L.D + "/specs/added/outlines.json")); redrawn = {r["id"] for r in J["replace"]}      # these have their true size now
+    def shape(ps): a = np.array([p.area for p in ps]); return a, np.array([v / max(p.minimum_rotated_rectangle.area, 1e-6) for v, p in zip(a, ps)]), [p.centroid for p in ps]
+    area, rect, cen = shape([Polygon(b["ring"] if b["id"] in redrawn else R0.get(b["id"], b["ring"])) for _, b in B])
+    nid = list(R0) or [b["id"] for _, b in B]; nb = [Polygon(R0[i]) for i in R0] or [Polygon(b["ring"]) for _, b in B]      # neighbours are counted on the original map: an added or removed house never changes the guess of the one next to it
+    narea, nrect, ncen = shape(nb); tree = STRtree(nb)
     # land use at the centroid (non-generic kinds win over the town-wide "residential")
     SPECIAL = {"industrial", "commercial", "education", "religious", "parking", "construction", "military", "railway"}
     zone = []
@@ -54,15 +55,12 @@ def main():
         for a in tiles[k]["areas"]:
             if a["kind"] in SPECIAL and Polygon(a["ring"]).contains(c): z = a["kind"]; break
         zone.append(z)
-    def neighbours(i, r):
-        return [j for j in tree.query(cen[i].buffer(r)) if j != i and cen[j].distance(cen[i]) <= r]
-    sim = np.zeros(len(B), int)
-    for i in range(len(B)):
-        sim[i] = sum(1 for j in neighbours(i, 40) if 200 <= area[j] <= 1500 and rect[j] >= 0.8)
-    cand = (area >= 280) & (area <= 1500) & (rect >= 0.85) & (sim >= 2)
-    dist_blocks = np.zeros(len(B), int)
-    for i in range(len(B)):
-        dist_blocks[i] = sum(1 for j in neighbours(i, 120) if cand[j])
+    def neighbours(c, i, r): return [j for j in tree.query(c.buffer(r)) if nid[j] != i and ncen[j].distance(c) <= r]
+    similar = lambda c, i: sum(1 for j in neighbours(c, i, 40) if 200 <= narea[j] <= 1500 and nrect[j] >= 0.8)
+    block = lambda a, r, n: (a >= 280) & (a <= 1500) & (r >= 0.85) & (n >= 2)
+    ncand = block(narea, nrect, np.array([similar(c, i) for c, i in zip(ncen, nid)]))
+    sim = np.array([similar(c, b["id"]) for c, (_, b) in zip(cen, B)]); cand = block(area, rect, sim)
+    dist_blocks = np.array([sum(1 for j in neighbours(c, b["id"], 120) if ncand[j]) for c, (_, b) in zip(cen, B)])
     stat = collections.Counter(); before = collections.Counter(); changed = {}
     for i, (k, b) in enumerate(B):
         a, bid, t = float(area[i]), b["id"], b["type"]

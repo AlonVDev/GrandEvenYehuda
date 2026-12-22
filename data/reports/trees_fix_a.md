@@ -1,5 +1,5 @@
 # Trees fix A (data/scripts/fix_tree_positions.py)
-Trunks on a car-road surface: 1208 -> 0; on a sidewalk only: 1450 -> 0. Moved: 2951 (radius kept, to 0.6 m beyond roads, sidewalks and buildings). Moves over 8 m: 145 [(17.2, (4, 2), 1199, 644), (15.3, (4, 2), 1198, 649), (15.3, (0, 0), 38, 117), (15.1, (-1, -1), -10, -97), (15.0, (-1, -1), -9, -87), (15.0, (-1, -1), -21, -228), (15.0, (-1, -4), -26, -954), (14.9, (0, 0), 26, 72), (14.8, (0, 0), 24, 63), (14.8, (0, -1), 2, -27)].
-Before that, from the base: {'original': 19028, 'moved onto a seen tree': 3233, 'added': 3188}.
+Trunks on a car-road surface: 1227 -> 0; on a sidewalk only: 1506 -> 0. Moved: 3093 (radius kept, to 0.6 m beyond roads, sidewalks and buildings). Moves over 8 m: 147 [(17.2, (4, 2), 1199, 644), (15.3, (4, 2), 1198, 649), (15.3, (0, 0), 38, 117), (15.0, (-1, -1), -5, -66), (15.0, (-1, -1), -9, -87), (15.0, (-1, -1), -21, -228), (15.0, (-1, -2), -23, -484), (15.0, (-1, -4), -26, -954), (14.9, (0, 0), 26, 72), (14.9, (-1, -3), -23, -513)].
+Before that, from the base: {'original': 19028, 'moved onto a seen tree': 3894, 'added': 3802}.
 `trees_complete`: 152 of 164 tiles touching the play area (was 63). Not fully covered by the canopy extract: 12 partly [(-1, 10, 0.65), (5, -7, 0.86), (5, 8, 0.96), (6, -4, 0.49), (6, -3, 0.71), (6, -2, 0.92), (6, 8, 0.85), (7, 3, 0.63), (7, 4, 0.79), (7, 5, 0.87), (7, 6, 0.99), (7, 7, 0.95)], 0 not at all [].
 Ring-only tiles are not flagged (the ring zone was cut from the old extract; only 25 ring trees exist until the canopy is re-extracted).

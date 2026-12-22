@@ -6,7 +6,8 @@ Sources, in priority order (a lower-priority crossing within 18 m of a higher on
  1. photo: data/photos/crossings.json written by the geographer (hook, see data/README.md): {"v":1,"crossings":[{"x","y","kind":"zebra|signal|none","photo":"<catalogue id>","conf":"sure|likely","note"}]}.
     kind "none" means a photo shows NO crossing there: rule-made ones within 20 m are removed. Positions snap to the nearest car road.
  0. aerial (2026-12-22, above all others): zebras read by eye on the 2026 aerial (data/observed/street_marks.json; aerial-true + 0.25, 0.24 m), put on the moved road at the spot where they were seen.
-    Two marks of one crossing split by a refuge become one. A rule-made crossing goes only when its road was read there (streets_crossings.json: "read_none_here", or the whole way read) or an observed one stands within 18 m.
+    A mark with `ends` (both kerb ends read) is used exactly as read (`ends: true`, ang = square to it, road_w = its length). An older mark sits on the middle of the asphalt of the road it lies on:
+    place first, direction second, a roundabout ring only when no arm is there. Two halves of one crossing on the same carriageway become one. A rule-made crossing goes only when its road was read there (streets_crossings.json: "read_none_here", or the whole way read) or an observed one stands within 18 m.
     x, y = middle of all the asphalt, road_w = kerb to kerb including parking strips; `off_m` in the report = how far the seen mark lies from our asphalt middle.
  2. osm: traffic[] nodes of kind crossing (OSM node, src osm, conf known).
  3. osm_footway: a footway/cycleway/pedestrian way that crosses a car road (src osm_footway, conf inferred).
@@ -19,7 +20,7 @@ from shapely.geometry import LineString, Point
 from shapely.ops import nearest_points
 from shapely.strtree import STRtree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import tilelib as L, basemap as BM
+import tilelib as L, basemap as BM, seen as SN
 CAR = {"motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link", "tertiary", "tertiary_link", "unclassified", "residential", "living_street", "service"}
 MAIN = {"primary", "secondary", "tertiary", "primary_link", "secondary_link", "tertiary_link"}
 rnd = lambda v: round(float(v), 1)
@@ -52,23 +53,30 @@ def main():
     READ = set(); offs = []; lost = []
     if BM.exists() and os.path.exists(L.D + "/observed/street_marks.json"):
         READ = {w["way"].split("_p")[0] for w in json.load(open(L.D + "/observed/streets_crossings.json"))["ways"] if w["status"] == "read_none_here" or w["read_share"] >= 0.99}
-        seen = []
-        for m in json.load(open(L.D + "/observed/street_marks.json"))["marks"]:
-            if m["type"] != "crossing_zebra" or m["confidence"] == "guess": continue
-            x, y = m["x"] + BM.PAR[0], m["y"] + BM.PAR[1]; p = Point(x, y); best = None
-            for swapped in (False, True):      # some marks carry the walking direction instead of the road direction (checked by eye): that costs 1 m in the choice and only counts right on the asphalt
-                for j in ct.query(p.buffer(12)):
-                    r, g = cars[j]; d = g.distance(p); s = g.project(p); X, Y, a = along(r["pts"], s); turn = abs((a - m["heading"] + (0 if swapped else 90)) % 180 - 90) if m.get("heading") is not None else 0
-                    sd = "left" if math.cos(math.radians(a)) * (y - Y) - math.sin(math.radians(a)) * (x - X) > 0 else "right"; out = max(0.0, d - L.edge_off(r, sd))      # metres beyond our asphalt
-                    if out > (1 if swapped else 4.5) or turn > (25 if swapped else 40): continue
-                    k = out + turn / 20 + 0.1 * d + swapped + (0.5 if r["kind"] == "service" else 0)
-                    if best is None or k < best[0]: best = (k, j, s, X, Y, a, d * (1 if sd == "left" else -1))
-            if best is None: lost.append((m["id"], round(x), round(y), m["confidence"])); continue
-            seen.append((m, *best[1:]))
-        done = []
+        def fits(m):
+            """the car roads a mark can belong to, best first: (cost, road number, metres along, X, Y, road direction, metres left of the middle). Its place counts first, then the noted direction
+            (some older marks carry the walking direction instead: costs 1 m); a roundabout ring only when no arm is there."""
+            x, y = m["x"] + BM.PAR[0], m["y"] + BM.PAR[1]; p = Point(x, y); out = []
+            for j in ct.query(p.buffer(12)):
+                r, g = cars[j]; d = g.distance(p); s = g.project(p); X, Y, a = along(r["pts"], s); t = abs((a - m["heading"] + 90) % 180 - 90) if m.get("heading") is not None else 0
+                lat = math.cos(math.radians(a)) * (y - Y) - math.sin(math.radians(a)) * (x - X); beyond = max(0.0, d - L.edge_off(r, "left" if lat > 0 else "right")); turn = min(t / 20, 1 + (90 - t) / 20) if "ends" not in m else t / 20
+                if d > 12 or beyond > 4.5 or (beyond > 1 and turn > 2): continue
+                out.append((2 * beyond + turn + 0.1 * d + (0.5 if r["kind"] == "service" else 0) + (4 if r["id"].split("_p")[0] in rbw else 0), int(j), s, X, Y, a, math.copysign(d, lat)))
+            return sorted(out)
+        Z = [m for m in SN.marks() if m["type"] == "crossing_zebra" and m["confidence"] != "guess"]; exact = [m for m in Z if m.get("ends")]
+        for m in exact:      # both kerb ends were read: used as they are
+            (x0, y0), (x1, y1) = m["ends"]; f = fits(m)
+            if not f: lost.append((m["id"], round(m["x"]), round(m["y"]), m["confidence"])); continue
+            add(0, (x0 + x1) / 2 + BM.PAR[0], (y0 + y1) / 2 + BM.PAR[1], (math.degrees(math.atan2(y1 - y0, x1 - x0)) - 90) % 180, cars[f[0][1]][0]["id"].split("_p")[0], rnd(math.dist((x0, y0), (x1, y1))), "zebra", "aerial", "known" if m["confidence"] == "sure" else "inferred", "seen on the 2026 aerial, both ends read", mark=m["id"], ends=True)
+        done = []; seen = []
+        for m in Z:
+            if m.get("ends") or any(LineString(e["ends"]).distance(Point(m["x"], m["y"])) < 2.5 for e in exact): continue
+            f = fits(m)
+            if f: seen.append((m, *f[0][1:]))
+            else: lost.append((m["id"], round(m["x"]), round(m["y"]), m["confidence"]))
         for m, j, s, X, Y, a, lat in sorted(seen, key=lambda t: (t[0]["confidence"] != "sure", t[0]["id"])):
-            if any(j2 == j and abs(s - s2) < 3.5 for j2, s2 in done): continue      # the other half of a crossing with a refuge
-            done.append((j, s)); r = cars[j][0]; same = [t[6] for t in seen if t[1] == j and abs(t[2] - s) < 3.5]; offs.append(abs(sum(same) / len(same) - (L.edge_off(r, "left") - L.edge_off(r, "right")) / 2))
+            if any(j2 == j and abs(s - s2) < 3.5 for j2, s2 in done): continue      # the other half of a crossing with a refuge, on the same carriageway
+            half = [t[6] for t in seen if t[1] == j and abs(t[2] - s) < 3.5]; done.append((j, s)); r = cars[j][0]; offs.append(abs(sum(half) / len(half) - (L.edge_off(r, "left") - L.edge_off(r, "right")) / 2))
             add(0, X, Y, a, r["id"].split("_p")[0], r["w"], "zebra", "aerial", "known" if m["confidence"] == "sure" else "inferred", "seen on the 2026 aerial", mark=m["id"])
     # 2 osm
     for T in tiles.values():
@@ -132,9 +140,10 @@ def main():
             nr = nearest_road(x, y, 20)
             if nr: add(1, nr[1], nr[2], nr[3], nr[0]["id"].split("_p")[0], nr[0]["w"], c.get("kind", "zebra"), "photo", "known" if c.get("conf") == "sure" else "inferred", "photo " + str(c.get("photo", "")), **({"note": c["note"]} if c.get("note") else {}))
     cand = [(p, r) for p, r in cand if not any(math.hypot(r["x"] - x, r["y"] - y) <= 20 for x, y in none_pts) or r["src"] == "photo"]
-    cand.sort(key=lambda t: (t[0], t[1]["x"], t[1]["y"])); kept = []
+    cand = [(p, r) for p, r in cand if r["src"] not in ("rule", "osm_footway") or not SN.near("no_crossing", r["x"], r["y"], 6)]
+    cand.sort(key=lambda t: (t[0], not t[1].get("ends"), t[1]["x"], t[1]["y"])); kept = []
     for pri, r in cand:
-        if any(math.hypot(r["x"] - k["x"], r["y"] - k["y"]) <= (18 if pri >= 3 or kp < pri else 4) for kp, k in kept): continue    # OSM and photo crossings only drop duplicates (4 m)
+        if any(math.hypot(r["x"] - k["x"], r["y"] - k["y"]) <= (18 if pri >= 3 or kp < pri else 2.5 if r.get("ends") and k.get("ends") else 4) for kp, k in kept): continue    # OSM and photo crossings only drop duplicates (4 m)
         kept.append((pri, r))
     drop = [r for p, r in kept if r["src"] == "rule" and r["road"] in READ]; kept = [(p, r) for p, r in kept if not (r["src"] == "rule" and r["road"] in READ)]
     sig = [r for _, r in cand if r["kind"] == "signal"]
@@ -142,6 +151,7 @@ def main():
         if p == 0 and any(s["road"] == r["road"] and math.hypot(s["x"] - r["x"], s["y"] - r["y"]) < 12 for s in sig): r["kind"] = "signal"
     if BM.exists():      # the middle of the asphalt, kerb to kerb
         for _, r in kept:
+            if r.get("ends"): continue      # as it was read
             nr = nearest_road(r["x"], r["y"], 3)
             if not nr: continue
             l_, rr = L.edge_off(nr[0], "left"), L.edge_off(nr[0], "right"); a = math.radians(nr[3]); o = (l_ - rr) / 2; r["x"], r["y"], r["road_w"] = rnd(nr[1] - math.sin(a) * o), rnd(nr[2] + math.cos(a) * o), rnd(l_ + rr)
@@ -154,7 +164,7 @@ def main():
     c = collections.Counter((r["src"], r["why"]) for r in kept)
     print(len(kept), dict(c))
     if offs:
-        offs.sort(); msg = f"# Crossings (add_crossings.py)\n{len(kept)} crossings: {collections.Counter(r['src'] for r in kept).most_common()}. Seen on the aerial and placed: {len(offs)} (marks with no road beside them: {len(lost)} {lost[:12]}). Distance of the seen mark from the middle of our asphalt: median {offs[len(offs) // 2]:.2f} m, 90% within {offs[int(len(offs) * .9)]:.2f} m. Rule-made ones removed because their road was read and has none: {len(drop)}.\n"
+        offs.sort(); msg = f"# Crossings (add_crossings.py)\n{len(kept)} crossings: {collections.Counter(r['src'] for r in kept).most_common()}. Seen on the aerial: {sum(bool(r.get('ends')) for r in kept)} with both ends read, used as read, and {len(offs)} put on the middle of their road (marks with no road beside them: {len(lost)} {lost[:12]}). Distance of the seen mark from the middle of our asphalt: median {offs[len(offs) // 2]:.2f} m, 90% within {offs[int(len(offs) * .9)]:.2f} m. Rule-made ones removed because their road was read and has none: {len(drop)}.\n"
         open(L.D + "/reports/crossings.md", "w").write(msg); print(msg)
 
 if __name__ == "__main__": main()

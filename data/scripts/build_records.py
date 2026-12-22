@@ -55,20 +55,20 @@ for i, b in enumerate(B):
     if F.get("color"): b["color"] = F["color"]["v"]
     if F.get("floors"): b["levels"] = F["floors"]["v"]
     if F.get("roof"): b["roof"], b["roof_src"] = F["roof"]["v"], "photo"
-    osmh = b["height_src"] == "osm"
+    osmh = b["height_src"] == "osm"; seen = b.get("height_rule", "").startswith("read with the outline")      # added from the aerial (insert_outlines.py)
     names = [b["name"]] if b.get("name") else []
     names += [p["name"] for p in poi_hit[i] if p.get("name") and p["name"] not in names]
     r = {"id": b["id"], "tier": tier, "rank": RANK[tier], "why": why, "type": b["type"],
-         "shape": ({"v": F["shape"]["v"], "src": "photo", "conf": F["shape"]["conf"]} if F.get("shape") else {"src": "osm_footprint", "conf": "inferred"}),
+         "shape": ({"v": F["shape"]["v"], "src": "photo", "conf": F["shape"]["conf"]} if F.get("shape") else {"src": "aerial" if seen else "osm_footprint", "conf": "inferred"}),
          "height_m": {"v": b["h"], "src": b["height_src"], "conf": "inferred" if osmh else "guess"},
-         "floors": ({"v": F["floors"]["v"], "src": "photo", "conf": F["floors"]["conf"]} if F.get("floors") else {"v": b.get("levels") or max(1, round(b["h"] / P["floor_height_m"])), "src": "osm" if b.get("levels") else "guess", "conf": "inferred" if b.get("levels") else "guess"}),
+         "floors": ({"v": F["floors"]["v"], "src": "photo", "conf": F["floors"]["conf"]} if F.get("floors") else {"v": b.get("levels") or max(1, round(b["h"] / P["floor_height_m"])), "src": b["height_src"] if seen else "osm" if b.get("levels") else "guess", "conf": "guess" if seen or not b.get("levels") else "inferred"}),
          "color": ({"v": F["color"]["v"], "src": "photo", "conf": F["color"]["conf"]} if F.get("color") else {"v": b.get("color"), "src": "osm" if b.get("color") else None, "conf": "inferred" if b.get("color") else "unknown"}),
-         "roof": {"v": b["roof"], "src": b["roof_src"], "conf": F["roof"]["conf"] if F.get("roof") else ("inferred" if b["roof_src"] == "osm" else "guess"), **({"color": b["roof_color"]} if b.get("roof_color") else {})},
+         "roof": {"v": b["roof"], "src": b["roof_src"], "conf": F["roof"]["conf"] if F.get("roof") else ("inferred" if b["roof_src"] in ("osm", "aerial") else "guess"), **({"color": b["roof_color"]} if b.get("roof_color") else {})},
          "signs": [{"text": n, "src": "osm_name"} for n in names],   # names only; how signs look is an owner decision
          "photos": [{"title": c["title"], "page": c["page"], "license": c["license"], "match": "inferred_by_coordinates"} for c in photos[i]]}
     # real visual info = a tagged height/levels/colour/roof, or a reference photo (not yet inspected by us)
-    has_tag = bool(F) or osmh or b.get("levels") or b.get("color") or b["roof_src"] == "osm"
-    r["visual"] = "photo_facts" if F else "photo_ref" if photos[i] else ("osm_tags" if has_tag else "guess")
+    has_tag = bool(F) or osmh or (b.get("levels") and not seen) or b.get("color") or b["roof_src"] == "osm"
+    r["visual"] = "photo_facts" if F else "photo_ref" if photos[i] else ("osm_tags" if has_tag else "aerial" if seen else "guess")
     stat[(tier, r["visual"])] += 1; recs[b["_t"]].append(r)
     if tier == "landmark" and not photos[i]:
         lon, lat = inv.transform(*polys[i].centroid.coords[0]); wish.append((b["id"], names[0] if names else (why[0] if why else b["type"]), round(lat, 5), round(lon, 5)))
