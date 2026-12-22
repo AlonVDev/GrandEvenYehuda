@@ -94,6 +94,7 @@
   },
   {
    "id": "w9000000004",
+   "name_en": null,
    "frame": "aerial_true",
    "ring": [
     [
@@ -140,7 +141,7 @@
    "type": "school",
    "h": 4.3,
    "levels": 1,
-   "roof": "shed",
+   "roof": "flat",
    "conf": "inferred",
    "src": "aerial",
    "area_m2": 289,
@@ -152,6 +153,7 @@
   },
   {
    "id": "w9000000005",
+   "name_en": null,
    "frame": "aerial_true",
    "ring": [
     [
@@ -182,7 +184,7 @@
    "type": "school",
    "h": 4.3,
    "levels": 1,
-   "roof": "shed",
+   "roof": "flat",
    "conf": "inferred",
    "src": "aerial",
    "area_m2": 250,
