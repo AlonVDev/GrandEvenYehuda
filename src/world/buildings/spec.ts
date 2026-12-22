@@ -20,6 +20,8 @@ export interface FloorWindows { floor: number; pattern?: string; per_floor?: Rec
 /** Compact spec as merged into the tile (values only). Loosely typed: every field optional. */
 export interface CompactSpec {
   status?: string; kind?: string;
+  /** Buildings of one school or institute: they share a wall colour and material. */
+  campus?: string;
   main_facade?: { edge?: number };
   awnings?: Awning[]; entrances?: Entrance[];
   parts?: { id?: string; area?: unknown; floors?: number; arcade?: Arcade; awnings?: Awning[]; floor_height_m?: number; base_m?: number; trusted?: boolean;
@@ -103,9 +105,11 @@ export function resolve(b: Building & { spec?: CompactSpec }, area: number, pois
     overhang: r.overhang_m ?? (pitched ? 0.5 : 0.08),
     parapet: pitched ? 0 : r.parapet?.present === false ? 0 : r.parapet?.height_m ?? (kind === 'shed' || kind === 'industrial' ? 0.3 : kind === 'house' || kind === 'villa' ? 0.7 : 1.0),
   };
+  // A campus without a wall in any spec (merge_specs.py shares those) picks one from its name, the same for all.
+  const campus = sp.campus ? { colour: WALLS[Math.floor(rng(`campus${sp.campus}`)() * WALLS.length)], material: 'plaster' } : null;
   const wall = {
-    colour: part.walls?.colour ?? sp.walls?.colour ?? b.color ?? WALLS[Math.floor(rand() * WALLS.length)],
-    material: part.walls?.material ?? sp.walls?.material ?? b.wall_material ?? 'plaster',
+    colour: part.walls?.colour ?? sp.walls?.colour ?? campus?.colour ?? b.color ?? WALLS[Math.floor(rand() * WALLS.length)],
+    material: part.walls?.material ?? sp.walls?.material ?? campus?.material ?? b.wall_material ?? 'plaster',
   };
   const w = { ...(sp.windows ?? {}), ...(part.windows ?? {}) };
   const pattern = (w.pattern as Resolved['windows']['pattern']) ?? (kind === 'shed' ? 'none' : kind === 'industrial' ? 'sparse' : 'grid');

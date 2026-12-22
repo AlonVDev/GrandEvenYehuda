@@ -6,6 +6,7 @@ Each tile building gets `spec` = the compact spec: {status, kind?, parts?[...], 
 - only fields that differ from what the tile already has by rule (roof form/colour/material, wall colour/material, solar heaters) are kept;
 - a part gets `trusted: true` when any of its floors / floor_height_m / base_m / pilotis / roof.height_m came from photo, fact, owner or osm
   (the spec then wins over the record's height; otherwise the record's height drives);
+- buildings with the same `campus` get one wall colour and material (campus_walls); `campus` is kept, so the generator can pick one when no spec of the group names a wall;
 - specs with status `default` are not shipped; a spec that reduces to nothing is not shipped either.
 Buildings without a spec (or whose spec was removed) lose any old `spec` field, so a re-run is stable."""
 import glob, json, os, sys
@@ -29,8 +30,24 @@ def trusted(part):
     if any(ok(x) for x in p.values()): return True
     return ok((part.get("roof") or {}).get("height_m"))
 
+def campus_walls(specs):
+    """name -> the wall (sourced fields) all buildings of a campus share: per field the first seen value by building id, else the first rule value"""
+    out = {}
+    for seen in (True, False):
+        for i in sorted(specs):
+            sp = specs[i]
+            for k, o in (sp.get("walls") or {}).items() if sp.get("campus") else ():
+                if k in ("colour", "material") and (not seen or (isinstance(o, dict) and o.get("src") in TRUST)): out.setdefault(sp["campus"], {}).setdefault(k, o)
+    return out
+
+def share_campus(sp, shared):
+    """the spec with its campus's wall wherever its own wall is missing or only a rule"""
+    own = sp.get("walls") or {}; keep = {k: o for k, o in own.items() if k not in ("colour", "material") or (isinstance(o, dict) and o.get("src") in TRUST)}
+    return {**sp, "walls": {**own, **shared.get(sp.get("campus"), {}), **keep}} if sp.get("campus") else sp
+
 def compact(sp, b):
     out = {}
+    if sp.get("campus"): out["campus"] = sp["campus"]
     if sp.get("status") != "default": out["status"] = sp["status"]
     if sp.get("kind"): out["kind"] = val(sp["kind"])
     rule = {("roof", "form"): b.get("roof"), ("roof", "colour"): b.get("roof_color"), ("roof", "material"): b.get("roof_material")}
@@ -59,6 +76,7 @@ def main():
     specs = {}
     for f in glob.glob(d + "/*.json"):
         sp = json.load(open(f)); specs[sp["id"]] = sp
+    shared = campus_walls(specs); specs = {i: share_campus(sp, shared) for i, sp in specs.items()}
     idx = L.load_index(); tiles = L.load_tiles(idx); shipped = skipped = 0
     for T in tiles.values():
         for b in T["buildings"]:

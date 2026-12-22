@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -113,4 +114,24 @@ test('spec features: parts on parts, round part with dome, arcade, entrance with
 
 test('compass facades: an edge facing east is E', () => {
   assert.equal(compassOf([1, 0]), 'E'); assert.equal(compassOf([0, 1]), 'N'); assert.equal(compassOf([-0.7, -0.7]), 'SW');
+});
+
+test('campus: buildings of one school share wall colour and material; an own wall still wins', () => {
+  const b = (id: string, color: string, spec: object) => resolve({ id, type: 'school', ring: box(20, 12), h: 7, roof: 'flat', color, wall_material: 'stone', spec } as Building, 240).wall;
+  const a = b('w1', '#111111', { campus: 'School' }), c = b('w2', '#222222', { campus: 'School' });
+  assert.deepEqual(a, c);
+  assert.ok(new Set(['A', 'B', 'C', 'D', 'E', 'F'].map((n) => b('w1', '#111111', { campus: n }).colour)).size > 1, 'campuses differ');
+  assert.equal(b('w3', '#222222', { campus: 'School', walls: { colour: '#abcdef' } }).colour, '#abcdef');
+  assert.equal(b('w4', '#222222', {}).colour, '#222222');
+});
+
+test('campus: merge_specs shares the seen wall and leaves other buildings alone', { skip: spawnSync('python3', ['--version']).status !== 0 }, () => {
+  const py = `import sys, json; sys.path.insert(0, sys.argv[1]); import merge_specs as M
+S = {"w1": {"id": "w1", "campus": "s", "walls": {"colour": {"v": "#111111", "src": "rule"}}}, "w2": {"id": "w2", "campus": "s", "walls": {"colour": {"v": "#222222", "src": "photo"}}}, "w3": {"id": "w3", "campus": "s"}, "w4": {"id": "w4"}}
+g = M.campus_walls(S); print(json.dumps({i: M.compact({"status": "partial", **M.share_campus(s, g)}, {}) for i, s in S.items()}))`;
+  const r = spawnSync('python3', ['-c', py, new URL('../../../data/scripts', import.meta.url).pathname], { encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
+  assert.equal(r.status, 0, r.stderr);
+  const o = JSON.parse(r.stdout);
+  for (const i of ['w1', 'w2', 'w3']) { assert.equal(o[i].walls.colour, '#222222'); assert.equal(o[i].campus, 's'); }
+  assert.equal(o.w4, null);
 });

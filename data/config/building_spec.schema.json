@@ -46,6 +46,11 @@
    "$ref": "#/$defs/sourced_enum_kind",
    "description": "house | villa | terrace | apartment_block | public | shop | industrial | religious | school | utility | other. Default: from OSM type and footprint (map rule)."
   },
+  "campus": {
+   "type": "string",
+   "minLength": 1,
+   "description": "Optional group name shared by all buildings of one school or institute (any short text, e.g. the council's or OSM's name for it). They all get one wall colour and material: the first seen one in the group (src photo, fact, owner, osm or measured), else the first rule value, else one the generator picks from the name. A building's own seen wall still wins."
+  },
   "parts": {
    "type": "array",
    "minItems": 1,
