@@ -78,7 +78,7 @@ world.fineMat = edgeFog(highQuality ? new THREE.MeshStandardMaterial({ vertexCol
 world.roadMat = createRoadMaterial(highQuality);
 world.highQuality = highQuality;
 setGroundLayers(layersOf(manifest));
-world.surfMat = createSurfaceMaterial(highQuality);
+world.surfMat = createSurfaceMaterial(highQuality, layersOf(manifest).curb_concrete ?? 0);
 const water = createWaterMaterial(modelsUrl, highQuality);
 world.waterMat = water.material;
 // Trees: species models with impostors (treesys.ts); the old placeholders only without models or with ?gen=0.

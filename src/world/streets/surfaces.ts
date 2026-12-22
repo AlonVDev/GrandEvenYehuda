@@ -7,6 +7,7 @@ import { centroid, orientedBox, rgb, signedArea } from '../geom.ts';
 import type { Area, TileData, XY } from '../types.ts';
 import type { Layers } from '../buildings/generate.ts';
 import { DEFAULT_LAYERS } from '../buildings/generate.ts';
+import { type Kerb, type KerbPaint, kerbLayer, kerbPaint } from './kerbs.ts';
 import { type RoadTop, drawMarks, sheet } from './marks.ts';
 
 type Height = (x: number, y: number) => number;
@@ -39,7 +40,12 @@ export function poolDeck(a: { ring: XY[]; deck_z?: number }, hAt: (x: number, y:
 
 const POOL = rgb('#58b9cf'), POND = rgb('#2b5a66');
 
+/** Bare concrete of kerb stones and sidewalk edges. */
+export const KERB = rgb('#aba9a3');
+
 export class Out {
+  /** Own texture coordinates for the next triangle (kerbs), else the ground plan. */
+  at: XY[] | null = null;
   pos: number[] = []; nor: number[] = []; col: number[] = []; uv: number[] = []; layer: number[] = []; pitch: number[] = []; sport: number[] = [];
   /** Texture steep faces by height (else they take the ground plan's coordinates and smear). */
   walls = false;
@@ -51,9 +57,9 @@ export class Out {
     let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
     const l = Math.hypot(nx, ny, nz); if (l < 1e-9) return; nx /= l; ny /= l; nz /= l;
     this.lows.push(this.low);
-    for (const p of [a, b, c]) {
+    for (const [i, p] of [a, b, c].entries()) {
       this.pos.push(p[0], p[2], -p[1]); this.nor.push(nx, nz, -ny); this.col.push(...col);
-      if (this.walls && Math.abs(nz) < 0.3) this.uv.push(p[0] * -ny + p[1] * nx, p[2]); else this.uv.push(p[0], p[1]); this.layer.push(layer);
+      if (this.at) this.uv.push(this.at[i][0], this.at[i][1]); else if (this.walls && Math.abs(nz) < 0.3) this.uv.push(p[0] * -ny + p[1] * nx, p[2]); else this.uv.push(p[0], p[1]); this.layer.push(layer);
       const lp = local ? local(p) : [0, 0]; this.pitch.push(lp[0], lp[1], ext[0], ext[1]); this.sport.push(sport);
     }
   }
@@ -179,8 +185,8 @@ function normals(pts: { p: XY }[]) {
 
 /** S4: raised sidewalks (paving on top, concrete edges) and kerb stones along the roads, lowered at
  * crossings and driveways (data kerbs[].drops). Sidewalks stand 0.15 m above the ground. */
-function sidewalksAndKerbs(o: Out, t: TileData & { kerbs?: { pts: XY[]; side?: string; drops?: [number, number, string][]; ring?: boolean }[] }, hAt: Height, L: (k: string) => number) {
-  const H = 0.15, pave: [number, number, number] = [1, 1, 1], edge = rgb('#c9c5bc');
+function sidewalksAndKerbs(o: Out, t: TileData & { kerbs?: Kerb[] }, hAt: Height, L: (k: string) => number) {
+  const H = 0.15, pave: [number, number, number] = [1, 1, 1], edge = shade(KERB, 0.92);
   for (const sw of t.sidewalks) {
     if (sw.pts.length < 2 || (sw as { ring?: boolean }).ring) continue;
     const P = resample(sw.pts), N = normals(P), hw = Math.max(0.8, sw.w / 2);
@@ -190,41 +196,54 @@ function sidewalksAndKerbs(o: Out, t: TileData & { kerbs?: { pts: XY[]; side?: s
       o.tri(R1[i], R1[i + 1], L1[i + 1], pave, L('paving_behaton')); o.tri(R1[i], L1[i + 1], L1[i], pave, L('paving_behaton'));
       // edges down to the ground (left edge faces left, right edge faces right)
       o.low = true;
-      const dn = (p: V3): V3 => [p[0], p[1], p[2] - H - 0.12];
-      o.tri(dn(L1[i]), L1[i + 1], dn(L1[i + 1]), edge, L('curb_concrete')); o.tri(dn(L1[i]), L1[i], L1[i + 1], edge, L('curb_concrete'));
-      o.tri(dn(R1[i]), dn(R1[i + 1]), R1[i + 1], edge, L('curb_concrete')); o.tri(dn(R1[i]), R1[i + 1], R1[i], edge, L('curb_concrete'));
+      const dn = (p: V3): V3 => [p[0], p[1], p[2] - H - 0.12], s0 = P[i].s, s1 = P[i + 1].s, lo = -H - 0.12, conc = kerbLayer('plain');
+      const face = (a: V3, b: V3, c: V3, ta: XY, tb: XY, tc: XY) => { o.at = [ta, tb, tc]; o.tri(a, b, c, edge, conc); o.at = null; };
+      face(dn(L1[i]), L1[i + 1], dn(L1[i + 1]), [s0, lo], [s1, 0], [s1, lo]); face(dn(L1[i]), L1[i], L1[i + 1], [s0, lo], [s0, 0], [s1, 0]);
+      face(dn(R1[i]), dn(R1[i + 1]), R1[i + 1], [s0, lo], [s1, lo], [s1, 0]); face(dn(R1[i]), R1[i + 1], R1[i], [s0, lo], [s1, 0], [s0, 0]);
       o.low = false;
     }
   }
   // Kerb stones: 0.22 m wide, top 0.17 m above the road edge; dropped to 0.03 m with short ramps at drops.
-  const kerbCol = rgb('#d6d2ca');
   for (const k of t.kerbs ?? []) {
     if (k.ring || k.pts.length < 2) continue;
-    const P = resample(k.pts, 3), N = normals(P), drops = k.drops ?? [];
+    const drops = k.drops ?? [], paint = kerbPaint(k, t), P = kerbStations(k.pts, paint), N = normals(P);
     const top = (s: number) => {
       let h = 0.17;
       for (const [s0, s1] of drops) { const d = Math.max(s0 - s, s - s1); h = Math.min(h, d <= 0 ? 0.03 : d < 1 ? 0.03 + 0.14 * d : 0.17); }
       return h;
     };
     // The kerb sits on the road edge; its face looks towards the road (right of the line for a left kerb).
-    const toRoad = k.side === 'left' ? -1 : 1;
-    for (let i = 0; i < P.length - 1; i++) {
-      const pt = (j: number, off: number, up: boolean): V3 => {
-        const x = P[j].p[0] + N[j][0] * off * toRoad * -1, y = P[j].p[1] + N[j][1] * off * toRoad * -1;
-        return [x, y, hAt(x, y) + (up ? top(P[j].s) : -0.1)];
-      };
-      const fa = pt(i, 0, true), fb = pt(i + 1, 0, true), ba = pt(i, 0.22, true), bb = pt(i + 1, 0.22, true);
-      const fa0 = pt(i, 0, false), fb0 = pt(i + 1, 0, false);
-      const up = (a: V3, b: V3, c: V3) => { const cr = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); if (cr >= 0) o.tri(a, b, c, kerbCol, L('curb_concrete')); else o.tri(a, c, b, kerbCol, L('curb_concrete')); };
-      up(fa, fb, bb); up(fa, bb, ba);
-      // face towards the road: pick the winding whose normal points away from the back edge
-      const n1x = (fb[1] - fa[1]), n1y = -(fb[0] - fa[0]), away = (n1x * (fa[0] - ba[0]) + n1y * (fa[1] - ba[1])) > 0;
-      o.low = true;
-      if (away) { o.tri(fa0, fb0, fb, shade(kerbCol, 0.9), L('curb_concrete')); o.tri(fa0, fb, fa, shade(kerbCol, 0.9), L('curb_concrete')); }
-      else { o.tri(fb0, fa0, fa, shade(kerbCol, 0.9), L('curb_concrete')); o.tri(fb0, fa, fb, shade(kerbCol, 0.9), L('curb_concrete')); }
-      o.low = false;
-    }
+    const out = k.side === 'left' ? 1 : -1;
+    const line = (off: number, h: (s: number) => number) => P.map((q, j): V3 => { const x = q.p[0] + N[j][0] * off * out, y = q.p[1] + N[j][1] * off * out; return [x, y, hAt(x, y) + h(q.s)]; });
+    const foot = line(0, () => -0.1), front = line(0, top), back = line(0.22, top);
+    for (let i = 0; i < P.length - 1; i++) stone(o, foot, front, back, i, P[i].s, P[i + 1].s, kerbLayer(paint[Math.min(paint.length - 1, Math.floor((P[i].s + P[i + 1].s) / 2))]));
   }
+}
+
+/** One piece of kerb between stations i and i + 1: top and road face, textured by the metres along it (s) and over it. */
+export function stone(o: Out, foot: V3[], front: V3[], back: V3[], i: number, s0: number, s1: number, layer: number) {
+  const j = (i + 1) % front.length, a = front[i], b = front[j], c = back[j], d = back[i];
+  const turn = (p: V3, q: V3, r: V3) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+  const up = turn(a, b, c) + turn(a, c, d) >= 0; // else the road is on the other side
+  const tri = (p: V3, q: V3, r: V3, tp: XY, tq: XY, tr: XY, ok: boolean) => { o.at = ok ? [tp, tq, tr] : [tp, tr, tq]; if (ok) o.tri(p, q, r, KERB, layer); else o.tri(p, r, q, KERB, layer); };
+  // Each half of the top on its own: at the tip of an island one of them may be folded over.
+  tri(a, b, c, [s0, 0], [s1, 0], [s1, 0.22], turn(a, b, c) >= 0); tri(a, c, d, [s0, 0], [s1, 0.22], [s0, 0.22], turn(a, c, d) >= 0);
+  o.low = true;
+  tri(foot[i], foot[j], b, [s0, -0.27], [s1, -0.27], [s1, 0], up); tri(foot[i], b, a, [s0, -0.27], [s1, 0], [s0, 0], up);
+  o.low = false; o.at = null;
+}
+
+/** Stations every <= 3 m along the kerb, and wherever its paint changes. */
+function kerbStations(pts: XY[], paint: KerbPaint[]) {
+  const P = resample(pts, 3), end = P[P.length - 1].s;
+  for (let m = 1; m < paint.length; m++) {
+    if (paint[m] === paint[m - 1] || m >= end - 0.05) continue;
+    const i = P.findIndex((q) => q.s > m - 0.05), q = P[i], p = P[i - 1];
+    if (!p || Math.abs(q.s - m) < 0.05) continue;
+    const u = (m - p.s) / (q.s - p.s);
+    P.splice(i, 0, { p: [p.p[0] + (q.p[0] - p.p[0]) * u, p.p[1] + (q.p[1] - p.p[1]) * u], s: m });
+  }
+  return P;
 }
 
 /** S5: zebra crossings (data crossings[]: OSM, footway, photo and rule ones) with stop lines at signalised ones,
@@ -251,5 +270,9 @@ function crossingsAndIslands(o: Out, t: TileData & { crossings?: { x: number; y:
     if (ri < 1.5) continue;
     const ring: XY[] = Array.from({ length: 24 }, (_, i) => [rc[0] + ri * Math.cos((i / 24) * Math.PI * 2), rc[1] + ri * Math.sin((i / 24) * Math.PI * 2)]);
     slab(o, { id: `rb${k}`, kind: 'island', ring } as Area, hAt, 0.18, [1, 1, 1], L('grass'));
+    // Painted stones round it, their face to the traffic.
+    const line = (r: number, h: number) => ring.map((_, i): V3 => { const a = (i / 24) * Math.PI * 2, x = rc[0] + r * Math.cos(a), y = rc[1] + r * Math.sin(a); return [x, y, hAt(x, y) + h]; });
+    const foot = line(ri + 0.02, -0.12), front = line(ri + 0.02, 0.2), back = line(ri - 0.2, 0.2), n = Math.max(8, Math.round((2 * Math.PI * ri) / 2) * 2);
+    for (let i = 0; i < 24; i++) stone(o, foot, front, back, i, (n * i) / 24, (n * (i + 1)) / 24, kerbLayer('black'));
   }
 }

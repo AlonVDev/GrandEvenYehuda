@@ -1,9 +1,9 @@
 // Street details seen on the aerial (tile field `marks`, data/scripts/add_street_marks.py): speed bumps, stop lines,
 // kerbed traffic islands and marked parking bays. Real shapes that also collide (they go into the surfaces mesh).
 // Paint is geometry that shares its edges with the asphalt around it, so it cannot flicker. Pure.
-import { rgb } from '../geom.ts';
 import type { StreetMark, XY } from '../types.ts';
-import type { Out, V3 } from './surfaces.ts';
+import { kerbLayer } from './kerbs.ts';
+import { type Out, type V3, stone } from './surfaces.ts';
 
 type RGB = [number, number, number];
 export type RoadTop = (x: number, y: number) => number | null;
@@ -13,7 +13,7 @@ export const PAINT = 0.025;
 export const BUMP_H = 0.09, BUMP_RAMP = 1.25;
 // ASPHALT: brings the asphalt texture down to the roads' tone, as under the zebras (material.ts).
 const LINE = 0.4, KERB_W = 0.22, ISLAND_H = 0.15;
-const WHITE: RGB = [0.8, 0.8, 0.77], ASPHALT: RGB = [0.34, 0.34, 0.36], BRICK: RGB = [0.95, 0.72, 0.62], KERB_LIGHT = rgb('#e4e1da'), KERB_DARK = rgb('#4a4a4c');
+const WHITE: RGB = [0.8, 0.8, 0.77], ASPHALT: RGB = [0.34, 0.34, 0.36], BRICK: RGB = [0.95, 0.72, 0.62];
 
 /** `top(x, y)`: the asphalt, or the ground beside it. */
 export function drawMarks(o: Out, marks: StreetMark[], top: (x: number, y: number) => number, L: (k: string) => number) {
@@ -92,17 +92,14 @@ function island(o: Out, m: StreetMark, P: (s: number, t: number, h: number) => V
   for (const e of [-1, 1]) if (!(cut & (e < 0 ? 1 : 2))) st.push(e * (hl - r * 0.05), e * (hl - r * 0.3)); // rounder ends
   st.sort((a, b) => a - b);
   const up = (a: V3, b: V3, c: V3, col: RGB, l: number) => { const cr = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); if (cr >= 0) o.tri(a, b, c, col, l); else o.tri(a, c, b, col, l); };
-  const conc = L('curb_concrete');
   for (let i = 0; i < st.length - 1; i++) {
     const [s0, s1] = [st[i], st[i + 1]], w0 = islandHalf(m, s0), w1 = islandHalf(m, s1), i0 = Math.max(0, w0 - KERB_W), i1 = Math.max(0, w1 - KERB_W);
     if (s1 - s0 < 1e-3) continue;
     if (i0 + i1 > 0) { const a = P(s0, -i0, ISLAND_H), b = P(s1, -i1, ISLAND_H), c = P(s1, i1, ISLAND_H), d = P(s0, i0, ISLAND_H); up(a, b, c, BRICK, L('paving_behaton')); up(a, c, d, BRICK, L('paving_behaton')); }
     o.low = true;
-    const col = Math.floor((s0 + hl + 1e-6) / 1) % 2 ? KERB_DARK : KERB_LIGHT;
     for (const e of [-1, 1]) {
       const a = P(s0, e * w0, ISLAND_H + 0.01), b = P(s1, e * w1, ISLAND_H + 0.01), c = P(s1, e * i1, ISLAND_H + 0.01), d = P(s0, e * i0, ISLAND_H + 0.01), a0 = P(s0, e * w0, -0.1), b0 = P(s1, e * w1, -0.1);
-      up(a, b, c, col, conc); up(a, c, d, col, conc);
-      if (e < 0) { o.tri(a0, b0, b, col, conc); o.tri(a0, b, a, col, conc); } else { o.tri(b0, a0, a, col, conc); o.tri(b0, a, b, col, conc); }
+      stone(o, [a0, b0], [a, b], [d, c], 0, s0 + hl, s1 + hl, kerbLayer('black'));
     }
     o.low = false;
   }

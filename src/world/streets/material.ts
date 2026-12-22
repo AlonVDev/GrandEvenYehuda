@@ -3,6 +3,7 @@
 // No extra triangles; markings fade where they would alias and near junctions.
 import * as THREE from 'three';
 import { TEX, TEX_GLSL } from '../buildings/material.ts';
+import { KERB_LAYER } from './kerbs.ts';
 import { edgeFog } from '../edgefog.ts';
 import { LAMPS, LAMP_GLSL } from '../propsys.ts';
 
@@ -82,7 +83,7 @@ float dash(float u, float period, float on) { float px = fwidth(u) + 1e-4; float
 }
 
 /** S7 surfaces: texture-array layer tinted (tintable layers) or as is, plus sports lines from the pitch frame. */
-export function createSurfaceMaterial(high: boolean) {
+export function createSurfaceMaterial(high: boolean, concrete: number) {
   // The same depth offset as the road: with less, the road came out on top of its own zebra paint further away.
   const opts = { vertexColors: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, side: THREE.DoubleSide };
   const mat = high ? new THREE.MeshStandardMaterial({ ...opts, roughness: 0.9, metalness: 0 }) : new THREE.MeshLambertMaterial(opts);
@@ -94,8 +95,29 @@ export function createSurfaceMaterial(high: boolean) {
 float ln(float x, float w) { float px = fwidth(x) * 0.75 + 1e-4; return 1.0 - smoothstep(w * 0.5 - px, w * 0.5 + px, abs(x)); }
 ` + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
 {
-  int li = int(vLayer + 0.5);
-  vec3 t = texture(uTex, vec3(vUvm / uTexInfo[li].x, vLayer)).rgb;
+  int li = int(vLayer + 0.5), kerb = li - ${KERB_LAYER};
+  if (kerb >= 0) li = ${concrete};
+  vec3 t = texture(uTex, vec3(vUvm / uTexInfo[li].x, float(li))).rgb;
+  if (kerb >= 0) { // kerb stones 1 m long: vUvm = metres along, metres over the stone (0 = the edge, below it the face)
+    float s = vUvm.x, v = vUvm.y, px = fwidth(s) + 1e-4, py = fwidth(v) + 1e-4, k = floor(s), near = clamp(1.3 - px * 6.0, 0.0, 1.0);
+    vec3 grain = t / max(uTexAvg[li], vec3(0.02)); float g = dot(grain, vec3(0.3333));
+    vec3 col = diffuseColor.rgb * mix(1.0, g, 0.45) * mix(1.0, 0.93 + 0.14 * fract(sin(k * 12.9898 + vLayer) * 43758.5), near);
+    if (kerb > 0) {
+      vec3 light = kerb == 4 ? vec3(0.76, 0.56, 0.06) : vec3(0.74, 0.74, 0.70);
+      vec3 dark = kerb == 2 ? vec3(0.045, 0.12, 0.36) : kerb == 3 ? vec3(0.035, 0.035, 0.04) : vec3(0.47, 0.045, 0.04);
+      // Every other stone, evened out where a stone gets smaller than a pixel.
+      float h = s * 0.5, f = fwidth(h) + 1e-4, a = clamp((abs(fract(h - 0.25) - 0.5) - 0.25) / f + 0.5, 0.0, 1.0);
+      a = mix(a, 0.5, smoothstep(0.4, 1.0, f));
+      vec3 paint = mix(light, dark, a) * mix(1.0, g, 0.3);
+      // Worn off at the edge and in patches, down to the concrete.
+      float wear = smoothstep(1.06, 1.35, g + 0.16 * (1.0 - smoothstep(0.0, 0.035, abs(v)))) * near;
+      col = mix(paint, col, wear * 0.8);
+    }
+    col *= mix(1.0, 0.5, (1.0 - smoothstep(0.004, 0.004 + px, min(fract(s), 1.0 - fract(s)))) * near); // joints
+    col *= mix(1.0, 1.1, (1.0 - smoothstep(0.012, 0.012 + py, abs(v))) * near); // worn bright edge
+    col *= mix(0.62, 1.0, smoothstep(-0.2, -0.06, v)); // dirt in the gutter
+    diffuseColor.rgb = col;
+  } else
   diffuseColor.rgb = uTexInfo[li].y > 0.5 ? diffuseColor.rgb * t / max(uTexAvg[li], vec3(0.02)) : t * diffuseColor.rgb;
   int sp = int(vSport + 0.5);
   if (sp >= 5) {

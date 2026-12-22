@@ -91,3 +91,4 @@ To improve before shipping: multi-limb low split of the ficus trunk, brighter to
 - Waiting for positions or species codes in the map data and for keys in the game: the playground set, guardrail, field fence, the three new species, the poles and their wires.
 - Check any placed model in the running game with `tools/modeler/preview/look.mjs`.
 - Garden edges (2026-12-22): one style per plot in `src/world/buildings/gardens.ts` (hedge species, slats, bars, reed, shade cloth, gates), panels and twigs drawn by `src/world/gardencards.ts`; textures from `node tools/modeler/build.mjs garden`.
+- Kerbs (2026-12-22): `src/world/streets/kerbs.ts` picks plain concrete, red-white, blue-white, red-yellow or black-white per metre; the surface shader draws the 1 m stones, joints and paint. Shares measured on the 2026 aerial and street photos.
