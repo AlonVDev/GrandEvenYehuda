@@ -34,7 +34,7 @@ def run():
     B, R0 = get("buildings"), BM.game(); J = json.load(open(L.D + "/specs/added/outlines.json")); add, gone = ({a["id"] for a in J[k]} for k in ("add", "gone")); roads = get("roads")
     ids = collections.Counter(b["id"] for b in B); want = {b["id"] for b in R0["buildings"]} - gone | add
     hard["building ids missing, extra or double"] = [i for i in set(ids) ^ want] + [i for i, n in ids.items() if n > 1]
-    way = lambda rs: {r["id"].split("_p")[0] for r in rs}; hard["road ways missing or extra"] = sorted(way(roads) ^ (way(R0["roads"]) - {w for w, f in SN.FIX.get("roads", {}).items() if f.get("gone")}))
+    way = lambda rs: {r["id"].split("_p")[0] for r in rs}; hard["road ways missing or extra"] = sorted(way(roads) ^ (way(R0["roads"]) - {w for w, f in SN.FIX.get("roads", {}).items() if f.get("gone")} | {a["id"] for a in SN.FIX.get("add_roads", [])}))
     have = set(ids) | {p["id"] for p in get("pois")}; hard["protected ids not in the tiles"] = [i for i in json.load(open(L.CH + "/protected_ids.json"))["ids"] if i not in have]
     car, car0 = ([r for r in q if r["kind"] in CAR] for q in (roads, R0["roads"])); n1, n0 = comps(car), comps(car0); hard["separate road pieces more than before"] = list(range(max(0, n1 - n0))); info["separate road pieces"] = f"{n1} (before {n0})"
     k1, k0 = kinks(car), kinks(car0); w1, w0 = collections.Counter(), collections.Counter(); [w1.update({i.split("_p")[0]: n}) for i, n in k1.items()]; [w0.update({i.split("_p")[0]: n}) for i, n in k0.items()]

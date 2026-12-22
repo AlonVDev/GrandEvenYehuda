@@ -43,7 +43,7 @@ def correct(X, links, sta, fixed):
 def main():
     idx = L.load_index(); tiles = L.load_tiles(idx); MV = json.load(open(L.D + "/measurements/alignment-moves.json")); AL = json.load(open(L.D + "/measurements/road-alignment.json"))["roads"]
     OV = json.load(open(L.D + "/config/alignment_overrides.json"))["buildings"] if os.path.exists(L.D + "/config/alignment_overrides.json") else {}
-    MARKS = SN.marks(); LINES = {w: LineString(np.array(f["line"]) + BM.PAR) for w, f in SN.FIX.get("roads", {}).items() if f.get("line")}; stat = collections.Counter()
+    MARKS = SN.marks(); LINES = {w: LineString(np.array(f["line"]) + BM.PAR) for w, f in SN.FIX.get("roads", {}).items() if f.get("line")}; stat = collections.Counter(); PINS = SN.FIX.get("points", [])
     # ---- road points
     base = BM.layer("roads"); G = BM.game(); X, node, links, ids = network(G); N = np.array([[n[1], n[2], n[3], n[4], n[5]] for n in MV["road_nodes"]]); far, near = cKDTree(N[:, :2]).query(X)
     osm = {n[0]: i for i, n in enumerate(MV["road_nodes"]) if n[0] is not None}; near = np.array([osm.get(i, k) for i, k in zip(ids, near)])
@@ -79,13 +79,24 @@ def main():
         if best[0] < 8: t = np.array([best[1]["x"] + BM.PAR[0] - cx, best[1]["y"] + BM.PAR[1] - cy]); island[way] = best[1]["length_m"]; stat["roundabouts placed on the seen island"] += 1
         for i in ns: fixed[i] = tuple(t - mv[i])
         stat["roundabouts"] += 1
+    if PINS:      # single road points read by eye (seen_fixes.json "points"): the middle of the driving lanes there
+        pd, pj = xy_node.query([q["base"] for q in PINS])
+        if pd.max() > 0.3: sys.exit("seen_fixes.json: a pinned road point is not in data/base")
+        for q, i in zip(PINS, pj):
+            if int(i) in fixed: continue      # a roundabout stays one rigid circle
+            fixed[int(i)] = tuple(np.array(q["at"]) + BM.PAR - X[i] - mv[i]); dist[i] = 0; stat["road points put where they were read by eye"] += 1
     for c in chains:      # roads whose middle was read by eye (config/seen_fixes.json): their points go onto that line, junctions included
         g_ = LINES.get(c["id"].split("_p")[0])
+        if g_:      # the line is the middle of the asphalt; with parking on one side the lanes (our road points) lie beside it
+            if g_.project(Point(c["mv"].coords[0])) > g_.project(Point(c["mv"].coords[-1])): g_ = g_.reverse()
+            _, pk, *_ = RW.plan(c["r"], LineString(c["pts"]), MEAS, seen); o = (RW.pw(pk, "right") - RW.pw(pk, "left")) / 2
+            if abs(o) > 0.05: g_ = g_.offset_curve(o)      # to the left when the parking is on the right
         for i in c["n"] if g_ else ():
             p = Point(X[i]); s = g_.project(p)
             if (0 < s < g_.length or p.distance(g_) < 12) and int(i) not in fixed: q = g_.interpolate(s); fixed[int(i)] = (q.x - X[i][0] - mv[i][0], q.y - X[i][1] - mv[i][1]); dist[i] = 0; stat["road points put on a line read by eye"] += 1
     mv = mv + correct(X, links, sta, fixed)
     Q = np.asarray(X, float) + mv; g_ = np.round(Q / BM.TS) * BM.TS; mv = mv + np.where(np.abs(Q - g_) < 0.7, g_ - Q, 0.0)      # a point next to a tile border goes onto it: a sliver of road beyond the border would be dropped and open the joint
+    if os.environ.get("ROAD_POINTS"): np.savez(os.environ["ROAD_POINTS"], base=X, now=np.asarray(X, float) + mv); return      # for reading by eye: original and present place of every road point, nothing written
     # ---- write the roads
     for T in tiles.values(): T["roads"] = []; T["sidewalks"] = []
     cutline = {}; st_of = {r["id"]: r["status"] for r in AL}
@@ -110,6 +121,12 @@ def main():
                 w = 2 * (RB[r["id"].split("_p")[0]][2] - 0.3 - island[r["id"].split("_p")[0]] / 2)
                 if 3.5 <= w <= 9: r["w_class"] = r.get("w_class", r["w"]); r["w"] = rnd(w); r["w_src"] = "observed"
             tiles[k]["roads"].append(r)
+    for a in SN.FIX.get("add_roads", []):      # carriageways seen from above that the map lacks (ids of our own, w91...)
+        ln = (np.array(a["line"], float) + BM.PAR).tolist(); at_ = {i: k for k, i in enumerate(ids) if i is not None}
+        for q, n in ((0, a["a"]), (-1, a["b"])): ln[q] = (np.asarray(X[at_[n]], float) + mv[at_[n]]).tolist()
+        for k, p, _ in BM.split(ln):
+            p, = BM.clean(p)
+            if k in tiles and len(p) > 1: tiles[k]["roads"].append({**{q: a[q] for q in RAW if q in a}, "pts": p, "sidewalk_sides": a["sidewalk_sides"], "w_src": "observed", "w_class": a["w"], "pos": "aerial"}); stat["road pieces added (seen from above)"] += 1
     move_at = lambda xy: mv[xy_node.query(np.atleast_2d(np.asarray(xy, float)))[1]]
     for v in BM.layer("sidewalks").values():
         for s in v:
@@ -137,7 +154,9 @@ def main():
             if min(sa, sb) >= s - 0.5: continue
             if max(sa, sb) > s: q = ln_.interpolate(s); q = [rnd(q.x), rnd(q.y)]; b_ = sb > sa; p = [p for p in e["pts"] if ln_.project(Point(p)) < s - 0.3]; e["pts"] = p + [q] if b_ else [q] + p; e["len"] = rnd(LineString(e["pts"]).length); ends_[e["b" if b_ else "a"]] = q
         keep.append(e)
-    if len(keep) < len(g["edges"]): used = {e[k] for e in keep for k in ("a", "b")}; g["edges"] = keep; g["nodes"] = [[n[0], *ends_.get(n[0], n[1:3]), *n[3:]] for n in g["nodes"] if n[0] in used]
+    for a in SN.FIX.get("add_roads", []):      # its ends hang on two nodes of the road graph
+        p = [[rnd(x + BM.PAR[0]), rnd(y + BM.PAR[1])] for x, y in a["line"]]; p[0], p[-1] = npos[a["a"]], npos[a["b"]]; keep.append({"id": a["id"] + "_0", "way": a["id"], "a": a["a"], "b": a["b"], "len": rnd(LineString(p).length), "kind": a["kind"], "w": a["w"], "drive": True, **({"name": a["name"]} if a.get("name") else {}), "pts": p, **({"oneway": 1} if a.get("oneway") else {})})
+    if len(keep) != len(g["edges"]) or SN.FIX.get("add_roads"): used = {e[k] for e in keep for k in ("a", "b")}; g["edges"] = keep; g["nodes"] = [[n[0], *ends_.get(n[0], n[1:3]), *n[3:]] for n in g["nodes"] if n[0] in used]
     L.save_graph(idx, g)
     # ---- buildings
     Bb = [b for v in BM.layer("buildings").values() for b in v]; P = [Polygon(b["ring"]).buffer(0) for b in Bb]; C = np.array([p.centroid.coords[0] for p in P]); ids_b = [b["id"] for b in Bb]

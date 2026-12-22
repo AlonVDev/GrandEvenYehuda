@@ -67,7 +67,7 @@ def seen_parking(roads, marks):
 def plan(r, ls, MEAS={}, SEEN={}):
     """(driving width, parking per side, its source, sidewalk width per side, its source) of one road piece, before anything is narrowed. `w_class` = the class width of a road that got a measured one."""
     way = r["id"].split("_p")[0]; mid = ls.interpolate(0.5, normalized=True); ss = r.get("sidewalk_sides") or {"left": False, "right": False}; ss = {"left": False, "right": False} if SN.FIX.get("roads", {}).get(way, {}).get("sidewalks") is False else ss; w0 = r.get("w_class", r["w"]); m = MEAS.get(r["id"]) or {}; W = m.get("W") or None
-    if r["kind"] == "service" and (W or 0) > 7.5: W = None      # a yard or car park, not a road
+    if r["kind"] == "service" and (W or 0) > 7.5 and not m.get("eye"): W = None      # a yard or car park, not a road
     centre = math.hypot(mid.x - START[0], mid.y - START[1]) < 250
     sw = {s: (SW_CLASS.get(r["kind"].replace("_link", ""), 0.0) + (0.5 if centre else 0.0)) if ss[s] else 0.0 for s in ("left", "right")}
     pk = {"left": {"type": "none", "width_m": 0.0}, "right": {"type": "none", "width_m": 0.0}}; psrc = swsrc = "rule"; round_ = r.get("roundabout")

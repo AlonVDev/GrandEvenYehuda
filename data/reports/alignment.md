@@ -3,10 +3,12 @@
 - buildings area: 1478
 - buildings moved in touching groups: 2
 - buildings osm: 167
-- neighbouring road points within 15 m that move over 1.5 m differently: 16
-- new kinks: 3
-- road pieces with lanes set beside a parking strip: 167
-- road points put on a line read by eye: 39
+- neighbouring road points within 15 m that move over 1.5 m differently: 24
+- new kinks: 8
+- road pieces added (seen from above): 1
+- road pieces with lanes set beside a parking strip: 169
+- road points put on a line read by eye: 37
+- road points put where they were read by eye: 48
 - road ways aerial: 161
 - road ways area: 882
 - road ways osm: 503
@@ -14,5 +16,5 @@
 - roundabouts: 32
 - roundabouts placed on the seen island: 11
 - small areas moved: 111
-- kinks at [('w27607595', 0, -369, 0, 17), ('w1082637096', 1070, -256, 0, 15), ('w1082637096', 976, -332, 2, 15)]
-- median road point move 2.06 m, median building move 1.73 m
+- kinks at [('w27607595', 0, -369, 0, 17), ('w1083141765', 585, -427, 15, 39), ('w1083141791', 611, -440, 5, 18), ('w1082637088', 920, -591, 10, 30), ('w1082637089', 921, -587, 4, 38), ('w1082637096', 1070, -256, 0, 12), ('w1086946589', 1282, 1698, 3, 58), ('w1086946589', 1288, 1705, 12, 53)]
+- median road point move 2.07 m, median building move 1.73 m
