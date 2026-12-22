@@ -84,3 +84,7 @@ Updated 2026-12-13 by the lead, after the first three performance fixes.
 - Paused: the scheduled GovMap aerial batches 2 and 3 (2,015 tiles left; 1,512 buildings still have guessed roofs). Turn the scheduled task back on, or run `node data/scripts/govmap_capture.mjs run 1450` once a day for two days. The tiles so far are only in data/raw/govmap/ on this machine; the roof readings are safe in git.
 - Next when the owner says go: aerial batches, measure roads against the aerial, one plan for moving buildings, roads and sidewalks together.
 - Known: 178 outlines noted as not matching (data/reports/roof_eye_notes.md); the council flag is a placeholder; no real-phone speed measurement yet.
+
+## Update 2026-12-22 (17:40): aerial capture resumed by the owner
+- Running now: 900 requests (580 were already used today). The rest, about 1,100 tiles, runs 2026-12-23 at 22:40 by scheduled task. Then the last roofs are read by eye.
+- The owner is planning a new project based on Even Yehuda: docs/next-project/ has the guide and a starter CLAUDE.md.
