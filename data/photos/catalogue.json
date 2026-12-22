@@ -994,18 +994,10 @@
     "uploaded": "2023-03-30"
    },
    "subject": "Founders Square, night aerial",
-   "shows": [
-    {
-     "building": "w1082861005",
-     "band": "A",
-     "side_seen": "from above",
-     "confidence": "unsure",
-     "how": "title + geotag 14 m; central drum, earlier review: night aerial, colour uncertain"
-    }
-   ],
+   "shows": [],
    "viewed": true,
    "downloaded": true,
-   "notes": "Night aerial; style only."
+   "notes": "2026-12-22: night aerial of a roundabout with a round drum in the middle. It does NOT show w1082861005, which on the 2026 aerial is a modern flat-roofed house. No building from data/buildings can be pinned."
   },
   {
    "id": "commons:97211 beit hashomer in even yehuda PikiWiki Israel.jpg",
@@ -1192,7 +1184,7 @@
    "shows": [],
    "viewed": true,
    "downloaded": true,
-   "notes": "viewed (photo 1): garden steps, railings, trees, parked cars, an info sign. No building visible, so no pin to w1083211453. Photos 2-3 are in the same series and share the geotag, not viewed yet."
+   "notes": "2026-12-22 viewed: garden steps, sign and parked cars only; no building can be read (w1083211453 is not visible)."
   },
   {
    "id": "commons:Even Yehuda - Itamar garden - 2.jpg",
@@ -1221,9 +1213,9 @@
    },
    "subject": "steps and garden with an info sign (no building)",
    "shows": [],
-   "viewed": false,
+   "viewed": true,
    "downloaded": true,
-   "notes": "viewed (photo 1): garden steps, railings, trees, parked cars, an info sign. No building visible, so no pin to w1083211453. Photos 2-3 are in the same series and share the geotag, not viewed yet."
+   "notes": "2026-12-22 viewed: garden steps, sign and parked cars only; no building can be read (w1083211453 is not visible)."
   },
   {
    "id": "commons:Even Yehuda - Itamar garden - 3.jpg",
@@ -1252,9 +1244,9 @@
    },
    "subject": "steps and garden with an info sign (no building)",
    "shows": [],
-   "viewed": false,
+   "viewed": true,
    "downloaded": true,
-   "notes": "viewed (photo 1): garden steps, railings, trees, parked cars, an info sign. No building visible, so no pin to w1083211453. Photos 2-3 are in the same series and share the geotag, not viewed yet."
+   "notes": "2026-12-22 viewed: garden steps, sign and parked cars only; no building can be read (w1083211453 is not visible)."
   },
   {
    "id": "commons:Even Yehuda - Leumi bank - 1.jpg",
@@ -1640,18 +1632,11 @@
      "side_seen": "south side and corner with the sign wall",
      "confidence": "sure",
      "how": "viewed: same wall sign as photos 2-3"
-    },
-    {
-     "building": "w1083211544",
-     "band": "A",
-     "side_seen": "background, the annex/neighbour",
-     "confidence": "unsure",
-     "how": "geotag lies on this footprint"
     }
    ],
    "viewed": true,
    "downloaded": true,
-   "notes": "Wall with large green Hebrew sign, ramp with railings, shrubs, flat roof, the taller box on the roof. Geotag is on w1083211544 so the camera stood beside it."
+   "notes": "Wall with large green Hebrew sign, ramp with railings, shrubs, flat roof, the taller box on the roof. Geotag is on w1083211544 so the camera stood beside it. 2026-12-22: w1083211544 (red tile hipped roof on the aerial) is not identifiable in this view; its link was removed."
   },
   {
    "id": "commons:Even Yehuda - The local council building - 2.jpg",
@@ -1915,11 +1900,12 @@
    "subject": "round concrete water reservoir (squat cylinder, about 12 m across)",
    "shows": [
     {
-     "building": "w1083211405",
+     "building": "w1082901629",
      "band": "A",
-     "side_seen": "cylindrical concrete tank with parapet lip, street lamp and railing",
-     "confidence": "likely",
-     "how": "viewed: footprint 12x11 m fits the visible tank; geotag 9 m away"
+     "side_seen": "round concrete tank, parapet lip, ladder/pipe",
+     "dist_m": null,
+     "confidence": "sure",
+     "how": "viewed against the aerial 2026-12-22: the round tank, seen from the south-west side of the park"
     }
    ],
    "viewed": true,
@@ -1954,18 +1940,12 @@
    "subject": "round concrete water reservoir with side ladder, behind agaves",
    "shows": [
     {
-     "building": "w1083211405",
-     "band": "A",
-     "side_seen": "same tank seen from another side, ladder and info sign",
-     "confidence": "likely",
-     "how": "viewed: same tank as photo 1; geotag of this file (471,222) is 90 m away and not trusted"
-    },
-    {
      "building": "w1082901629",
      "band": "A",
-     "side_seen": "may be the Dongi water tower (20 m) if the tank is the tall one",
-     "confidence": "unsure",
-     "how": ""
+     "side_seen": "round concrete tank, parapet lip, ladder/pipe",
+     "dist_m": null,
+     "confidence": "sure",
+     "how": "viewed against the aerial 2026-12-22: same round tank behind agaves"
     }
    ],
    "viewed": true,
@@ -1998,18 +1978,10 @@
     "uploaded": "2021-03-20"
    },
    "subject": "heritage info sign \"water pool and Dongi well\" (sign only)",
-   "shows": [
-    {
-     "building": "w1082901629",
-     "band": "A",
-     "side_seen": "sign",
-     "confidence": "unsure",
-     "how": "viewed: text about the water pool and the well named for Dongi, built 1936"
-    }
-   ],
+   "shows": [],
    "viewed": true,
    "downloaded": true,
-   "notes": "Sign-only subject."
+   "notes": "Information sign only; no building."
   },
   {
    "id": "commons:Even Yehuda - The water reservoir and Dongi well - 4.jpg",
@@ -2037,25 +2009,10 @@
     "uploaded": "2021-03-20"
    },
    "subject": "Dongi well house: small white flat-roofed pump house on a concrete plinth at a roundabout, seen from the roundabout",
-   "shows": [
-    {
-     "building": "w1083704049",
-     "band": "A",
-     "side_seen": "small box about 6x6 m on a plinth; footprints near the geotags are 12x10 m (049), 18x10 m (047), 14x13 m (044)",
-     "confidence": "unsure",
-     "how": "viewed: building is clear but which footprint it is cannot be settled from the geotags"
-    },
-    {
-     "building": "w1083704047",
-     "band": "A",
-     "side_seen": "alternative",
-     "confidence": "unsure",
-     "how": ""
-    }
-   ],
+   "shows": [],
    "viewed": true,
    "downloaded": true,
-   "notes": "White plaster, flat roof with overhang, one barred window, a steel door, memorial plaques, a pipe with a valve on the plinth, a portrait mural, red-white kerb (street feature) and a roundabout sign."
+   "notes": "2026-12-22: shows the Dongi well house (small white flat-roofed pump house, about 5x5 m, on a plinth at the north tip of the park, about x 445 y 211 in the local frame). It has NO footprint in data/buildings; the earlier pins to w1083704047/w1083704049 (private houses) were wrong. Reads: 1 floor, flat roof slab with overhang, white plaster, barred window, steel door."
   },
   {
    "id": "commons:Even Yehuda - The water reservoir and Dongi well - 5.jpg",
@@ -2083,18 +2040,10 @@
     "uploaded": "2021-03-20"
    },
    "subject": "close-up of a memorial plaque on the Dongi well house (plaque only)",
-   "shows": [
-    {
-     "building": "w1083704049",
-     "band": "A",
-     "side_seen": "wall with plaque",
-     "confidence": "unsure",
-     "how": "viewed"
-    }
-   ],
+   "shows": [],
    "viewed": true,
    "downloaded": true,
-   "notes": "Plaque close-up; text names the well and a man who fell in 1936. Sign-only subject, no building info beyond the white plastered wall."
+   "notes": "2026-12-22: shows the Dongi well house (small white flat-roofed pump house, about 5x5 m, on a plinth at the north tip of the park, about x 445 y 211 in the local frame). It has NO footprint in data/buildings; the earlier pins to w1083704047/w1083704049 (private houses) were wrong. Reads: 1 floor, flat roof slab with overhang, white plaster, barred window, steel door."
   },
   {
    "id": "commons:Even Yehuda - The water reservoir and Dongi well - 6.jpg",
@@ -2122,25 +2071,10 @@
     "uploaded": "2021-03-20"
    },
    "subject": "Dongi well house: small white flat-roofed pump house on a concrete plinth at a roundabout, rear corner with the mural portrait",
-   "shows": [
-    {
-     "building": "w1083704049",
-     "band": "A",
-     "side_seen": "small box about 6x6 m on a plinth; footprints near the geotags are 12x10 m (049), 18x10 m (047), 14x13 m (044)",
-     "confidence": "unsure",
-     "how": "viewed: building is clear but which footprint it is cannot be settled from the geotags"
-    },
-    {
-     "building": "w1083704047",
-     "band": "A",
-     "side_seen": "alternative",
-     "confidence": "unsure",
-     "how": ""
-    }
-   ],
+   "shows": [],
    "viewed": true,
    "downloaded": true,
-   "notes": "White plaster, flat roof with overhang, one barred window, a steel door, memorial plaques, a pipe with a valve on the plinth, a portrait mural, red-white kerb (street feature) and a roundabout sign."
+   "notes": "2026-12-22: shows the Dongi well house (small white flat-roofed pump house, about 5x5 m, on a plinth at the north tip of the park, about x 445 y 211 in the local frame). It has NO footprint in data/buildings; the earlier pins to w1083704047/w1083704049 (private houses) were wrong. Reads: 1 floor, flat roof slab with overhang, white plaster, barred window, steel door."
   },
   {
    "id": "commons:Even Yehuda - The water reservoir and Dongi well - 7.jpg",
@@ -2168,18 +2102,10 @@
     "uploaded": "2021-03-20"
    },
    "subject": "close-up of a memorial plaque on the Dongi well house (plaque only)",
-   "shows": [
-    {
-     "building": "w1083704049",
-     "band": "A",
-     "side_seen": "wall with plaque",
-     "confidence": "unsure",
-     "how": "viewed"
-    }
-   ],
+   "shows": [],
    "viewed": true,
    "downloaded": true,
-   "notes": "Plaque close-up; text names the well and a man who fell in 1936. Sign-only subject, no building info beyond the white plastered wall."
+   "notes": "2026-12-22: shows the Dongi well house (small white flat-roofed pump house, about 5x5 m, on a plinth at the north tip of the park, about x 445 y 211 in the local frame). It has NO footprint in data/buildings; the earlier pins to w1083704047/w1083704049 (private houses) were wrong. Reads: 1 floor, flat roof slab with overhang, white plaster, barred window, steel door."
   },
   {
    "id": "commons:Even Yehuda - The water reservoir and Dongi well - 8.jpg",
@@ -2207,25 +2133,10 @@
     "uploaded": "2021-03-20"
    },
    "subject": "Dongi well house: small white flat-roofed pump house on a concrete plinth at a roundabout, door side with steps",
-   "shows": [
-    {
-     "building": "w1083704049",
-     "band": "A",
-     "side_seen": "small box about 6x6 m on a plinth; footprints near the geotags are 12x10 m (049), 18x10 m (047), 14x13 m (044)",
-     "confidence": "unsure",
-     "how": "viewed: building is clear but which footprint it is cannot be settled from the geotags"
-    },
-    {
-     "building": "w1083704047",
-     "band": "A",
-     "side_seen": "alternative",
-     "confidence": "unsure",
-     "how": ""
-    }
-   ],
+   "shows": [],
    "viewed": true,
    "downloaded": true,
-   "notes": "White plaster, flat roof with overhang, one barred window, a steel door, memorial plaques, a pipe with a valve on the plinth, a portrait mural, red-white kerb (street feature) and a roundabout sign."
+   "notes": "2026-12-22: shows the Dongi well house (small white flat-roofed pump house, about 5x5 m, on a plinth at the north tip of the park, about x 445 y 211 in the local frame). It has NO footprint in data/buildings; the earlier pins to w1083704047/w1083704049 (private houses) were wrong. Reads: 1 floor, flat roof slab with overhang, white plaster, barred window, steel door."
   },
   {
    "id": "commons:Even Yehuda - The water reservoir and Dongi well - 9.jpg",
@@ -2253,25 +2164,10 @@
     "uploaded": "2021-03-20"
    },
    "subject": "Dongi well house: small white flat-roofed pump house on a concrete plinth at a roundabout, side with a utility cabinet and a pipe on the plinth",
-   "shows": [
-    {
-     "building": "w1083704049",
-     "band": "A",
-     "side_seen": "small box about 6x6 m on a plinth; footprints near the geotags are 12x10 m (049), 18x10 m (047), 14x13 m (044)",
-     "confidence": "unsure",
-     "how": "viewed: building is clear but which footprint it is cannot be settled from the geotags"
-    },
-    {
-     "building": "w1083704047",
-     "band": "A",
-     "side_seen": "alternative",
-     "confidence": "unsure",
-     "how": ""
-    }
-   ],
+   "shows": [],
    "viewed": true,
    "downloaded": true,
-   "notes": "White plaster, flat roof with overhang, one barred window, a steel door, memorial plaques, a pipe with a valve on the plinth, a portrait mural, red-white kerb (street feature) and a roundabout sign."
+   "notes": "2026-12-22: shows the Dongi well house (small white flat-roofed pump house, about 5x5 m, on a plinth at the north tip of the park, about x 445 y 211 in the local frame). It has NO footprint in data/buildings; the earlier pins to w1083704047/w1083704049 (private houses) were wrong. Reads: 1 floor, flat roof slab with overhang, white plaster, barred window, steel door."
   },
   {
    "id": "commons:Even Yehuda - Yechiel house - 1.jpg",
