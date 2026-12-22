@@ -107,7 +107,7 @@ const NONE = new Float32Array(0), NONE8 = new Int8Array(0);
 /** Drop a tile's mesh arrays that only fed the GPU, keeping collider inputs, trees, props and the map picture. */
 function stripMesh(m: TileMesh) {
   const r = m.roads, s = m.surfaces;
-  m.roads = { pos: NONE, normal: NONE, color: NONE, uv: NONE, road: NONE, road2: NONE } as typeof r;
+  m.roads = { pos: NONE, normal: NONE, color: NONE, uv: NONE, road: NONE, road2: NONE, cut: NONE } as typeof r;
   m.surfaces = { surf: { ...s.surf, far: new Uint32Array(0), normal: NONE8, color: NONE, uv: NONE, layer: NONE, pitch: NONE, sport: NONE }, water: { pos: NONE, uv: NONE, color: NONE } };
   m.buildings = { ...m.buildings, normal: NONE8, color: NONE, uv: NONE, layer: NONE, win: NONE, win2: NONE };
   m.ground = { ...m.ground, uv: NONE as unknown as Float32Array, cls: undefined };
@@ -328,7 +328,7 @@ export class World {
     disposables.push(gm);
     const gg = geometry(m.ground.pos, { uv: [m.ground.uv, 2] }, m.ground.index); gg.computeVertexNormals();
     add(new THREE.Mesh(gg, gm.material));
-    if (m.roads.pos.length) add(new THREE.Mesh(geometry(m.roads.pos, { normal: [m.roads.normal, 3], color: [m.roads.color, 3], aRUv: [m.roads.uv, 2], aRoad: [m.roads.road, 4], aRoad2: [m.roads.road2, 2] }), this.roadMat));
+    if (m.roads.pos.length) add(new THREE.Mesh(geometry(m.roads.pos, { normal: [m.roads.normal, 3], color: [m.roads.color, 3], aRUv: [m.roads.uv, 2], aRoad: [m.roads.road, 4], aRoad2: [m.roads.road2, 2], aCut: [m.roads.cut, 4] }), this.roadMat));
     const sf = m.surfaces.surf, wt = m.surfaces.water;
     const solids: Solid[] = [];
     let surfNear: THREE.Group | undefined, surfFar: THREE.Mesh | undefined;

@@ -4,11 +4,14 @@
 import { ShapeUtils, Vector2 } from 'three';
 import { cellsOf, originOf, packNormals, weld } from '../cells.ts';
 import { centroid, orientedBox, rgb, signedArea } from '../geom.ts';
-import type { Area, TileData, XY } from '../types.ts';
+import type { Area, Road, TileData, XY } from '../types.ts';
+import { CAR_ROADS } from '../mesher.ts';
 import type { Layers } from '../buildings/generate.ts';
 import { DEFAULT_LAYERS } from '../buildings/generate.ts';
-import { type Kerb, type KerbPaint, kerbLayer, kerbPaint } from './kerbs.ts';
-import { type RoadTop, drawMarks, sheet } from './marks.ts';
+import { type Kerb, type KerbPaint, PAINT_LAYER, behind, kerbLayer, kerbPaint, standing } from './kerbs.ts';
+import { type Span, type Strip, join, onStrip, spans, stripOf } from './lines.ts';
+import { parkingOf } from './roads.ts';
+import { BRICK, type RoadTop, drawMarks, sheet } from './marks.ts';
 
 type Height = (x: number, y: number) => number;
 export type V3 = [number, number, number];
@@ -150,11 +153,12 @@ export function surfaces(t: TileData, hAt: Height, layers: Layers = DEFAULT_LAYE
       for (const [p, q, r] of triangulate(ring, a.holes)) for (const s of [p, q, r]) { wpos.push(s[0], z, -s[1]); wuv.push(s[0], s[1]); wcol.push(...POND); }
     }
   }
-  sidewalksAndKerbs(o, t, hAt, L);
+  const kerbs = standing(t);
+  sidewalksAndKerbs(o, t, kerbs, hAt, L);
   /** The asphalt (roads.ts roadTop), else the drawn ground just beside it. */
   const top = (x: number, y: number) => Math.max(road(x, y) ?? -Infinity, gAt(x, y) + 0.02);
   crossingsAndIslands(o, t, hAt, L, top);
-  drawMarks(o, t.marks ?? [], top, L);
+  drawMarks(o, t.marks ?? [], top, L, kerbs);
   void centroid;
   return { surf: o.out(originOf(t)), water: { pos: new Float32Array(wpos), uv: new Float32Array(wuv), color: new Float32Array(wcol) } };
 }
@@ -183,16 +187,66 @@ function normals(pts: { p: XY }[]) {
   });
 }
 
+/** Does a sidewalk run round the island of a roundabout? (The map gives each road one on both sides; the island has its own surface.) */
+function inRoundabout(pts: XY[], rings: Strip[]): boolean {
+  if (!rings.length) return false;
+  const [x, y] = pts[pts.length >> 1];
+  return rings.some((s) => {
+    const c = ringOf(s.r)!, p = s.r.pts; let best = s.r.w / 2 + 6, inside = false;
+    for (let i = 1; i < p.length; i++) {
+      const [ax, ay] = p[i - 1], dx = p[i][0] - ax, dy = p[i][1] - ay, l2 = dx * dx + dy * dy || 1, u = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / l2)), qx = ax + dx * u, qy = ay + dy * u, d = Math.hypot(x - qx, y - qy);
+      if (d < best) { best = d; inside = (x - qx) * (c[0] - qx) + (y - qy) * (c[1] - qy) > 0; }
+    }
+    return inside;
+  });
+}
+
+/** A sidewalk's stations with the part of its width that lies off the asphalt ([right, left] of the line, m; null: none):
+ * its square ends and bends stuck out past the kerbs at corners. */
+function clipped(pts: XY[], hw: number, streets: Strip[]) {
+  const P = resample(pts), N = normals(P), e = hw + 8, b = [0, 1].flatMap((k) => { const v = pts.map((p) => p[k]); return [Math.min(...v) - e, Math.max(...v) + e]; });
+  const near = streets.filter((s) => s.box[0] < b[1] && s.box[2] > b[0] && s.box[1] < b[3] && s.box[3] > b[2]);
+  const free = (p: XY, n: XY): Span | null => {
+    if (!near.length) return [-hw, hw];
+    // Up to the back of the kerb stones a little under them, so no gap shows.
+    const l = spans(2 * hw, (d) => { const x = p[0] + n[0] * (d - hw), y = p[1] + n[1] * (d - hw); return !near.some((s) => onStrip(s, x, y, 0.08)); }, 0.3).sort((p, q) => q[1] - q[0] - p[1] + p[0])[0];
+    return l && l[1] - l[0] > 0.25 ? [l[0] - hw, l[1] - hw] : null;
+  };
+  const across = P.map((q, i) => free(q.p, N[i]));
+  const own = new Set(P);
+  // More stations where a street cuts in, down to a hand's width: the cut then follows its edge.
+  for (let i = 0; i < P.length - 1; i++) {
+    const A = across[i], B = across[i + 1], l = P[i + 1].s - P[i].s;
+    if (l < 0.25 || (!A && !B) || (A && B && Math.abs(A[0] - B[0]) < 0.3 && Math.abs(A[1] - B[1]) < 0.3)) continue;
+    const p: XY = [(P[i].p[0] + P[i + 1].p[0]) / 2, (P[i].p[1] + P[i + 1].p[1]) / 2], n = norm([N[i][0] + N[i + 1][0], N[i][1] + N[i + 1][1]]);
+    P.splice(i + 1, 0, { p, s: P[i].s + l / 2 }); N.splice(i + 1, 0, n); across.splice(i + 1, 0, free(p, n));
+    i--;
+  }
+  // The ones that turned out to lie in line with their neighbours go again.
+  for (let i = P.length - 2; i > 0; i--) {
+    const A = across[i - 1], B = across[i], C = across[i + 1], u = (P[i].s - P[i - 1].s) / (P[i + 1].s - P[i - 1].s || 1);
+    if (!own.has(P[i]) && A && B && C && [0, 1].every((k) => Math.abs(A[k] + (C[k] - A[k]) * u - B[k]) < 0.06)) { P.splice(i, 1); N.splice(i, 1); across.splice(i, 1); }
+  }
+  return { P, N, across };
+}
+
+type Standing = ReturnType<typeof standing>;
+/** Kerbs of two roads nearer than this (m) join to one nose. */
+const NOSE = 1.6;
+
 /** S4: raised sidewalks (paving on top, concrete edges) and kerb stones along the roads, lowered at
  * crossings and driveways (data kerbs[].drops). Sidewalks stand 0.15 m above the ground. */
-function sidewalksAndKerbs(o: Out, t: TileData & { kerbs?: Kerb[] }, hAt: Height, L: (k: string) => number) {
+function sidewalksAndKerbs(o: Out, t: TileData, kerbs: Standing, hAt: Height, L: (k: string) => number) {
   const H = 0.15, pave: [number, number, number] = [1, 1, 1], edge = shade(KERB, 0.92);
+  const streets = t.roads.filter((r) => CAR_ROADS.has(r.kind) && !r.bridge && !r.tunnel && r.pts.length > 1).map((r) => { const k = parkingOf(r); return stripOf(r, k.left.w, k.right.w); });
+  const rings = streets.filter((s) => ringOf(s.r));
   for (const sw of t.sidewalks) {
-    if (sw.pts.length < 2 || (sw as { ring?: boolean }).ring) continue;
-    const P = resample(sw.pts), N = normals(P), hw = Math.max(0.8, sw.w / 2);
-    const L1 = P.map((q, i): V3 => { const x = q.p[0] + N[i][0] * hw, y = q.p[1] + N[i][1] * hw; return [x, y, hAt(x, y) + H]; });
-    const R1 = P.map((q, i): V3 => { const x = q.p[0] - N[i][0] * hw, y = q.p[1] - N[i][1] * hw; return [x, y, hAt(x, y) + H]; });
+    if (sw.pts.length < 2 || (sw as { ring?: boolean }).ring || inRoundabout(sw.pts, rings)) continue;
+    const { P, N, across } = clipped(sw.pts, sw.w / 2, streets);
+    const L1 = P.map((q, i): V3 => { const d = across[i]?.[1] ?? 0, x = q.p[0] + N[i][0] * d, y = q.p[1] + N[i][1] * d; return [x, y, hAt(x, y) + H]; });
+    const R1 = P.map((q, i): V3 => { const d = across[i]?.[0] ?? 0, x = q.p[0] + N[i][0] * d, y = q.p[1] + N[i][1] * d; return [x, y, hAt(x, y) + H]; });
     for (let i = 0; i < P.length - 1; i++) {
+      if (!across[i] || !across[i + 1]) continue;
       o.tri(R1[i], R1[i + 1], L1[i + 1], pave, L('paving_behaton')); o.tri(R1[i], L1[i + 1], L1[i], pave, L('paving_behaton'));
       // edges down to the ground (left edge faces left, right edge faces right)
       o.low = true;
@@ -204,9 +258,9 @@ function sidewalksAndKerbs(o: Out, t: TileData & { kerbs?: Kerb[] }, hAt: Height
     }
   }
   // Kerb stones: 0.22 m wide, top 0.17 m above the road edge; dropped to 0.03 m with short ramps at drops.
-  for (const k of t.kerbs ?? []) {
-    if (k.ring || k.pts.length < 2) continue;
-    const drops = k.drops ?? [], paint = kerbPaint(k, t), P = kerbStations(k.pts, paint), N = normals(P);
+  for (const { k, keep } of kerbs) {
+    if (!keep.length) continue;
+    const drops = k.drops ?? [], paint = kerbPaint(k, t), P = kerbStations(k.pts, paint, keep.flat()), N = normals(P);
     const top = (s: number) => {
       let h = 0.17;
       for (const [s0, s1] of drops) { const d = Math.max(s0 - s, s - s1); h = Math.min(h, d <= 0 ? 0.03 : d < 1 ? 0.03 + 0.14 * d : 0.17); }
@@ -214,9 +268,10 @@ function sidewalksAndKerbs(o: Out, t: TileData & { kerbs?: Kerb[] }, hAt: Height
     };
     // The kerb sits on the road edge; its face looks towards the road (right of the line for a left kerb).
     const out = k.side === 'left' ? 1 : -1;
-    const line = (off: number, h: (s: number) => number) => P.map((q, j): V3 => { const x = q.p[0] + N[j][0] * off * out, y = q.p[1] + N[j][1] * off * out; return [x, y, hAt(x, y) + h(q.s)]; });
-    const foot = line(0, () => -0.1), front = line(0, top), back = line(0.22, top);
-    for (let i = 0; i < P.length - 1; i++) stone(o, foot, front, back, i, P[i].s, P[i + 1].s, kerbLayer(paint[Math.min(paint.length - 1, Math.floor((P[i].s + P[i + 1].s) / 2))]));
+    const line = (off: number | number[], h: (s: number) => number) => P.map((q, j): V3 => { const w = typeof off === 'number' ? off : off[j], x = q.p[0] + N[j][0] * w * out, y = q.p[1] + N[j][1] * w * out; return [x, y, hAt(x, y) + h(q.s)]; });
+    const foot = line(0, () => -0.1), front = line(0, top), // Two kerbs back to back with hardly a sidewalk between them, as beside an island: one solid nose up to the middle.
+      back = line(P.map((q, j) => { const d = behind(kerbs, k, q.p, [N[j][0] * out, N[j][1] * out], NOSE); return d < NOSE ? d / 2 : 0.22; }), top);
+    for (let i = 0; i < P.length - 1; i++) if (keep.some(([a, b]) => a < P[i].s + 0.05 && b > P[i + 1].s - 0.05)) stone(o, foot, front, back, i, P[i].s, P[i + 1].s, kerbLayer(paint[Math.min(paint.length - 1, Math.floor((P[i].s + P[i + 1].s) / 2))]));
   }
 }
 
@@ -233,11 +288,11 @@ export function stone(o: Out, foot: V3[], front: V3[], back: V3[], i: number, s0
   o.low = false; o.at = null;
 }
 
-/** Stations every <= 3 m along the kerb, and wherever its paint changes. */
-function kerbStations(pts: XY[], paint: KerbPaint[]) {
+/** Stations every <= 3 m along the kerb, wherever its paint changes and at `cuts`. */
+function kerbStations(pts: XY[], paint: KerbPaint[], cuts: number[]) {
   const P = resample(pts, 3), end = P[P.length - 1].s;
-  for (let m = 1; m < paint.length; m++) {
-    if (paint[m] === paint[m - 1] || m >= end - 0.05) continue;
+  for (const m of [...paint.keys(), ...cuts]) {
+    if (m < 0.05 || m >= end - 0.05 || (paint[m] && paint[m] === paint[m - 1])) continue;
     const i = P.findIndex((q) => q.s > m - 0.05), q = P[i], p = P[i - 1];
     if (!p || Math.abs(q.s - m) < 0.05) continue;
     const u = (m - p.s) / (q.s - p.s);
@@ -255,24 +310,35 @@ function crossingsAndIslands(o: Out, t: TileData & { crossings?: { x: number; y:
     const P = (su: number, sv: number, h: number): V3 => { const x = c.x + u[0] * su + v[0] * sv, y = c.y + u[1] * su + v[1] * sv; return [x, y, top(x, y) + h]; };
     // Paint only: white bars across the road (0.5 m wide, 0.5 m gaps), and stop lines 1 m before signalised ones.
     const paint: [number, number, number] = [0.85, 0.85, 0.82], zl = Math.min(hl, 1.6);
-    const quad = (u0: number, u1: number, v0: number, v1: number) => sheet(o, P, u0, u1, v0, v1, paint, L('flat'));
+    const quad = (u0: number, u1: number, v0: number, v1: number) => sheet(o, P, u0, u1, v0, v1, paint, PAINT_LAYER);
     for (let vv = -hw + 0.4; vv + 0.5 <= hw - 0.3; vv += 1) quad(-zl, zl, vv, vv + 0.5);
     if (c.kind === 'signal') { quad(zl + 1, zl + 1.4, 0, hw - 0.3); quad(-zl - 1.4, -zl - 1, -hw + 0.3, 0); }
   }
-  const seen = new Set<string>();
-  for (const r of t.roads as (typeof t.roads[number] & { roundabout_c?: [number, number, number] })[]) {
-    const rc = r.roundabout_c;
-    if (!rc) continue;
-    const k = `${rc[0].toFixed(1)},${rc[1].toFixed(1)}`;
-    if (seen.has(k)) continue;
-    seen.add(k);
-    const ri = rc[2] - r.w / 2 - 0.3;
-    if (ri < 1.5) continue;
-    const ring: XY[] = Array.from({ length: 24 }, (_, i) => [rc[0] + ri * Math.cos((i / 24) * Math.PI * 2), rc[1] + ri * Math.sin((i / 24) * Math.PI * 2)]);
-    slab(o, { id: `rb${k}`, kind: 'island', ring } as Area, hAt, 0.18, [1, 1, 1], L('grass'));
-    // Painted stones round it, their face to the traffic.
-    const line = (r: number, h: number) => ring.map((_, i): V3 => { const a = (i / 24) * Math.PI * 2, x = rc[0] + r * Math.cos(a), y = rc[1] + r * Math.sin(a); return [x, y, hAt(x, y) + h]; });
-    const foot = line(ri + 0.02, -0.12), front = line(ri + 0.02, 0.2), back = line(ri - 0.2, 0.2), n = Math.max(8, Math.round((2 * Math.PI * ri) / 2) * 2);
-    for (let i = 0; i < 24; i++) stone(o, foot, front, back, i, (n * i) / 24, (n * (i + 1)) / 24, kerbLayer('black'));
+  // Roundabout islands: lawn from the inner edge of each piece of the ring to the middle, on the ground's own slope, with
+  // painted stones round it. It follows the ring as drawn (not a circle: some are drops), piece by piece across tiles.
+  const strips = t.roads.filter((r) => CAR_ROADS.has(r.kind) && r.pts.length > 1).map((r) => stripOf(r, 0, 0));
+  if (strips.some((s) => ringOf(s.r))) join(strips);
+  for (const s of strips) {
+    const c = ringOf(s.r); if (!c) continue;
+    const P = resample(s.r.pts), N = normals(P), off = s.r.w / 2 + 0.02;
+    if (s.from) N[0] = [-s.from.dir[1], s.from.dir[0]]; if (s.to) N[N.length - 1] = [-s.to.dir[1], s.to.dir[0]];
+    if (P.some((q) => Math.hypot(q.p[0] - c[0], q.p[1] - c[1]) < off + 1.5)) continue;
+    const line = (d: number, h: number, k = 0) => P.map((q, i): V3 => {
+      const e = N[i][0] * (c[0] - q.p[0]) + N[i][1] * (c[1] - q.p[1]) >= 0 ? d : -d, x0 = q.p[0] + N[i][0] * e, y0 = q.p[1] + N[i][1] * e, x = x0 + (c[0] - x0) * k, y = y0 + (c[1] - y0) * k;
+      return [x, y, hAt(x, y) + h];
+    });
+    const foot = line(off, -0.12), front = line(off, 0.2), back = line(off + 0.22, 0.2), rim = line(off + 0.2, 0.18), mid: V3 = [c[0], c[1], hAt(c[0], c[1]) + 0.18];
+    const len = P[P.length - 1].s, k = Math.max(2, Math.round(len / 2) * 2) / len;
+    // All of the bigger islands on the aerial have a paved rim, about 1.3 m wide, round the plants.
+    const wide = rim.every((p) => Math.hypot(p[0] - c[0], p[1] - c[1]) > 4.5), bed = wide ? line(off + 1.5, 0.18) : rim, half = bed.map(([x, y]): V3 => { const a = (x + c[0]) / 2, b = (y + c[1]) / 2; return [a, b, hAt(a, b) + 0.18]; });
+    const up = (a: V3, b: V3, d: V3, col = PLANTS, l = L('grass')) => ((b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0]) >= 0 ? o.tri(a, b, d, col, l) : o.tri(a, d, b, col, l));
+    for (let i = 0; i < P.length - 1; i++) {
+      stone(o, foot, front, back, i, P[i].s * k, P[i + 1].s * k, kerbLayer('black'));
+      if (wide) { up(rim[i], rim[i + 1], bed[i + 1], BRICK, L('paving_behaton')); up(rim[i], bed[i + 1], bed[i], BRICK, L('paving_behaton')); }
+      up(bed[i], bed[i + 1], half[i + 1]); up(bed[i], half[i + 1], half[i]); up(half[i], half[i + 1], mid);
+    }
   }
 }
+/** Plants on a roundabout: duller than the lawn of a pitch. */
+const PLANTS: [number, number, number] = [1.1, 0.72, 2.2];
+const ringOf = (r: Road) => (r as Road & { roundabout_c?: [number, number, number] }).roundabout_c;

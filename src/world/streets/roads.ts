@@ -1,13 +1,15 @@
 // Road ribbons for the street shader (streets/material.ts): UV in metres along and across the road, plus what the
-// shader needs to paint markings: class, lanes, one-way, distance to the nearest junction, half width.
+// shader needs to paint markings: class, lanes, one-way, distance to the nearest junction, half width, and where each
+// line starts and stops (lines.ts).
 // Pure: runs in the worker and in node tests. Data frame in, Three.js frame out.
 import { CAR_ROADS } from '../mesher.ts';
 import { rgb } from '../geom.ts';
+import { type OnRoad, type Span, type Strip, blocks, dashes, join, roadLines, stripOf } from './lines.ts';
 import type { Road, XY } from '../types.ts';
 
 type Height = (x: number, y: number) => number;
 
-/** Marking classes: 0 none, 1 residential (dashed centre), 2 tertiary (dashed centre, edge lines),
+/** Marking classes: 0 none, 1 residential and 2 tertiary (dashed centre; none of 40 places on the aerial had edge lines),
  * 3 primary/secondary (double solid centre, edges), 4 trunk/motorway (edges, lane dividers), 5 links (edges). */
 export function markingClass(r: Road): number {
   const k = r.kind;
@@ -53,7 +55,8 @@ export function parkingOf(r: Road): { left: { t: number; w: number }; right: { t
   return { left: side('left'), right: side('right') };
 }
 
-export interface RoadArrays { pos: Float32Array; normal: Float32Array; color: Float32Array; uv: Float32Array; road: Float32Array; road2: Float32Array }
+export interface RoadArrays { pos: Float32Array; normal: Float32Array; color: Float32Array; uv: Float32Array; road: Float32Array; road2: Float32Array;
+  /** Metres to where the left, centre and right lines start (below 0: no line), and the dash count (lines.ts). */ cut: Float32Array }
 
 /** The asphalt stays at least this far above the drawn ground (m), or the ground shows through it in speckles. */
 const CLEAR = 0.05, STEP_M = 4;
@@ -66,11 +69,17 @@ function zAcross(c: number[][], v: number) {
 
 /** `gAt`: the drawn ground (mesher.ts groundFn). A cross-section gets extra points where the ground bulges between its
  * two edges: with edges only, the crown of the street sank under it, and the centre line with it. */
-export function roadRibbons(list: Road[], hAt: Height, gAt: Height = hAt): RoadArrays {
+export function roadRibbons(list: Road[], hAt: Height, gAt: Height = hAt, on: OnRoad = {}): RoadArrays {
   const J = junctionNodes(list);
-  const pos: number[] = [], nor: number[] = [], col: number[] = [], uv: number[] = [], road: number[] = [], road2: number[] = [];
-  for (const r of list) {
-    if (!CAR_ROADS.has(r.kind) || r.tunnel) continue;
+  const pos: number[] = [], nor: number[] = [], col: number[] = [], uv: number[] = [], road: number[] = [], road2: number[] = [], cut: number[] = [];
+  const strips = list.filter((r) => CAR_ROADS.has(r.kind) && !r.tunnel && r.pts.length > 1).map((r): Strip => {
+    const pk = parkingOf(r);
+    return stripOf(r, pk.left.w, pk.right.w);
+  });
+  join(strips);
+  const things = blocks(on, list);
+  for (const me of strips) {
+    const r = me.r;
     const pts: XY[] = [], dz: number[] = [];
     // S9 bridges: the deck height (data deck.z_cm per point) instead of the terrain, eased in at the ends.
     const deck = r.bridge && (r as Road & { deck?: { z_cm?: number[] } }).deck?.z_cm;
@@ -86,8 +95,7 @@ export function roadRibbons(list: Road[], hAt: Height, gAt: Height = hAt): RoadA
     // Parking strips beside the carriageway (data parking.left/right, 2026-12-16): the ribbon reaches the asphalt edge.
     const pk = parkingOf(r), eL = hw + pk.left.w, eR = hw + pk.right.w, pcode = pk.left.t * 4 + pk.right.t;
     const cls = markingClass(r), lanes = lanesOf(r), one = r.oneway ? 1 : 0;
-    // Start the dash pattern from the road's position in the world so pieces cut at tile edges line up.
-    let u = Math.hypot(r.pts[0][0], r.pts[0][1]) % 9;
+    let u = 0;
     const at = (p: XY, nx: number, ny: number, u: number, dzi: number) => {
       let jd = 999;
       for (const q of J) jd = Math.min(jd, Math.hypot(q[0] - p[0], q[1] - p[1]));
@@ -109,7 +117,8 @@ export function roadRibbons(list: Road[], hAt: Height, gAt: Height = hAt): RoadA
     let rows = pts.map((p, i) => {
       if (i) u += Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]);
       const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-      return at(p, -(b[1] - a[1]) / len, (b[0] - a[0]) / len, u, dz[i]);
+      const j = i === 0 ? me.from : i === pts.length - 1 ? me.to : undefined; // two roads that carry on meet edge to edge
+      return j ? at(p, -j.dir[1], j.dir[0], u, dz[i]) : at(p, -(b[1] - a[1]) / len, (b[0] - a[0]) / len, u, dz[i]);
     });
     // The same between two cross-sections: one more in the middle where the ground comes too close.
     if (!deck) for (let pass = 0; pass < 3; pass++) rows = rows.flatMap((A, i) => {
@@ -123,12 +132,43 @@ export function roadRibbons(list: Road[], hAt: Height, gAt: Height = hAt): RoadA
       }
       return [A];
     });
-    const vert = (p: number[], uu: number, v: number, jd: number, n: number[]) => {
+    // Lines: where they show, on the ribbon as drawn. One more cross-section where a piece needs two ends within one step.
+    const len = u, seg = (q: number) => { let i = 0; while (i < rows.length - 2 && rows[i + 1].u <= q) i++; return i; };
+    const point = (q: number, v: number): XY => { const i = seg(q), A = rows[i], B = rows[i + 1], f = (q - A.u) / (B.u - A.u || 1); return [(A.p[0] + A.nx * v) * (1 - f) + (B.p[0] + B.nx * v) * f, (A.p[1] + A.ny * v) * (1 - f) + (B.p[1] + B.ny * v) * f]; };
+    const side = (w: number) => (cls >= 3 || w || lanes > 2 ? [hw - 0.35, ...(w ? [hw + w * 0.6] : [])] : []);
+    const ln = roadLines(me, strips, cls || pcode ? things : [], len, point, { left: side(pk.left.w), right: side(pk.right.w).map((v) => -v) });
+    const slice = (q: number) => {
+      const i = seg(q), A = rows[i], B = rows[i + 1], f = (q - A.u) / (B.u - A.u || 1); if (Math.min(q - A.u, B.u - q) < 0.02) return;
+      const nx = A.nx * (1 - f) + B.nx * f, ny = A.ny * (1 - f) + B.ny * f, l = Math.hypot(nx, ny) || 1, mix = (a: number, b: number) => a * (1 - f) + b * f;
+      rows.splice(i + 1, 0, at([mix(A.p[0], B.p[0]), mix(A.p[1], B.p[1])], nx / l, ny / l, q, deck ? mix(dz[i], dz[i + 1]) : 0)); if (deck) dz.splice(i + 1, 0, mix(dz[i], dz[i + 1]));
+    };
+    for (const [a, b] of ln.hidden) { slice(a); slice(b); }
+    for (const l of [ln.left, ln.centre, ln.right]) {
+      const ends = l.flat().filter((q) => q > 0.02 && q < len - 0.02);
+      for (let i = 1; i < ends.length; i++) if (seg(ends[i]) === seg(ends[i - 1])) slice((ends[i] + ends[i - 1]) / 2);
+    }
+    const steps = ln.centre.map((s) => dashes(s, len, [!!me.from || r.nodes?.[0] === null, !!me.to || r.nodes?.[r.nodes.length - 1] === null]));
+    /** Metres to the end of the line's piece at both ends of a step: the shader's straight line through them is 0 at the end. */
+    const reach = (l: Span[], a: number, b: number): [number, number] => {
+      for (const [p, q] of l) { if (q <= a + 0.01 || p >= b - 0.01) continue; if (p > a + 0.01) return [a - p, b - p]; if (q < b - 0.01) return [q - a, q - b]; return [9, 9]; }
+      return [-9, -9];
+    };
+    // Where the road that carries on is narrower, the edge lines close in on it over the last 12 m.
+    const slim = (j: Strip['from'], d: number) => (j && !pcode && cls >= 3 && j.with.r.w < r.w ? ((r.w - j.with.r.w) / 2) * Math.max(0, 1 - d / 12) : 0);
+    let c0 = [0, 0, 0, 0], c1 = c0;
+    const vert = (p: number[], uu: number, v: number, jd: number, n: number[], c4: number[]) => {
       pos.push(p[0], p[2], -p[1]); nor.push(n[0], n[1], n[2]); col.push(c[0], c[1], c[2]);
-      uv.push(uu, v); road.push(cls, lanes, one, jd); road2.push(hw, pcode);
+      uv.push(uu, v); road.push(cls, lanes, one, jd); road2.push(hw - slim(me.from, uu) - slim(me.to, len - uu), pcode); cut.push(c4[0], c4[1], c4[2], c4[3]);
     };
     for (let i = 0; i < rows.length - 1; i++) {
-      const A = rows[i], B = rows[i + 1];
+      const A = rows[i], B = rows[i + 1], mid = (A.u + B.u) / 2;
+      if (ln.hidden.some(([a, b]) => mid > a && mid < b)) continue;
+      const [l0, l1] = reach(ln.left, A.u, B.u), [m0, m1] = reach(ln.centre, A.u, B.u), [r0, r1] = reach(ln.right, A.u, B.u);
+      // The dashes of the piece this step lies in, else of the nearest one (lane lines run on where the centre stops).
+      let best = 0, bd = Infinity;
+      ln.centre.forEach(([a, b], k) => { const d = Math.max(a - B.u + 0.01, A.u + 0.01 - b, 0); if (d < bd) { bd = d; best = k; } });
+      const count = steps[best] ?? ((q: number) => q / 4.7);
+      c0 = [l0, m0, r0, count(A.u)]; c1 = [l1, m1, r1, count(B.u)];
       // Strip between the two cross-sections, stepping along whichever is behind; normals per triangle (Three.js frame).
       type P = [number[], (typeof rows)[number]];
       const tri = (list: P[]) => {
@@ -136,7 +176,7 @@ export function roadRibbons(list: Road[], hAt: Height, gAt: Height = hAt): RoadA
         let [x, y, z] = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], [x2, y2, z2] = [cc[0] - a[0], cc[1] - a[1], cc[2] - a[2]];
         const up = x * y2 - y * x2, s = up >= 0 ? 1 : -1, n = [(y * z2 - z * y2) * s, up * s, -(z * x2 - x * z2) * s], l = Math.hypot(n[0], n[1], n[2]);
         if (l < 1e-9) return;
-        for (const [q, row] of up >= 0 ? list : [list[0], list[2], list[1]]) vert(q, row.u, q[3], row.jd, n.map((c) => c / l));
+        for (const [q, row] of up >= 0 ? list : [list[0], list[2], list[1]]) vert(q, row.u, q[3], row.jd, n.map((c) => c / l), row === A ? c0 : c1);
       };
       for (let i = 0, j = 0; i < A.cross.length - 1 || j < B.cross.length - 1;) {
         const p: P = [A.cross[i], A], q: P = [B.cross[j], B], pn = A.cross[i + 1], qn = B.cross[j + 1];
@@ -149,7 +189,7 @@ export function roadRibbons(list: Road[], hAt: Height, gAt: Height = hAt): RoadA
           const p1 = [a[0], a[1], z0a], p2 = [b[0], b[1], z0b], p3 = [b[0], b[1], z1b], p4 = [a[0], a[1], z1a];
           const ex = p2[0] - p1[0], ey = p2[1] - p1[1], el = Math.hypot(ex, ey) || 1, nx = ey / el, ny = -ex / el; // horizontal normal
           for (const [tri, sgn] of [[[p1, p2, p3, p1, p3, p4], 1], [[p1, p3, p2, p1, p4, p3], -1]] as [number[][], number][])
-            for (const q of tri) { pos.push(q[0], q[2], -q[1]); nor.push(nx * sgn, 0, -ny * sgn); col.push(c[0], c[1], c[2]); uv.push(0, 0); road.push(0, 1, 0, 999); road2.push(hw, 0); }
+            for (const q of tri) { pos.push(q[0], q[2], -q[1]); nor.push(nx * sgn, 0, -ny * sgn); col.push(c[0], c[1], c[2]); uv.push(0, 0); road.push(0, 1, 0, 999); road2.push(hw, 0); cut.push(-9, -9, -9, 0); }
         };
         for (const [P, Q] of [[A.L, B.L], [B.R, A.R]] as [number[], number[]][]) { wall(P, Q, P[2], P[2] + 0.9, Q[2], Q[2] + 0.9); wall(Q, P, Q[2] - 0.8, Q[2], P[2] - 0.8, P[2]); }
         c[0] = save[0]; c[1] = save[1]; c[2] = save[2]; void cls0;
@@ -157,7 +197,7 @@ export function roadRibbons(list: Road[], hAt: Height, gAt: Height = hAt): RoadA
     }
   }
   const f = (a: number[]) => new Float32Array(a);
-  return { pos: f(pos), normal: f(nor), color: f(col), uv: f(uv), road: f(road), road2: f(road2) };
+  return { pos: f(pos), normal: f(nor), color: f(col), uv: f(uv), road: f(road), road2: f(road2), cut: f(cut) };
 }
 
 /** Height of the asphalt at a point (the top one where roads overlap), or null off the road: paint, bumps and islands lie on it. */
@@ -184,4 +224,4 @@ export function roadTop(a: RoadArrays): (x: number, y: number) => number | null 
   };
 }
 
-export const roadTransfer = (a: RoadArrays) => [a.pos.buffer, a.normal.buffer, a.color.buffer, a.uv.buffer, a.road.buffer, a.road2.buffer];
+export const roadTransfer = (a: RoadArrays) => [a.pos.buffer, a.normal.buffer, a.color.buffer, a.uv.buffer, a.road.buffer, a.road2.buffer, a.cut.buffer];
