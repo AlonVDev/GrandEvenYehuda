@@ -31,7 +31,7 @@ def asphalt(r):
     for side, sgn in (("left", 1), ("right", -1)):
         p = (r.get("parking") or {}).get(side)
         if p and p.get("type") not in (None, "none") and p.get("width_m", 0) > 0:
-            try: g = g.union(ls.offset_curve(sgn * (r["w"] / 2 + p["width_m"] / 2)).buffer(p["width_m"] / 2, cap_style=2))
+            try: o = 0.05; g = g.union(ls.offset_curve(sgn * (r["w"] / 2 + p["width_m"] / 2 - o / 2)).buffer((p["width_m"] + o) / 2, cap_style=2))      # 5 cm over the lane: strips that only touch it left hairline gaps, and unions of many roads lost area there
             except Exception: pass
     return g
 

@@ -516,8 +516,8 @@
    "iy": -1,
    "file": "c_-1_-1.json",
    "bytes": 163801,
-   "gzip_bytes": 29121,
-   "sha1": "4aead1e9ba5d",
+   "gzip_bytes": 29119,
+   "sha1": "68a8235f8980",
    "counts": {
     "roads": 29,
     "sidewalks": 54,
@@ -537,8 +537,8 @@
    "iy": 0,
    "file": "c_-1_0.json",
    "bytes": 130060,
-   "gzip_bytes": 23298,
-   "sha1": "f8e6a5260e94",
+   "gzip_bytes": 23297,
+   "sha1": "8c61727883c1",
    "counts": {
     "roads": 17,
     "sidewalks": 36,
@@ -558,8 +558,8 @@
    "iy": -1,
    "file": "c_0_-1.json",
    "bytes": 152544,
-   "gzip_bytes": 31186,
-   "sha1": "cc738614137d",
+   "gzip_bytes": 31187,
+   "sha1": "d7e93e0badba",
    "counts": {
     "roads": 40,
     "sidewalks": 44,
