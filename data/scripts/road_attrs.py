@@ -28,8 +28,8 @@ def lanes_rule(r):
     n = w / 3.4
     return max(1, round(n)) if r.get("oneway") else 2 * max(1, round(n / 2))
 
-def find_roundabouts():
-    G = json.load(open(L.CH + "/roads_graph.json")); by = collections.defaultdict(list); nodeways = collections.defaultdict(set)
+def find_roundabouts(path=None):
+    G = json.load(open(path or L.CH + "/roads_graph.json")); by = collections.defaultdict(list); nodeways = collections.defaultdict(set)
     for e in G["edges"]:
         by[e["way"]].append(e); nodeways[e["a"]].add(e["way"]); nodeways[e["b"]].add(e["way"])
     out = {}
@@ -58,7 +58,8 @@ def main():
             if r.get("surface") and r.get("surface_src") != "rule": r["surface_src"] = "osm"
             else:
                 r["surface"] = "asphalt" if r["kind"] in CAR else SURF.get(r["kind"], "compacted"); r["surface_src"] = "rule"
-            if r["kind"] in CAR and not r.get("tunnel"):
+            if "sidewalk_sides" in r and r.get("pos"): stat["sidewalk sides from the base"] += 1      # apply_alignment.py brought them from the original map
+            elif r["kind"] in CAR and not r.get("tunnel"):
                 ls = LineString(r["pts"]); sides = {}
                 off = r["w"] / 2 + GAP + SW / 2
                 for name, sgn in (("left", 1), ("right", -1)):

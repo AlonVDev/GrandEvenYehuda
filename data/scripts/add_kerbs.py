@@ -38,7 +38,7 @@ def main():
                     for c in cross:
                         if c["road"] != way: continue
                         q = Point(c["x"], c["y"])
-                        if piece.distance(q) > L.edge_off(r, side) + 1.2: continue
+                        if piece.distance(q) > max(L.edge_off(r, side), c["road_w"] / 2) + 1.2: continue
                         s = piece.project(q); drops.append([rnd(max(0, s - 1.75)), rnd(min(piece.length, s + 1.75)), "crossing"])
                     drops.sort()
                     rec = {"id": f"{r['id']}{side[0]}{k}", "road": r["id"], "side": side, "pts": [[rnd(x), rnd(y)] for x, y in piece.coords], "drops": drops}

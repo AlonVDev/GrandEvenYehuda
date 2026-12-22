@@ -14,7 +14,7 @@ Neighbourhood comes from the named residential landuse areas (אבן יהודה,
 import collections, hashlib, json, os, sys
 from shapely.geometry import Point, Polygon
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import tilelib as L
+import tilelib as L, basemap as BM
 
 START = (850.0, 195.0)
 CREAM = [("#F3EEE2", .28), ("#EBE2CC", .27), ("#E6DAC0", .2), ("#F7F5EE", .15), ("#DDD0B6", .10)]       # plaster, light to sand
@@ -36,12 +36,12 @@ def pick(table, s, salt):
     return table[-1][0]
 
 def main():
-    idx = L.load_index(); tiles = L.load_tiles(idx); stat = collections.Counter(); chg = {}
+    idx = L.load_index(); tiles = L.load_tiles(idx); stat = collections.Counter(); chg = {}; R0 = BM.rings() if BM.exists() else {}
     for k, T in tiles.items():
         hoods = [(Polygon(a["ring"]), a["name"]) for a in T["areas"] if a["kind"] == "residential" and a.get("name") and not a.get("ring_zone")]
         for b in T["buildings"]:
             if b.get("roof_src") in ("osm", "photo") or b.get("color_src") in ("osm", "photo") or (b.get("color") and b.get("color_src") != "rule"): continue
-            c = Polygon(b["ring"]).centroid; bid = b["id"]; area = Polygon(b["ring"]).area; hr = b.get("height_rule", ""); t = b["type"]
+            P0 = Polygon(R0.get(b["id"], b["ring"])); c = P0.centroid; bid = b["id"]; area = P0.area; hr = b.get("height_rule", ""); t = b["type"]
             name = next((n for pg, n in sorted(hoods, key=lambda h: h[0].area) if pg.contains(c)), "אבן יהודה")
             hood = "hadassim" if name == "הדסים" else "bnei_dror" if name == "בני דרור" else "main"
             core = hood == "main" and ((c.x - START[0]) ** 2 + (c.y - START[1]) ** 2) ** .5 < 500

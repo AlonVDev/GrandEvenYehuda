@@ -1,5 +1,5 @@
 """Shared helpers of the observation scripts (obs_*.py). Read-only on the game data, no network. Coordinates: the local frame AS SEEN on the aerial = tile georeferencing only, no shift.
-The game's current geometry plus SHIFT (-0.75 E, -1.25 N) lands on the image (roof_from_aerial.SHIFT), so game frame = aerial frame - SHIFT."""
+The game's current geometry plus SHIFT (-0.25 E, -0.24 N; -0.75, -1.25 before the map correction) lands on the image (roof_from_aerial.SHIFT), so game frame = aerial frame - SHIFT."""
 import glob, json, math, os, sys
 import numpy as np
 from PIL import Image

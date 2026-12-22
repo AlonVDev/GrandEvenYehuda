@@ -52,7 +52,10 @@ def main():
     fp = [Polygon(b["ring"], b.get("holes") or []).buffer(0) for _, b in B]
     surf = unary_union([L.asphalt(r) if r["kind"] not in ("pedestrian", "footway", "cycleway", "steps") else LineString(r["pts"]).buffer(r["w"] / 2) for T in tiles.values() for r in T["roads"] if r["kind"] in CARW] +
                        [LineString(r["pts"]).buffer(r["w"] / 2) for T in tiles.values() for r in T["sidewalks"]])
-    surf_t = STRtree(polys_of(surf)); sb = surf.boundary
+    x0, y0, x1, y1 = surf.bounds; C = 64.0      # the surface in 64 m pieces and its edge in short segments: asking the whole town per plot took minutes
+    pieces = [q for q in (shapely.clip_by_rect(surf, x, y, x + C, y + C) for x in np.arange(x0, x1, C) for y in np.arange(y0, y1, C)) if not q.is_empty]; surf_t = STRtree(pieces)
+    near_surf = lambda g: unary_union([pieces[j] for j in surf_t.query(g)])
+    segs = [np.stack([c[:-1], c[1:]], 1) for l in shapely.get_parts(surf.boundary) for c in [shapely.get_coordinates(l)]]; sb = STRtree(shapely.linestrings(np.concatenate(segs)))
     sites, owner = [], []
     for i, p in enumerate(fp):
         ring = p.exterior
@@ -69,7 +72,7 @@ def main():
         cell = unary_union(cell_of[i]).intersection(p.buffer(CAP))
         for j in bt.query(cell):
             if j != i: cell = cell.difference(fp[j])
-        cell = cell.difference(surf)
+        cell = cell.difference(near_surf(cell))
         cell = unary_union([x for x in polys_of(cell) if x.intersects(p.buffer(0.5))] + [p])
         g = cell.buffer(-0.4).buffer(0.8).buffer(-0.4)           # drop slivers and spikes
         g = unary_union([g, p]) if not g.is_empty else p
@@ -82,7 +85,7 @@ def main():
         tags = []; co = list(g.exterior.coords)[:-1]
         for a in range(len(co)):
             s = LineString([co[a], co[(a + 1) % len(co)]]); m = s.interpolate(0.5, normalized=True)
-            if sb.distance(m) <= NEAR: tag = "street"
+            if len(sb.query(m, predicate="dwithin", distance=NEAR)): tag = "street"
             elif any(plots[o].distance(m) <= NEAR for o in others): tag = "side"
             else: tag = "back"
             tags.append(tag); tagcount[tag] += 1
@@ -90,7 +93,8 @@ def main():
         rec = {"id": B[i][1]["id"], "ring": [[rnd(x), rnd(y)] for x, y in co], "edges": tags, "area_m2": round(g.area)}
         if g.interiors: rec["holes"] = [[[rnd(x), rnd(y)] for x, y in list(h.coords)[:-1]] for h in g.interiors]
         out[B[i][0]].append(rec)
-        if g.intersection(surf).area > 1.0 + fp[i].intersection(surf).area: bad_road += 1
+        ns = near_surf(g)
+        if g.intersection(ns).area > 1.0 + fp[i].intersection(ns).area: bad_road += 1
         if any(g.intersection(fp[j]).area > 0.5 for j in bt.query(g) if j != i): bad_bld += 1
         overlap += sum(1 for o in others if g.intersection(plots[o]).area > 2.0)
     for k, T in tiles.items(): T["plots"] = out.get(k, [])

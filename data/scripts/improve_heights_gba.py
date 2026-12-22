@@ -15,7 +15,7 @@ import numpy as np
 from shapely.geometry import Polygon
 from shapely.strtree import STRtree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import tilelib as L
+import tilelib as L, basemap as BM
 
 STEP, Z, MIN_NB, RADIUS, MIN_IOU = 3.0, 1.2, 8, 250.0, 0.5
 LOCK_RULES = ("block", "district_block", "by_type", "photo_facts")
@@ -32,7 +32,7 @@ def main():
         for b in T["buildings"]:
             if b.get("height_src") == "guess+gba": b["h"] = round(b["h"] - b.pop("gba_nudge", 0), 1); b["height_src"] = "guess"; b["height_rule"] = b["height_rule"].split(" +gba")[0]; [b.pop(x, None) for x in ("gba_h", "gba_iou")]
             B.append(b)
-    pol = [Polygon(b["ring"]) for b in B]
+    R0 = BM.rings() if BM.exists() else {}; pol = [Polygon(R0.get(b["id"], b["ring"])) for b in B]
     match = {}
     for i, p in enumerate(pol):
         best = (0.0, None)

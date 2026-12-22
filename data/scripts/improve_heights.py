@@ -17,7 +17,7 @@ import numpy as np
 from shapely.geometry import Point, Polygon
 from shapely.strtree import STRtree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import tilelib as L
+import tilelib as L, basemap as BM
 
 PARAM = json.load(open(L.D + "/config/params.json"))
 FACTS = json.load(open(L.D + "/config/photo_facts.json"))
@@ -25,6 +25,11 @@ BY_TYPE = PARAM["height_guess"]["by_type"]
 # types that name a use: keep the type table (apartments/residential get floors below)
 KEEP_TYPES = {"school", "kindergarten", "college", "synagogue", "train_station", "sports_hall", "civic", "greenhouse", "roof",
               "garage", "garages", "shed", "carport", "hut", "retail", "commercial", "office", "industrial", "warehouse"}
+
+USE = {}      # building id -> type for the height table, from the use in its spec (kind, src fact)
+for _f in glob.glob(L.D + "/specs/*.json"):
+    _s = json.load(open(_f)); _k = _s.get("kind") or {}
+    if _k.get("src") == "fact" and _k.get("v") in ("school", "public"): USE[_s["id"]] = {"school": "school", "public": "civic"}[_k["v"]]
 
 def hid(s): return int(hashlib.md5(str(s).encode()).hexdigest()[:8], 16)
 def unit(s, salt=""): return (hid(str(s) + salt) % 10000) / 10000.0      # deterministic in [0, 1)
@@ -36,7 +41,8 @@ def main():
     B = []   # (tile key, building)
     for k, T in tiles.items():
         for b in T["buildings"]: B.append((k, b))
-    polys = [Polygon(b["ring"]) for _, b in B]; tree = STRtree(polys)
+    R0 = BM.rings() if BM.exists() else {}      # original outlines: moving a house must not change its guessed height
+    polys = [Polygon(R0.get(b["id"], b["ring"])) for _, b in B]; tree = STRtree(polys)
     area = np.array([p.area for p in polys])
     rect = np.array([a / max(p.minimum_rotated_rectangle.area, 1e-6) for a, p in zip(area, polys)])
     cen = [p.centroid for p in polys]
@@ -67,6 +73,8 @@ def main():
             b["h"], b["height_src"], b["height_conf"] = F["v"], F.get("src", "photo"), F["conf"]
             if F.get("unc_m") is not None: b["height_unc_m"] = F["unc_m"]
             b["height_rule"] = "measured from photo (data/measurements)" if F.get("src") == "measured" else "photo_facts hand estimate"; stat["photo"] += 1; continue
+        if b.get("height_rule", "").startswith("read with the outline"): stat["added building"] += 1; continue
+        if t not in KEEP_TYPES and bid in USE: t = USE[bid]      # a public use known from the council programme beats the house and block rules
         u = unit(bid)
         if t in ("apartments", "residential"):
             f = 4 if a < 500 else 5; rule = "by_type: apartments 4-5 floors"

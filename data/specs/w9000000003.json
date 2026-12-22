@@ -52,7 +52,7 @@
    },
    "floors": {
     "v": 1,
-    "src": "photo",
+    "src": "aerial",
     "conf": "guess",
     "refs": [
      "a1"
@@ -61,7 +61,7 @@
    },
    "floor_height_m": {
     "v": 0.6,
-    "src": "photo",
+    "src": "aerial",
     "conf": "guess",
     "refs": [
      "a1"
@@ -70,7 +70,7 @@
    },
    "base_m": {
     "v": 0.0,
-    "src": "photo",
+    "src": "aerial",
     "conf": "guess",
     "refs": [
      "a1"
@@ -79,7 +79,7 @@
    "pilotis": {
     "present": {
      "v": true,
-     "src": "photo",
+     "src": "aerial",
      "conf": "guess",
      "refs": [
       "a1"
@@ -88,7 +88,7 @@
     },
     "height_m": {
      "v": 6.0,
-     "src": "photo",
+     "src": "aerial",
      "conf": "guess",
      "refs": [
       "a1"
@@ -99,7 +99,7 @@
    "roof": {
     "form": {
      "v": "gabled",
-     "src": "photo",
+     "src": "aerial",
      "conf": "inferred",
      "refs": [
       "a1"
@@ -108,7 +108,7 @@
     },
     "pitch_deg": {
      "v": 7,
-     "src": "photo",
+     "src": "aerial",
      "conf": "guess",
      "refs": [
       "a1"
@@ -116,7 +116,7 @@
     },
     "material": {
      "v": "metal",
-     "src": "photo",
+     "src": "aerial",
      "conf": "inferred",
      "refs": [
       "a1"
@@ -124,7 +124,7 @@
     },
     "colour": {
      "v": "#B9B8B6",
-     "src": "photo",
+     "src": "aerial",
      "conf": "inferred",
      "refs": [
       "a1"
@@ -133,7 +133,7 @@
     },
     "overhang_m": {
      "v": 0.3,
-     "src": "photo",
+     "src": "aerial",
      "conf": "guess",
      "refs": [
       "a1"
@@ -167,7 +167,7 @@
  "roof_equipment": {
   "solar_heaters": {
    "v": 0,
-   "src": "photo",
+   "src": "aerial",
    "conf": "inferred",
    "refs": [
     "a1"
@@ -176,7 +176,7 @@
   },
   "pv_panels": {
    "v": false,
-   "src": "photo",
+   "src": "aerial",
    "conf": "inferred",
    "refs": [
     "a1"

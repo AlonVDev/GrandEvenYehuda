@@ -230,7 +230,7 @@
     },
     "colour": {
      "v": "#AFA99C",
-     "src": "photo",
+     "src": "aerial",
      "conf": "inferred",
      "refs": [
       "a1"
@@ -288,7 +288,7 @@
    },
    "floors": {
     "v": 1,
-    "src": "photo",
+    "src": "aerial",
     "conf": "inferred",
     "refs": [
      "a1"
@@ -297,7 +297,7 @@
    },
    "floor_height_m": {
     "v": 1.8,
-    "src": "photo",
+    "src": "aerial",
     "conf": "guess",
     "refs": [
      "a1"
@@ -340,7 +340,7 @@
    },
    "floors": {
     "v": 1,
-    "src": "photo",
+    "src": "aerial",
     "conf": "inferred",
     "refs": [
      "a1"
@@ -349,7 +349,7 @@
    },
    "floor_height_m": {
     "v": 1.8,
-    "src": "photo",
+    "src": "aerial",
     "conf": "guess",
     "refs": [
      "a1"

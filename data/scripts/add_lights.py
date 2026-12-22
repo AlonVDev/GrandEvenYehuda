@@ -34,7 +34,7 @@ def main():
             if r["kind"] in LOW or r["kind"] in HIGH: offs.setdefault(r["id"].split("_p")[0], {1: L.edge_off(r, "left") + 0.5, -1: L.edge_off(r, "right") + 0.5})
     junc = STRtree([Polygon(j["ring"]).buffer(2.0) for T in tiles.values() for j in T["junctions"]])
     jp = [Polygon(j["ring"]).buffer(2.0) for T in tiles.values() for j in T["junctions"]]
-    cross = [(c["x"], c["y"]) for T in tiles.values() for c in T["crossings"]]
+    cross = L.crossing_points(tiles)
     gates = [(p["gate"]["x"], p["gate"]["y"]) for T in tiles.values() for p in T["plots"] if p.get("gate")]
     trees = [(t[0], t[1]) for T in tiles.values() for t in (T.get("trees_v2") or [])]
     blds = [Polygon(b["ring"]).buffer(1.0) for T in tiles.values() for b in T["buildings"]]

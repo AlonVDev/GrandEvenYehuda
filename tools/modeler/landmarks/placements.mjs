@@ -12,14 +12,17 @@ function facade(a, b, inward) {
   return { at: (s, o) => r1(add(add(a, e, s), out, o)), yaw: Math.round(ang(e)) };
 }
 
-// Council (w1083211542): front part, south facade = (753.7,128.2) -> (763.1,124.4); outward = south-south-west.
-const cf = facade([753.7, 128.2], [763.1, 124.4], true);
-const ce = facade([763.1, 124.4], [768.3, 137.4], true);  // east wall of the front block
-// Synagogue (w1083704087): arcade NNE face (794.5,228.8) -> (780.6,237.5).
-const sf = facade([794.5, 228.8], [780.6, 237.5], true);
-// Guard house (w1087141032): main cube, street (south) face (136.2,386.9) -> (142.7,387.4); west wall (135.7,393.4) -> (136.2,386.9).
-const gs = facade([136.2, 386.9], [142.7, 387.4], true);
-const gw = facade([135.7, 393.4], [136.2, 386.9], true);
+// Corners below are read on the 2026 aerial (same numbers as the rings in data/specs/<id>.json, "frame": "aerial_true"); G = the picture's own offset (data/scripts/basemap.py PAR).
+const G = ([x, y]) => [x + 0.25, y + 0.24];
+// Council (w1083211542): front part, south facade; east wall of the front block; crest on the south edge of the roof box.
+const cf = facade(G([752.6, 125.6]), G([761.2, 121.7]), true);
+const ce = facade(G([761.2, 121.7]), G([764.0, 126.6]), true);
+const cb = facade(G([759.0, 138.3]), G([763.5, 136.2]), true);
+// Synagogue (w1083704087): outer face of the arcade, on the south-west side.
+const sf = facade(G([772.4, 224.6]), G([783.9, 215.9]), true);
+// Guard house (w9000000001; w1087141032 is another house): balcony face (south-east, along the road) and south-west wall.
+const gs = facade(G([153.1, 392.9]), G([155.8, 398.3]), true);
+const gw = facade(G([147.7, 395.6]), G([153.1, 392.9]), true);
 
 export const LANDMARKS = {
   w1083211542: {
@@ -28,23 +31,23 @@ export const LANDMARKS = {
       { part: 'flagpole_roof_il', x: cf.at(0.6, -0.5)[0], y: cf.at(0.6, -0.5)[1], yawDeg: cf.yaw, on: 'roof', roofPart: 'front' },
       { part: 'flagpole_roof_council', x: cf.at(9.5, -0.5)[0], y: cf.at(9.5, -0.5)[1], yawDeg: cf.yaw, on: 'roof', roofPart: 'front' },
       { part: 'flagpole_ground_il', x: cf.at(0.8, 3.0)[0], y: cf.at(0.8, 3.0)[1], yawDeg: cf.yaw, on: 'ground' },
-      { part: 'crest_disc', x: 761.3, y: 132.4, yawDeg: cf.yaw, on: 'roof', roofPart: 'roof_box' },
-      ...[0.3, 0.55, 0.8].map((t) => { const p = ce.at(t * 14, -0.4); return { part: 'antenna', x: p[0], y: p[1], yawDeg: ce.yaw, on: 'roof', roofPart: 'front' }; }),
+      { part: 'crest_disc', x: cb.at(2.5, -0.4)[0], y: cb.at(2.5, -0.4)[1], yawDeg: cb.yaw, on: 'roof', roofPart: 'roof_box' },
+      ...[0.3, 0.55, 0.8].map((t) => { const p = ce.at(t * 5.6, -0.4); return { part: 'antenna', x: p[0], y: p[1], yawDeg: ce.yaw, on: 'roof', roofPart: 'front' }; }),
       { part: 'pergola_wood', x: cf.at(12.5, 1.0)[0], y: cf.at(12.5, 1.0)[1], yawDeg: cf.yaw, on: 'ground' },
     ],
   },
   w1083704087: {
-    label: 'Main synagogue', basedOn: 'Commons synagogue photo 1 (2021): tall wire Hanukkah menorah left (east) of the arcade, white slatted pergola in the forecourt; spec w1083704087',
+    label: 'Main synagogue', basedOn: 'Commons synagogue photo 1 (2021): tall wire Hanukkah menorah left of the arcade (seen from in front), white slatted pergola in the forecourt; spec w1083704087',
     items: [
       { part: 'menorah', x: sf.at(-2.5, -2.0)[0], y: sf.at(-2.5, -2.0)[1], yawDeg: sf.yaw, on: 'ground' },
       { part: 'pergola_slatted', x: sf.at(-1.0, 4.0)[0], y: sf.at(-1.0, 4.0)[1], yawDeg: sf.yaw, on: 'ground' },
     ],
   },
-  w1087141032: {
-    label: 'Guard house (Beit HaShomer)', basedOn: 'Commons guard house photos 1-5 (2021): eave of battens and fibre-cement sheets hanging on the left (west) side, sagging chain-link fence along the pavement; spec w1087141032',
+  w9000000001: {
+    label: 'Guard house (Beit HaShomer)', basedOn: 'Commons guard house photos 1-5 (2021): eave of battens and fibre-cement sheets hanging on the left side (seen from the road), sagging chain-link fence along the pavement; spec w9000000001',
     items: [
-      { part: 'eave_battens', x: gw.at(3.25, 0)[0], y: gw.at(3.25, 0)[1], yawDeg: gw.yaw, on: 'roof', roofPart: 'main' },
-      ...[-1, 0, 1, 2, 3].map((k) => { const p = gs.at(3.25 + k * 2.5, 3.0); return { part: 'chain_link', x: p[0], y: p[1], yawDeg: gs.yaw, on: 'ground' }; }),
+      { part: 'eave_battens', x: gw.at(3, 0)[0], y: gw.at(3, 0)[1], yawDeg: gw.yaw, on: 'roof', roofPart: 'main' },
+      ...[-1, 0, 1, 2, 3].map((k) => { const p = gs.at(3 + k * 2.5, 3.0); return { part: 'chain_link', x: p[0], y: p[1], yawDeg: gs.yaw, on: 'ground' }; }),
     ],
   },
 };

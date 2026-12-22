@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Which zoom-20 orthophoto tiles to capture: only tiles that hold buildings (footprint moved by the measured pilot shift, buffered 3 m), band A and D buildings
+"""Which zoom-20 orthophoto tiles to capture: only tiles that hold buildings (footprint moved by the picture's own offset, buffered 3 m), band A and D buildings
 (reports/building_priority.csv) first, then the rest in priority order. Writes raw/govmap/targets.json: {z, tiles:[[x,y],..] in capture order, itm:[a,b,c, d,e,f]} where
 ITM = (a*tx + b*ty + c, d*tx + e*ty + f) for a tile-coordinate point (tx, ty) (affine fit, error below 0.1 m over the town). No network."""
 import csv, json, math, os
@@ -8,7 +8,7 @@ from pyproj import Transformer
 from shapely.geometry import Polygon, box
 from shapely.affinity import translate
 D = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-Z = 20; SHIFT = (-0.75, -1.25)
+Z = 20; SHIFT = (-0.25, -0.24)
 O = json.load(open(D + "/config/params.json"))["origin"]
 tm = f"+proj=tmerc +lat_0={O['lat']} +lon_0={O['lon']} +k=1 +x_0=0 +y_0=0 +datum=WGS84 +units=m"
 loc2ll = Transformer.from_crs(tm, "EPSG:4326", always_xy=True); ll2itm = Transformer.from_crs("EPSG:4326", "EPSG:2039", always_xy=True)

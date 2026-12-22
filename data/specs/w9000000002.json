@@ -407,7 +407,7 @@
  ],
  "notes": "Moved 2026-12-22 from w1083704049, which is a private house. Confirmed on the aerial: one square slab roof about 4.5 x 4.1 m with a dark roof hatch, at the tip of the park beside the roundabout (roof corners x 440.5 to 446.0, y 206.7 to 212.4). House walls are the roof set in by about 0.3 m; the plinth is a guess about 1 m wider on the road sides (west, south-west). Faces: door and one barred window to the east (park path, 4 steps); barred window, pipe and valve to the west (road); wall picture to the north (a real person, left out); grey cabinet to the south. No garden wall. Photos 2021-03-19 and 2015. area rings are in aerial-true coordinates (roof outline as seen on the 2026 aerial, local metres, wall lean not removed), marked \"frame\": \"aerial_true\"; do not shift them again with the footprint.",
  "main_facade": {
-  "edge": 2,
+  "edge": 0,
   "facade": "E",
   "src": "photo",
   "conf": "inferred",

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tree species per tree by rule (realistic-world plan, map item 9). Re-runnable, after fix_tree_positions.py and add_plots.py.
 Tiles get `trees_sp` (parallel to `trees_v2`) and `ring_trees_sp` (parallel to `ring_trees_v2`): codes ficus, washingtonia (palm), canary (Canary Island date palm), jacaranda, pine, eucalyptus (added 2026-12-21, see vary()),
-olive, cypress, citrus (garden fruit tree; the game may map it to olive if no citrus model ships). `trees_sp_src: "rule"` (all guesses, no species data exists).
+olive, cypress, citrus (garden fruit tree; the game may map it to olive if no citrus model ships). `trees_sp_src: "rule"` (all guesses, no species data exists; since 2026-12-22 a type read on the aerial, `trees_obs`, limits the choice: palm, cypress, olive/grey, bare, or a broadleaf that may not become a palm or conifer).
 Context rules (hash of the tree position picks within a context; crown radius r from the canopy steers palms and cypress to small crowns):
 - avenue: within 9 m of the edge of a tertiary/secondary/primary/trunk road: r <= 2.6 -> washingtonia 45 canary 25 ficus 30; larger crowns -> ficus 80 olive 10 cypress 10;
 - residential street (within 8 m of the edge of other car roads): ficus 55 olive 15 cypress 10, small crowns also washingtonia 10 canary 10;
@@ -54,6 +54,16 @@ def vary(s, ctx, rad, x, y, kinds):
     if ctx in ("street", "avenue") and rad > 2.6: return "jacaranda" if r < 0.05 else s
     return s
 
+def seen(s, obs, rad, x, y):
+    """a tree type read by eye on the aerial (trees_obs) limits the rule's choice"""
+    r = u2(x + 0.05, y)
+    if obs == "p": return s if s in ("washingtonia", "canary") else "washingtonia" if rad <= 2.4 or r < 0.4 else "canary"
+    if obs == "c": return "cypress"
+    if obs == "o": return "olive"
+    if obs == "n": return "jacaranda"      # bare in November: a tree that drops its leaves
+    if obs == "b" and s in ("washingtonia", "canary", "cypress", "pine"): return "citrus" if rad < 2.0 else "ficus" if r < 0.8 else "olive"
+    return s
+
 def main():
     idx = L.load_index(); tiles = L.load_tiles(idx)
     roads = [(r, LineString(r["pts"])) for T in tiles.values() for r in T["roads"] if r["kind"] in CAR and not r.get("tunnel")]
@@ -66,7 +76,8 @@ def main():
             src = T.get(key)
             if src is None: T.pop(out, None); continue
             sp = []
-            for x, y, rad in src:
+            obs = T.get("trees_obs", "") if key == "trees_v2" else ""
+            for i, (x, y, rad) in enumerate(src):
                 p = Point(x, y); ctx = None; best = 99.0; main = False
                 for j in rt.query(p.buffer(10)):
                     r, g = roads[j]; d = g.distance(p) - r["w"] / 2
@@ -76,7 +87,7 @@ def main():
                     kinds = {k for pg, k in areas if pg.contains(p)}
                     ctx = "cemetery" if "cemetery" in kinds else "park" if kinds & PARKISH else "wild" if kinds & WILD else "farm" if "farmland" in kinds else None
                 if ctx is None and any(plots[j].contains(p) for j in pt.query(p)): ctx = "garden"
-                s = vary(choose(ctx or "other", rad, x, y), ctx or "other", rad, x, y, kinds_of(areas, p)); sp.append(s); cnt[s] += 1; ctxc[ctx or "other"] += 1
+                s = seen(vary(choose(ctx or "other", rad, x, y), ctx or "other", rad, x, y, kinds_of(areas, p)), obs[i:i + 1], rad, x, y); sp.append(s); cnt[s] += 1; ctxc[ctx or "other"] += 1
             T[out] = sp; T["trees_sp_src"] = "rule"
     L.save_tiles(idx, tiles); print(dict(cnt), dict(ctxc))
 

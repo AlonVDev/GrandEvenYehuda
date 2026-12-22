@@ -4,7 +4,7 @@ Reads data/specs/<id>.json (examples/ is not read; `--dir X` reads another folde
 Each tile building gets `spec` = the compact spec: {status, kind?, parts?[...], walls?, windows?, balconies?, roof_equipment?, ac_units?, plot?, signs?}
 - values only: every {v, src, conf, ...} becomes just v;
 - only fields that differ from what the tile already has by rule (roof form/colour/material, wall colour/material, solar heaters) are kept;
-- a part gets `trusted: true` when any of its floors / floor_height_m / base_m / pilotis / roof.height_m came from photo, fact, owner or osm
+- a part gets `trusted: true` when any of its floors / floor_height_m / base_m / pilotis / roof.height_m came from photo, fact, owner, osm or the aerial
   (the spec then wins over the record's height; otherwise the record's height drives);
 - buildings with the same `campus` get one wall colour and material (campus_walls); `campus` is kept, so the generator can pick one when no spec of the group names a wall;
 - specs with status `default` are not shipped; a spec that reduces to nothing is not shipped either.
@@ -12,7 +12,8 @@ Buildings without a spec (or whose spec was removed) lose any old `spec` field, 
 import glob, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tilelib as L
-TRUST = {"photo", "fact", "owner", "osm", "measured"}
+TRUST = {"photo", "fact", "owner", "osm", "measured", "aerial"}      # ranked: photo, owner, fact, osm, measured > aerial (read on the 2026 orthophoto, +-1.5 m) > rule
+PAR = (0.25, 0.24)      # rings marked "frame": "aerial_true" get the picture's own offset and nothing else
 HEIGHT_KEYS = ("floors", "floor_height_m", "base_m", "pilotis")
 
 def val(o):
@@ -22,6 +23,16 @@ def val(o):
         return {k: val(v) for k, v in o.items() if k not in ("refs", "note", "meta")}
     if isinstance(o, list): return [val(x) for x in o]
     return o
+
+def placed(area):
+    """area without `frame`; aerial-true coordinates in the game's frame"""
+    if not isinstance(area, dict): return area
+    a = {k: v for k, v in area.items() if k != "frame"}
+    if area.get("frame") == "aerial_true":
+        mv = lambda p: [round(p[0] + PAR[0], 1), round(p[1] + PAR[1], 1)]
+        if "ring" in a: a["ring"] = [mv(p) for p in a["ring"]]
+        if isinstance((a.get("circle") or {}).get("centre"), list): a["circle"] = {**a["circle"], "centre": mv(a["circle"]["centre"])}
+    return a
 
 def trusted(part):
     def ok(o): return isinstance(o, dict) and o.get("src") in TRUST
@@ -54,6 +65,7 @@ def compact(sp, b):
     parts = []
     for part in sp.get("parts", []):
         q = {k: val(v) for k, v in part.items() if k not in ("roof", "walls")}
+        if "area" in q: q["area"] = placed(q["area"])
         if part.get("roof"):
             r = {k: val(v) for k, v in part["roof"].items() if rule.get(("roof", k)) != val(v)}
             if r: q["roof"] = r

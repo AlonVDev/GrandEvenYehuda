@@ -91,7 +91,7 @@
    "roof": {
     "form": {
      "v": "flat",
-     "src": "photo",
+     "src": "aerial",
      "conf": "inferred",
      "refs": [
       "a1"
@@ -109,7 +109,7 @@
     },
     "colour": {
      "v": "#DADADA",
-     "src": "photo",
+     "src": "aerial",
      "conf": "known",
      "refs": [
       "a1"
@@ -188,7 +188,7 @@
    "roof": {
     "form": {
      "v": "flat",
-     "src": "photo",
+     "src": "aerial",
      "conf": "known",
      "refs": [
       "a1"
@@ -196,7 +196,7 @@
     },
     "material": {
      "v": "concrete",
-     "src": "photo",
+     "src": "aerial",
      "conf": "guess",
      "refs": [
       "a1"
@@ -204,7 +204,7 @@
     },
     "colour": {
      "v": "#C4C0AE",
-     "src": "photo",
+     "src": "aerial",
      "conf": "inferred",
      "refs": [
       "a1"
@@ -213,7 +213,7 @@
     "parapet": {
      "present": {
       "v": true,
-      "src": "photo",
+      "src": "aerial",
       "conf": "known",
       "refs": [
        "a1"
@@ -222,7 +222,7 @@
      },
      "height_m": {
       "v": 0.8,
-      "src": "photo",
+      "src": "aerial",
       "conf": "guess",
       "refs": [
        "a1"
@@ -433,7 +433,7 @@
  "roof_equipment": {
   "solar_heaters": {
    "v": 0,
-   "src": "photo",
+   "src": "aerial",
    "conf": "known",
    "refs": [
     "a1"
@@ -441,7 +441,7 @@
   },
   "antennas": {
    "v": 0,
-   "src": "photo",
+   "src": "aerial",
    "conf": "guess",
    "refs": [
     "a1"
@@ -449,7 +449,7 @@
   },
   "pv_panels": {
    "v": true,
-   "src": "photo",
+   "src": "aerial",
    "conf": "known",
    "refs": [
     "a1"
@@ -537,7 +537,7 @@
  ],
  "notes": "Front facade photo of 2020-09-27 plus the 2026 aerial. The low front block lies on the north side, outside the OSM ring. West, south and east sides unseen from the street. A paved stage area with seating is south of the hall. area rings are in aerial-true coordinates (roof outline as seen on the 2026 aerial, local metres, wall lean not removed), marked \"frame\": \"aerial_true\"; do not shift them again with the footprint.",
  "main_facade": {
-  "edge": 1,
+  "edge": 3,
   "facade": "N",
   "src": "photo",
   "conf": "inferred",

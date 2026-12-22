@@ -512,7 +512,7 @@
  ],
  "notes": "Moved 2026-12-22 from w1087141032, which on the aerial is a modern row of houses with a tiled hipped roof. The guard house stands about 15 m east of it, by the road: a small square roof with a light rim and a fenced plot, west corner at x 147.7, y 395.6. Only its west corner is on a zoom-20 tile; the rest comes from a 1 m/px tile, so the ring is +-1 m and the size (6 x 6 m) comes from the photos. Recheck when tile column x>150 is captured. Openings have no glass; remains of an eave hang on one side. Photos 2018 and 2021-03-19. area rings are in aerial-true coordinates (roof outline as seen on the 2026 aerial, local metres, wall lean not removed), marked \"frame\": \"aerial_true\"; do not shift them again with the footprint.",
  "main_facade": {
-  "edge": 2,
+  "edge": 0,
   "facade": "SE",
   "src": "photo",
   "conf": "guess",

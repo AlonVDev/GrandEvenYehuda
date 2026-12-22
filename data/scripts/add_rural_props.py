@@ -34,7 +34,7 @@ def main():
     pt, bt, jt = STRtree(plots), STRtree(blds), STRtree(junc)
     def pts_tree(xy): return (STRtree([Point(*p) for p in xy]), xy) if xy else None
     gates = pts_tree([(p["gate"]["x"], p["gate"]["y"]) for T in tiles.values() for p in T["plots"] if p.get("gate")])
-    cross = pts_tree([(c["x"], c["y"]) for T in tiles.values() for c in T["crossings"]])
+    cross = pts_tree(L.crossing_points(tiles))
     lights = pts_tree([(l["x"], l["y"]) for T in tiles.values() for l in T["lights"]])
     trees = pts_tree([(t[0], t[1]) for T in tiles.values() for t in T.get("trees_v2", [])])
     def near(tr, p, r):

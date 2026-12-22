@@ -1388,133 +1388,133 @@
    "items": [
     {
      "part": "flagpole_roof_il",
-     "x": 754.4,
-     "y": 128.4,
-     "yawDeg": -22,
+     "x": 753.6,
+     "y": 126,
+     "yawDeg": -24,
      "on": "roof",
      "roofPart": "front"
     },
     {
      "part": "flagpole_roof_council",
-     "x": 762.7,
-     "y": 125.1,
-     "yawDeg": -22,
+     "x": 761.7,
+     "y": 122.4,
+     "yawDeg": -24,
      "on": "roof",
      "roofPart": "front"
     },
     {
      "part": "flagpole_ground_il",
-     "x": 753.3,
-     "y": 125.1,
-     "yawDeg": -22,
+     "x": 752.3,
+     "y": 122.8,
+     "yawDeg": -24,
      "on": "ground"
     },
     {
      "part": "crest_disc",
-     "x": 761.3,
-     "y": 132.4,
-     "yawDeg": -22,
+     "x": 761.7,
+     "y": 137.8,
+     "yawDeg": -25,
      "on": "roof",
      "roofPart": "roof_box"
     },
     {
      "part": "antenna",
-     "x": 764.3,
-     "y": 128.4,
-     "yawDeg": 68,
+     "x": 761.9,
+     "y": 123.6,
+     "yawDeg": 60,
      "on": "roof",
      "roofPart": "front"
     },
     {
      "part": "antenna",
-     "x": 765.6,
-     "y": 131.7,
-     "yawDeg": 68,
+     "x": 762.6,
+     "y": 124.8,
+     "yawDeg": 60,
      "on": "roof",
      "roofPart": "front"
     },
     {
      "part": "antenna",
-     "x": 766.9,
-     "y": 134.9,
-     "yawDeg": 68,
+     "x": 763.3,
+     "y": 126,
+     "yawDeg": 60,
      "on": "roof",
      "roofPart": "front"
     },
     {
      "part": "pergola_wood",
-     "x": 764.9,
-     "y": 122.6,
-     "yawDeg": -22,
+     "x": 763.8,
+     "y": 119.8,
+     "yawDeg": -24,
      "on": "ground"
     }
    ]
   },
   "w1083704087": {
    "label": "Main synagogue",
-   "basedOn": "Commons synagogue photo 1 (2021): tall wire Hanukkah menorah left (east) of the arcade, white slatted pergola in the forecourt; spec w1083704087",
+   "basedOn": "Commons synagogue photo 1 (2021): tall wire Hanukkah menorah left of the arcade (seen from in front), white slatted pergola in the forecourt; spec w1083704087",
    "items": [
     {
      "part": "menorah",
-     "x": 795.6,
-     "y": 225.8,
-     "yawDeg": 148,
+     "x": 771.9,
+     "y": 227.9,
+     "yawDeg": -37,
      "on": "ground"
     },
     {
      "part": "pergola_slatted",
-     "x": 797.5,
-     "y": 231.7,
-     "yawDeg": 148,
+     "x": 769.4,
+     "y": 222.3,
+     "yawDeg": -37,
      "on": "ground"
     }
    ]
   },
-  "w1087141032": {
+  "w9000000001": {
    "label": "Guard house (Beit HaShomer)",
-   "basedOn": "Commons guard house photos 1-5 (2021): eave of battens and fibre-cement sheets hanging on the left (west) side, sagging chain-link fence along the pavement; spec w1087141032",
+   "basedOn": "Commons guard house photos 1-5 (2021): eave of battens and fibre-cement sheets hanging on the left side (seen from the road), sagging chain-link fence along the pavement; spec w9000000001",
    "items": [
     {
      "part": "eave_battens",
-     "x": 135.9,
-     "y": 390.2,
-     "yawDeg": -86,
+     "x": 150.6,
+     "y": 394.5,
+     "yawDeg": -27,
      "on": "roof",
      "roofPart": "main"
     },
     {
      "part": "chain_link",
-     "x": 137.2,
-     "y": 384,
-     "yawDeg": 4,
+     "x": 156.3,
+     "y": 392.2,
+     "yawDeg": 63,
      "on": "ground"
     },
     {
      "part": "chain_link",
-     "x": 139.7,
-     "y": 384.2,
-     "yawDeg": 4,
+     "x": 157.4,
+     "y": 394.5,
+     "yawDeg": 63,
      "on": "ground"
     },
     {
      "part": "chain_link",
-     "x": 142.2,
-     "y": 384.3,
-     "yawDeg": 4,
+     "x": 158.5,
+     "y": 396.7,
+     "yawDeg": 63,
      "on": "ground"
     },
     {
      "part": "chain_link",
-     "x": 144.7,
-     "y": 384.5,
-     "yawDeg": 4,
+     "x": 159.6,
+     "y": 399,
+     "yawDeg": 63,
      "on": "ground"
     },
     {
      "part": "chain_link",
-     "x": 147.1,
-     "y": 384.7,
-     "yawDeg": 4,
+     "x": 160.7,
+     "y": 401.2,
+     "yawDeg": 63,
      "on": "ground"
     }
    ]

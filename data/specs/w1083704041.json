@@ -224,7 +224,7 @@
     },
     "material": {
      "v": "metal",
-     "src": "photo",
+     "src": "aerial",
      "conf": "inferred",
      "refs": [
       "a1"
@@ -232,7 +232,7 @@
     },
     "colour": {
      "v": "#B7B3A6",
-     "src": "photo",
+     "src": "aerial",
      "conf": "inferred",
      "refs": [
       "a1"

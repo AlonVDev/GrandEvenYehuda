@@ -57,7 +57,7 @@
    },
    "floors": {
     "v": 1,
-    "src": "photo",
+    "src": "aerial",
     "conf": "guess",
     "refs": [
      "a1"
@@ -66,7 +66,7 @@
    },
    "floor_height_m": {
     "v": 4.6,
-    "src": "photo",
+    "src": "aerial",
     "conf": "guess",
     "refs": [
      "a1"
@@ -75,7 +75,7 @@
    },
    "base_m": {
     "v": 0.2,
-    "src": "photo",
+    "src": "aerial",
     "conf": "guess",
     "refs": [
      "a1"
@@ -84,7 +84,7 @@
    "roof": {
     "form": {
      "v": "shed",
-     "src": "photo",
+     "src": "aerial",
      "conf": "inferred",
      "refs": [
       "a1"
@@ -93,7 +93,7 @@
     },
     "pitch_deg": {
      "v": 10,
-     "src": "photo",
+     "src": "aerial",
      "conf": "guess",
      "refs": [
       "a1"
@@ -101,7 +101,7 @@
     },
     "material": {
      "v": "metal",
-     "src": "photo",
+     "src": "aerial",
      "conf": "inferred",
      "refs": [
       "a1"
@@ -109,7 +109,7 @@
     },
     "colour": {
      "v": "#8FA8A0",
-     "src": "photo",
+     "src": "aerial",
      "conf": "inferred",
      "refs": [
       "a1"
@@ -118,7 +118,7 @@
     },
     "overhang_m": {
      "v": 0.4,
-     "src": "photo",
+     "src": "aerial",
      "conf": "guess",
      "refs": [
       "a1"
@@ -195,7 +195,7 @@
    },
    "floors": {
     "v": 1,
-    "src": "photo",
+    "src": "aerial",
     "conf": "guess",
     "refs": [
      "a1"
@@ -204,7 +204,7 @@
    },
    "floor_height_m": {
     "v": 4.0,
-    "src": "photo",
+    "src": "aerial",
     "conf": "guess",
     "refs": [
      "a1"
@@ -213,7 +213,7 @@
    },
    "base_m": {
     "v": 0.2,
-    "src": "photo",
+    "src": "aerial",
     "conf": "guess",
     "refs": [
      "a1"
@@ -222,7 +222,7 @@
    "roof": {
     "form": {
      "v": "flat",
-     "src": "photo",
+     "src": "aerial",
      "conf": "known",
      "refs": [
       "a1"
@@ -230,7 +230,7 @@
     },
     "material": {
      "v": "bitumen",
-     "src": "photo",
+     "src": "aerial",
      "conf": "inferred",
      "refs": [
       "a1"
@@ -238,7 +238,7 @@
     },
     "colour": {
      "v": "#B4ADA0",
-     "src": "photo",
+     "src": "aerial",
      "conf": "inferred",
      "refs": [
       "a1"
@@ -248,7 +248,7 @@
     "parapet": {
      "present": {
       "v": true,
-      "src": "photo",
+      "src": "aerial",
       "conf": "inferred",
       "refs": [
        "a1"
@@ -257,7 +257,7 @@
      },
      "height_m": {
       "v": 0.9,
-      "src": "photo",
+      "src": "aerial",
       "conf": "guess",
       "refs": [
        "a1"
@@ -285,7 +285,7 @@
  "roof_equipment": {
   "solar_heaters": {
    "v": 0,
-   "src": "photo",
+   "src": "aerial",
    "conf": "inferred",
    "refs": [
     "a1"
@@ -294,7 +294,7 @@
   },
   "pv_panels": {
    "v": false,
-   "src": "photo",
+   "src": "aerial",
    "conf": "inferred",
    "refs": [
     "a1"

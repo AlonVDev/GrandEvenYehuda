@@ -15,6 +15,7 @@ D = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..
 sys.path.insert(0, D + "/scripts")
 import roof_from_aerial as R
 import tilelib as L
+FROM = (-0.75, -1.25)      # where the search starts (relative to the original outlines); not the aerial offset of roof_from_aerial.SHIFT
 from pyproj import Transformer
 NB = 8; LUM = np.array([0.299, 0.587, 0.114])
 
@@ -68,14 +69,14 @@ def peak(S, M, excl):
 
 def fit_lines(lines_local, M, excl_m=2.0):
     """lines (local metres) fitted to edges within +-M px around the current shift"""
-    P = [local_to_px(np.array(l, float) + np.array(R.SHIFT)) for l in lines_local]; a = np.concatenate(P)
+    P = [local_to_px(np.array(l, float) + np.array(FROM)) for l in lines_local]; a = np.concatenate(P)
     x0, y0 = int(a[:, 0].min()) - 3, int(a[:, 1].min()) - 3; w, h = int(a[:, 0].max()) - x0 + 4, int(a[:, 1].max()) - y0 + 4
     img, cov = crop_px(x0 - M, y0 - M, w + 2 * M, h + 2 * M)
     if cov.mean() < 0.97: return None
     T, n = templates([p - (x0, y0) for p in P], (h, w))
     S = score_map(edge_images(img), T, n, M)
     off, q, edge = peak(S, M, excl_m / R.MPP)
-    return {"d": [round(off[0] + R.SHIFT[0], 2), round(off[1] + R.SHIFT[1], 2)], "q": q, "at_border": edge}, img, (x0, y0, w, h)
+    return {"d": [round(off[0] + FROM[0], 2), round(off[1] + FROM[1], 2)], "q": q, "at_border": edge}, img, (x0, y0, w, h)
 
 def fit_building(b):
     M = 64   # +-8 m
@@ -84,7 +85,7 @@ def fit_building(b):
     if r is None: return None
     out, img, (x0, y0, w, h) = r; out["id"] = b["id"]
     # second, independent cue: colour of the inside against a 0.3-2.5 m ring outside
-    p = local_to_px(ring + np.array(R.SHIFT)) - (x0, y0)
+    p = local_to_px(ring + np.array(FROM)) - (x0, y0)
     pad = 24; m = Image.new("L", (w + 2 * pad, h + 2 * pad), 0); ImageDraw.Draw(m).polygon([tuple(v + pad) for v in p], fill=1); m = np.asarray(m, bool)
     inner = ndi.binary_erosion(m, iterations=2); ringm = ndi.binary_dilation(m, iterations=20) & ~ndi.binary_dilation(m, iterations=2)
     inner = inner.astype(np.float32); ringm = ringm.astype(np.float32)
@@ -94,7 +95,7 @@ def fit_building(b):
         a_ = fftconvolve(big[..., c], inner[::-1, ::-1], "valid") / inner.sum(); o_ = fftconvolve(big[..., c], ringm[::-1, ::-1], "valid") / ringm.sum()
         diff = diff + (a_ - o_) ** 2
     off, q, edge = peak(np.sqrt(np.maximum(diff, 0)), M, 2.0 / R.MPP)
-    out["d_region"] = [round(off[0] + R.SHIFT[0], 2), round(off[1] + R.SHIFT[1], 2)]; out["q_region"] = q
+    out["d_region"] = [round(off[0] + FROM[0], 2), round(off[1] + FROM[1], 2)]; out["q_region"] = q
     # shadow: share of dark pixels 0.5-3 m outside the fitted outline, by compass sector (E, NE, N, ...)
     q_ = local_to_px(ring + np.array(out["d"])) - (x0 - M, y0 - M)
     m2 = Image.new("L", (img.shape[1], img.shape[0]), 0); ImageDraw.Draw(m2).polygon([tuple(v) for v in q_], fill=1); m2 = np.asarray(m2, bool)
@@ -116,7 +117,7 @@ def block_jobs():
     i2l = Transformer.from_crs("EPSG:2039", R.TM, always_xy=True)
     Dj = json.load(open(D + "/raw/govmap/api/identify_all.json"))
     par = [transform(lambda x, y, z=None: i2l.transform(x, y), wkt.loads(v["geom"])).boundary for v in Dj["entities"]["parcel_all"].values() if v["geom"]]
-    idx = L.load_index(); tiles = L.load_tiles(idx)
+    import basemap as BM; tiles = {0: BM.game()}
     CAR = {"primary", "secondary", "tertiary", "unclassified", "residential", "living_street", "secondary_link", "tertiary_link", "primary_link"}
     asph = unary_union([L.asphalt(r) for T in tiles.values() for r in T["roads"] if r["kind"] in CAR and not r.get("tunnel") and not r.get("bridge")]).boundary
     lines = {"parcel": unary_union(par), "road": asph}

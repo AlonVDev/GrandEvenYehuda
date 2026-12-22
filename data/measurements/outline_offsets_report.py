@@ -12,7 +12,7 @@ from shapely.strtree import STRtree
 import outline_offsets_fit as F
 D, L, R = F.D, F.L, F.R
 J = json.load(open(D + "/raw/outline_fit.json")); A = J["buildings"]
-B = {b["id"]: b for f in glob.glob(L.CH + "/c_*.json") for b in json.load(open(f))["buildings"]}
+import basemap as BM; B = {b["id"]: b for b in BM.game()["buildings"]}
 C = [a for a in A if not a["at_border"] and np.hypot(*np.subtract(a["d"], a["d_region"])) <= 1.0]
 d = np.array([a["d"] for a in C]); xy = np.array([[a["x"], a["y"]] for a in C])
 pk = [k for k in J["blocks"] if k["kind"] == "parcel" and k["q"] >= 1.15 and not k["at_border"]]

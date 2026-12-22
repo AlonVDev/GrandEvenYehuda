@@ -62,7 +62,9 @@ def parcels(kind="parcel_all"):
     return out
 
 def game():
-    """all tiles merged: dict layer -> list"""
+    """the ORIGINAL geometry (data/base, frozen before the map correction), dict layer -> list. All moves are measured from it, never from the corrected tiles"""
+    import basemap as BM
+    if BM.exists(): return BM.game()
     out = {}
     for T in L.load_tiles(L.load_index()).values():
         for k, v in T.items():

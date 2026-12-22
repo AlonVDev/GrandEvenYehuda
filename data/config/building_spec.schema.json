@@ -141,13 +141,14 @@
   "src": {
    "enum": [
     "photo",
+    "aerial",
     "osm",
     "fact",
     "rule",
     "owner",
     "overture"
    ],
-   "description": "photo = read from an inspected photo; osm = OSM tag; fact = written source (Wikipedia, council, Commons caption); rule = default by neighbourhood/type (map script); owner = told by the owner; overture = Overture place"
+   "description": "photo = read from an inspected photo; aerial = read from the 2026 orthophoto (Survey of Israel), ranked between photo and rule; osm = OSM tag; fact = written source (Wikipedia, council, Commons caption); rule = default by neighbourhood/type (map script); owner = told by the owner; overture = Overture place"
   },
   "conf": {
    "enum": [
@@ -931,6 +932,7 @@
       "osm_name",
       "overture",
       "photo",
+      "aerial",
       "fact",
       "owner"
      ]

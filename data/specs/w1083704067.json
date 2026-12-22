@@ -69,7 +69,7 @@
    },
    "floors": {
     "v": 2,
-    "src": "photo",
+    "src": "aerial",
     "conf": "guess",
     "refs": [
      "a1"
@@ -78,7 +78,7 @@
    },
    "floor_height_m": {
     "v": 2.8,
-    "src": "photo",
+    "src": "aerial",
     "conf": "guess",
     "refs": [
      "a1"
@@ -87,7 +87,7 @@
    },
    "base_m": {
     "v": 0.2,
-    "src": "photo",
+    "src": "aerial",
     "conf": "guess",
     "refs": [
      "a1"
@@ -96,7 +96,7 @@
    "roof": {
     "form": {
      "v": "flat",
-     "src": "photo",
+     "src": "aerial",
      "conf": "known",
      "refs": [
       "a1"
@@ -105,7 +105,7 @@
     },
     "material": {
      "v": "metal",
-     "src": "photo",
+     "src": "aerial",
      "conf": "inferred",
      "refs": [
       "a1"
@@ -113,7 +113,7 @@
     },
     "colour": {
      "v": "#B6AFA3",
-     "src": "photo",
+     "src": "aerial",
      "conf": "inferred",
      "refs": [
       "a1"
@@ -123,7 +123,7 @@
     "parapet": {
      "present": {
       "v": true,
-      "src": "photo",
+      "src": "aerial",
       "conf": "inferred",
       "refs": [
        "a1"
@@ -132,7 +132,7 @@
      },
      "height_m": {
       "v": 0.4,
-      "src": "photo",
+      "src": "aerial",
       "conf": "guess",
       "refs": [
        "a1"
@@ -167,7 +167,7 @@
    },
    "floors": {
     "v": 2,
-    "src": "photo",
+    "src": "aerial",
     "conf": "guess",
     "refs": [
      "a1"
@@ -176,7 +176,7 @@
    },
    "floor_height_m": {
     "v": 2.7,
-    "src": "photo",
+    "src": "aerial",
     "conf": "guess",
     "refs": [
      "a1"
@@ -185,7 +185,7 @@
    },
    "base_m": {
     "v": 0.2,
-    "src": "photo",
+    "src": "aerial",
     "conf": "guess",
     "refs": [
      "a1"
@@ -194,7 +194,7 @@
    "roof": {
     "form": {
      "v": "flat",
-     "src": "photo",
+     "src": "aerial",
      "conf": "known",
      "refs": [
       "a1"
@@ -202,7 +202,7 @@
     },
     "material": {
      "v": "metal",
-     "src": "photo",
+     "src": "aerial",
      "conf": "inferred",
      "refs": [
       "a1"
@@ -210,7 +210,7 @@
     },
     "colour": {
      "v": "#C4C1B8",
-     "src": "photo",
+     "src": "aerial",
      "conf": "inferred",
      "refs": [
       "a1"
@@ -220,7 +220,7 @@
     "parapet": {
      "present": {
       "v": true,
-      "src": "photo",
+      "src": "aerial",
       "conf": "inferred",
       "refs": [
        "a1"
@@ -229,7 +229,7 @@
      },
      "height_m": {
       "v": 0.4,
-      "src": "photo",
+      "src": "aerial",
       "conf": "guess",
       "refs": [
        "a1"
@@ -264,7 +264,7 @@
    },
    "floors": {
     "v": 1,
-    "src": "photo",
+    "src": "aerial",
     "conf": "guess",
     "refs": [
      "a1"
@@ -273,7 +273,7 @@
    },
    "floor_height_m": {
     "v": 3.6,
-    "src": "photo",
+    "src": "aerial",
     "conf": "guess",
     "refs": [
      "a1"
@@ -282,7 +282,7 @@
    },
    "base_m": {
     "v": 0.2,
-    "src": "photo",
+    "src": "aerial",
     "conf": "guess",
     "refs": [
      "a1"
@@ -291,7 +291,7 @@
    "roof": {
     "form": {
      "v": "flat",
-     "src": "photo",
+     "src": "aerial",
      "conf": "known",
      "refs": [
       "a1"
@@ -299,7 +299,7 @@
     },
     "material": {
      "v": "metal",
-     "src": "photo",
+     "src": "aerial",
      "conf": "inferred",
      "refs": [
       "a1"
@@ -307,7 +307,7 @@
     },
     "colour": {
      "v": "#C4C1B8",
-     "src": "photo",
+     "src": "aerial",
      "conf": "inferred",
      "refs": [
       "a1"
@@ -317,7 +317,7 @@
     "parapet": {
      "present": {
       "v": true,
-      "src": "photo",
+      "src": "aerial",
       "conf": "inferred",
       "refs": [
        "a1"
@@ -326,7 +326,7 @@
      },
      "height_m": {
       "v": 0.4,
-      "src": "photo",
+      "src": "aerial",
       "conf": "guess",
       "refs": [
        "a1"
@@ -361,7 +361,7 @@
    },
    "floors": {
     "v": 1,
-    "src": "photo",
+    "src": "aerial",
     "conf": "guess",
     "refs": [
      "a1"
@@ -370,7 +370,7 @@
    },
    "floor_height_m": {
     "v": 3.4,
-    "src": "photo",
+    "src": "aerial",
     "conf": "guess",
     "refs": [
      "a1"
@@ -379,7 +379,7 @@
    },
    "base_m": {
     "v": 0.2,
-    "src": "photo",
+    "src": "aerial",
     "conf": "guess",
     "refs": [
      "a1"
@@ -388,7 +388,7 @@
    "roof": {
     "form": {
      "v": "flat",
-     "src": "photo",
+     "src": "aerial",
      "conf": "known",
      "refs": [
       "a1"
@@ -396,7 +396,7 @@
     },
     "material": {
      "v": "bitumen",
-     "src": "photo",
+     "src": "aerial",
      "conf": "inferred",
      "refs": [
       "a1"
@@ -404,7 +404,7 @@
     },
     "colour": {
      "v": "#A9A493",
-     "src": "photo",
+     "src": "aerial",
      "conf": "inferred",
      "refs": [
       "a1"
@@ -414,7 +414,7 @@
     "parapet": {
      "present": {
       "v": true,
-      "src": "photo",
+      "src": "aerial",
       "conf": "inferred",
       "refs": [
        "a1"
@@ -423,7 +423,7 @@
      },
      "height_m": {
       "v": 0.5,
-      "src": "photo",
+      "src": "aerial",
       "conf": "guess",
       "refs": [
        "a1"
@@ -437,7 +437,7 @@
  "roof_equipment": {
   "solar_heaters": {
    "v": 0,
-   "src": "photo",
+   "src": "aerial",
    "conf": "inferred",
    "refs": [
     "a1"
@@ -446,7 +446,7 @@
   },
   "pv_panels": {
    "v": false,
-   "src": "photo",
+   "src": "aerial",
    "conf": "inferred",
    "refs": [
     "a1"

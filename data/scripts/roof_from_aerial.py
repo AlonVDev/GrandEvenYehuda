@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Roof details from the cached GovMap orthophoto (Survey of Israel, 2026-11-11, zoom 20, ~0.126 m/px) for every building with complete imagery. Re-runnable; reads only the captured tiles
 (raw/govmap/ortho), never the network. A building without imagery keeps its earlier `aerial` result. Raw imagery stays in raw/ (gitignored); only derived values are stored.
-Per building (centroid inside the pilot box; footprint moved by the measured shift (-0.75 E, -1.25 N) m so it fits the image; roof = footprint eroded 0.5 m; shadow, vegetation
+Per building (centroid inside the pilot box; footprint moved by the picture's own offset from the parcels (-0.25 E, -0.24 N) m; before the map correction of 2026-12-22 it was (-0.75, -1.25); roof = footprint eroded 0.5 m; shadow, vegetation
 and panel pixels dropped) the tile building gets `aerial: {src: "govmap", year: 2026, form: flat|hipped|gable|unknown, form_conf, color, roof_material, parapet, parapet_conf,
  pv_pct (share of the roof that is dark-blue solar panels), pv_blobs, heater_candidates, ac_candidates, extension (share of the 0.5-2 m ring outside the footprint that looks like the
  same roof), over_vegetation (share of the footprint that is green), conf}`.
@@ -21,7 +21,7 @@ from shapely.geometry import Polygon
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tilelib as L
 
-BOX = (700.0, 45.0, 1000.0, 345.0); Z = 20; LAYER = "orto2026me"; SHIFT = (-0.75, -1.25)
+BOX = (700.0, 45.0, 1000.0, 345.0); Z = 20; LAYER = "orto2026me"; SHIFT = (-0.25, -0.24)
 O = json.load(open(L.D + "/config/params.json"))["origin"]
 TM = f"+proj=tmerc +lat_0={O['lat']} +lon_0={O['lon']} +k=1 +x_0=0 +y_0=0 +datum=WGS84 +units=m"
 loc2ll = Transformer.from_crs(TM, "EPSG:4326", always_xy=True); ll2loc = Transformer.from_crs("EPSG:4326", TM, always_xy=True)
@@ -159,6 +159,7 @@ def main():
                 if r.get("color"): b["roof_color"] = r["color"]
                 if r.get("roof_material"): b["roof_material"] = r["roof_material"]
                 b.pop("style_rule", None); applied += 1
+            if b.get("roof_src") == "govmap" and "roof_conf" not in b: b["roof_conf"] = r.get("conf", 0)      # a public building that got a spec later: its earlier reading stays under the spec's roof
     L.save_tiles(idx, tiles)
     for f in glob.glob(L.D + "/buildings/b_*.json"):
         R = json.load(open(f)); dirty = False
