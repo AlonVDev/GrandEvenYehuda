@@ -12,11 +12,11 @@ for ln in open(O.OBS + "/readings/trees_eye.jsonl"): r = json.loads(ln); eye[r["
 trees = []; stats = collections.Counter()
 for f in sorted(glob.glob(D + "/c*.json")):
     name = os.path.basename(f)[:-5]; auto = json.load(open(f)); e = eye.get(name)
-    if not e: trees += [[x, y, d, t, 0] for x, y, d, t in auto]; continue
+    if not e: trees += [[x, y, d, t, "auto"] for x, y, d, t in auto]; continue
     stats["auto_in_checked"] += len(auto); false = set(e["false"]); stats["removed"] += len([n for n in false if n <= len(auto)]); stats["added"] += len(e["add"])
     for n, (x, y, d, t) in enumerate(auto, 1):
-        if n not in false: trees.append([x, y, d, TYPE[e["types"][str(n)]] if str(n) in e["types"] else t, 1])
-    trees += [[x, y, d, TYPE[t], 1] for x, y, d, t in e["add"]]
+        if n not in false: trees.append([x, y, d, TYPE[e["types"][str(n)]] if str(n) in e["types"] else t, "eye"])
+    trees += [[x, y, d, TYPE[t], "eye"] for x, y, d, t in e["add"]]
 # comparison with the game's trees, inside the cells that were corrected by eye
 def cell(x, y): return f"c{math.floor(x / 40)}_{math.floor(y / 40)}"
 game = [(t[0] + SX, t[1] + SY, t[2]) for f in glob.glob(O.L.CH + "/c_*.json") for t in json.load(open(f)).get("trees_v2", [])]
@@ -31,7 +31,7 @@ def compare(cells):
     return {"cells": len(cells), "game": len(g), "observed": len(ob), "matched_within_4m": len(ds), "game_without_observed_tree": len(g) - len(ds), "observed_missing_in_game": len(ob) - len(ds),
             "median_match_m": round(float(np.median(ds)), 1) if ds else None, "median_crown_d_observed": round(float(np.median([t[2] for t in ob])), 1), "median_crown_d_game": round(float(np.median([2 * t[2] for t in g])), 1)}
 rep = {"checked_by_eye": compare(set(eye)), "all_covered_cells_raw": compare(allc), "eye_corrections": dict(stats)}
-out = {"v": 1, "frame": "local metres as seen on the 2026 aerial; game frame = x + 0.75, y + 1.25", "fields": ["x", "y", "crown_diameter_m", "type", "checked_by_eye (1) / raw automatic (0)"],
+out = {"v": 1, "frame": "local metres as seen on the 2026 aerial; game frame = x + 0.75, y + 1.25", "fields": ["x", "y", "crown_diameter_m", "type", "src: eye (cell read by eye: use as exact positions) | auto (raw pre-pass: density only)"],
        "coverage": {"cells_40m": len(allc), "cells_checked_by_eye": sorted(eye)}, "types": dict(collections.Counter(t[3] for t in trees)), "compare_with_trees_v2": rep, "trees": trees}
 json.dump(out, open(O.OBS + "/trees.json", "w"), separators=(",", ":"))
-print(len(trees), "trees;", sum(t[4] for t in trees), "checked;", out["types"]); print(rep)
+print(len(trees), "trees;", sum(t[4] == "eye" for t in trees), "eye;", out["types"]); print(rep)
