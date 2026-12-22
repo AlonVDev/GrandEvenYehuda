@@ -6,10 +6,7 @@ import json, os, sys
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import obs_common as O
-F = json.load(open(O.OBS + "/faults.json"))["faults"]
-main, other = F[1]["cells_main_roads"], F[1]["cells_other"]
-rb = [c for r in F[0]["roundabouts"] for c in r["cell"].split(", ")]
-CELLS = main + [c for c in other if c in rb] + [c for c in other if c not in rb]
+from obs_new_sheets_cells import CELLS
 def xy(c): return tuple(int(v) for v in c[1:].split("_"))
 def sheet(path, ims, cols, step):
     s = Image.new("RGB", (cols * step, ((len(ims) - 1) // cols + 1) * step), (255, 0, 255))

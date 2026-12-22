@@ -42,6 +42,14 @@ Each tree is `[x, y, crown_diameter_m, type, src]`. Types: palm, cypress_columna
 Per road (OSM way): `read_share`, `zebra_marks`, `status`. `read_none_here` = whole way read, no zebra: safe for removing rule-made crossings (tree shade can still hide one). `partly_read_none_seen` and `not_read` are not safe.
 Zebra re-check (`validation.json`): 30 of 30 recorded zebras seen again, 0 seen on 10 road spots with none.
 
+## The 241 road cells read on 2026-12-23
+The road cells the surveyor listed as never read (`faults.json` f2) are now read, many with partial imagery (30% or more).
+- Crossings from this batch and the surveyor's carry `ends`: the two kerb ends of the walking line (aerial frame). One record per carriageway half. Older records have no `ends`, and some hold the walking direction in `heading`.
+- The surveyor's 28 roundabout crossings are merged (`by: "surveyor"` where no reading with end points was within 3 m). Older records re-read with end points were dropped. Mark ids are stable across rebuilds.
+- Speed bumps in this batch are the middle between the two lines. Older bump records sit on one line (see `faults.json` f7).
+- Scripts: `obs_new_sheets.py`, `obs_new_add.py`, `obs_new_validate.py` (cell list in `obs_new_sheets_cells.py`).
+- Second reading, same reader: 14 of 14 new zebras seen again, 0 seen on 6 spots without one. Trees in 6 random cells: 37 of 49 recorded found again, 55 read the second time. Those 6 cells held no zebras or bumps.
+
 ## extras.json
 Private pools and sports courts seen in road cells only (not a full survey). Solar panels are not repeated here: the tiles already hold `aerial.pv_pct` per building.
 

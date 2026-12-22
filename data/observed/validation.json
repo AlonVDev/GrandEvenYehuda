@@ -43,5 +43,36 @@
   "seen_again": 30,
   "spots_without": 10,
   "seen_on_those": 0
+ },
+ "new_cells": {
+  "cells": [
+   "c27_-16",
+   "c15_28",
+   "c-4_-1",
+   "c10_-1",
+   "c5_36",
+   "c25_30"
+  ],
+  "zebra": {
+   "recorded": 0,
+   "read_again": 0,
+   "agree": 0
+  },
+  "speed_bump": {
+   "recorded": 0,
+   "read_again": 0,
+   "agree": 0
+  },
+  "trees": {
+   "recorded": 49,
+   "read_again": 55,
+   "agree": 37
+  },
+  "zebra_spot_check": {
+   "recorded_zebras": 14,
+   "seen_again": 14,
+   "spots_without": 6,
+   "seen_on_those": 0
+  }
  }
 }
