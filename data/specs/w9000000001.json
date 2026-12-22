@@ -1,8 +1,8 @@
 {
  "spec_version": 1,
- "id": "w1087141032",
+ "id": "w9000000001",
  "status": "partial",
- "updated": "2026-12-15",
+ "updated": "2026-12-22",
  "by": "surveyor",
  "sources": [
   {
@@ -54,6 +54,13 @@
    "key": "f1",
    "kind": "other",
    "title": "Heritage sign text: one of three western guard posts of the colony, middle post"
+  },
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only from shadows (data/measurements/scale-check.md, +-20% or +-1.5 m)"
   }
  ],
  "kind": {
@@ -71,22 +78,23 @@
    "area": {
     "ring": [
      [
-      136.2,
-      386.9
+      147.7,
+      395.6
      ],
      [
-      142.7,
-      387.4
+      150.4,
+      401.0
      ],
      [
-      142.2,
-      393.9
+      155.8,
+      398.3
      ],
      [
-      135.7,
-      393.4
+      153.1,
+      392.9
      ]
-    ]
+    ],
+    "frame": "aerial_true"
    },
    "floors": {
     "v": 2,
@@ -99,16 +107,16 @@
     ]
    },
    "floor_height_m": {
-    "v": 3.1,
+    "v": 3.3,
     "src": "photo",
     "conf": "inferred",
     "refs": [
      "p1"
     ],
-    "note": "ground-floor door about 1 m wide on a front of about 6.5 m; two storeys to the slab are about as tall as the front is wide"
+    "note": "slab at 6.7 m measured from the photo, 8.2 m with the roof box (council-street.json)"
    },
    "base_m": {
-    "v": 0.2,
+    "v": 0.1,
     "src": "photo",
     "conf": "inferred",
     "refs": [
@@ -163,7 +171,7 @@
       "note": "a raised box of about 1.2 m on the rear half of the roof"
      },
      "height_m": {
-      "v": 1.2,
+      "v": 0.4,
       "src": "photo",
       "conf": "inferred",
       "refs": [
@@ -502,5 +510,12 @@
    "conf": "known"
   }
  ],
- "notes": "CONFLICT: the OSM footprint is 11.0 x 24.2 m but the cube in every photo is only about 6.5 x 6 m on plan (door and window scale). The main part is therefore given as a sub-rectangle (6.5 x 6.5 m) at the street (south, edge i=1, road w1242495421) end of the footprint, centred; its position along the footprint is a guess. If the map teammate confirms the footprint is just mis-drawn, replace \"area\" by \"all\". Street face assumed to be the face with the balcony box (balcony and sign on opposite corners, which face of the cube meets the road is not certain). Upper-floor-only windows are in windows.floors[]. Blue heritage sign stands on the grass in front. Window openings have no glass; the ground floor has a steel door and a few blank panels. Photos 2021-03-19 (p4 2018)."
+ "notes": "Moved 2026-12-22 from w1087141032, which on the aerial is a modern row of houses with a tiled hipped roof. The guard house stands about 15 m east of it, by the road: a small square roof with a light rim and a fenced plot, west corner at x 147.7, y 395.6. Only its west corner is on a zoom-20 tile; the rest comes from a 1 m/px tile, so the ring is +-1 m and the size (6 x 6 m) comes from the photos. Recheck when tile column x>150 is captured. Openings have no glass; remains of an eave hang on one side. Photos 2018 and 2021-03-19. area rings are in aerial-true coordinates (roof outline as seen on the 2026 aerial, local metres, wall lean not removed), marked \"frame\": \"aerial_true\"; do not shift them again with the footprint.",
+ "main_facade": {
+  "edge": 2,
+  "facade": "SE",
+  "src": "photo",
+  "conf": "guess",
+  "note": "balcony face looks across the road; the road runs along the south-east side"
+ }
 }

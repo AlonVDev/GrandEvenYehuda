@@ -1,56 +1,5 @@
 {
- "note": "Facts read by eye from Commons photos (CC BY 2.5 / PikiWiki Israel). conf: known = seen directly in daylight photo of this building; inferred = photo is of an adjacent or night view, or building identity matched only by coordinates.",
- "w1087141032": {
-  "name_en": "Guard house (Beit HaShomer)",
-  "photos": [
-   "104458",
-   "104459",
-   "104460",
-   "104461",
-   "Even Yehuda - The guard house - 1"
-  ],
-  "color": {
-   "v": "#EEEAE0",
-   "conf": "known"
-  },
-  "floors": {
-   "v": 2,
-   "conf": "known"
-  },
-  "roof": {
-   "v": "flat",
-   "conf": "known",
-   "note": "concrete slab with overhang and a parapet box on top; remains of an eave"
-  },
-  "state": "derelict: windows without glass, peeling cream plaster",
-  "height_m": {
-   "v": 8.2,
-   "conf": "inferred",
-   "src": "measured",
-   "unc_m": 0.8,
-   "note": "measured from Commons photos (data/measurements/council-street.json): photo: guard house-1; door ~2.1 m = 180 px, slab at 6.7 m, roof box ~1.5 m more; floor to floor ~3.3 m; before 8.0"
-  }
- },
- "w1082861005": {
-  "name_en": "Founders' Square central drum",
-  "photos": [
-   "94934"
-  ],
-  "shape": {
-   "v": "cylinder",
-   "conf": "inferred"
-  },
-  "color": {
-   "v": "#E6D9C0",
-   "conf": "inferred",
-   "note": "seen only in a night aerial photo, colour uncertain"
-  },
-  "height_m": {
-   "v": 5.5,
-   "conf": "guess",
-   "note": "low drum seen only in a night photo; height not visible"
-  }
- },
+ "note": "Facts read by eye from Commons photos (CC BY 2.5 / PikiWiki Israel). conf: known = seen directly in daylight photo of this building; inferred = photo is of an adjacent or night view, or building identity matched only by coordinates. 2026-12-22: every entry checked against the corrected photo catalogue and the 2026 aerial. Ids w9000000001 and up are added buildings (data/specs/added/outlines.json).",
  "w1082901629": {
   "name_en": "Dongi water tank (round reservoir)",
   "photos": [
@@ -77,9 +26,12 @@
   }
  },
  "w1083704041": {
-  "name_en": "Rishonim museum (Beit HaRishonim)",
+  "name_en": "Rishonim museum and Beit Yechiel hall (one footprint)",
   "photos": [
-   "Yechiel house - 1"
+   "Yechiel house - 1",
+   "78400",
+   "Yechiel house - 2",
+   "Yechiel house - 3"
   ],
   "color": {
    "v": "#D6D0BE",
@@ -91,45 +43,30 @@
   },
   "roof": {
    "v": "flat",
-   "conf": "inferred",
-   "note": "only a parapet line is visible"
+   "conf": "known",
+   "note": "two flat halves on the 2026 aerial; the hall half has a wide beige fascia and a colonnaded porch"
   },
-  "sign_text_seen": "מוזיאון הראשונים (name only)",
+  "sign_text_seen": "מוזיאון הראשונים; בית יחיאל (names only)",
   "height_m": {
    "v": 4.3,
    "conf": "inferred",
    "src": "measured",
    "unc_m": 0.5,
    "note": "measured from Commons photos (data/measurements/council-street.json): photo: Yechiel house-1; door 2.2 m = 102 px, parapet 3.9 m above door base + stone wall; before 5.5"
-  }
- },
- "w1083704043": {
-  "name_en": "Beit Yechiel hall",
-  "photos": [
-   "78400",
-   "Yechiel house - 2",
-   "Yechiel house - 3"
-  ],
-  "color": {
-   "v": "#D9C4A0",
-   "conf": "known"
   },
-  "floors": {
-   "v": 1,
-   "conf": "known"
-  },
-  "roof": {
-   "v": "flat",
-   "conf": "known",
-   "note": "wide beige fascia, colonnaded porch"
-  },
-  "sign_text_seen": "בית יחיאל (name only)",
-  "height_m": {
-   "v": 4.8,
-   "conf": "inferred",
-   "src": "measured",
-   "unc_m": 0.8,
-   "note": "measured from Commons photos (data/measurements/council-street.json): photo: Yechiel house-2; door 2.1 m, columns with canopy, perspective makes it rough; before 5.5"
+  "hall_half": {
+   "color": {
+    "v": "#D9C4A0",
+    "conf": "known"
+   },
+   "height_m": {
+    "v": 4.8,
+    "conf": "inferred",
+    "src": "measured",
+    "unc_m": 0.8,
+    "note": "measured from Commons photos (data/measurements/council-street.json): photo: Yechiel house-2; door 2.1 m, columns with canopy, perspective makes it rough; before 5.5"
+   },
+   "note": "Beit Yechiel hall, south-west half; pinned to w1083704043 (a dark hipped-roof building) until 2026-12-22. Parts are in data/specs/w1083704041.json"
   }
  },
  "w1083211542": {
@@ -232,89 +169,14 @@
   "roof": {
    "v": "flat",
    "conf": "inferred",
-   "note": "low-pitched dark grey roof, window band under the eave"
+   "note": "white or light grey low-pitched metal roof with four rows of solar panels (2026 aerial); the dark grey in the photo is the underside"
   },
   "sign_text_seen": "מרכז פיס קהילתי (name only)",
   "height_m": {
    "v": 11.0,
-   "conf": "guess",
-   "note": "sports hall, 2 storeys inferred"
-  }
- },
- "w1083704044": {
-  "name_en": "Dongi well pump house",
-  "photos": [
-   "Dongi well - 8"
-  ],
-  "color": {
-   "v": "#F1EFE9",
-   "conf": "guess"
-  },
-  "floors": {
-   "v": 1,
-   "conf": "guess"
-  },
-  "roof": {
-   "v": "flat",
-   "conf": "guess"
-  },
-  "height_m": {
-   "v": 4.5,
-   "conf": "guess",
-   "note": "1 storey pump house (known)"
-  },
-  "disputed": "Photo identity disputed 2026-12-15: the geographer's catalogue and the surveyor read Dongi well photos 4, 6, 8 and 9 as the same house, w1083704049 (unsure). Facts below kept but lowered to guess."
- },
- "w1082860942": {
-  "name_en": "Reservoir pump house",
-  "photos": [
-   "Dongi well - 9"
-  ],
-  "color": {
-   "v": "#EEE9DF",
-   "conf": "guess"
-  },
-  "floors": {
-   "v": 1,
-   "conf": "guess"
-  },
-  "roof": {
-   "v": "flat",
-   "conf": "guess"
-  },
-  "height_m": {
-   "v": 4.5,
-   "conf": "guess",
-   "note": "1 storey pump house (known)"
-  },
-  "disputed": "Photo identity disputed 2026-12-15: the geographer's catalogue and the surveyor read Dongi well photos 4, 6, 8 and 9 as the same house, w1083704049 (unsure). Facts below kept but lowered to guess."
- },
- "w1083704049": {
-  "name_en": "Dongi well house (pump house on a plinth)",
-  "photos": [
-   "Dongi well - 4",
-   "Dongi well - 6",
-   "Dongi well - 8",
-   "Dongi well - 9"
-  ],
-  "color": {
-   "v": "#F1EFE9",
    "conf": "inferred",
-   "note": "white plaster"
-  },
-  "floors": {
-   "v": 1,
-   "conf": "inferred"
-  },
-  "roof": {
-   "v": "flat",
-   "conf": "inferred",
-   "note": "flat roof with overhang"
-  },
-  "height_m": {
-   "v": 4.5,
-   "conf": "guess",
-   "note": "small pump house on a 1 m plinth; the surveyor spec sets the parts"
+   "unc_m": 1.5,
+   "note": "shadow on the 2026 aerial about 10.9 m"
   }
  },
  "w1083211444": {
@@ -330,5 +192,66 @@
    "unc_m": 1.5,
    "note": "shadow height from the GovMap aerial (analyzer, data/measurements/council-street.json), owner decision 2026-12-16; about 5 floors"
   }
+ },
+ "w9000000001": {
+  "name_en": "Guard house (Beit HaShomer)",
+  "photos": [
+   "104458",
+   "104459",
+   "104460",
+   "104461",
+   "Even Yehuda - The guard house - 1"
+  ],
+  "color": {
+   "v": "#EEEAE0",
+   "conf": "known"
+  },
+  "floors": {
+   "v": 2,
+   "conf": "known"
+  },
+  "roof": {
+   "v": "flat",
+   "conf": "known",
+   "note": "concrete slab with overhang and a parapet box on top; remains of an eave; light roof rim confirmed on the 2026 aerial"
+  },
+  "state": "derelict: windows without glass, peeling cream plaster",
+  "height_m": {
+   "v": 8.2,
+   "conf": "inferred",
+   "src": "measured",
+   "unc_m": 0.8,
+   "note": "measured from Commons photos (data/measurements/council-street.json): photo: guard house-1; door ~2.1 m = 180 px, slab at 6.7 m, roof box ~1.5 m more; floor to floor ~3.3 m; before 8.0"
+  },
+  "pin": "moved 2026-12-22 from w1087141032 (a modern row of houses); footprint in data/specs/added/outlines.json"
+ },
+ "w9000000002": {
+  "name_en": "Dongi well house (pump house on a plinth)",
+  "photos": [
+   "Dongi well - 4",
+   "Dongi well - 6",
+   "Dongi well - 8",
+   "Dongi well - 9"
+  ],
+  "color": {
+   "v": "#F1EFE9",
+   "conf": "known",
+   "note": "white plaster"
+  },
+  "floors": {
+   "v": 1,
+   "conf": "known"
+  },
+  "roof": {
+   "v": "flat",
+   "conf": "known",
+   "note": "flat roof with overhang"
+  },
+  "height_m": {
+   "v": 4.5,
+   "conf": "guess",
+   "note": "small pump house on a 1 m plinth; the surveyor spec sets the parts"
+  },
+  "pin": "moved 2026-12-22 from w1083704049, w1083704044 and w1082860942 (private houses); footprint in data/specs/added/outlines.json"
  }
 }

@@ -1,0 +1,280 @@
+{
+ "spec_version": 1,
+ "id": "w1083689791",
+ "status": "partial",
+ "updated": "2026-12-22",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only from shadows (data/measurements/scale-check.md, +-20% or +-1.5 m)"
+  },
+  {
+   "key": "f1",
+   "kind": "council",
+   "title": "Council public-facilities programme, June 2026: use and address (docs/research/new-sources-2026-12-16.md 1b; data/photos/public_buildings.json)"
+  },
+  {
+   "key": "f2",
+   "kind": "other",
+   "title": "Plan 457-0758003: public buildings up to 4 storeys, flat roof with parapets (docs/research/new-sources-2026-12-16.md 1c)"
+  }
+ ],
+ "kind": {
+  "v": "public",
+  "src": "fact",
+  "conf": "inferred",
+  "refs": [
+   "f1"
+  ]
+ },
+ "parts": [
+  {
+   "id": "main",
+   "area": {
+    "ring": [
+     [
+      849.7,
+      380.4
+     ],
+     [
+      871.8,
+      365.0
+     ],
+     [
+      869.3,
+      359.7
+     ],
+     [
+      853.7,
+      338.7
+     ],
+     [
+      845.2,
+      344.5
+     ],
+     [
+      844.7,
+      348.8
+     ],
+     [
+      834.5,
+      356.3
+     ],
+     [
+      840.0,
+      364.2
+     ],
+     [
+      840.5,
+      367.0
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 1,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "floor count from the estimated height; no facade view"
+   },
+   "floor_height_m": {
+    "v": 4.2,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "shadow about 5 m to the east; +-1.5"
+   },
+   "base_m": {
+    "v": 0.2,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ]
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "a1"
+     ],
+     "note": "one flat roof over the old and the new half; three open light courts with beams over them (at x 847,y 352; x 857,y 353; x 862,y 356) are not cut out"
+    },
+    "material": {
+     "v": "bitumen",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#BBB5AB",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "photo",
+      "conf": "inferred",
+      "refs": [
+       "a1"
+      ],
+      "note": "light rim visible round the roof"
+     },
+     "height_m": {
+      "v": 0.8,
+      "src": "photo",
+      "conf": "guess",
+      "refs": [
+       "a1"
+      ],
+      "note": "from the shadow the rim throws on the roof"
+     }
+    }
+   }
+  },
+  {
+   "id": "east_porch",
+   "area": {
+    "ring": [
+     [
+      871.8,
+      365.0
+     ],
+     [
+      875.3,
+      362.5
+     ],
+     [
+      872.1,
+      358.1
+     ],
+     [
+      869.3,
+      359.7
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 1,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "porch or small room on the parking side"
+   },
+   "floor_height_m": {
+    "v": 3.4,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "lower than the main roof; guess"
+   },
+   "base_m": {
+    "v": 0.0,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ]
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "a1"
+     ]
+    },
+    "material": {
+     "v": "concrete",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#C9C4BA",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "photo",
+      "conf": "inferred",
+      "refs": [
+       "a1"
+      ],
+      "note": "light rim visible round the roof"
+     },
+     "height_m": {
+      "v": 0.3,
+      "src": "photo",
+      "conf": "guess",
+      "refs": [
+       "a1"
+      ],
+      "note": "from the shadow the rim throws on the roof"
+     }
+    }
+   }
+  }
+ ],
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 0,
+   "src": "photo",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ],
+   "note": "none visible on the roof"
+  },
+  "pv_panels": {
+   "v": false,
+   "src": "photo",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ]
+  }
+ },
+ "ac_units": {
+  "v": 6,
+  "src": "photo",
+  "conf": "guess",
+  "refs": [
+   "a1"
+  ],
+  "note": "roof units, count approximate"
+ },
+ "notes": "Clalit clinic, Assuta 4 (match: likely). The real building is about twice the OSM footprint: it was extended to the north-east. The corrected outline is in added/outlines.json (replace). Many AC units and ducts on the roof, one solar panel group. Parking on the south-east side with accessible bays by the porch, which probably marks the entrance. area rings are in aerial-true coordinates (roof outline as seen on the 2026 aerial, local metres, wall lean not removed), marked \"frame\": \"aerial_true\"; do not shift them again with the footprint."
+}

@@ -24,3 +24,10 @@ Schema: `data/config/building_spec.schema.json` (JSON Schema draft 7). Examples:
 - Round parts: `area: {"circle": {"centre": "centroid"|[x,y], "r_m": number|"inscribed"}}` with roof form `cylinder_flat` or `dome` (tanks, towers).
 - `windows.floors[]` per-storey overrides `{floor (0 = ground), pattern, per_floor, glass_ratio, shutters, bars, glazed, note}`, `windows.glass_ratio_by_facade {facade: v}`, `windows.bars`.
 - `merge_specs.py` ships `awnings` and `entrances` and part `arcade`/`area` unchanged (values only).
+
+## Aerial readings, added buildings and campuses, 2026-12-22
+- **Aerial as a source:** the schema has no `aerial` value for `src`. Values read from the 2026 orthophoto use `src: "photo"` with `refs: ["a1"]` (the orthophoto). Heights and floors from shadows are `conf: "guess"` with the error in the note.
+- **Frame:** part rings drawn on the aerial carry `"frame": "aerial_true"` inside `area`. They follow the roof outline on the image, wall lean not removed. Never shift them with the footprint. All rings in this folder are in this frame now.
+- **Added buildings:** `added/outlines.json`, list `add` (`id, ring, h, levels, roof, type, conf, note`). Our ids start at `w9000000001`, above every OSM id, so they pass the schema. Their specs are normal files, `<id>.json`. `merge_specs.py` ignores them until a tile holds the id. The list `replace` holds better outlines for buildings whose OSM ring is wrong. These steps still need a script (map).
+- **Campuses:** the schema has no campus field. All blocks of one school carry the same `walls.colour` with `src: "rule"` and a "Campus match" note. It is a rule value, not an observation.
+- Buildings without imagery hold only their use (`fact`) and rules.

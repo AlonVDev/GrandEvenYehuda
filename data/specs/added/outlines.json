@@ -1,0 +1,270 @@
+{
+ "v": 1,
+ "note": "Buildings that stand in reality but have no footprint, and footprints that need a new outline. Coordinates: aerial-true (roof outline on the 2026 aerial, local metres x east, y north); do not apply the map's outline shift to them. Ids w9000000001 and up are ours, not OSM. Each added building has its spec in data/specs/<id>.json.",
+ "add": [
+  {
+   "id": "w9000000001",
+   "name_en": "Guard house (Beit HaShomer)",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     147.7,
+     395.6
+    ],
+    [
+     150.4,
+     401.0
+    ],
+    [
+     155.8,
+     398.3
+    ],
+    [
+     153.1,
+     392.9
+    ]
+   ],
+   "type": "yes",
+   "h": 8.2,
+   "levels": 2,
+   "roof": "flat",
+   "conf": "inferred",
+   "src": "photo",
+   "note": "existence known (photos and aerial); west corner measured, other corners +-1 m"
+  },
+  {
+   "id": "w9000000002",
+   "name_en": "Dongi well house",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     439.9,
+     208.1
+    ],
+    [
+     441.8,
+     212.7
+    ],
+    [
+     445.8,
+     211.0
+    ],
+    [
+     444.0,
+     206.7
+    ]
+   ],
+   "type": "yes",
+   "h": 4.5,
+   "levels": 1,
+   "roof": "flat",
+   "conf": "known",
+   "src": "photo",
+   "note": "outline = plinth; the 3.5 x 3.8 m house stands on it (spec part house)"
+  },
+  {
+   "id": "w9000000003",
+   "name_en": "Beit Avi school covered sports court",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     32.2,
+     -276.3
+    ],
+    [
+     68.0,
+     -280.1
+    ],
+    [
+     65.0,
+     -303.6
+    ],
+    [
+     28.9,
+     -299.9
+    ]
+   ],
+   "type": "school",
+   "h": 8.0,
+   "levels": 1,
+   "roof": "flat",
+   "conf": "inferred",
+   "src": "photo",
+   "note": "same place as pitch w1082860991, which stays under it"
+  }
+ ],
+ "replace": [
+  {
+   "id": "w1083689791",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     849.7,
+     380.4
+    ],
+    [
+     871.8,
+     365.0
+    ],
+    [
+     875.3,
+     362.5
+    ],
+    [
+     872.1,
+     358.1
+    ],
+    [
+     869.3,
+     359.7
+    ],
+    [
+     853.7,
+     338.7
+    ],
+    [
+     845.2,
+     344.5
+    ],
+    [
+     844.7,
+     348.8
+    ],
+    [
+     834.5,
+     356.3
+    ],
+    [
+     840.0,
+     364.2
+    ],
+    [
+     840.5,
+     367.0
+    ]
+   ],
+   "conf": "known",
+   "note": "extended to the north-east since OSM was drawn"
+  },
+  {
+   "id": "w1083704087",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     780.1,
+     235.3
+    ],
+    [
+     791.3,
+     227.1
+    ],
+    [
+     785.9,
+     218.8
+    ],
+    [
+     783.9,
+     215.9
+    ],
+    [
+     772.4,
+     224.6
+    ],
+    [
+     774.4,
+     227.5
+    ]
+   ],
+   "conf": "known",
+   "note": "hall plus the arcade strip on the south-west side; main_facade edge would become 3"
+  },
+  {
+   "id": "w176754935",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     107.0,
+     -189.1
+    ],
+    [
+     109.4,
+     -189.2
+    ],
+    [
+     109.6,
+     -183.3
+    ],
+    [
+     140.7,
+     -185.7
+    ],
+    [
+     140.7,
+     -191.7
+    ],
+    [
+     137.9,
+     -225.3
+    ],
+    [
+     104.3,
+     -222.5
+    ]
+   ],
+   "conf": "known",
+   "note": "hall plus the low front wing on the north side; main_facade edge would become 2"
+  },
+  {
+   "id": "w1558367281",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     0.7,
+     -301.4
+    ],
+    [
+     28.5,
+     -304.4
+    ],
+    [
+     27.8,
+     -312.5
+    ],
+    [
+     26.5,
+     -315.9
+    ],
+    [
+     25.1,
+     -330.6
+    ],
+    [
+     18.2,
+     -329.7
+    ],
+    [
+     11.8,
+     -320.6
+    ],
+    [
+     10.0,
+     -320.3
+    ],
+    [
+     5.9,
+     -316.6
+    ],
+    [
+     -0.1,
+     -312.2
+    ],
+    [
+     0.3,
+     -308.7
+    ]
+   ],
+   "conf": "known",
+   "note": "curved south-west side"
+  }
+ ]
+}

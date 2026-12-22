@@ -2,7 +2,7 @@
  "spec_version": 1,
  "id": "w176754935",
  "status": "partial",
- "updated": "2026-12-16",
+ "updated": "2026-12-22",
  "by": "surveyor",
  "sources": [
   {
@@ -18,6 +18,13 @@
    "key": "o1",
    "kind": "osm",
    "title": "OSM name: Ralph Klein sports hall; the way carries this image tag"
+  },
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only from shadows (data/measurements/scale-check.md, +-20% or +-1.5 m)"
   }
  ],
  "kind": {
@@ -30,25 +37,47 @@
  },
  "parts": [
   {
-   "id": "main",
-   "area": "all",
+   "id": "hall",
+   "area": {
+    "ring": [
+     [
+      107.0,
+      -189.1
+     ],
+     [
+      140.7,
+      -191.7
+     ],
+     [
+      137.9,
+      -225.3
+     ],
+     [
+      104.3,
+      -222.5
+     ]
+    ],
+    "frame": "aerial_true"
+   },
    "floors": {
     "v": 2,
     "src": "photo",
     "conf": "inferred",
     "refs": [
-     "p1"
+     "p1",
+     "a1"
     ],
-    "note": "stone-clad ground floor plus a tall upper hall level with a clerestory band"
+    "note": "one tall hall read as two levels"
    },
    "floor_height_m": {
-    "v": 5.0,
+    "v": 5.3,
     "src": "photo",
-    "conf": "guess",
+    "conf": "inferred",
     "refs": [
-     "p1"
+     "p1",
+     "a1"
     ],
-    "note": "ground floor about 4.5 m to the canopy, upper level about 5.5 m; tile height 11 m is a guess"
+    "note": "shadow run 10.9 m on the east side gives about 11 m in all, +-1.5"
    },
    "base_m": {
     "v": 0.2,
@@ -61,38 +90,31 @@
    },
    "roof": {
     "form": {
-     "v": "shed",
+     "v": "flat",
      "src": "photo",
-     "conf": "guess",
+     "conf": "inferred",
      "refs": [
-      "p1"
+      "a1"
      ],
-     "note": "low-pitched dark roof with a very deep overhang; the slope direction is not clear from one front view"
-    },
-    "pitch_deg": {
-     "v": 4,
-     "src": "photo",
-     "conf": "guess",
-     "refs": [
-      "p1"
-     ]
+     "note": "wide low-pitched metal roof with raised edge strips on the west, north and south; close to flat from above, the front photo shows a rising eave. Was shed"
     },
     "material": {
      "v": "metal",
      "src": "photo",
-     "conf": "inferred",
+     "conf": "known",
      "refs": [
-      "p1"
-     ],
-     "note": "dark grey metal sheeting"
+      "p1",
+      "a1"
+     ]
     },
     "colour": {
-     "v": "#7A7D80",
+     "v": "#DADADA",
      "src": "photo",
-     "conf": "inferred",
+     "conf": "known",
      "refs": [
-      "p1"
-     ]
+      "a1"
+     ],
+     "note": "white or light grey sheet; the dark grey in the front photo is the underside"
     },
     "overhang_m": {
      "v": 1.5,
@@ -109,6 +131,101 @@
       "conf": "inferred",
       "refs": [
        "p1"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "front_wing",
+   "area": {
+    "ring": [
+     [
+      109.6,
+      -183.3
+     ],
+     [
+      140.7,
+      -185.7
+     ],
+     [
+      140.6,
+      -191.7
+     ],
+     [
+      109.4,
+      -189.2
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 1,
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p1"
+    ]
+   },
+   "floor_height_m": {
+    "v": 4.5,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1",
+     "a1"
+    ],
+    "note": "canopy height in the photo; shadow gives 5 to 6 m with the rim"
+   },
+   "base_m": {
+    "v": 0.2,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ]
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "a1"
+     ]
+    },
+    "material": {
+     "v": "concrete",
+     "src": "photo",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#C4C0AE",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "photo",
+      "conf": "known",
+      "refs": [
+       "a1"
+      ],
+      "note": "broad light rim"
+     },
+     "height_m": {
+      "v": 0.8,
+      "src": "photo",
+      "conf": "guess",
+      "refs": [
+       "a1"
       ]
      }
     }
@@ -317,12 +434,27 @@
   "solar_heaters": {
    "v": 0,
    "src": "photo",
-   "conf": "guess"
+   "conf": "known",
+   "refs": [
+    "a1"
+   ]
   },
   "antennas": {
    "v": 0,
    "src": "photo",
-   "conf": "guess"
+   "conf": "guess",
+   "refs": [
+    "a1"
+   ]
+  },
+  "pv_panels": {
+   "v": true,
+   "src": "photo",
+   "conf": "known",
+   "refs": [
+    "a1"
+   ],
+   "note": "four long rows of panels over most of the hall roof"
   }
  },
  "ac_units": {
@@ -403,5 +535,12 @@
    "poi_id": "see tile pois"
   }
  ],
- "notes": "Front (street) facade only, taken 2020-09-27; the facade is assumed to be tile street_edge i=0 (33.8 m, road w1082860979), the camera stands across a road with a red and white kerb and a paved forecourt. Unseen: the back, both sides, roof slope and the hall interior volume. Roof form is a guess; check with an aerial or a side photo. Width of the glass wall, the curved canopy and a plain stone-clad base are visible. Street lamps and planters on the forecourt are not part of the spec."
+ "notes": "Front facade photo of 2020-09-27 plus the 2026 aerial. The low front block lies on the north side, outside the OSM ring. West, south and east sides unseen from the street. A paved stage area with seating is south of the hall. area rings are in aerial-true coordinates (roof outline as seen on the 2026 aerial, local metres, wall lean not removed), marked \"frame\": \"aerial_true\"; do not shift them again with the footprint.",
+ "main_facade": {
+  "edge": 1,
+  "facade": "N",
+  "src": "photo",
+  "conf": "inferred",
+  "note": "the photo shows a low front block before the hall; on the aerial that block is on the north side, behind a paved forecourt with palm planters"
+ }
 }

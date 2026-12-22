@@ -2,7 +2,7 @@
  "spec_version": 1,
  "id": "w1083704087",
  "status": "partial",
- "updated": "2026-12-15",
+ "updated": "2026-12-22",
  "by": "surveyor",
  "sources": [
   {
@@ -36,6 +36,13 @@
    "key": "o1",
    "kind": "osm",
    "title": "OSM footprint 11.8 x 16.4 m"
+  },
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only from shadows (data/measurements/scale-check.md, +-20% or +-1.5 m)"
   }
  ],
  "kind": {
@@ -52,22 +59,23 @@
    "area": {
     "ring": [
      [
-      794.5,
-      228.8
+      774.4,
+      227.5
      ],
      [
-      780.6,
-      237.5
+      785.9,
+      218.8
      ],
      [
-      778.2,
-      233.7
+      783.9,
+      215.9
      ],
      [
-      792.1,
-      225.0
+      772.4,
+      224.6
      ]
-    ]
+    ],
+    "frame": "aerial_true"
    },
    "floors": {
     "v": 1,
@@ -79,14 +87,14 @@
     ]
    },
    "floor_height_m": {
-    "v": 4.3,
+    "v": 3.4,
     "src": "photo",
     "conf": "inferred",
     "refs": [
      "p1",
      "p2"
     ],
-    "note": "piers about 2.8 m, arch crown about 3.8 m, thick canopy slab above"
+    "note": "arcade about 3.4 m measured (council-street.json)"
    },
    "roof": {
     "form": {
@@ -174,7 +182,7 @@
       "p2"
      ]
     },
-    "facade": "NE",
+    "facade": "SW",
     "count": {
      "v": 5,
      "src": "photo",
@@ -194,14 +202,14 @@
      "note": "about 15 m run divided into 5 bays with 0.6 m piers"
     },
     "height_m": {
-     "v": 2.9,
+     "v": 2.1,
      "src": "photo",
      "conf": "inferred",
      "refs": [
       "p1",
       "p2"
      ],
-     "note": "to the springing of the arch; crown about 3.8 m"
+     "note": "to the springing, scaled to the measured 3.4 m arcade"
     },
     "form": {
      "v": "round",
@@ -241,6 +249,14 @@
      ],
      "note": "white-painted brick piers with joints"
     }
+   },
+   "base_m": {
+    "v": 0.1,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ]
    }
   },
   {
@@ -248,22 +264,23 @@
    "area": {
     "ring": [
      [
-      792.1,
-      225.0
+      780.1,
+      235.3
      ],
      [
-      778.2,
-      233.7
+      791.3,
+      227.1
      ],
      [
-      774.3,
-      227.5
-     ],
-     [
-      788.2,
+      785.9,
       218.8
+     ],
+     [
+      774.4,
+      227.5
      ]
-    ]
+    ],
+    "frame": "aerial_true"
    },
    "floors": {
     "v": 1,
@@ -275,14 +292,14 @@
     ]
    },
    "floor_height_m": {
-    "v": 7.0,
+    "v": 5.3,
     "src": "photo",
-    "conf": "guess",
+    "conf": "inferred",
     "refs": [
      "p1",
      "p2"
     ],
-    "note": "prayer hall about 1.6 times the canopy height; photo_facts gave 7.5 m overall as a hand estimate"
+    "note": "6.0 m in all measured from the photo (data/measurements/council-street.json)"
    },
    "roof": {
     "form": {
@@ -300,11 +317,11 @@
      "conf": "guess"
     },
     "colour": {
-     "v": "#E3E0D8",
+     "v": "#B8B3A8",
      "src": "photo",
      "conf": "inferred",
      "refs": [
-      "p1"
+      "a1"
      ]
     },
     "parapet": {
@@ -348,7 +365,7 @@
      "note": "4 small square windows high under the cornice on the north wall"
     },
     "per_floor": {
-     "NE": {
+     "SW": {
       "v": 4,
       "src": "photo",
       "conf": "known",
@@ -373,6 +390,14 @@
       "p1"
      ]
     }
+   },
+   "base_m": {
+    "v": 0.2,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p1"
+    ]
    }
   }
  ],
@@ -422,16 +447,6 @@
    "v": 0,
    "src": "photo",
    "conf": "guess"
-  },
-  "pv_panels": {
-   "v": true,
-   "src": "photo",
-   "conf": "guess",
-   "refs": [
-    "p1",
-    "p2"
-   ],
-   "note": "a flat black panel at the north-east roof edge, could be a skylight or PV panel"
   }
  },
  "ac_units": {
@@ -442,7 +457,7 @@
    "p1",
    "p2"
   ],
-  "note": "two large white louvred units / cabinets on the hall roof (north-west end)"
+  "note": "units on the arcade roof, north-west end (photo and aerial)"
  },
  "signs": [
   {
@@ -450,19 +465,19 @@
    "text_en": "The Central Synagogue",
    "src": "fact",
    "kind": "plaque",
-   "facade": "NE",
+   "facade": "SW",
    "refs": [
     "p3"
    ],
    "conf": "inferred"
   }
  ],
- "notes": "The arcade is on the NNE face = tile ring edge 3 (16.4 m), which is NOT the tile street_edge (i=2, the 11.8 m ESE edge, road w1571343142). main_facade edge 3 overrides it; compass NE used (about 32 deg). Depth of the arcade (4.5 m) and of the hall behind are estimates from the 11.8 m footprint depth. Arcade encoded with the new parts[].arcade field (round arches). Not in schema: a large metal menorah statue (about 4 m) west of the arcade, striped grey and cream paving in the forecourt, a lower white side block east of the arcade (see p1 right edge; probably outside the footprint). Hall roof ridge height above canopy and the south and west faces are unseen. Photos 2021-03-19, heading about 180 deg in p1 (catalogue).",
+ "notes": "Corrected 2026-12-22: the arcade faces SOUTH-WEST, not north-east. The aerial shows the lower strip with AC units along the south-west side of the hall, as in the photos. The OSM ring covers the hall only, too far north-east; the arcade lies outside it (corrected outline in added/outlines.json). Since the 2021 photos a large white canopy (about 15 x 8 m) has been put up over the forecourt in front of the arcade; it is not modelled. A small low room stands at the north-west end. Not in the schema: a metal menorah statue about 4 m high, striped paving. North-east and south-east sides unseen. area rings are in aerial-true coordinates (roof outline as seen on the 2026 aerial, local metres, wall lean not removed), marked \"frame\": \"aerial_true\"; do not shift them again with the footprint.",
  "main_facade": {
-  "edge": 3,
-  "facade": "NE",
+  "edge": 1,
+  "facade": "SW",
   "src": "photo",
-  "conf": "inferred",
-  "note": "arcade faces NNE (about 32 deg); tile street_edge i=2 is the short ESE edge"
+  "conf": "known",
+  "note": "the arcade strip with the AC units on it is on the south-west side of the hall on the aerial; the earlier north-east reading was wrong"
  }
 }

@@ -1,0 +1,187 @@
+{
+ "spec_version": 1,
+ "id": "w9000000003",
+ "status": "partial",
+ "updated": "2026-12-22",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only from shadows (data/measurements/scale-check.md, +-20% or +-1.5 m)"
+  },
+  {
+   "key": "f1",
+   "kind": "council",
+   "title": "Council public-facilities programme, June 2026: use and address (docs/research/new-sources-2026-12-16.md 1b; data/photos/public_buildings.json)"
+  }
+ ],
+ "kind": {
+  "v": "school",
+  "src": "fact",
+  "conf": "inferred",
+  "refs": [
+   "f1"
+  ]
+ },
+ "parts": [
+  {
+   "id": "roof",
+   "area": {
+    "ring": [
+     [
+      32.2,
+      -276.3
+     ],
+     [
+      68.0,
+      -280.1
+     ],
+     [
+      65.0,
+      -303.6
+     ],
+     [
+      28.9,
+      -299.9
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 1,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "floor count from the estimated height; no facade view"
+   },
+   "floor_height_m": {
+    "v": 0.6,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "shadow on the east side 4 to 9 m, partly on trees; +-2"
+   },
+   "base_m": {
+    "v": 0.0,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ]
+   },
+   "pilotis": {
+    "present": {
+     "v": true,
+     "src": "photo",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ],
+     "note": "covered court; whether the sides are open or walled cannot be seen"
+    },
+    "height_m": {
+     "v": 6.0,
+     "src": "photo",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ],
+     "note": "shadow on the east side 4 to 9 m, partly on trees; +-2"
+    }
+   },
+   "roof": {
+    "form": {
+     "v": "gabled",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "one large, slightly arched ribbed metal roof; drawn as a low gable"
+    },
+    "pitch_deg": {
+     "v": 7,
+     "src": "photo",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    },
+    "material": {
+     "v": "metal",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#B9B8B6",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "overhang_m": {
+     "v": 0.3,
+     "src": "photo",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    }
+   },
+   "windows": {
+    "pattern": {
+     "v": "none",
+     "src": "rule",
+     "conf": "guess",
+     "note": "covered court"
+    }
+   }
+  }
+ ],
+ "walls": {
+  "colour": {
+   "v": "#EFE6D4",
+   "src": "rule",
+   "conf": "guess",
+   "note": "Campus match: one rule colour for all Beit Avi blocks so they read as one school. Rule value, not observed."
+  },
+  "material": {
+   "v": "plaster",
+   "src": "rule",
+   "conf": "guess",
+   "note": "Campus match: one rule colour for all Beit Avi blocks so they read as one school. Rule value, not observed."
+  }
+ },
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 0,
+   "src": "photo",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ],
+   "note": "none visible on the roof"
+  },
+  "pv_panels": {
+   "v": false,
+   "src": "photo",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ]
+  }
+ },
+ "notes": "Large metal roof over the school's sports court (OSM has only the pitch w1082860991). Two basketball courts and two tennis courts lie north of it; a blue running lane passes on the south side. area rings are in aerial-true coordinates (roof outline as seen on the 2026 aerial, local metres, wall lean not removed), marked \"frame\": \"aerial_true\"; do not shift them again with the footprint. Roof seen on the aerial only."
+}

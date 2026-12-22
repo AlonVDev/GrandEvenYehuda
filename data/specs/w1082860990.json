@@ -1,0 +1,406 @@
+{
+ "spec_version": 1,
+ "id": "w1082860990",
+ "status": "partial",
+ "updated": "2026-12-22",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only from shadows (data/measurements/scale-check.md, +-20% or +-1.5 m)"
+  },
+  {
+   "key": "f1",
+   "kind": "council",
+   "title": "Council public-facilities programme, June 2026: use and address (docs/research/new-sources-2026-12-16.md 1b; data/photos/public_buildings.json)"
+  },
+  {
+   "key": "f2",
+   "kind": "other",
+   "title": "Plan 457-0758003: public buildings up to 4 storeys, flat roof with parapets (docs/research/new-sources-2026-12-16.md 1c)"
+  }
+ ],
+ "kind": {
+  "v": "school",
+  "src": "fact",
+  "conf": "known",
+  "refs": [
+   "f1"
+  ]
+ },
+ "parts": [
+  {
+   "id": "west_limb",
+   "area": {
+    "ring": [
+     [
+      112.1,
+      -288.1
+     ],
+     [
+      128.0,
+      -289.2
+     ],
+     [
+      127.0,
+      -299.1
+     ],
+     [
+      134.0,
+      -300.0
+     ],
+     [
+      133.4,
+      -306.7
+     ],
+     [
+      124.1,
+      -305.6
+     ],
+     [
+      124.6,
+      -301.7
+     ],
+     [
+      120.1,
+      -301.2
+     ],
+     [
+      119.4,
+      -308.9
+     ],
+     [
+      110.2,
+      -307.9
+     ],
+     [
+      111.3,
+      -297.5
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 1,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "floor count from the estimated height; no facade view"
+   },
+   "floor_height_m": {
+    "v": 4.0,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "shadows about 4.5 to 6 m; +-1.5"
+   },
+   "base_m": {
+    "v": 0.2,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ]
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "a1"
+     ]
+    },
+    "material": {
+     "v": "bitumen",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#A09B8D",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "photo",
+      "conf": "inferred",
+      "refs": [
+       "a1"
+      ],
+      "note": "light rim visible round the roof"
+     },
+     "height_m": {
+      "v": 0.9,
+      "src": "photo",
+      "conf": "guess",
+      "refs": [
+       "a1"
+      ],
+      "note": "from the shadow the rim throws on the roof"
+     }
+    }
+   }
+  },
+  {
+   "id": "east_limb",
+   "area": {
+    "ring": [
+     [
+      135.0,
+      -290.5
+     ],
+     [
+      151.6,
+      -292.5
+     ],
+     [
+      150.8,
+      -299.4
+     ],
+     [
+      146.4,
+      -298.9
+     ],
+     [
+      146.7,
+      -301.4
+     ],
+     [
+      143.1,
+      -302.3
+     ],
+     [
+      140.8,
+      -304.5
+     ],
+     [
+      138.9,
+      -307.9
+     ],
+     [
+      133.1,
+      -306.8
+     ],
+     [
+      134.0,
+      -300.0
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 1,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "floor count from the estimated height; no facade view"
+   },
+   "floor_height_m": {
+    "v": 4.3,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "shadow about 6 m to the east; +-1.5"
+   },
+   "base_m": {
+    "v": 0.2,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ]
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "a1"
+     ]
+    },
+    "material": {
+     "v": "bitumen",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#A09B8D",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "photo",
+      "conf": "inferred",
+      "refs": [
+       "a1"
+      ],
+      "note": "light rim visible round the roof"
+     },
+     "height_m": {
+      "v": 0.9,
+      "src": "photo",
+      "conf": "guess",
+      "refs": [
+       "a1"
+      ],
+      "note": "from the shadow the rim throws on the roof"
+     }
+    }
+   }
+  },
+  {
+   "id": "roof_room",
+   "area": {
+    "ring": [
+     [
+      114.4,
+      -293.6
+     ],
+     [
+      120.7,
+      -294.2
+     ],
+     [
+      120.2,
+      -299.3
+     ],
+     [
+      113.9,
+      -298.6
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "on_part": "west_limb",
+   "floors": {
+    "v": 1,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "floor count from the estimated height; no facade view"
+   },
+   "floor_height_m": {
+    "v": 2.4,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "shadow on the roof about 2.3 m"
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "a1"
+     ],
+     "note": "white box or shed on the roof"
+    },
+    "material": {
+     "v": "metal",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#E4E6E6",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "parapet": {
+     "present": {
+      "v": false,
+      "src": "photo",
+      "conf": "inferred",
+      "refs": [
+       "a1"
+      ],
+      "note": "no rim visible"
+     }
+    }
+   },
+   "windows": {
+    "pattern": {
+     "v": "none",
+     "src": "rule",
+     "conf": "guess",
+     "note": "roof box"
+    }
+   }
+  }
+ ],
+ "walls": {
+  "colour": {
+   "v": "#EFE6D4",
+   "src": "rule",
+   "conf": "guess",
+   "note": "Campus match: one rule colour for all Beit Avi blocks so they read as one school. Rule value, not observed."
+  },
+  "material": {
+   "v": "plaster",
+   "src": "rule",
+   "conf": "guess",
+   "note": "Campus match: one rule colour for all Beit Avi blocks so they read as one school. Rule value, not observed."
+  }
+ },
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 0,
+   "src": "photo",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ],
+   "note": "none visible on the roof"
+  },
+  "pv_panels": {
+   "v": false,
+   "src": "photo",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ]
+  }
+ },
+ "notes": "Beit Avi school, north-east building beside the east gate. Curved wall or canopy and palms at the south-east corner (x 141 to 150, y -302) suggest the entrance there, not certain and not entered as a field. A planted court on the north side between the limbs. area rings are in aerial-true coordinates (roof outline as seen on the 2026 aerial, local metres, wall lean not removed), marked \"frame\": \"aerial_true\"; do not shift them again with the footprint. Wall colour and windows are rules."
+}

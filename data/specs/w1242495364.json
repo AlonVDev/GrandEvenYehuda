@@ -1,0 +1,81 @@
+{
+ "spec_version": 1,
+ "id": "w1242495364",
+ "status": "partial",
+ "updated": "2026-12-22",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "f1",
+   "kind": "council",
+   "title": "Council public-facilities programme, June 2026: use and address (docs/research/new-sources-2026-12-16.md 1b; data/photos/public_buildings.json)"
+  },
+  {
+   "key": "f2",
+   "kind": "other",
+   "title": "Plan 457-0758003: public buildings up to 4 storeys, flat roof with parapets (docs/research/new-sources-2026-12-16.md 1c)"
+  }
+ ],
+ "kind": {
+  "v": "public",
+  "src": "fact",
+  "conf": "inferred",
+  "refs": [
+   "f1"
+  ]
+ },
+ "parts": [
+  {
+   "id": "main",
+   "area": "all",
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "rule",
+     "conf": "guess",
+     "note": "public buildings here are planned with flat roofs and parapets"
+    },
+    "material": {
+     "v": "bitumen",
+     "src": "rule",
+     "conf": "guess"
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "rule",
+      "conf": "guess"
+     },
+     "height_m": {
+      "v": 1.0,
+      "src": "rule",
+      "conf": "guess"
+     }
+    }
+   }
+  }
+ ],
+ "walls": {
+  "colour": {
+   "v": "#F3EDE0",
+   "src": "rule",
+   "conf": "guess",
+   "note": "Campus match: one rule colour for all Rishonim blocks so they read as one school. Rule value, not observed."
+  },
+  "material": {
+   "v": "plaster",
+   "src": "rule",
+   "conf": "guess",
+   "note": "Campus match: one rule colour for all Rishonim blocks so they read as one school. Rule value, not observed."
+  }
+ },
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 0,
+   "src": "rule",
+   "conf": "guess",
+   "note": "no home water heaters on a public building"
+  }
+ },
+ "notes": "Rishonim auditorium (match: likely). No aerial tile and no photo yet: only the use is a fact, everything else is a rule. The record's red-tile hipped roof and three-floor height come from the house rule and are not credible for an auditorium."
+}

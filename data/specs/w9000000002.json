@@ -1,8 +1,8 @@
 {
  "spec_version": 1,
- "id": "w1083704049",
+ "id": "w9000000002",
  "status": "partial",
- "updated": "2026-12-15",
+ "updated": "2026-12-22",
  "by": "surveyor",
  "sources": [
   {
@@ -42,11 +42,6 @@
    "facade": "side with utility cabinet and pipe"
   },
   {
-   "key": "o1",
-   "kind": "osm",
-   "title": "OSM footprint 12.2 x 10.1 m; competing candidates w1083704047 (17.9 x 9.7) and w1083704044 (12.7 x 14.2) are larger"
-  },
-  {
    "key": "p5",
    "kind": "commons",
    "title": "PikiWiki Israel 64015 even yehuda water tower",
@@ -54,6 +49,13 @@
    "license": "CC BY 2.5",
    "date": "2015",
    "facade": "well house with plinth and the round tank up the slope behind"
+  },
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only from shadows (data/measurements/scale-check.md, +-20% or +-1.5 m)"
   }
  ],
  "kind": {
@@ -67,7 +69,27 @@
  "parts": [
   {
    "id": "plinth",
-   "area": "all",
+   "area": {
+    "ring": [
+     [
+      439.9,
+      208.1
+     ],
+     [
+      441.8,
+      212.7
+     ],
+     [
+      445.8,
+      211.0
+     ],
+     [
+      444.0,
+      206.7
+     ]
+    ],
+    "frame": "aerial_true"
+   },
    "floors": {
     "v": 1,
     "src": "photo",
@@ -140,20 +162,29 @@
       "p1"
      ]
     }
+   },
+   "windows": {
+    "pattern": {
+     "v": "none",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p1"
+     ]
+    }
+   },
+   "base_m": {
+    "v": 0,
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p1"
+    ]
    }
   },
   {
    "id": "house",
    "on_part": "plinth",
-   "inset_m": {
-    "v": 2.8,
-    "src": "photo",
-    "conf": "guess",
-    "refs": [
-     "p1"
-    ],
-    "note": "house about 6 x 4.5 m on a plinth about 12 x 10 m; position on the plinth is toward the back"
-   },
    "floors": {
     "v": 1,
     "src": "photo",
@@ -233,12 +264,20 @@
      "note": "one small barred window with a 4 x 2 pane grid, high on the wall"
     },
     "per_floor": {
-     "street": {
+     "W": {
       "v": 1,
       "src": "photo",
-      "conf": "inferred",
+      "conf": "known",
       "refs": [
        "p1"
+      ]
+     },
+     "E": {
+      "v": 1,
+      "src": "photo",
+      "conf": "known",
+      "refs": [
+       "p3"
       ]
      }
     },
@@ -259,6 +298,35 @@
      ],
      "note": "black steel frame"
     }
+   },
+   "area": {
+    "ring": [
+     [
+      441.0,
+      208.5
+     ],
+     [
+      442.4,
+      212.0
+     ],
+     [
+      445.6,
+      210.6
+     ],
+     [
+      444.0,
+      207.1
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "base_m": {
+    "v": 0,
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p3"
+    ]
    }
   }
  ],
@@ -329,7 +397,7 @@
    "text_en": "Dongi well",
    "src": "fact",
    "kind": "plaque",
-   "facade": "street",
+   "facade": "E",
    "floor": 1,
    "refs": [
     "p2"
@@ -337,5 +405,81 @@
    "conf": "inferred"
   }
  ],
- "notes": "Settled: w1083704049 (best size match: 12.2 x 10.1 m reads as the plinth, not the 6 m house itself; the plinth in photos is about 9-10 m wide). w1083704047 (17.9 x 9.7) and w1083704044 (12.7 x 14.2) are too big, and photo_facts lists photos 8 and 9 under w1083704044 / w1082860942, which conflicts with the catalogue; I read photos 4, 6, 8 and 9 as the same house seen from four sides (same barred window type, plaques, grey cabinets, pipe with a valve on the plinth), conf inferred. If the map teammate sees a pump house footprint of about 6 x 5 m nearby, use that instead. Door (light grey steel, about 1.1 m wide) is on the side with 4 steps up the plinth (p3). Memorial plaques (two) beside the door and a portrait mural on the left wall: portrait left out of the spec (a real person; mural). Pipe with valve on the plinth and a grey electrical cabinet on the wall are not in the schema. Roundabout kerb is red and white (street feature). Photos 2021-03-19. Extra photo PikiWiki 64015 (2015, p5) shows the same house, plinth, pipe with valve, barred window and the mural from the road, with the round concrete tank (w1082901629) on the slope behind; it supports reading photos 4, 6, 8 and 9 as one house."
+ "notes": "Moved 2026-12-22 from w1083704049, which is a private house. Confirmed on the aerial: one square slab roof about 4.5 x 4.1 m with a dark roof hatch, at the tip of the park beside the roundabout (roof corners x 440.5 to 446.0, y 206.7 to 212.4). House walls are the roof set in by about 0.3 m; the plinth is a guess about 1 m wider on the road sides (west, south-west). Faces: door and one barred window to the east (park path, 4 steps); barred window, pipe and valve to the west (road); wall picture to the north (a real person, left out); grey cabinet to the south. No garden wall. Photos 2021-03-19 and 2015. area rings are in aerial-true coordinates (roof outline as seen on the 2026 aerial, local metres, wall lean not removed), marked \"frame\": \"aerial_true\"; do not shift them again with the footprint.",
+ "main_facade": {
+  "edge": 2,
+  "facade": "E",
+  "src": "photo",
+  "conf": "inferred",
+  "note": "door side: faces the park path; steps lead up from it"
+ },
+ "entrances": [
+  {
+   "facade": "E",
+   "part": "house",
+   "offset_m": {
+    "v": 1.0,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p3"
+    ],
+    "note": "door left of the barred window"
+   },
+   "door": {
+    "width_m": {
+     "v": 0.95,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p3"
+     ]
+    },
+    "height_m": {
+     "v": 2.1,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p3"
+     ]
+    },
+    "type": "steel",
+    "colour": {
+     "v": "#E9E8E4",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p3"
+     ]
+    }
+   },
+   "steps": {
+    "count": {
+     "v": 4,
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p3"
+     ]
+    },
+    "rise_m": {
+     "v": 0.16,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p3"
+     ]
+    },
+    "width_m": {
+     "v": 2.4,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p3"
+     ]
+    },
+    "material": "stone"
+   }
+  }
+ ]
 }

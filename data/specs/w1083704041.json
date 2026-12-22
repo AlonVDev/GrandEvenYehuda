@@ -2,7 +2,7 @@
  "spec_version": 1,
  "id": "w1083704041",
  "status": "partial",
- "updated": "2026-12-15",
+ "updated": "2026-12-22",
  "by": "surveyor",
  "sources": [
   {
@@ -15,23 +15,34 @@
    "facade": "street facade, central entrance"
   },
   {
+   "key": "o1",
+   "kind": "osm",
+   "title": "OSM name, tourism=museum"
+  },
+  {
    "key": "p2",
    "kind": "commons",
    "title": "Even Yehuda - Yechiel house - 2",
    "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_Yechiel_house_-_2.jpg",
    "license": "CC BY-SA 4.0",
    "date": "2021-03-19",
-   "facade": "Beit Yechiel colonnade (probably the separate building w1083704043)"
+   "facade": "Beit Yechiel colonnade from the west"
   },
   {
-   "key": "f1",
+   "key": "p3",
+   "kind": "commons",
+   "title": "Even Yehuda - Yechiel house - 3",
+   "url": "https://commons.wikimedia.org/wiki/File:Even_Yehuda_-_Yechiel_house_-_3.jpg",
+   "license": "CC BY-SA 4.0",
+   "date": "2021-03-19",
+   "facade": "Beit Yechiel colonnade, head-on"
+  },
+  {
+   "key": "a1",
    "kind": "other",
-   "title": "data/config/photo_facts.json: floors 1 known, colour #D6D0BE"
-  },
-  {
-   "key": "o1",
-   "kind": "osm",
-   "title": "OSM name, tourism=museum"
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only from shadows (data/measurements/scale-check.md, +-20% or +-1.5 m)"
   }
  ],
  "kind": {
@@ -44,8 +55,28 @@
  },
  "parts": [
   {
-   "id": "main",
-   "area": "all",
+   "id": "museum",
+   "area": {
+    "ring": [
+     [
+      554.2,
+      230.0
+     ],
+     [
+      564.6,
+      222.9
+     ],
+     [
+      558.5,
+      212.1
+     ],
+     [
+      546.8,
+      220.6
+     ]
+    ],
+    "frame": "aerial_true"
+   },
    "floors": {
     "v": 1,
     "src": "photo",
@@ -56,13 +87,13 @@
     "note": "one tall storey"
    },
    "floor_height_m": {
-    "v": 4.5,
+    "v": 3.4,
     "src": "photo",
     "conf": "inferred",
     "refs": [
      "p1"
     ],
-    "note": "ceiling and window heights; photo_facts 5.5 m overall"
+    "note": "measured 4.3 m in all (data/measurements/council-street.json)"
    },
    "base_m": {
     "v": 0.3,
@@ -77,11 +108,12 @@
     "form": {
      "v": "flat",
      "src": "photo",
-     "conf": "inferred",
+     "conf": "known",
      "refs": [
-      "p1"
+      "p1",
+      "a1"
      ],
-     "note": "flat behind a parapet; the left end shows a lower low-pitched brown roof plane, shape unclear"
+     "note": "two flat or very low-pitched sheets behind a rim (aerial)"
     },
     "material": {
      "v": "bitumen",
@@ -103,7 +135,7 @@
       ]
      },
      "height_m": {
-      "v": 0.8,
+      "v": 0.6,
       "src": "photo",
       "conf": "inferred",
       "refs": [
@@ -138,6 +170,379 @@
       "p1"
      ]
     }
+   }
+  },
+  {
+   "id": "yechiel_hall",
+   "area": {
+    "ring": [
+     [
+      541.8,
+      213.2
+     ],
+     [
+      554.4,
+      204.2
+     ],
+     [
+      558.5,
+      212.1
+     ],
+     [
+      546.8,
+      220.6
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 1,
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p2",
+     "p3"
+    ]
+   },
+   "floor_height_m": {
+    "v": 3.9,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p3"
+    ]
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p2",
+      "p3"
+     ]
+    },
+    "material": {
+     "v": "metal",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#B7B3A6",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "photo",
+      "conf": "known",
+      "refs": [
+       "p3"
+      ]
+     },
+     "height_m": {
+      "v": 0.9,
+      "src": "photo",
+      "conf": "inferred",
+      "refs": [
+       "p3"
+      ]
+     },
+     "colour": {
+      "v": "#C8B8A8",
+      "src": "photo",
+      "conf": "known",
+      "refs": [
+       "p3"
+      ]
+     }
+    }
+   },
+   "walls": {
+    "colour": {
+     "v": "#D9C4A0",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p2",
+      "p3"
+     ],
+     "note": "tan plaster"
+    },
+    "material": {
+     "v": "plaster",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p2"
+     ]
+    }
+   },
+   "base_m": {
+    "v": 0.2,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p3"
+    ]
+   },
+   "windows": {
+    "pattern": {
+     "v": "grid",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p2",
+      "p3"
+     ]
+    },
+    "per_floor": {
+     "SW": {
+      "v": 4,
+      "src": "photo",
+      "conf": "known",
+      "refs": [
+       "p3"
+      ],
+      "note": "3 tall windows with pale blinds plus a small high window under the banner; 2 glazed doors at the ends"
+     },
+     "NW": {
+      "v": 5,
+      "src": "photo",
+      "conf": "inferred",
+      "refs": [
+       "p2"
+      ],
+      "note": "tall narrow windows along the long side, plus a row of small ones at the back end"
+     }
+    },
+    "frame_colour": {
+     "v": "#E8E6E0",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p3"
+     ]
+    },
+    "glass_ratio": {
+     "v": 0.3,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p3"
+     ]
+    },
+    "shutters": {
+     "v": false,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p3"
+     ]
+    }
+   }
+  },
+  {
+   "id": "yechiel_porch",
+   "area": {
+    "ring": [
+     [
+      540.0,
+      210.8
+     ],
+     [
+      552.7,
+      201.8
+     ],
+     [
+      554.4,
+      204.2
+     ],
+     [
+      541.8,
+      213.2
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 1,
+    "src": "photo",
+    "conf": "known",
+    "refs": [
+     "p2",
+     "p3"
+    ]
+   },
+   "floor_height_m": {
+    "v": 3.9,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p3"
+    ],
+    "note": "4.8 m in all measured from the photo, with the 0.9 m fascia"
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p2",
+      "p3"
+     ]
+    },
+    "material": {
+     "v": "concrete",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p3"
+     ]
+    },
+    "colour": {
+     "v": "#C8B8A8",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p3"
+     ],
+     "note": "taupe fascia"
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "photo",
+      "conf": "known",
+      "refs": [
+       "p3"
+      ],
+      "note": "deep fascia beam, about 0.9 m"
+     },
+     "height_m": {
+      "v": 0.9,
+      "src": "photo",
+      "conf": "inferred",
+      "refs": [
+       "p3"
+      ]
+     },
+     "colour": {
+      "v": "#C8B8A8",
+      "src": "photo",
+      "conf": "known",
+      "refs": [
+       "p3"
+      ]
+     }
+    }
+   },
+   "arcade": {
+    "present": {
+     "v": true,
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p2",
+      "p3"
+     ]
+    },
+    "facade": "SW",
+    "count": {
+     "v": 4,
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p3"
+     ],
+     "note": "5 square columns, 4 bays"
+    },
+    "span_m": {
+     "v": 2.6,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p3"
+     ]
+    },
+    "height_m": {
+     "v": 4.4,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p3"
+     ]
+    },
+    "form": {
+     "v": "posts",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p3"
+     ]
+    },
+    "depth_m": {
+     "v": 3.0,
+     "src": "photo",
+     "conf": "guess",
+     "refs": [
+      "p2",
+      "p3"
+     ]
+    },
+    "pier_width_m": {
+     "v": 0.5,
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "p3"
+     ]
+    },
+    "column_shape": "square",
+    "colour": {
+     "v": "#C8B8A8",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p3"
+     ]
+    }
+   },
+   "walls": {
+    "colour": {
+     "v": "#D9C4A0",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p2",
+      "p3"
+     ],
+     "note": "tan plaster"
+    },
+    "material": {
+     "v": "plaster",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "p2"
+     ]
+    }
+   },
+   "base_m": {
+    "v": 0.2,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "p3"
+    ]
    }
   }
  ],
@@ -186,7 +591,7 @@
     "refs": [
      "p1"
     ],
-    "note": "six tall windows, spaced in two groups either side of the central entrance, plus one partly hidden at the far left"
+    "note": "six tall windows on the whole street side, both halves together"
    }
   },
   "shutters": {
@@ -310,9 +715,38 @@
    ],
    "conf": "known",
    "poi_id": "see tile pois"
+  },
+  {
+   "text": "מרכז קהילתי אבן יהודה – בית יחיאל",
+   "text_en": "Even Yehuda Community Centre - Beit Yechiel",
+   "src": "photo",
+   "kind": "board",
+   "facade": "SW",
+   "floor": 1,
+   "colours": {
+    "background": "#D9473A",
+    "text": "#FFFFFF"
+   },
+   "refs": [
+    "p2",
+    "p3"
+   ],
+   "conf": "known"
+  },
+  {
+   "text": "בית יחיאל",
+   "text_en": "Beit Yechiel",
+   "src": "photo",
+   "kind": "painted",
+   "facade": "SW",
+   "floor": 1,
+   "refs": [
+    "p3"
+   ],
+   "conf": "known"
   }
  ],
- "notes": "Street facade = tile street_edge i=2 (given as SE, main_facade edge 2) (25.4 m, road w1083689757), matches p1 (red and white kerb in front). The entrance is a recessed bay with a pale fabric/metal awning above a double dark-brown wooden door, 2.5 m wide, just right of the centre. Stone paving. The sign text beside it also reads \"founded by the Farmers Association, 1933\" (second line, not recorded as a sign). Utility cabinets on the pavement to the right of the entrance are not part of the building. The back and both short sides are unseen (need photos). The Beit Yechiel colonnade photos (p2, p3) are listed in the catalogue for this building as \"likely\" but better match the separate building w1083704043 (see its spec). Photos 2021-03-19.",
+ "notes": "One OSM footprint holds two joined buildings: the museum (north-east half, entrance on the south-east street side) and the Beit Yechiel hall (south-west half, colonnade facing south-west to the lawn and the blue accessible bays). Settled 2026-12-22 on the aerial: the bays, lawn and paved drive of photos p2 and p3 lie at the south-west end of this footprint. The older spec of w1083704043 was wrong (that is a dark hipped-roof building across the drive) and was deleted. The hall is about 0.5 m higher. The museum entrance sits under a pale awning; stone paving; utility cabinets on the pavement are not part of the building. North-east and north-west sides unseen. Written facts: Beit Yechiel built 1964. Photos 2021-03-19. area rings are in aerial-true coordinates (roof outline as seen on the 2026 aerial, local metres, wall lean not removed), marked \"frame\": \"aerial_true\"; do not shift them again with the footprint.",
  "main_facade": {
   "edge": 2,
   "facade": "SE",

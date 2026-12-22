@@ -1,0 +1,309 @@
+{
+ "spec_version": 1,
+ "id": "w1083141757",
+ "status": "partial",
+ "updated": "2026-12-22",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only from shadows (data/measurements/scale-check.md, +-20% or +-1.5 m)"
+  },
+  {
+   "key": "f1",
+   "kind": "council",
+   "title": "Council public-facilities programme, June 2026: use and address (docs/research/new-sources-2026-12-16.md 1b; data/photos/public_buildings.json)"
+  },
+  {
+   "key": "f2",
+   "kind": "other",
+   "title": "Plan 457-0758003: public buildings up to 4 storeys, flat roof with parapets (docs/research/new-sources-2026-12-16.md 1c)"
+  }
+ ],
+ "kind": {
+  "v": "school",
+  "src": "fact",
+  "conf": "known",
+  "refs": [
+   "f1"
+  ]
+ },
+ "parts": [
+  {
+   "id": "hall",
+   "area": {
+    "ring": [
+     [
+      457.6,
+      -427.3
+     ],
+     [
+      480.2,
+      -435.3
+     ],
+     [
+      477.0,
+      -444.6
+     ],
+     [
+      454.5,
+      -436.9
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 1,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "floor count from the estimated height; no facade view"
+   },
+   "floor_height_m": {
+    "v": 4.6,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "shadow about 6 m at the north-east corner; +-1.5"
+   },
+   "base_m": {
+    "v": 0.2,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ]
+   },
+   "roof": {
+    "form": {
+     "v": "shed",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "metal roof falling away from the flat part, with a row of small roof windows or vents along the joint; the slope side is certain, the angle is a guess"
+    },
+    "pitch_deg": {
+     "v": 10,
+     "src": "photo",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    },
+    "material": {
+     "v": "metal",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#C9CDCD",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "overhang_m": {
+     "v": 0.4,
+     "src": "photo",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "flat_part",
+   "area": {
+    "ring": [
+     [
+      454.1,
+      -438.4
+     ],
+     [
+      454.8,
+      -437.0
+     ],
+     [
+      477.0,
+      -444.6
+     ],
+     [
+      479.8,
+      -440.0
+     ],
+     [
+      483.1,
+      -441.2
+     ],
+     [
+      480.6,
+      -446.5
+     ],
+     [
+      479.5,
+      -452.3
+     ],
+     [
+      469.8,
+      -450.5
+     ],
+     [
+      470.2,
+      -446.4
+     ],
+     [
+      462.8,
+      -444.5
+     ],
+     [
+      462.5,
+      -448.0
+     ],
+     [
+      459.6,
+      -448.0
+     ],
+     [
+      458.3,
+      -451.2
+     ],
+     [
+      448.3,
+      -448.3
+     ],
+     [
+      449.9,
+      -440.9
+     ],
+     [
+      452.7,
+      -441.4
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 1,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "floor count from the estimated height; no facade view"
+   },
+   "floor_height_m": {
+    "v": 4.0,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "shadow about 5 m to the east; +-1.5"
+   },
+   "base_m": {
+    "v": 0.2,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ]
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "photo",
+     "conf": "known",
+     "refs": [
+      "a1"
+     ]
+    },
+    "material": {
+     "v": "bitumen",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#B4ADA0",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "photo",
+      "conf": "inferred",
+      "refs": [
+       "a1"
+      ],
+      "note": "light rim visible round the roof"
+     },
+     "height_m": {
+      "v": 0.9,
+      "src": "photo",
+      "conf": "guess",
+      "refs": [
+       "a1"
+      ],
+      "note": "from the shadow the rim throws on the roof"
+     }
+    }
+   }
+  }
+ ],
+ "walls": {
+  "colour": {
+   "v": "#EBE2CC",
+   "src": "rule",
+   "conf": "guess",
+   "note": "Campus match: the rule colour of w1083141756 used for all Bachar blocks so they read as one school. Rule value, not observed."
+  },
+  "material": {
+   "v": "plaster",
+   "src": "rule",
+   "conf": "guess",
+   "note": "Campus match: the rule colour of w1083141756 used for all Bachar blocks so they read as one school. Rule value, not observed."
+  }
+ },
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 0,
+   "src": "photo",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ],
+   "note": "none visible on the roof"
+  },
+  "pv_panels": {
+   "v": false,
+   "src": "photo",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ]
+  }
+ },
+ "notes": "Yehuda Bachar school, north class pavilion. Mirror twin of w1083141756. The OSM ring is about 8 m too far east. A large shade sail covers the shared yard to the south. area rings are in aerial-true coordinates (roof outline as seen on the 2026 aerial, local metres, wall lean not removed), marked \"frame\": \"aerial_true\"; do not shift them again with the footprint. Wall colour and windows are rules."
+}

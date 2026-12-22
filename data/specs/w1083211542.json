@@ -2,7 +2,7 @@
  "spec_version": 1,
  "id": "w1083211542",
  "status": "partial",
- "updated": "2026-12-15",
+ "updated": "2026-12-22",
  "by": "surveyor",
  "sources": [
   {
@@ -36,6 +36,13 @@
    "key": "o1",
    "kind": "osm",
    "title": "OSM name and amenity=townhall"
+  },
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only from shadows (data/measurements/scale-check.md, +-20% or +-1.5 m)"
   }
  ],
  "kind": {
@@ -52,22 +59,23 @@
    "area": {
     "ring": [
      [
-      753.7,
-      128.2
+      754.8,
+      131.0
      ],
      [
-      763.1,
-      124.4
+      764.0,
+      126.6
      ],
      [
-      768.3,
-      137.4
+      761.2,
+      121.7
      ],
      [
-      758.9,
-      141.2
+      752.6,
+      125.6
      ]
-    ]
+    ],
+    "frame": "aerial_true"
    },
    "floors": {
     "v": 2,
@@ -80,13 +88,13 @@
     "note": "two tall storeys read from the blank upper facade above the ground-floor door; no upper windows on the south facade"
    },
    "floor_height_m": {
-    "v": 3.5,
+    "v": 2.7,
     "src": "photo",
     "conf": "inferred",
     "refs": [
      "p2"
     ],
-    "note": "door about 2.6 m high is 38 percent of the wall height to the parapet base: about 7 m of wall"
+    "note": "6.9 m in all measured from the photo: 0.8 base, 5.4 wall, 0.7 rim (council-street.json)"
    },
    "base_m": {
     "v": 0.8,
@@ -152,30 +160,31 @@
    "area": {
     "ring": [
      [
-      758.9,
-      141.2
+      754.8,
+      131.0
      ],
      [
-      768.3,
-      137.4
+      764.0,
+      126.6
      ],
      [
-      771.9,
-      146.4
+      772.1,
+      146.7
      ],
      [
       775.1,
-      145.1
+      145.3
      ],
      [
-      777.6,
-      151.3
+      776.4,
+      150.5
      ],
      [
-      765.1,
-      156.4
+      765.2,
+      155.3
      ]
-    ]
+    ],
+    "frame": "aerial_true"
    },
    "floors": {
     "v": 2,
@@ -188,7 +197,7 @@
     "note": "annex to the left in p1 is lower than the front block, with a band of tall narrow windows"
    },
    "floor_height_m": {
-    "v": 3.0,
+    "v": 2.6,
     "src": "photo",
     "conf": "guess",
     "refs": [
@@ -218,6 +227,14 @@
       "src": "rule",
       "conf": "guess"
      }
+    },
+    "colour": {
+     "v": "#AFA99C",
+     "src": "photo",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
     }
    },
    "windows": {
@@ -238,46 +255,104 @@
       "p1"
      ]
     }
+   },
+   "base_m": {
+    "v": 0.4,
+    "src": "rule",
+    "conf": "guess"
    }
   },
   {
    "id": "roof_box",
-   "on_part": "front",
+   "on_part": "rear_wing",
    "area": {
     "ring": [
      [
-      758.8,
-      131.5
+      761.1,
+      143.2
      ],
      [
-      762.5,
-      130.0
+      765.6,
+      141.1
      ],
      [
-      763.8,
-      133.3
+      763.5,
+      136.2
      ],
      [
-      760.1,
-      134.8
+      759.0,
+      138.3
      ]
-    ]
+    ],
+    "frame": "aerial_true"
    },
    "floors": {
     "v": 1,
     "src": "photo",
-    "conf": "guess",
+    "conf": "inferred",
     "refs": [
-     "p3"
+     "a1"
     ],
-    "note": "a taller box with antennas and the council crest on the roof"
+    "note": "white box on the long wing's roof (aerial); the earlier place on the front block was a guess"
    },
    "floor_height_m": {
     "v": 1.8,
     "src": "photo",
     "conf": "guess",
     "refs": [
-     "p3"
+     "a1"
+    ]
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "photo",
+     "conf": "guess",
+     "refs": [
+      "p3"
+     ]
+    }
+   }
+  },
+  {
+   "id": "roof_box_2",
+   "on_part": "rear_wing",
+   "area": {
+    "ring": [
+     [
+      764.6,
+      150.2
+     ],
+     [
+      768.1,
+      148.5
+     ],
+     [
+      766.8,
+      144.9
+     ],
+     [
+      762.8,
+      146.7
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 1,
+    "src": "photo",
+    "conf": "inferred",
+    "refs": [
+     "a1"
+    ],
+    "note": "white box on the long wing's roof (aerial); the earlier place on the front block was a guess"
+   },
+   "floor_height_m": {
+    "v": 1.8,
+    "src": "photo",
+    "conf": "guess",
+    "refs": [
+     "a1"
     ]
    },
    "roof": {
@@ -497,8 +572,8 @@
    "poi_id": "see tile pois"
   },
   {
-   "text": "53 הפסיידים",
-   "text_en": "53 Hasidim (street address)",
+   "text": "המייסדים 53",
+   "text_en": "53 HaMeyasdim (street address)",
    "src": "photo",
    "kind": "painted",
    "facade": "street",
@@ -513,7 +588,7 @@
    "conf": "known"
   }
  ],
- "notes": "Street facade = south, short edge index 1 of the tile ring (10.1 m): matches the tile street_edge (i=1, road w1083211579). Part rings are in local metres, built from the tile ring (u along edge 1, v into the building). The split between the tall front block (14 m deep) and the lower rear wing is a guess; the roof box position is a guess. Council crest, a flame-shaped emblem, an Israeli flag and an orange council flag on masts at the south roof edge are not in the schema (props). Catalogue camera heading for p1/p2 is not consistent with the facade it shows; the facade was matched by its sign and shape. Entrance, steps and ramp are in entrances[] (ramp on the east side, lengths estimated). Not seen: north, west and most of the east wall. Photos 2021-03-19.",
+ "notes": "South face = tile ring edge 1. The aerial settles the plan: the tall front block is only about 5 m deep, the long lower wing runs behind it and widens at the north-east end under a metal roof; two white boxes on the wing's roof. Street address sign corrected to HaMeyasdim 53. Council crest and flags are props, not in the schema. Entrance, steps and ramp from the photos. Not seen from the street: north, west and most of the east wall. Written facts: built 1933-1936, first public building. Photos 2021-03-19. area rings are in aerial-true coordinates (roof outline as seen on the 2026 aerial, local metres, wall lean not removed), marked \"frame\": \"aerial_true\"; do not shift them again with the footprint.",
  "main_facade": {
   "edge": 1,
   "facade": "S",
