@@ -1,8 +1,12 @@
 // Far layer for the whole town, built from chunks/skyline.json.
 import { BASE_GROUND } from './bake.ts';
+import { cellsOf, weld } from './cells.ts';
 import { Soup, TILE, heightAt, rgb } from './geom.ts';
 import { building } from './mesher.ts';
 import type { FarMesh, Skyline } from './types.ts';
+
+/** Side of a skyline block, m. */
+export const FAR_BLOCK = 768;
 
 /** Whole-town skyline from skyline.json: flat building blocks plus a 32 m ground grid, every vertex tagged with its tile. */
 export function farMesh(sky: Skyline, minIx: number, minIy: number): FarMesh {
@@ -23,5 +27,7 @@ export function farMesh(sky: Skyline, minIx: number, minIy: number): FarMesh {
     building(s, { id: b.id, type: 'yes', roof: 'flat', h: b.h, ring: b.ring }, hAt, true);
     tag(b.t[0], b.t[1]);
   }
-  return { ...s.out(), tile: new Float32Array(tile) };
+  // Blocks of 3 x 3 tiles, so the camera's frustum can skip most of the town.
+  const { index, out: [pos, color, tiles] } = weld([[s.pos, 3], [s.col, 3], [tile, 2]], -1);
+  return { pos, color, tile: tiles, ...cellsOf(pos, index, FAR_BLOCK) };
 }

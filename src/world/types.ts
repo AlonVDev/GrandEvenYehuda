@@ -72,4 +72,4 @@ export interface TileMesh {
 export interface MapLabel { kind: 'street' | 'house' | 'poi'; x: number; y: number; text: string; angle?: number }
 
 /** Low-detail whole-town layer: flat building boxes and a coarse ground, each vertex tagged with its tile. */
-export interface FarMesh { pos: Float32Array; color: Float32Array; tile: Float32Array }
+export interface FarMesh { pos: Float32Array; color: Float32Array; tile: Float32Array; /** Triangles sorted by block (cells.ts). */ index: Uint32Array; cells: Float32Array }

@@ -133,6 +133,8 @@ export class World {
   overview: { image: ImageBitmap; x0: number; y1: number } | null = null;
   /** Called when tiles or the overview change, so the mini-map redraws. */
   onMapChange = () => {};
+  /** Goes up whenever tiles come, go or change visibility: the tree and prop systems re-sort then. */
+  version = 0;
   radius = 3;
   /** Old placeholder trees (no tree models: ?gen=0 or the manifest failed); else treesys.ts draws them. */
   oldTrees = false;
@@ -298,6 +300,7 @@ export class World {
   }
 
   private setMask(ix: number, iy: number, v: number) {
+    this.version++;
     const img = this.mask.image as { data: Uint8Array; width: number };
     img.data[(iy - this.minIy) * img.width + (ix - this.minIx)] = v;
     this.mask.needsUpdate = true;
@@ -400,9 +403,11 @@ export class World {
           '#include <project_vertex>\nif (texelFetch(uMask, ivec2(aTile), 0).r > 0.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);');
       };
       edgeFog(mat);
-      const mesh = new THREE.Mesh(geometry(f.pos, { color: [f.color, 3], aTile: [f.tile, 2] }), mat);
-      mesh.frustumCulled = false;
-      this.scene.add(mesh);
+      const g = geometry(f.pos, { color: [f.color, 3], aTile: [f.tile, 2] }, f.index);
+      for (const at of [...Object.values(g.attributes), g.index!] as THREE.BufferAttribute[]) at.onUpload(freeArray);
+      const far = new THREE.Group(); far.name = 'far';
+      far.add(...pieces(g, ranges(f.cells), mat));
+      this.scene.add(far);
       this.farMs = performance.now() - t0;
       performance.mark('far-skyline-shown');
     };

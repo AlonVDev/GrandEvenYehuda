@@ -8,6 +8,7 @@ import { edgeFog } from './edgefog.ts';
 import { LIGHT_TYPES, PROP_STRIDE, PROP_TYPES, SECTION_M } from './props.ts';
 import { type Pole, type WirePoint, spans, wireLines } from './wires.ts';
 import { NIGHT } from './buildings/material.ts';
+import { ViewCone } from './viewcone.ts';
 
 const NLAMPS = 24;
 /** Models placed by their own origin instead of the centre of their feet. */
@@ -32,7 +33,7 @@ export class PropSystem {
   nearDist = 70; farDist = 320;
   private kinds: (Kind | null)[] = PROP_TYPES.map(() => null);
   private glow: THREE.InstancedMesh;
-  private since = 1; private last = new THREE.Vector3(1e9, 0, 0);
+  private view = new ViewCone(); private fresh = true;
   private m = new THREE.Matrix4(); private q = new THREE.Quaternion(); private tilt = new THREE.Quaternion(); private s = new THREE.Vector3(); private p = new THREE.Vector3();
   private up = new THREE.Vector3(0, 1, 0);
   private high: boolean;
@@ -77,15 +78,16 @@ export class PropSystem {
         this.kinds[i] = { near: model(n.scene, this.high, e, OWN_ORIGIN.has(type)), far: model(f.scene, this.high, e, OWN_ORIGIN.has(type)), meshes: new Map() };
       } catch (err) { console.warn('prop', type, err); }
     }));
-    this.ready = true; this.since = 1;
+    this.ready = true;
   }
 
-  update(dt: number, camera: THREE.Vector3, tiles: Iterable<Float32Array>, poles: Iterable<Pole[]> = []) {
+  /** Re-sort when the camera moved or turned, or tiles changed (`version`); props out of view are left out (near ones stay on High: they cast shadows). */
+  update(cam: THREE.PerspectiveCamera, tiles: Iterable<Float32Array>, poles: Iterable<Pole[]>, version: number) {
     if (!this.ready) return;
     this.glow.visible = NIGHT.value > 0.02;
-    this.since += dt;
-    if (this.since < 0.3 && camera.distanceToSquared(this.last) < 9) return;
-    this.since = 0; this.last.copy(camera);
+    if (!this.view.changed(cam, version, 2) && !this.fresh) return;
+    this.fresh = false;
+    const camera = cam.position;
     this.updateWires(camera, [...poles]);
     const n2 = this.nearDist ** 2, f2 = this.farDist ** 2;
     const lists = this.kinds.map(() => ({ near: [] as number[], far: [] as number[] }));
@@ -95,7 +97,7 @@ export class PropSystem {
       for (let i = 0; i < arr.length; i += PROP_STRIDE) {
         const k = arr[i] | 0, dx = arr[i + 1] - camera.x, dz = arr[i + 3] - camera.z, d2 = dx * dx + dz * dz;
         if (!this.kinds[k] || d2 > f2) continue;
-        (d2 < n2 ? lists[k].near : lists[k].far).push(a, i);
+        if ((d2 >= n2 || !this.high) && !this.view.sees(arr[i + 1], arr[i + 2] + 3, arr[i + 3], Math.max(12, arr[i + 5]))) { /* out of view */ } else (d2 < n2 ? lists[k].near : lists[k].far).push(a, i);
         if (LIGHT_TYPES.has(k)) lamps.push({ d: d2, x: arr[i + 1], y: -arr[i + 3], r: (k === MV ? 7 : arr[i + 5]) * 1.6 }); // its lamp hangs at 7 m
       }
     }
@@ -128,10 +130,11 @@ export class PropSystem {
             this.m.makeTranslation(hp.x, hp.y, hp.z); this.glow.setMatrixAt(glows++, this.m);
           }
         }
+        mesh.instanceMatrix.clearUpdateRanges(); mesh.instanceMatrix.addUpdateRange(0, n * 16);
         mesh.instanceMatrix.needsUpdate = true;
       }
     });
-    this.glow.count = glows; this.glow.instanceMatrix.needsUpdate = true;
+    this.glow.count = glows; this.glow.instanceMatrix.clearUpdateRanges(); this.glow.instanceMatrix.addUpdateRange(0, glows * 16); this.glow.instanceMatrix.needsUpdate = true;
     lamps.sort((a, b) => a.d - b.d);
     LAMPS.uLamps.value.forEach((v, i) => { const l = lamps[i]; if (l) v.set(l.x, l.y, l.r, 1); else v.set(1e9, 1e9, 1, 0); });
   }

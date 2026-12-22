@@ -118,7 +118,7 @@ self.onmessage = async (ev: MessageEvent) => {
     } else if (m.type === 'far') {
       const sky: Skyline = await fetch(`${base}${m.skyline.file}?v=${m.skyline.sha1}`).then((r) => r.json());
       const far = farMesh(sky, m.minIx, m.minIy), overview = bakeOverview(sky, m.minIx, m.minIy, m.maxIx, m.maxIy);
-      postMessage({ type: 'far', far, overview }, { transfer: [far.pos.buffer, far.color.buffer, far.tile.buffer, overview] });
+      postMessage({ type: 'far', far, overview }, { transfer: [far.pos.buffer, far.color.buffer, far.tile.buffer, far.index.buffer, overview] });
     } else if (m.type === 'nearestRoad') {
       if (!urgent++) urgentDone = new Promise((r) => { release = r; });
       let best: { d2: number; x: number; y: number; z: number } | null = null;

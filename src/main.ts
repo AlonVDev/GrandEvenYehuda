@@ -178,9 +178,9 @@ renderer.setAnimationLoop((now) => {
   edgeHint.hidden = !(playing && !player.fly && player.edgeDist > 1);
   if (!playing) { a.lookX = 0.03 * dt; a.lookY = a.zoom = 0; a.zoomStep = false; } // slow orbit behind the menus
   follow.update(dt, a, player.model.position);
-  treeSys.update(dt, camera.position, world.treeArrays());
+  treeSys.update(camera, world.treeArrays(), world.version);
   grass.update(dt, camera.position, world.grassArrays());
-  propSys.update(dt, camera.position, world.propArrays(), world.poleLists());
+  propSys.update(camera, world.propArrays(), world.poleLists(), world.version);
   player.model.visible = !follow.firstPerson; // first person: no body in the way
   skyDome.position.copy(camera.position);
   sun.target.position.copy(player.model.position);

@@ -7,6 +7,7 @@ import { GLTFLoader, type GLTFParser } from 'three/examples/jsm/loaders/GLTFLoad
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { edgeFog } from './edgefog.ts';
 import { SPECIES, TREE_STRIDE } from './mesher.ts';
+import { ViewCone } from './viewcone.ts';
 
 /** Data species code -> manifest key. */
 const MODEL_KEY: Record<string, string> = { ficus: 'ficus', washingtonia: 'washingtonia', canary: 'canary_palm', olive: 'olive', cypress: 'cypress', citrus: 'sour_orange', jacaranda: 'jacaranda', pine: 'pine', eucalyptus: 'eucalyptus' };
@@ -53,8 +54,8 @@ export class TreeSystem {
   private kinds: Kind[] = [];
   /** Species index -> its variants' indices in kinds (one variant per tree, picked by position). */
   private spKinds: number[][] = SPECIES.map(() => []);
-  private since = 1;
-  private last = new THREE.Vector3(1e9, 0, 0);
+  private view = new ViewCone();
+  private fresh = true;
   private m = new THREE.Matrix4(); private q = new THREE.Quaternion(); private s = new THREE.Vector3(); private p = new THREE.Vector3();
   private up = new THREE.Vector3(0, 1, 0);
   private src: Float32Array[] = [];
@@ -91,7 +92,6 @@ export class TreeSystem {
     }));
     for (const [i, list] of per.entries()) for (const k of list) this.spKinds[i].push(this.kinds.push(k) - 1);
     this.ready = true;
-    this.since = 1;
   }
 
   /** Model parts in one frame: trunk base at the origin, height 1. rho = crown radius in heights. */
@@ -214,12 +214,12 @@ gl_Position = projectionMatrix * mvPosition;`);
     return { part: { geo, mat: edgeFog(mat), mesh: null } as Part, size };
   }
 
-  /** Re-sort trees into bands around the camera (a few times a second, or after a jump). */
-  update(dt: number, camera: THREE.Vector3, tiles: Iterable<Float32Array>) {
-    if (!this.ready) return;
-    this.since += dt;
-    if (this.since < 0.25 && camera.distanceToSquared(this.last) < 16) return;
-    this.since = 0; this.last.copy(camera);
+  /** Re-sort trees into bands around the camera when it has moved or turned, or tiles changed (`version`). Trees out
+   * of view are left out, except the near band: their shadows can reach into view. */
+  update(cam: THREE.PerspectiveCamera, tiles: Iterable<Float32Array>, version: number) {
+    if (!this.ready || (!this.view.changed(cam, version, 2) && !this.fresh)) return;
+    this.fresh = false;
+    const camera = cam.position;
     const near2 = this.nearDist ** 2, mid2 = this.midDist ** 2;
     const lists = this.kinds.map(() => ({ near: [] as number[], mid: [] as number[], imp: [] as number[] }));
     const src: Float32Array[] = [];
@@ -231,6 +231,7 @@ gl_Position = projectionMatrix * mvPosition;`);
         // Variant by position: stable for a tree, mixed along a street.
         const k = vs.length === 1 ? vs[0] : vs[Math.abs(Math.floor(arr[i] * 7.31 + arr[i + 2] * 3.17)) % vs.length];
         const dx = arr[i] - camera.x, dz = arr[i + 2] - camera.z, d2 = dx * dx + dz * dz;
+        if ((d2 >= near2 || !this.shadows) && !this.view.sees(arr[i], arr[i + 1] + arr[i + 4] / 2, arr[i + 2], Math.max(arr[i + 3] * 1.5, arr[i + 4] / 2) + 3)) continue;
         (d2 < near2 ? lists[k].near : d2 < mid2 ? lists[k].mid : lists[k].imp).push(a, i);
       }
     }
@@ -267,7 +268,8 @@ gl_Position = projectionMatrix * mvPosition;`);
       this.m.compose(this.p, this.q, this.s);
       for (const part of band.parts) part.mesh!.setMatrixAt(j, this.m);
     }
-    for (const part of band.parts) part.mesh!.instanceMatrix.needsUpdate = true;
+    // Upload only the filled part of the buffer.
+    for (const part of band.parts) { const a = part.mesh!.instanceMatrix; a.clearUpdateRanges(); a.addUpdateRange(0, n * 16); a.needsUpdate = true; }
   }
 }
 

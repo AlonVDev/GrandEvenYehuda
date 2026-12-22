@@ -88,7 +88,7 @@ export class GrassSystem {
   /** Radius (m) and the share of the worker's clumps drawn (phones: fewer, nearer). */
   private radius: number;
   private keep: number;
-  constructor(radius: number, keep: number, capacity = 40000) {
+  constructor(radius: number, keep: number, capacity = Math.ceil(Math.PI * radius * radius * 2)) {
     this.radius = radius; this.keep = keep;
     const mat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
     const uR = { value: radius };
@@ -129,7 +129,6 @@ transformed.x += sway * transformed.y; transformed.z += sway * 0.6 * transformed
       }
     }
     this.mesh.count = n;
-    this.mesh.instanceMatrix.needsUpdate = true;
-    if (this.mesh.instanceColor) this.mesh.instanceColor.needsUpdate = true;
+    for (const [a, s] of [[this.mesh.instanceMatrix, 16], [this.mesh.instanceColor, 3]] as const) if (a) { a.clearUpdateRanges(); a.addUpdateRange(0, n * s); a.needsUpdate = true; }
   }
 }
