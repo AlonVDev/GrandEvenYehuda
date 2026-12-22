@@ -25,7 +25,7 @@ for bid, b in aft.items():
     if "aerial" not in b: continue
     pts = R.poly_px(R.translate(R.Polygon(b["ring"]), *R.SHIFT), tx0, ty0); bb = bef[bid]
     for ax, src, ttl in ((axs[1], bb, "before"), (axs[2], b, "after")):
-        col = src.get("roof_color") or ("#CFCAC0" if src["roof"] == "flat" else "#B5523B"); ch = {"flat": "F", "hipped": "H", "gable": "G"}.get(src["roof"], "?")
+        col = src.get("roof_color") or ("#CFCAC0" if src["roof"] == "flat" else "#B5523B"); ch = {"flat": "F", "hipped": "H", "gabled": "G"}.get(src["roof"], "?")
         ch_ = src.get("roof_src") == "govmap"
         ax.add_patch(MP(pts, fc=col, alpha=0.75, ec="#00e5ff" if ch_ else "k", lw=2.2 if ch_ else 0.6))
         c = np.mean(pts, axis=0); ax.text(c[0], c[1], ch, ha="center", va="center", fontsize=11, color="k", weight="bold")

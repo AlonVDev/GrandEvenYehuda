@@ -39,6 +39,7 @@ $PY scripts/add_plazas.py
 $PY scripts/add_pool_deck.py
 $PY scripts/keep_off_plots.py
 $PY scripts/check_plots.py
+$PY scripts/check_roofs.py
 $PY scripts/build_skyline.py
 $PY scripts/make_sample.py
 $PY scripts/coverage_report.py

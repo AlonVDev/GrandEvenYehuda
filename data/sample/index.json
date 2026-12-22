@@ -557,9 +557,9 @@
    "ix": 0,
    "iy": -1,
    "file": "c_0_-1.json",
-   "bytes": 142923,
-   "gzip_bytes": 29031,
-   "sha1": "93e34cb4a73e",
+   "bytes": 142925,
+   "gzip_bytes": 29033,
+   "sha1": "216b6e284701",
    "counts": {
     "roads": 40,
     "sidewalks": 43,

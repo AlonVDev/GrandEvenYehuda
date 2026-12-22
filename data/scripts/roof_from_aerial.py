@@ -125,11 +125,12 @@ def mosaic_for(poly):
             img[(y - ty0) * 256:(y - ty0 + 1) * 256, (x - tx0) * 256:(x - tx0 + 1) * 256] = t
     return img, np.ones((H, W), bool), tx0, ty0
 
+ROOF_WORD = {"gable": "gabled"}      # readings say "gable"; the game and building_spec.schema.json say "gabled"
 EYE = json.load(open(L.D + "/config/roof_eye.json")) if os.path.exists(L.D + "/config/roof_eye.json") else {}
 def apply_eye(b, e):
     """a roof read by eye (config/roof_eye.json) beats the program's reading; only photo, spec and OSM stay above it"""
     if e["conf"] < 0.6 or e["form"] not in ("flat", "hipped", "gable"): return False
-    b["roof"], b["roof_src"], b["roof_conf"], b["roof_method"] = e["form"], "govmap", e["conf"], "eye"
+    b["roof"], b["roof_src"], b["roof_conf"], b["roof_method"] = ROOF_WORD.get(e["form"], e["form"]), "govmap", e["conf"], "eye"
     col = (b.get("aerial") or {}).get("color") or {"red": "#A85A48", "brown": "#8A6A58", "dark": "#6E6C68", "grey": "#A8A39A", "white": "#D4CFC4"}.get(e["colour"])
     if col: b["roof_color"] = col
     b["roof_material"] = ("clay_tile" if e["colour"] in ("red", "brown") else "metal") if e["form"] != "flat" else ("concrete" if e["colour"] == "white" else "bitumen")
@@ -151,10 +152,10 @@ def main():
             b.pop("roof_conf", None); b.pop("roof_method", None); b["aerial"] = r; done += 1; byid[b["id"]] = b; stat[r.get("form")] = stat.get(r.get("form"), 0) + 1
             e = EYE.get(b["id"])
             if e and b.get("roof_src") not in ("photo", "osm") and b["id"] not in SPEC:
-                changed_form += e["form"] in ("flat", "hipped", "gable") and b["roof"] != e["form"]; applied += apply_eye(b, e); continue      # eye read: the program's reading is not used
+                changed_form += e["form"] in ("flat", "hipped", "gable") and b["roof"] != ROOF_WORD.get(e["form"], e["form"]); applied += apply_eye(b, e); continue      # eye read: the program's reading is not used
             if r.get("conf", 0) >= 0.6 and r.get("form") in ("flat", "hipped", "gable") and b.get("roof_src") not in ("photo", "osm") and b["id"] not in SPEC:
-                changed_form += b["roof"] != r["form"]
-                b["roof"], b["roof_src"], b["roof_conf"] = r["form"], "govmap", r["conf"]
+                changed_form += b["roof"] != ROOF_WORD.get(r["form"], r["form"])
+                b["roof"], b["roof_src"], b["roof_conf"] = ROOF_WORD.get(r["form"], r["form"]), "govmap", r["conf"]
                 if r.get("color"): b["roof_color"] = r["color"]
                 if r.get("roof_material"): b["roof_material"] = r["roof_material"]
                 b.pop("style_rule", None); applied += 1
