@@ -11,8 +11,9 @@ export type RoadTop = (x: number, y: number) => number | null;
 export const PAINT = 0.025;
 /** Speed bump: height, and the length of its ramps (the flat top takes the rest). */
 export const BUMP_H = 0.09, BUMP_RAMP = 1.25;
+// ASPHALT: brings the asphalt texture down to the roads' tone, as under the zebras (material.ts).
 const LINE = 0.4, KERB_W = 0.22, ISLAND_H = 0.15;
-const WHITE: RGB = [0.8, 0.8, 0.77], ASPHALT = rgb('#4b4c50'), BRICK: RGB = [0.95, 0.72, 0.62], KERB_LIGHT = rgb('#e4e1da'), KERB_DARK = rgb('#4a4a4c');
+const WHITE: RGB = [0.8, 0.8, 0.77], ASPHALT: RGB = [0.34, 0.34, 0.36], BRICK: RGB = [0.95, 0.72, 0.62], KERB_LIGHT = rgb('#e4e1da'), KERB_DARK = rgb('#4a4a4c');
 
 /** `top(x, y)`: the asphalt, or the ground beside it. */
 export function drawMarks(o: Out, marks: StreetMark[], top: (x: number, y: number) => number, L: (k: string) => number) {

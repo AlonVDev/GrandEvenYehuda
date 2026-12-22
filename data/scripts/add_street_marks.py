@@ -104,10 +104,10 @@ def main():
         if o["confidence"] == "guess" or not o["width_m"] or not o["length_m"] or o["heading"] is None or o["width_m"] < 1: why["a guess, or no size"].append(o["id"]); continue
         m = {"k": "island" if isl else "bays", "x": o["x"], "y": o["y"], "a": o["heading"], "l": o["length_m"], "w": o["width_m"]}; p = rect(m)
         if houses.share(p) > (0.02 if isl else 0.1): why[m["k"] + ": in a house"].append(o["id"]); continue
-        if walks.share(p) > (0.5 if isl else 0.35): why[m["k"] + ": on a sidewalk"].append(o["id"]); continue
+        if walks.share(p) > (0.2 if isl else 0.35): why[m["k"] + ": on a sidewalk"].append(o["id"]); continue
         if not isl:
             if strips.share(p) > 0.3: why["bays: the road already draws them"].append(o["id"]); continue
-            if lanes.share(p) > 0.5: why["bays: in a driving lane"].append(o["id"]); continue
+            if lanes.share(p) > 0.25: why["bays: in a driving lane"].append(o["id"]); continue
             n = o.get("bays_counted"); per = m["l"] / n if n else 0; along = not n and m["w"] < 3
             m["n"] = n if n and 2.1 <= per <= 3.6 else max(1, round(m["l"] / (6 if along else 2.5)))
         if any(k["k"] == m["k"] and math.hypot(k["x"] - m["x"], k["y"] - m["y"]) < 2 for k in out): why["twice in the list"].append(o["id"]); continue
