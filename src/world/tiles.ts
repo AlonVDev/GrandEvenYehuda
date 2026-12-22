@@ -291,6 +291,9 @@ export class World {
     for (const { s, d } of want) { if (d > 4 && performance.now() - t0 > 2) break; s.collider = s.make(); }
   }
 
+  /** Nothing left to load around the player, the skyline included. */
+  get settled() { return this.farMs > 0 && !this.inflight.size && !this.detailInflight.size && !this.detailQueue.length; }
+
   hasTile(x: number, y: number) { return this.entries.has(key(...tileOf(x, y))); }
 
   /** Solid ground at (x, y): the tile's terrain and every piece of collision right around the point. */

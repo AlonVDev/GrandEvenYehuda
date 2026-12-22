@@ -31,6 +31,10 @@ npm run preview      # serve the production build locally
 
 The production and preview base path is `/GrandEvenYehuda/`; use the URL printed by Vite for the preview. Vite serves `data/chunks/` during development and copies it to `dist/chunks/` at build time.
 
+### Measure on a real device
+
+Open the game with `?debug` and press **Measure**. The player runs a fixed 30-second route from the council street, then one screen shows the average fps, the slowest 1% and the worst frame, draw calls, triangles, the picture size and the graphics chip's name. Take a screenshot of it; nothing is sent anywhere. Results are kept in `docs/perf/`.
+
 ## Deployment
 
 [GitHub Actions](.github/workflows/pages.yml) runs on pushes to `main` or manual dispatch. It installs dependencies on Node 24, runs tests and the build, checks for `dist/chunks/index.json`, then uploads and deploys `dist/` to GitHub Pages. [A check workflow](.github/workflows/check.yml) runs the same tests and build on pull requests without deploying. The deploy build gets the `GOVMAP_TOKEN` secret as `VITE_GOVMAP_TOKEN`; it is used only by the hidden developer page `dev/govmap.html` (GovMap's JS API for headless scripts, not linked from the game). Builds without the secret work the same, with that page reporting no token. Both build and deploy jobs succeeded for commit `abf6a27` in [run #52](https://github.com/AlonVDev/GrandEvenYehuda/actions/runs/49540971462).

@@ -3,7 +3,9 @@ import { FollowCamera } from './camera.ts';
 import { Input } from './input/input.ts';
 import { createPhysics } from './physics.ts';
 import { Player } from './player.ts';
-import { lang } from './i18n.ts';
+import { lang, t } from './i18n.ts';
+import { Measure } from './measure.ts';
+import { ROUTE } from './measureroute.ts';
 import { MiniMap } from './minimap.ts';
 import { UI, type Settings } from './ui.ts';
 import { edgeFog, setEdgeField } from './world/edgefog.ts';
@@ -135,7 +137,7 @@ teleport(sx, sy);
 
 const minimapEl = document.querySelector<HTMLElement>('#minimap')!;
 const minimap = new MiniMap(minimapEl, world);
-ui.mapOpen = () => minimap.big;
+ui.mapOpen = () => minimap.big || !!measure?.open;
 minimap.setLang(lang);
 if (matchMedia('(pointer: coarse)').matches) minimap.hiCap = 40; // ~10 MB of map pictures on phones
 minimap.onClose = () => input.lock();
@@ -154,11 +156,22 @@ if (debug) {
   Object.assign(window, { game: { teleport, world, area, sky, scene, camera, treeSys, propSys, grass, physics, player, renderer, follow, ui, input, minimap, get pos() { const p = player.position; return { x: p.x, y: -p.z, z: p.y }; } } });
 }
 
+// Measure button (?debug): a fixed 30 s run with the frame rate and the graphics chip at the end (measure.ts).
+const measure = debug ? new Measure({
+  renderer, position: () => ({ x: player.position.x, y: -player.position.z }), setYaw: (y) => { follow.yaw = y; }, quality: () => t(`quality_${ui.settings.quality}`),
+  toStart: () => { player.fly = false; if (minimap.big) minimap.toggle(false); if (ui.state !== 'playing') ui.resume(); return teleport(...ROUTE[0]); },
+  playing: () => ui.state === 'playing',
+  settled: () => spawned && world.settled && treeSys.ready && propSys.ready,
+  hold: (on) => { sky.setting = on ? 'afternoon' : ui.settings.time; follow.setDistance(on ? 'far' : ui.settings.camera); },
+}) : null;
+
 let last = performance.now();
 renderer.setAnimationLoop((now) => {
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const ms = now - last, dt = Math.min(0.05, ms / 1000);
   last = now;
   const a = input.read(dt);
+  measure?.drive(ms, a);
+  if (measure?.open && a.menu) { measure.close(); a.menu = false; }
   if (minimap.big && a.menu) { minimap.toggle(false); a.menu = false; } // Esc closes the big map first
   ui.update(dt, a);
   const playing = ui.state === 'playing';
@@ -189,6 +202,7 @@ renderer.setAnimationLoop((now) => {
   NIGHT.value = sky.night;
   sun.position.copy(player.model.position).addScaledVector(sky.lightDir(sunOffset), 220);
   renderer.render(scene, camera);
+  measure?.sample(ms);
   const q = player.position;
   minimapEl.hidden = !playing;
   if (playing) minimap.update(dt, q.x, -q.z, player.model.rotation.y, minimap.big ? 15 : input.device === 'touch' ? 10 : 30);

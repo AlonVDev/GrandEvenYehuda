@@ -48,8 +48,21 @@ const en = {
   close: 'Close',
   map_teleport: 'Debug: click a point to teleport there',
   edge_hint: 'Edge of the play area – turn back',
+  measure: 'Measure',
+  measure_wait: 'Preparing…',
+  measure_run: 'Measuring',
+  measure_title: 'Measurement',
+  measure_fps: 'Average fps',
+  measure_low: 'Slowest 1% (fps)',
+  measure_worst: 'Worst frame',
+  measure_over: 'Frames over 50 ms',
+  measure_calls: 'Draw calls',
+  measure_tris: 'Triangles',
+  measure_gpu: 'Graphics chip',
+  measure_screen: 'Picture size',
+  measure_note: 'Take a screenshot of this screen. Nothing was sent anywhere. Tap to close.',
 };
-type Strings = typeof en;
+export type Strings = typeof en;
 
 const he: Strings = {
   title: 'גרנד אבן יהודה',
@@ -98,6 +111,19 @@ const he: Strings = {
   close: 'סגירה',
   map_teleport: 'מצב דיבאג: לחצו על נקודה כדי לקפוץ אליה',
   edge_hint: 'קצה אזור המשחק – חזרו אחורה',
+  measure: 'מדידה',
+  measure_wait: 'מתכוננים…',
+  measure_run: 'מודדים',
+  measure_title: 'תוצאות המדידה',
+  measure_fps: 'ממוצע פריימים לשנייה',
+  measure_low: '1% האיטיים (פריימים לשנייה)',
+  measure_worst: 'הפריים האיטי ביותר',
+  measure_over: 'פריימים מעל 50 אלפיות שנייה',
+  measure_calls: 'קריאות ציור',
+  measure_tris: 'משולשים',
+  measure_gpu: 'שבב גרפי',
+  measure_screen: 'גודל התמונה',
+  measure_note: 'צלמו את המסך הזה. שום דבר לא נשלח. הקישו כדי לסגור.',
 };
 
 const tables = { en, he };
