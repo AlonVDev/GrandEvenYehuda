@@ -1,6 +1,6 @@
 # Moving buildings, roads and sidewalks to their real places (analyzer, 2026-12-22)
 
-Nothing has been applied. Numbers cover the part of town with aerial pictures so far: 1,391 of 2,755 buildings, and 34 km of car road measured. Run `data/measurements/align_all.sh` again when the last tiles are in.
+Nothing has been applied. Numbers cover the part of town with aerial pictures so far: 1,391 of 2,755 buildings, and 153 road pieces with a measured middle line, about 15 km of measured spots. Run `data/measurements/align_all.sh` again when the last tiles are in.
 
 ## What is wrong
 - **Buildings** are typically 2.3 m off. The common part is about 1.0 m west and 1.3 m south; the rest differs per house.
@@ -40,7 +40,7 @@ This is for 1,907 buildings with a proposed move, before sidewalks are rebuilt. 
 ## Order
 1. Finish the capture, run `align_all.sh`, look at the listed conflicts and "check" buildings.
 2. Tag the present data in git, so going back is one step.
-3. Add one new step right after the tiles are built and the missing outlines inserted. It reads `alignment-moves.json`, moves road points and outlines **once**, and stores the original position so a second run cannot move them twice.
+3. Add one new step right after the tiles are built and the missing outlines inserted. It reads `alignment-moves.json`, moves road points and outlines **once**, and stores the original position so a second run cannot move them twice. From then on `alignment-moves.json` is frozen: its moves are relative to today's geometry.
 4. Put measured widths in `road_widths.py`; rules stay where nothing was measured.
 5. Run the rest of the pipeline, then the checks. Ship everything in one push, never half.
 
@@ -60,7 +60,7 @@ Checked blind: I read random spots on a ruler without seeing the program's answe
 - **Parking bays** are only a hint, right about 2 times in 3. Keep today's rule unless seen by eye.
 
 ## Risks
-- A road moves but its neighbour does not, giving a kink. Check: no bend sharper than before, no road point moving over 1.5 m differently from the next one within 15 m.
+- A road moves but its neighbour does not, giving a kink. Check: no bend sharper than before, no road point moving over 1.5 m differently from the next one within 15 m (the proposal has none).
 - Wrong shapes stay wrong. Moving does not fix outlines that are too small or too simple.
 - One-sided parking pulls the middle of the asphalt away from the middle of the lanes. Place lanes from the edges, not from the middle.
 
