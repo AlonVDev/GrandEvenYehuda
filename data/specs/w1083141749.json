@@ -1,0 +1,152 @@
+{
+ "spec_version": 1,
+ "id": "w1083141749",
+ "status": "partial",
+ "updated": "2026-12-22",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only from shadows (+-20% or +-1.5 m)"
+  }
+ ],
+ "parts": [
+  {
+   "id": "main",
+   "area": {
+    "ring": [
+     [
+      276.9,
+      -412.9
+     ],
+     [
+      293.7,
+      -413.3
+     ],
+     [
+      293.1,
+      -416.9
+     ],
+     [
+      298.0,
+      -417.8
+     ],
+     [
+      298.0,
+      -425.0
+     ],
+     [
+      280.6,
+      -425.6
+     ],
+     [
+      281.1,
+      -434.2
+     ],
+     [
+      319.2,
+      -438.0
+     ],
+     [
+      320.3,
+      -424.7
+     ],
+     [
+      316.7,
+      -424.4
+     ],
+     [
+      316.9,
+      -420.2
+     ],
+     [
+      331.7,
+      -422.2
+     ],
+     [
+      332.8,
+      -411.1
+     ],
+     [
+      294.4,
+      -406.4
+     ],
+     [
+      277.2,
+      -404.7
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 2,
+    "src": "aerial",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "from the shadow length (+-1 floor); no facade view"
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#BDBCB8",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "concrete",
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "aerial",
+      "conf": "inferred",
+      "refs": [
+       "a1"
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 0,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ],
+   "note": "count on the picture, +-1"
+  },
+  "pv_panels": {
+   "v": false,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ]
+  }
+ },
+ "notes": "new flat-roofed main building of the same walled complex as w1083141750, L-shaped round a small tree yard, much roof equipment. The old outline (a yard between its walls now) was an earlier building. Not on the correction list, found with w1083141750. Roof seen on the 2026 aerial only; walls and windows are rules. Rings are aerial-true."
+}

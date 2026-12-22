@@ -91,6 +91,106 @@
    "conf": "inferred",
    "src": "photo",
    "note": "same place as pitch w1082860991, which stays under it"
+  },
+  {
+   "id": "w9000000004",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     625.6,
+     501.5
+    ],
+    [
+     623.9,
+     501.2
+    ],
+    [
+     616.3,
+     494.1
+    ],
+    [
+     622.4,
+     489.2
+    ],
+    [
+     632.2,
+     480.4
+    ],
+    [
+     637.5,
+     486.1
+    ],
+    [
+     628.2,
+     494.4
+    ],
+    [
+     629.6,
+     496.8
+    ],
+    [
+     639.8,
+     508.1
+    ],
+    [
+     634.0,
+     513.4
+    ]
+   ],
+   "type": "school",
+   "h": 4.3,
+   "levels": 1,
+   "roof": "shed",
+   "conf": "inferred",
+   "src": "aerial",
+   "area_m2": 289,
+   "at": [
+    629,
+    496
+   ],
+   "note": "outline read on the aerial (+-0.4 m); height from the shadow"
+  },
+  {
+   "id": "w9000000005",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     646.0,
+     507.0
+    ],
+    [
+     652.5,
+     502.0
+    ],
+    [
+     647.3,
+     494.2
+    ],
+    [
+     653.6,
+     489.4
+    ],
+    [
+     665.1,
+     507.5
+    ],
+    [
+     652.6,
+     515.7
+    ]
+   ],
+   "type": "school",
+   "h": 4.3,
+   "levels": 1,
+   "roof": "shed",
+   "conf": "inferred",
+   "src": "aerial",
+   "area_m2": 250,
+   "at": [
+    655,
+    504
+   ],
+   "note": "outline read on the aerial (+-0.4 m); height from the shadow"
   }
  ],
  "replace": [
@@ -265,6 +365,1431 @@
    ],
    "conf": "known",
    "note": "curved south-west side"
+  },
+  {
+   "id": "w1082861053",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     45.4,
+     -79.3
+    ],
+    [
+     46.8,
+     -79.5
+    ],
+    [
+     46.1,
+     -87.9
+    ],
+    [
+     54.9,
+     -88.3
+    ],
+    [
+     55.0,
+     -89.9
+    ],
+    [
+     67.3,
+     -91.5
+    ],
+    [
+     68.0,
+     -80.0
+    ],
+    [
+     68.9,
+     -74.5
+    ],
+    [
+     64.4,
+     -74.4
+    ],
+    [
+     64.3,
+     -75.5
+    ],
+    [
+     57.6,
+     -75.0
+    ],
+    [
+     57.7,
+     -72.2
+    ],
+    [
+     45.9,
+     -71.3
+    ]
+   ],
+   "conf": "known",
+   "note": "rebuilt or enlarged since OSM: one grey hipped roof in several wings, white flat strip on the south-west, large solar panel field"
+  },
+  {
+   "id": "w1083116089",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     500.7,
+     -66.3
+    ],
+    [
+     496.3,
+     -72.9
+    ],
+    [
+     507.6,
+     -80.0
+    ],
+    [
+     509.2,
+     -79.8
+    ],
+    [
+     512.2,
+     -75.2
+    ],
+    [
+     513.1,
+     -75.6
+    ],
+    [
+     518.5,
+     -66.8
+    ],
+    [
+     506.4,
+     -57.9
+    ]
+   ],
+   "conf": "known",
+   "note": "slatted pergola roofs on the west (about 9 x 12 m) and east (about 6 x 11 m) sides are left out of the outline; part of the flat roof is a sunk terrace"
+  },
+  {
+   "id": "w1083211310",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     815.0,
+     -357.3
+    ],
+    [
+     818.4,
+     -358.8
+    ],
+    [
+     821.2,
+     -360.2
+    ],
+    [
+     819.4,
+     -367.3
+    ],
+    [
+     831.2,
+     -373.3
+    ],
+    [
+     835.8,
+     -360.5
+    ],
+    [
+     824.8,
+     -356.0
+    ],
+    [
+     825.2,
+     -354.3
+    ],
+    [
+     817.5,
+     -351.2
+    ]
+   ],
+   "conf": "known",
+   "note": "roof has a sunk square well with equipment in the middle; the tiled deck on the west side is left out"
+  },
+  {
+   "id": "w1083211360",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     809.5,
+     -490.3
+    ],
+    [
+     811.4,
+     -491.8
+    ],
+    [
+     810.9,
+     -493.6
+    ],
+    [
+     808.5,
+     -493.1
+    ],
+    [
+     806.5,
+     -497.5
+    ],
+    [
+     809.5,
+     -498.6
+    ],
+    [
+     808.6,
+     -500.6
+    ],
+    [
+     804.2,
+     -500.2
+    ],
+    [
+     802.3,
+     -505.5
+    ],
+    [
+     805.3,
+     -508.8
+    ],
+    [
+     810.2,
+     -509.3
+    ],
+    [
+     811.6,
+     -505.7
+    ],
+    [
+     813.5,
+     -505.1
+    ],
+    [
+     815.2,
+     -500.7
+    ],
+    [
+     818.0,
+     -501.9
+    ],
+    [
+     820.6,
+     -495.2
+    ],
+    [
+     814.3,
+     -492.3
+    ],
+    [
+     815.1,
+     -490.0
+    ],
+    [
+     810.2,
+     -488.2
+    ]
+   ],
+   "conf": "known",
+   "note": "small annex on the north corner; bevelled south wing"
+  },
+  {
+   "id": "w1083211565",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     674.5,
+     62.0
+    ],
+    [
+     672.4,
+     60.5
+    ],
+    [
+     677.5,
+     50.5
+    ],
+    [
+     678.4,
+     51.4
+    ],
+    [
+     681.0,
+     46.9
+    ],
+    [
+     691.0,
+     52.3
+    ],
+    [
+     687.4,
+     59.3
+    ],
+    [
+     686.7,
+     60.1
+    ],
+    [
+     682.9,
+     57.6
+    ],
+    [
+     682.4,
+     61.2
+    ],
+    [
+     685.9,
+     63.2
+    ],
+    [
+     682.3,
+     69.7
+    ],
+    [
+     681.0,
+     71.0
+    ],
+    [
+     677.0,
+     69.3
+    ],
+    [
+     677.6,
+     68.8
+    ],
+    [
+     673.1,
+     66.6
+    ]
+   ],
+   "conf": "known",
+   "note": "large villa in staggered white cubes; the grey deck on the west and the white awning are left out"
+  },
+  {
+   "id": "w1083438474",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     619.1,
+     674.2
+    ],
+    [
+     625.5,
+     670.6
+    ],
+    [
+     626.3,
+     672.4
+    ],
+    [
+     630.1,
+     670.2
+    ],
+    [
+     629.9,
+     668.6
+    ],
+    [
+     641.6,
+     664.3
+    ],
+    [
+     643.7,
+     668.6
+    ],
+    [
+     645.3,
+     675.0
+    ],
+    [
+     638.1,
+     678.5
+    ],
+    [
+     637.1,
+     674.7
+    ],
+    [
+     633.1,
+     676.3
+    ],
+    [
+     629.5,
+     678.6
+    ],
+    [
+     631.6,
+     683.2
+    ],
+    [
+     625.2,
+     686.2
+    ],
+    [
+     624.5,
+     685.7
+    ]
+   ],
+   "conf": "known",
+   "note": "two joined houses (red tiles west, faded tiles east) with a flat strip between; white awning on the west side left out"
+  },
+  {
+   "id": "w1083438578",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     278.1,
+     835.2
+    ],
+    [
+     275.4,
+     836.8
+    ],
+    [
+     272.2,
+     829.4
+    ],
+    [
+     272.0,
+     827.0
+    ],
+    [
+     269.0,
+     828.5
+    ],
+    [
+     267.4,
+     827.0
+    ],
+    [
+     264.9,
+     822.2
+    ],
+    [
+     266.4,
+     820.6
+    ],
+    [
+     263.9,
+     816.1
+    ],
+    [
+     273.5,
+     811.5
+    ],
+    [
+     275.0,
+     817.2
+    ],
+    [
+     276.3,
+     816.6
+    ],
+    [
+     279.5,
+     823.1
+    ],
+    [
+     276.3,
+     825.4
+    ],
+    [
+     276.3,
+     827.5
+    ],
+    [
+     281.8,
+     825.0
+    ],
+    [
+     287.2,
+     835.9
+    ],
+    [
+     280.7,
+     839.6
+    ]
+   ],
+   "conf": "known",
+   "note": "two flat blocks joined at a corner; beams over a terrace at the south end; pool east"
+  },
+  {
+   "id": "w1083466425",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     1073.2,
+     847.2
+    ],
+    [
+     1077.7,
+     842.4
+    ],
+    [
+     1078.4,
+     842.2
+    ],
+    [
+     1082.3,
+     838.5
+    ],
+    [
+     1083.5,
+     838.1
+    ],
+    [
+     1095.8,
+     847.9
+    ],
+    [
+     1099.3,
+     850.9
+    ],
+    [
+     1097.1,
+     854.8
+    ],
+    [
+     1091.4,
+     861.8
+    ]
+   ],
+   "conf": "known",
+   "note": "dark tiled roof with a small square well"
+  },
+  {
+   "id": "w1083466534",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     1214.2,
+     714.5
+    ],
+    [
+     1217.1,
+     710.4
+    ],
+    [
+     1218.1,
+     709.2
+    ],
+    [
+     1221.9,
+     710.0
+    ],
+    [
+     1228.3,
+     713.9
+    ],
+    [
+     1223.6,
+     722.3
+    ],
+    [
+     1220.1,
+     727.6
+    ],
+    [
+     1218.5,
+     728.4
+    ],
+    [
+     1211.1,
+     724.7
+    ]
+   ],
+   "conf": "inferred",
+   "note": "north and west edges are partly under trees and shade (+-1.5 m)"
+  },
+  {
+   "id": "w1083513360",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     1078.4,
+     571.8
+    ],
+    [
+     1081.9,
+     569.9
+    ],
+    [
+     1083.5,
+     571.6
+    ],
+    [
+     1085.2,
+     570.7
+    ],
+    [
+     1087.1,
+     573.0
+    ],
+    [
+     1089.7,
+     576.7
+    ],
+    [
+     1085.2,
+     580.7
+    ],
+    [
+     1089.3,
+     580.1
+    ],
+    [
+     1090.2,
+     580.5
+    ],
+    [
+     1083.1,
+     585.8
+    ],
+    [
+     1080.4,
+     582.8
+    ],
+    [
+     1081.2,
+     582.1
+    ],
+    [
+     1081.3,
+     580.8
+    ],
+    [
+     1079.4,
+     581.8
+    ],
+    [
+     1077.2,
+     582.9
+    ],
+    [
+     1072.2,
+     576.7
+    ]
+   ],
+   "conf": "known",
+   "note": "white flat centre with tiled wings"
+  },
+  {
+   "id": "w1083704058",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     667.0,
+     317.6
+    ],
+    [
+     673.5,
+     313.0
+    ],
+    [
+     677.0,
+     310.2
+    ],
+    [
+     694.9,
+     297.9
+    ],
+    [
+     698.6,
+     294.8
+    ],
+    [
+     706.2,
+     305.5
+    ],
+    [
+     701.3,
+     309.0
+    ],
+    [
+     698.1,
+     305.2
+    ],
+    [
+     677.9,
+     319.1
+    ],
+    [
+     675.6,
+     320.8
+    ],
+    [
+     671.2,
+     323.9
+    ]
+   ],
+   "conf": "known",
+   "note": "long low white house, about 46 m; open concrete beams along the pool side; grey awning at the west end left out; one tier in the middle stands a little higher"
+  },
+  {
+   "id": "w1083736529",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     590.5,
+     1186.5
+    ],
+    [
+     591.6,
+     1186.0
+    ],
+    [
+     589.9,
+     1182.9
+    ],
+    [
+     588.9,
+     1183.2
+    ],
+    [
+     585.8,
+     1176.7
+    ],
+    [
+     597.7,
+     1170.9
+    ],
+    [
+     600.8,
+     1177.3
+    ],
+    [
+     598.7,
+     1178.6
+    ],
+    [
+     599.2,
+     1182.4
+    ],
+    [
+     602.5,
+     1181.1
+    ],
+    [
+     605.6,
+     1187.5
+    ],
+    [
+     593.7,
+     1193.1
+    ]
+   ],
+   "conf": "known",
+   "note": "two flat blocks and a link; glass roof on the south-east side left out"
+  },
+  {
+   "id": "w1083116047",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     589.8,
+     -105.7
+    ],
+    [
+     592.5,
+     -109.1
+    ],
+    [
+     596.1,
+     -110.6
+    ],
+    [
+     598.5,
+     -112.2
+    ],
+    [
+     599.7,
+     -112.6
+    ],
+    [
+     602.3,
+     -115.0
+    ],
+    [
+     605.7,
+     -111.9
+    ],
+    [
+     602.3,
+     -105.6
+    ],
+    [
+     603.6,
+     -104.3
+    ],
+    [
+     605.0,
+     -103.8
+    ],
+    [
+     608.4,
+     -105.3
+    ],
+    [
+     612.3,
+     -102.1
+    ],
+    [
+     612.8,
+     -102.4
+    ],
+    [
+     615.4,
+     -99.9
+    ],
+    [
+     615.7,
+     -98.5
+    ],
+    [
+     615.2,
+     -94.4
+    ],
+    [
+     607.4,
+     -87.0
+    ],
+    [
+     604.3,
+     -90.3
+    ],
+    [
+     603.6,
+     -90.0
+    ],
+    [
+     598.6,
+     -94.5
+    ],
+    [
+     602.1,
+     -99.4
+    ],
+    [
+     601.0,
+     -100.8
+    ],
+    [
+     598.6,
+     -97.9
+    ],
+    [
+     597.3,
+     -99.2
+    ],
+    [
+     598.0,
+     -101.6
+    ],
+    [
+     594.9,
+     -98.5
+    ],
+    [
+     587.9,
+     -103.9
+    ]
+   ],
+   "conf": "known",
+   "note": "two joined houses, many solar panels on the south-west one"
+  },
+  {
+   "id": "w1083141747",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     416.4,
+     -452.1
+    ],
+    [
+     417.3,
+     -453.1
+    ],
+    [
+     407.2,
+     -469.3
+    ],
+    [
+     413.3,
+     -473.0
+    ],
+    [
+     416.4,
+     -473.9
+    ],
+    [
+     419.5,
+     -469.0
+    ],
+    [
+     423.5,
+     -468.1
+    ],
+    [
+     428.8,
+     -460.4
+    ],
+    [
+     425.3,
+     -458.0
+    ],
+    [
+     427.1,
+     -454.6
+    ],
+    [
+     422.2,
+     -448.3
+    ],
+    [
+     418.1,
+     -448.2
+    ]
+   ],
+   "conf": "inferred",
+   "note": "white sheet roof in several bays, a farm or work shed; north corner under trees"
+  },
+  {
+   "id": "w1083141836",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     645.8,
+     -298.0
+    ],
+    [
+     653.8,
+     -301.2
+    ],
+    [
+     653.1,
+     -304.3
+    ],
+    [
+     660.6,
+     -307.2
+    ],
+    [
+     664.0,
+     -298.6
+    ],
+    [
+     664.6,
+     -295.5
+    ],
+    [
+     660.3,
+     -292.3
+    ],
+    [
+     657.2,
+     -290.4
+    ],
+    [
+     649.7,
+     -287.4
+    ]
+   ],
+   "conf": "known",
+   "note": "slatted pergola on the west side left out"
+  },
+  {
+   "id": "w1083211402",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     451.5,
+     153.4
+    ],
+    [
+     457.0,
+     143.3
+    ],
+    [
+     467.6,
+     149.2
+    ],
+    [
+     463.3,
+     156.7
+    ],
+    [
+     458.3,
+     153.9
+    ],
+    [
+     456.8,
+     156.2
+    ]
+   ],
+   "conf": "known",
+   "note": "L-shaped tiled roof"
+  },
+  {
+   "id": "w1083211429",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     535.9,
+     69.6
+    ],
+    [
+     544.1,
+     72.3
+    ],
+    [
+     542.6,
+     77.9
+    ],
+    [
+     540.1,
+     77.0
+    ],
+    [
+     539.8,
+     79.7
+    ],
+    [
+     533.9,
+     78.2
+    ]
+   ],
+   "conf": "known",
+   "note": "low west wing of the white house w1083211419"
+  },
+  {
+   "id": "w1083211419",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     542.6,
+     77.9
+    ],
+    [
+     544.1,
+     72.3
+    ],
+    [
+     552.1,
+     73.2
+    ],
+    [
+     551.1,
+     76.6
+    ],
+    [
+     549.7,
+     76.5
+    ],
+    [
+     548.7,
+     81.6
+    ],
+    [
+     550.0,
+     81.6
+    ],
+    [
+     547.8,
+     91.6
+    ],
+    [
+     539.8,
+     89.5
+    ]
+   ],
+   "conf": "known",
+   "note": "main block of the same white house; the old outline had only its north end"
+  },
+  {
+   "id": "w1083438657",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     998.6,
+     841.7
+    ],
+    [
+     998.8,
+     837.9
+    ],
+    [
+     997.0,
+     836.5
+    ],
+    [
+     1002.1,
+     830.3
+    ],
+    [
+     1005.1,
+     827.2
+    ],
+    [
+     1012.1,
+     822.2
+    ],
+    [
+     1015.3,
+     824.2
+    ],
+    [
+     1018.2,
+     828.5
+    ],
+    [
+     1014.3,
+     835.9
+    ],
+    [
+     1011.4,
+     835.9
+    ],
+    [
+     1010.7,
+     837.2
+    ],
+    [
+     1009.6,
+     836.9
+    ],
+    [
+     1008.1,
+     836.9
+    ],
+    [
+     1012.7,
+     841.2
+    ],
+    [
+     1007.9,
+     847.1
+    ],
+    [
+     1006.5,
+     846.0
+    ],
+    [
+     1004.7,
+     848.3
+    ],
+    [
+     1001.3,
+     846.5
+    ],
+    [
+     996.9,
+     843.6
+    ]
+   ],
+   "conf": "known",
+   "note": "two joined houses with a flat roof terrace on the street side"
+  },
+  {
+   "id": "w1083466530",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     1326.7,
+     641.8
+    ],
+    [
+     1327.9,
+     642.1
+    ],
+    [
+     1331.5,
+     635.9
+    ],
+    [
+     1333.9,
+     636.5
+    ],
+    [
+     1347.4,
+     644.9
+    ],
+    [
+     1345.0,
+     650.1
+    ],
+    [
+     1342.9,
+     651.1
+    ],
+    [
+     1339.3,
+     656.7
+    ],
+    [
+     1336.0,
+     655.9
+    ],
+    [
+     1323.2,
+     648.6
+    ]
+   ],
+   "conf": "known",
+   "note": "semi-detached pair: grey hipped roof to the north, red gable to the south; grey sheet roof on the east side left out"
+  },
+  {
+   "id": "w1087158138",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     1137.1,
+     -499.7
+    ],
+    [
+     1136.8,
+     -503.2
+    ],
+    [
+     1136.1,
+     -509.0
+    ],
+    [
+     1148.5,
+     -510.8
+    ],
+    [
+     1149.6,
+     -504.1
+    ],
+    [
+     1148.5,
+     -503.7
+    ],
+    [
+     1148.6,
+     -501.1
+    ],
+    [
+     1149.5,
+     -494.0
+    ],
+    [
+     1140.0,
+     -492.6
+    ],
+    [
+     1139.1,
+     -492.4
+    ],
+    [
+     1133.3,
+     -491.9
+    ],
+    [
+     1131.3,
+     -493.8
+    ],
+    [
+     1131.0,
+     -498.7
+    ]
+   ],
+   "conf": "known",
+   "note": "semi-detached pair, garden wall between: north half red gable almost covered in solar panels, south half flat with a slatted terrace roof; open yards on the east side left out"
+  },
+  {
+   "id": "w1083211544",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     737.9,
+     164.1
+    ],
+    [
+     738.1,
+     160.2
+    ],
+    [
+     740.4,
+     159.6
+    ],
+    [
+     740.2,
+     155.4
+    ],
+    [
+     740.8,
+     139.7
+    ],
+    [
+     744.8,
+     139.6
+    ],
+    [
+     745.4,
+     154.5
+    ],
+    [
+     749.9,
+     154.6
+    ],
+    [
+     750.3,
+     155.1
+    ],
+    [
+     753.9,
+     155.0
+    ],
+    [
+     755.3,
+     159.5
+    ],
+    [
+     754.8,
+     162.8
+    ],
+    [
+     750.2,
+     163.1
+    ],
+    [
+     740.6,
+     163.6
+    ]
+   ],
+   "conf": "inferred",
+   "note": "tiled house with a long white sheet-roof wing to the south; north and east edges under trees; the old north-east part (to the road) is not there: only an awning"
+  },
+  {
+   "id": "w1083141750",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     276.7,
+     -458.9
+    ],
+    [
+     312.0,
+     -462.8
+    ],
+    [
+     314.4,
+     -440.0
+    ],
+    [
+     278.9,
+     -435.8
+    ]
+   ],
+   "conf": "known",
+   "note": "new hall about 36 x 23 m in a new walled complex with a pool; blue-grey ribbed sheet roof in three bays, very low pitch. Use not told by the picture (sports or health club likely). The old outline was a small structure that is gone"
+  },
+  {
+   "id": "w1083141749",
+   "frame": "aerial_true",
+   "ring": [
+    [
+     276.9,
+     -412.9
+    ],
+    [
+     293.7,
+     -413.3
+    ],
+    [
+     293.1,
+     -416.9
+    ],
+    [
+     298.0,
+     -417.8
+    ],
+    [
+     298.0,
+     -425.0
+    ],
+    [
+     280.6,
+     -425.6
+    ],
+    [
+     281.1,
+     -434.2
+    ],
+    [
+     319.2,
+     -438.0
+    ],
+    [
+     320.3,
+     -424.7
+    ],
+    [
+     316.7,
+     -424.4
+    ],
+    [
+     316.9,
+     -420.2
+    ],
+    [
+     331.7,
+     -422.2
+    ],
+    [
+     332.8,
+     -411.1
+    ],
+    [
+     294.4,
+     -406.4
+    ],
+    [
+     277.2,
+     -404.7
+    ]
+   ],
+   "conf": "known",
+   "note": "new flat-roofed main building of the same walled complex as w1083141750, L-shaped round a small tree yard, much roof equipment. The old outline (a yard between its walls now) was an earlier building. Not on the correction list, found with w1083141750"
+  }
+ ],
+ "gone": [
+  {
+   "id": "w1083141787",
+   "verdict": "demolished",
+   "conf": "known",
+   "now": "bare levelled earth and a wall line in the yard of the new walled complex (w1083141750, w1083141749); no building",
+   "src": "aerial 2026"
+  },
+  {
+   "id": "w1083211339",
+   "verdict": "empty plot",
+   "conf": "known",
+   "now": "cleared plot with weeds and vehicle tracks, no foundations or works",
+   "src": "aerial 2026"
+  },
+  {
+   "id": "w1083704066",
+   "verdict": "empty plot",
+   "conf": "known",
+   "now": "bare earth corner beside w1083704065, partly under a large tree; no works",
+   "src": "aerial 2026"
+  },
+  {
+   "id": "w1086910381",
+   "verdict": "demolished",
+   "conf": "known",
+   "now": "storage yard: pallets and stacked materials on asphalt. The black-roofed shelter north-east of the spot (about 1158,1401; 14 x 10 m) is another structure and gets its own look in the sweep",
+   "src": "aerial 2026"
+  },
+  {
+   "id": "w1086946587",
+   "verdict": "demolished",
+   "conf": "known",
+   "now": "open asphalt yard with pallet stacks and a skip, east of the big hall",
+   "src": "aerial 2026"
   }
  ]
 }

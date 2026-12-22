@@ -1,0 +1,254 @@
+{
+ "spec_version": 1,
+ "id": "w9000000005",
+ "status": "partial",
+ "updated": "2026-12-22",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only from shadows (+-20% or +-1.5 m)"
+  }
+ ],
+ "kind": {
+  "v": "school",
+  "src": "aerial",
+  "conf": "guess",
+  "refs": [
+   "a1"
+  ],
+  "note": "two L-shaped one-storey blocks round paved yards, beside a playground with shade sails and a new small car park: a kindergarten cluster or a small school; the use is not written anywhere"
+ },
+ "campus": "Kindergarten cluster north of HaRimonim",
+ "parts": [
+  {
+   "id": "north",
+   "area": {
+    "ring": [
+     [
+      647.4,
+      509.5
+     ],
+     [
+      660.9,
+      501.0
+     ],
+     [
+      665.1,
+      507.5
+     ],
+     [
+      652.6,
+      515.7
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 1,
+    "src": "aerial",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "from the shadow length (+-1 floor); no facade view"
+   },
+   "roof": {
+    "form": {
+     "v": "shed",
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#9A9CA2",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "metal",
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    },
+    "pitch_deg": {
+     "v": 6,
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "middle",
+   "area": {
+    "ring": [
+     [
+      646.0,
+      507.0
+     ],
+     [
+      658.9,
+      498.2
+     ],
+     [
+      660.9,
+      501.0
+     ],
+     [
+      647.4,
+      509.5
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 1,
+    "src": "aerial",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "from the shadow length (+-1 floor); no facade view"
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#C8CACB",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "concrete",
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "aerial",
+      "conf": "inferred",
+      "refs": [
+       "a1"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "south",
+   "area": {
+    "ring": [
+     [
+      647.3,
+      494.2
+     ],
+     [
+      653.6,
+      489.4
+     ],
+     [
+      658.9,
+      498.2
+     ],
+     [
+      652.5,
+      502.0
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 1,
+    "src": "aerial",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "from the shadow length (+-1 floor); no facade view"
+   },
+   "roof": {
+    "form": {
+     "v": "shed",
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#9A9CA2",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "metal",
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    },
+    "pitch_deg": {
+     "v": 6,
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    }
+   }
+  }
+ ],
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 0,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ],
+   "note": "count on the picture, +-1"
+  },
+  "pv_panels": {
+   "v": false,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ]
+  }
+ },
+ "notes": "Roof seen on the 2026 aerial only; walls and windows are rules. Rings are aerial-true."
+}

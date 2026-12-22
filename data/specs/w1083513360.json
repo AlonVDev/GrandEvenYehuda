@@ -1,0 +1,344 @@
+{
+ "spec_version": 1,
+ "id": "w1083513360",
+ "status": "partial",
+ "updated": "2026-12-22",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only from shadows (+-20% or +-1.5 m)"
+  }
+ ],
+ "parts": [
+  {
+   "id": "main",
+   "area": {
+    "ring": [
+     [
+      1075.1,
+      577.3
+     ],
+     [
+      1080.1,
+      573.9
+     ],
+     [
+      1079.1,
+      572.1
+     ],
+     [
+      1081.9,
+      569.9
+     ],
+     [
+      1083.5,
+      571.6
+     ],
+     [
+      1085.0,
+      574.2
+     ],
+     [
+      1087.3,
+      573.4
+     ],
+     [
+      1089.7,
+      576.7
+     ],
+     [
+      1085.2,
+      580.7
+     ],
+     [
+      1081.3,
+      580.8
+     ],
+     [
+      1079.4,
+      581.8
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 2,
+    "src": "aerial",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "from the shadow length (+-1 floor); no facade view"
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#D9D6CF",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "concrete",
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "aerial",
+      "conf": "inferred",
+      "refs": [
+       "a1"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "west",
+   "area": {
+    "ring": [
+     [
+      1078.4,
+      571.8
+     ],
+     [
+      1079.1,
+      572.1
+     ],
+     [
+      1080.1,
+      573.9
+     ],
+     [
+      1075.1,
+      577.3
+     ],
+     [
+      1079.4,
+      581.8
+     ],
+     [
+      1077.2,
+      582.9
+     ],
+     [
+      1072.2,
+      576.7
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 2,
+    "src": "aerial",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "from the shadow length (+-1 floor); no facade view"
+   },
+   "roof": {
+    "form": {
+     "v": "shed",
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#8C7566",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "clay_tile",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "north",
+   "area": {
+    "ring": [
+     [
+      1081.2,
+      582.1
+     ],
+     [
+      1081.3,
+      580.8
+     ],
+     [
+      1085.2,
+      580.7
+     ],
+     [
+      1089.3,
+      580.1
+     ],
+     [
+      1090.2,
+      580.5
+     ],
+     [
+      1083.1,
+      585.8
+     ],
+     [
+      1080.4,
+      582.8
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 2,
+    "src": "aerial",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "from the shadow length (+-1 floor); no facade view"
+   },
+   "roof": {
+    "form": {
+     "v": "gabled",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#8C7566",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "clay_tile",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "south",
+   "area": {
+    "ring": [
+     [
+      1083.5,
+      571.6
+     ],
+     [
+      1085.2,
+      570.7
+     ],
+     [
+      1087.1,
+      573.0
+     ],
+     [
+      1087.3,
+      573.4
+     ],
+     [
+      1085.0,
+      574.2
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 2,
+    "src": "aerial",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "from the shadow length (+-1 floor); no facade view"
+   },
+   "roof": {
+    "form": {
+     "v": "shed",
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#B5654A",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "clay_tile",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    }
+   }
+  }
+ ],
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 1,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ],
+   "note": "count on the picture, +-1"
+  },
+  "pv_panels": {
+   "v": false,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ]
+  }
+ },
+ "notes": "white flat centre with tiled wings. Roof seen on the 2026 aerial only; walls and windows are rules. Rings are aerial-true."
+}

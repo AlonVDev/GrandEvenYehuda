@@ -1,0 +1,284 @@
+{
+ "spec_version": 1,
+ "id": "w1083438657",
+ "status": "partial",
+ "updated": "2026-12-22",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only from shadows (+-20% or +-1.5 m)"
+  }
+ ],
+ "parts": [
+  {
+   "id": "north",
+   "area": {
+    "ring": [
+     [
+      998.6,
+      841.7
+     ],
+     [
+      998.8,
+      837.9
+     ],
+     [
+      1001.3,
+      838.5
+     ],
+     [
+      1006.9,
+      835.0
+     ],
+     [
+      1012.7,
+      841.2
+     ],
+     [
+      1007.9,
+      847.1
+     ],
+     [
+      1006.5,
+      846.0
+     ],
+     [
+      1004.7,
+      848.3
+     ],
+     [
+      1001.3,
+      846.5
+     ],
+     [
+      996.9,
+      843.6
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 2,
+    "src": "aerial",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "from the shadow length (+-1 floor); no facade view"
+   },
+   "roof": {
+    "form": {
+     "v": "gabled",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#8A5A48",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "clay_tile",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "south",
+   "area": {
+    "ring": [
+     [
+      1002.1,
+      830.3
+     ],
+     [
+      1005.1,
+      827.2
+     ],
+     [
+      1012.1,
+      822.2
+     ],
+     [
+      1015.3,
+      824.2
+     ],
+     [
+      1018.2,
+      828.5
+     ],
+     [
+      1014.3,
+      835.9
+     ],
+     [
+      1011.4,
+      835.9
+     ],
+     [
+      1010.7,
+      837.2
+     ],
+     [
+      1009.6,
+      836.9
+     ],
+     [
+      1008.1,
+      836.9
+     ],
+     [
+      1006.9,
+      835.0
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 2,
+    "src": "aerial",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "from the shadow length (+-1 floor); no facade view"
+   },
+   "roof": {
+    "form": {
+     "v": "gabled",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#A06A54",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "clay_tile",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "terrace",
+   "area": {
+    "ring": [
+     [
+      1002.1,
+      830.3
+     ],
+     [
+      1006.9,
+      835.0
+     ],
+     [
+      1001.3,
+      838.5
+     ],
+     [
+      998.8,
+      837.9
+     ],
+     [
+      997.0,
+      836.5
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 2,
+    "src": "aerial",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "from the shadow length (+-1 floor); no facade view"
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#CDBBA6",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "concrete",
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "aerial",
+      "conf": "inferred",
+      "refs": [
+       "a1"
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 2,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ],
+   "note": "count on the picture, +-1"
+  },
+  "pv_panels": {
+   "v": false,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ]
+  }
+ },
+ "notes": "two joined houses with a flat roof terrace on the street side. Roof seen on the 2026 aerial only; walls and windows are rules. Rings are aerial-true."
+}

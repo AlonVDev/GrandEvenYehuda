@@ -1,0 +1,109 @@
+{
+ "spec_version": 1,
+ "id": "w1083466534",
+ "status": "partial",
+ "updated": "2026-12-22",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only from shadows (+-20% or +-1.5 m)"
+  }
+ ],
+ "parts": [
+  {
+   "id": "main",
+   "area": {
+    "ring": [
+     [
+      1214.2,
+      714.5
+     ],
+     [
+      1217.1,
+      710.4
+     ],
+     [
+      1218.1,
+      709.2
+     ],
+     [
+      1221.9,
+      710.0
+     ],
+     [
+      1228.3,
+      713.9
+     ],
+     [
+      1223.6,
+      722.3
+     ],
+     [
+      1220.1,
+      727.6
+     ],
+     [
+      1218.5,
+      728.4
+     ],
+     [
+      1211.1,
+      724.7
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "roof": {
+    "form": {
+     "v": "hipped",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#86867C",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "bitumen",
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    }
+   }
+  }
+ ],
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 2,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ],
+   "note": "count on the picture, +-1"
+  },
+  "pv_panels": {
+   "v": false,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ]
+  }
+ },
+ "notes": "north and west edges are partly under trees and shade (+-1.5 m). Roof seen on the 2026 aerial only; walls and windows are rules. Rings are aerial-true."
+}

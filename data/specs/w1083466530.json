@@ -1,0 +1,152 @@
+{
+ "spec_version": 1,
+ "id": "w1083466530",
+ "status": "partial",
+ "updated": "2026-12-22",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only from shadows (+-20% or +-1.5 m)"
+  }
+ ],
+ "parts": [
+  {
+   "id": "north",
+   "area": {
+    "ring": [
+     [
+      1326.7,
+      641.8
+     ],
+     [
+      1342.9,
+      651.1
+     ],
+     [
+      1339.3,
+      656.7
+     ],
+     [
+      1336.0,
+      655.9
+     ],
+     [
+      1323.2,
+      648.6
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "roof": {
+    "form": {
+     "v": "hipped",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#70716F",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "clay_tile",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    }
+   }
+  },
+  {
+   "id": "south",
+   "area": {
+    "ring": [
+     [
+      1327.9,
+      642.1
+     ],
+     [
+      1331.5,
+      635.9
+     ],
+     [
+      1333.9,
+      636.5
+     ],
+     [
+      1347.4,
+      644.9
+     ],
+     [
+      1345.0,
+      650.1
+     ],
+     [
+      1342.9,
+      651.1
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "roof": {
+    "form": {
+     "v": "gabled",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#A8604A",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "clay_tile",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    }
+   }
+  }
+ ],
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 2,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ],
+   "note": "count on the picture, +-1"
+  },
+  "pv_panels": {
+   "v": false,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ]
+  }
+ },
+ "notes": "semi-detached pair: grey hipped roof to the north, red gable to the south; grey sheet roof on the east side left out. Roof seen on the 2026 aerial only; walls and windows are rules. Rings are aerial-true."
+}

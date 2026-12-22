@@ -1,0 +1,159 @@
+{
+ "spec_version": 1,
+ "id": "w1083211360",
+ "status": "partial",
+ "updated": "2026-12-22",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only from shadows (+-20% or +-1.5 m)"
+  }
+ ],
+ "parts": [
+  {
+   "id": "main",
+   "area": {
+    "ring": [
+     [
+      809.5,
+      -490.3
+     ],
+     [
+      811.4,
+      -491.8
+     ],
+     [
+      810.9,
+      -493.6
+     ],
+     [
+      808.5,
+      -493.1
+     ],
+     [
+      806.5,
+      -497.5
+     ],
+     [
+      809.5,
+      -498.6
+     ],
+     [
+      808.6,
+      -500.6
+     ],
+     [
+      804.2,
+      -500.2
+     ],
+     [
+      802.3,
+      -505.5
+     ],
+     [
+      805.3,
+      -508.8
+     ],
+     [
+      810.2,
+      -509.3
+     ],
+     [
+      811.6,
+      -505.7
+     ],
+     [
+      813.5,
+      -505.1
+     ],
+     [
+      815.2,
+      -500.7
+     ],
+     [
+      818.0,
+      -501.9
+     ],
+     [
+      820.6,
+      -495.2
+     ],
+     [
+      814.3,
+      -492.3
+     ],
+     [
+      815.1,
+      -490.0
+     ],
+     [
+      810.2,
+      -488.2
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#A9A7A3",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "concrete",
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "aerial",
+      "conf": "inferred",
+      "refs": [
+       "a1"
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 2,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ],
+   "note": "count on the picture, +-1"
+  },
+  "pv_panels": {
+   "v": false,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ]
+  }
+ },
+ "notes": "small annex on the north corner; bevelled south wing. Roof seen on the 2026 aerial only; walls and windows are rules. Rings are aerial-true."
+}

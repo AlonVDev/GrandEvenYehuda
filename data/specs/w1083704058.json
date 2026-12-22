@@ -1,0 +1,136 @@
+{
+ "spec_version": 1,
+ "id": "w1083704058",
+ "status": "partial",
+ "updated": "2026-12-22",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only from shadows (+-20% or +-1.5 m)"
+  }
+ ],
+ "parts": [
+  {
+   "id": "main",
+   "area": {
+    "ring": [
+     [
+      667.0,
+      317.6
+     ],
+     [
+      673.5,
+      313.0
+     ],
+     [
+      677.0,
+      310.2
+     ],
+     [
+      694.9,
+      297.9
+     ],
+     [
+      698.6,
+      294.8
+     ],
+     [
+      706.2,
+      305.5
+     ],
+     [
+      701.3,
+      309.0
+     ],
+     [
+      698.1,
+      305.2
+     ],
+     [
+      677.9,
+      319.1
+     ],
+     [
+      675.6,
+      320.8
+     ],
+     [
+      671.2,
+      323.9
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 1,
+    "src": "aerial",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "from the shadow length (+-1 floor); no facade view"
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#D9D6CF",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "concrete",
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "aerial",
+      "conf": "inferred",
+      "refs": [
+       "a1"
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 0,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ],
+   "note": "count on the picture, +-1"
+  },
+  "pv_panels": {
+   "v": false,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ]
+  }
+ },
+ "notes": "long low white house, about 46 m; open concrete beams along the pool side; grey awning at the west end left out; one tier in the middle stands a little higher. Roof seen on the 2026 aerial only; walls and windows are rules. Rings are aerial-true."
+}

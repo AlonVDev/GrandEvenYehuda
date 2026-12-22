@@ -1,0 +1,178 @@
+{
+ "spec_version": 1,
+ "id": "w1083116089",
+ "status": "partial",
+ "updated": "2026-12-22",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only from shadows (+-20% or +-1.5 m)"
+  }
+ ],
+ "parts": [
+  {
+   "id": "main",
+   "area": {
+    "ring": [
+     [
+      500.7,
+      -66.3
+     ],
+     [
+      499.3,
+      -68.8
+     ],
+     [
+      501.3,
+      -69.8
+     ],
+     [
+      505.5,
+      -69.8
+     ],
+     [
+      512.2,
+      -75.2
+     ],
+     [
+      513.1,
+      -75.6
+     ],
+     [
+      518.5,
+      -66.8
+     ],
+     [
+      506.4,
+      -57.9
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#D9D6CF",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "concrete",
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "aerial",
+      "conf": "inferred",
+      "refs": [
+       "a1"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "south",
+   "area": {
+    "ring": [
+     [
+      507.6,
+      -80.0
+     ],
+     [
+      509.2,
+      -79.8
+     ],
+     [
+      512.2,
+      -75.2
+     ],
+     [
+      505.5,
+      -69.8
+     ],
+     [
+      501.3,
+      -69.8
+     ],
+     [
+      499.3,
+      -68.8
+     ],
+     [
+      496.3,
+      -72.9
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "roof": {
+    "form": {
+     "v": "hipped",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#9A6F66",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "clay_tile",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    }
+   }
+  }
+ ],
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 0,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ],
+   "note": "count on the picture, +-1"
+  },
+  "pv_panels": {
+   "v": false,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ]
+  }
+ },
+ "notes": "slatted pergola roofs on the west (about 9 x 12 m) and east (about 6 x 11 m) sides are left out of the outline; part of the flat roof is a sunk terrace. Roof seen on the 2026 aerial only; walls and windows are rules. Rings are aerial-true."
+}

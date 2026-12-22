@@ -1,0 +1,164 @@
+{
+ "spec_version": 1,
+ "id": "w1083438578",
+ "status": "partial",
+ "updated": "2026-12-22",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only from shadows (+-20% or +-1.5 m)"
+  }
+ ],
+ "parts": [
+  {
+   "id": "main",
+   "area": {
+    "ring": [
+     [
+      278.1,
+      835.2
+     ],
+     [
+      275.4,
+      836.8
+     ],
+     [
+      272.2,
+      829.4
+     ],
+     [
+      272.0,
+      827.0
+     ],
+     [
+      269.0,
+      828.5
+     ],
+     [
+      267.4,
+      827.0
+     ],
+     [
+      264.9,
+      822.2
+     ],
+     [
+      266.4,
+      820.6
+     ],
+     [
+      263.9,
+      816.1
+     ],
+     [
+      273.5,
+      811.5
+     ],
+     [
+      275.0,
+      817.2
+     ],
+     [
+      276.3,
+      816.6
+     ],
+     [
+      279.5,
+      823.1
+     ],
+     [
+      276.3,
+      825.4
+     ],
+     [
+      276.3,
+      827.5
+     ],
+     [
+      281.8,
+      825.0
+     ],
+     [
+      287.2,
+      835.9
+     ],
+     [
+      280.7,
+      839.6
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 2,
+    "src": "aerial",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "from the shadow length (+-1 floor); no facade view"
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#A9A7A3",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "concrete",
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "aerial",
+      "conf": "inferred",
+      "refs": [
+       "a1"
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 1,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ],
+   "note": "count on the picture, +-1"
+  },
+  "pv_panels": {
+   "v": false,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ]
+  }
+ },
+ "notes": "two flat blocks joined at a corner; beams over a terrace at the south end; pool east. Roof seen on the 2026 aerial only; walls and windows are rules. Rings are aerial-true."
+}

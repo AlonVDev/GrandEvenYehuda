@@ -1,0 +1,156 @@
+{
+ "spec_version": 1,
+ "id": "w1083211565",
+ "status": "partial",
+ "updated": "2026-12-22",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only from shadows (+-20% or +-1.5 m)"
+  }
+ ],
+ "parts": [
+  {
+   "id": "main",
+   "area": {
+    "ring": [
+     [
+      674.5,
+      62.0
+     ],
+     [
+      672.4,
+      60.5
+     ],
+     [
+      677.5,
+      50.5
+     ],
+     [
+      678.4,
+      51.4
+     ],
+     [
+      681.0,
+      46.9
+     ],
+     [
+      691.0,
+      52.3
+     ],
+     [
+      687.4,
+      59.3
+     ],
+     [
+      686.7,
+      60.1
+     ],
+     [
+      682.9,
+      57.6
+     ],
+     [
+      682.4,
+      61.2
+     ],
+     [
+      685.9,
+      63.2
+     ],
+     [
+      682.3,
+      69.7
+     ],
+     [
+      681.0,
+      71.0
+     ],
+     [
+      677.0,
+      69.3
+     ],
+     [
+      677.6,
+      68.8
+     ],
+     [
+      673.1,
+      66.6
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "floors": {
+    "v": 2,
+    "src": "aerial",
+    "conf": "guess",
+    "refs": [
+     "a1"
+    ],
+    "note": "from the shadow length (+-1 floor); no facade view"
+   },
+   "roof": {
+    "form": {
+     "v": "flat",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#D9D6CF",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "concrete",
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    },
+    "parapet": {
+     "present": {
+      "v": true,
+      "src": "aerial",
+      "conf": "inferred",
+      "refs": [
+       "a1"
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 1,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ],
+   "note": "count on the picture, +-1"
+  },
+  "pv_panels": {
+   "v": false,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ]
+  }
+ },
+ "notes": "large villa in staggered white cubes; the grey deck on the west and the white awning are left out. Roof seen on the 2026 aerial only; walls and windows are rules. Rings are aerial-true."
+}

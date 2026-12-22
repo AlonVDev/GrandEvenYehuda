@@ -1,0 +1,109 @@
+{
+ "spec_version": 1,
+ "id": "w1083211310",
+ "status": "partial",
+ "updated": "2026-12-22",
+ "by": "surveyor",
+ "sources": [
+  {
+   "key": "a1",
+   "kind": "other",
+   "title": "GovMap orthophoto orto2026me (Survey of Israel), zoom 20, 0.126 m/px, cached copy",
+   "date": "2026",
+   "facade": "roof view; heights only from shadows (+-20% or +-1.5 m)"
+  }
+ ],
+ "parts": [
+  {
+   "id": "main",
+   "area": {
+    "ring": [
+     [
+      815.0,
+      -357.3
+     ],
+     [
+      818.4,
+      -358.8
+     ],
+     [
+      821.2,
+      -360.2
+     ],
+     [
+      819.4,
+      -367.3
+     ],
+     [
+      831.2,
+      -373.3
+     ],
+     [
+      835.8,
+      -360.5
+     ],
+     [
+      824.8,
+      -356.0
+     ],
+     [
+      825.2,
+      -354.3
+     ],
+     [
+      817.5,
+      -351.2
+     ]
+    ],
+    "frame": "aerial_true"
+   },
+   "roof": {
+    "form": {
+     "v": "hipped",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ]
+    },
+    "colour": {
+     "v": "#80817E",
+     "src": "aerial",
+     "conf": "inferred",
+     "refs": [
+      "a1"
+     ],
+     "note": "read from the aerial"
+    },
+    "material": {
+     "v": "metal",
+     "src": "aerial",
+     "conf": "guess",
+     "refs": [
+      "a1"
+     ]
+    }
+   }
+  }
+ ],
+ "roof_equipment": {
+  "solar_heaters": {
+   "v": 0,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ],
+   "note": "count on the picture, +-1"
+  },
+  "pv_panels": {
+   "v": false,
+   "src": "aerial",
+   "conf": "inferred",
+   "refs": [
+    "a1"
+   ]
+  }
+ },
+ "notes": "roof has a sunk square well with equipment in the middle; the tiled deck on the west side is left out. Roof seen on the 2026 aerial only; walls and windows are rules. Rings are aerial-true."
+}
