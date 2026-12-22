@@ -518,7 +518,7 @@
     }
    ],
    "downloaded": true,
-   "notes": "Image viewed (2025/2018 dashcam view, forward camera). Buildings appear at oblique angles and partly hidden by walls, trees and parked cars; identity rests on geotag + heading, so confidence stays likely/unsure. The same photos supply street features (see street_features.json). Auto-blurred by KartaView.",
+   "notes": "2026-12-22 viewed: left a modern 2-3 floor cream house with a roof pergola, right only a red tile roof behind a reed fence; identity unsure.",
    "viewed": true
   },
   {
@@ -546,12 +546,21 @@
    "subject": "street-level road view (forward camera); buildings along the road",
    "shows": [
     {
+     "building": "w1086910320",
+     "band": "D",
+     "side_seen": "south/street side: grey gabled roof, one floor visible, white picket fence",
+     "dist_m": null,
+     "confidence": "likely",
+     "how": "camera position and heading against the 2026 aerial (grey hipped roof behind the fence)"
+    },
+    {
      "building": "w1086910321",
      "band": "D",
      "dist_m": 16.6,
      "off_axis_deg": 20,
      "side_seen": "south-east facade",
-     "confidence": "likely"
+     "confidence": "likely",
+     "how": "viewed against the aerial 2026-12-22: cream 2-3 floor flat-roofed house on the right beyond the white fence"
     }
    ],
    "downloaded": true,
