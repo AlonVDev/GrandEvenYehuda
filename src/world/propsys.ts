@@ -19,7 +19,7 @@ const Z = new THREE.Vector3(0, 0, 1);
 export const LAMPS = { uLamps: { value: Array.from({ length: NLAMPS }, () => new THREE.Vector4(1e9, 1e9, 1, 0)) }, uNight: NIGHT };
 /** GLSL: warm light from the nearest lamps at data-frame point p (multiply by the surface colour). */
 export const LAMP_GLSL = `uniform vec4 uLamps[${NLAMPS}];\nuniform float uNight;
-vec3 lampLight(vec2 p) { float s = 0.0; for (int i = 0; i < ${NLAMPS}; i++) { vec4 l = uLamps[i]; float d = distance(p, l.xy); s += l.w * (1.0 - smoothstep(0.0, l.z, d)) * (1.0 - smoothstep(0.0, l.z, d)); }
+vec3 lampLight(vec2 p) { if (uNight <= 0.0) return vec3(0.0); float s = 0.0; for (int i = 0; i < ${NLAMPS}; i++) { vec4 l = uLamps[i]; float d = distance(p, l.xy); s += l.w * (1.0 - smoothstep(0.0, l.z, d)) * (1.0 - smoothstep(0.0, l.z, d)); }
   return vec3(1.0, 0.78, 0.5) * min(s, 1.5) * 1.6 * uNight; }
 `;
 

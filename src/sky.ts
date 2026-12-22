@@ -66,7 +66,7 @@ void main() {
 }`,
     });
     this.dome = new THREE.Mesh(new THREE.SphereGeometry(5000, 32, 16), mat);
-    this.dome.renderOrder = -1;
+    this.dome.renderOrder = 10; // last: only the pixels no building or tree covers are shaded
     this.dome.frustumCulled = false;
     scene.add(this.dome, this.hemi, this.sun, this.sun.target);
   }

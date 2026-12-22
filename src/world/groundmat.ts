@@ -29,23 +29,29 @@ export function createGroundMaterial(cls: Uint8Array, x0: number, y0: number, hi
 float gh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float gnoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(gh(i), gh(i + vec2(1, 0)), f.x), mix(gh(i + vec2(0, 1)), gh(i + vec2(1, 1)), f.x), f.y); }
-vec3 classColor(ivec2 c, vec2 w) {
-  int id = int(texelFetch(uCls, clamp(c, ivec2(0), ivec2(255)), 0).r * 255.0 + 0.5);
-  float layer = uClassLayer[id];
-  return uClassTint[id] * texRatio(layer, w);
+int classAt(ivec2 c) { return int(texelFetch(uCls, clamp(c, ivec2(0), ivec2(255)), 0).r * 255.0 + 0.5); }
+// Explicit gradients: these reads sit in branches.
+vec3 classColor(int id, vec2 w, vec2 dx, vec2 dy) {
+  float layer = uClassLayer[id]; int li = int(layer + 0.5); float s = uTexInfo[li].x;
+  return uClassTint[id] * textureGrad(uTex, vec3(w / s, layer), dx / s, dy / s).rgb / max(uTexAvg[li], vec3(0.02));
 }
 ` + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
 {
   vec2 g = vGxy - uOrigin - 0.5, f = fract(g); ivec2 c = ivec2(floor(g));
-  // Wobble the blend so class borders are not straight 1 m steps.
-  f = clamp(f + (vec2(gnoise(vGxy * 0.9), gnoise(vGxy * 0.9 + 7.0)) - 0.5) * 0.6, 0.0, 1.0);
-  vec3 a = classColor(c, vGxy), b = classColor(c + ivec2(1, 0), vGxy), d = classColor(c + ivec2(0, 1), vGxy), e = classColor(c + ivec2(1, 1), vGxy);
-  vec3 col = mix(mix(a, b, f.x), mix(d, e, f.x), f.y);
+  vec2 dx = dFdx(vGxy), dy = dFdy(vGxy);
+  int ia = classAt(c), ib = classAt(c + ivec2(1, 0)), id = classAt(c + ivec2(0, 1)), ie = classAt(c + ivec2(1, 1));
+  vec3 col = classColor(ia, vGxy, dx, dy);
+  if (ib != ia || id != ia || ie != ia) { // only near a class border: blend the four cells
+    // Wobble the blend so class borders are not straight 1 m steps.
+    f = clamp(f + (vec2(gnoise(vGxy * 0.9), gnoise(vGxy * 0.9 + 7.0)) - 0.5) * 0.6, 0.0, 1.0);
+    vec3 b = classColor(ib, vGxy, dx, dy), d = classColor(id, vGxy, dx, dy), e = classColor(ie, vGxy, dx, dy);
+    col = mix(mix(col, b, f.x), mix(d, e, f.x), f.y);
+  }
   float macro = 0.9 + 0.2 * gnoise(vGxy * 0.02) + 0.06 * gnoise(vGxy * 0.15);
   diffuseColor.rgb *= col * macro;
 }`).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * lampLight(vGxy);');
   };
-  mat.customProgramCacheKey = () => 'ground-v1';
+  mat.customProgramCacheKey = () => 'ground-v2';
   edgeFog(mat);
   return { material: mat, dispose: () => { tex.dispose(); mat.dispose(); } };
 }
