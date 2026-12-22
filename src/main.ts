@@ -85,12 +85,18 @@ const treeSys = new TreeSystem(highQuality, highQuality);
 scene.add(treeSys.group);
 const propSys = new PropSystem(highQuality);
 scene.add(propSys.group);
-if (manifest) propSys.load({ ...(manifest as object), partNames } as never, modelsUrl).catch((e) => console.warn('props', e));
 // Grass near the player (S8): phones get fewer clumps and a shorter radius (owner, 2026-12-15).
 const grass = new GrassSystem(highQuality ? 35 : 15, highQuality ? 1 : 0.45);
 scene.add(grass.mesh);
 world.oldTrees = !gen;
-if (!world.oldTrees) treeSys.load((manifest ?? {}) as unknown as TreeManifest, modelsUrl, renderer).catch((e) => console.warn('trees', e));
+/** Tree and prop models (3 MB) wait until Play is on, so they don't share the line with the first map tiles. */
+let modelsAsked = false;
+function loadModels() {
+  if (modelsAsked) return;
+  modelsAsked = true;
+  if (!world.oldTrees) treeSys.load((manifest ?? {}) as unknown as TreeManifest, modelsUrl, renderer).catch((e) => console.warn('trees', e));
+  if (manifest) propSys.load({ ...(manifest as object), partNames } as never, modelsUrl).catch((e) => console.warn('props', e));
+}
 const area = new PlayArea(index.playarea.polygon);
 setEdgeField(area.distanceField(12, 480)); // covers the 200 m strip and the ring tiles' outer corners
 // Start at the council and shops (decisions.md, "After M1"). Data frame, meters from the map origin.
@@ -180,7 +186,7 @@ renderer.setAnimationLoop((now) => {
   const p = player.position;
   world.update(p.x, -p.z, camera.position);
   const frozen = !spawned || !world.hasCollider(p.x, -p.z);
-  if (!frozen) ui.ready();
+  if (!frozen) { ui.ready(); loadModels(); }
   if (playing || !player.fly) player.update(dt, a, follow.yaw, frozen || !playing, follow.pitch);
   physics.world.timestep = dt;
   physics.world.step();
