@@ -6,6 +6,8 @@ import type { Collider } from '@dimforge/rapier3d';
 import { edgeFog } from './edgefog.ts';
 import { TILE } from './geom.ts';
 import type { BuildingArrays } from './buildings/bsoup.ts';
+import { type Box, type CellRange, type PartArrays, boxDist, ranges } from './cells.ts';
+import type { GrassCells } from './grass.ts';
 import { TREE_STRIDE } from './mesher.ts';
 import { createGroundMaterial } from './groundmat.ts';
 import type { FarMesh, TileEntry, TileIndex, TileMesh } from './types.ts';
@@ -13,13 +15,59 @@ import type { FarMesh, TileEntry, TileIndex, TileMesh } from './types.ts';
 const key = (ix: number, iy: number) => `${ix},${iy}`;
 export const tileOf = (x: number, y: number) => [Math.floor(x / TILE), Math.floor(y / TILE)] as const;
 
-interface Loaded { group: THREE.Group; mesh: TileMesh; collider?: Collider; detail?: THREE.Mesh; detailCollider?: Collider; detailLedges?: boolean; bmesh?: THREE.Mesh; smesh?: THREE.Mesh; grass?: Float32Array; dispose: () => void }
+/** A piece of static collision near the player: made and dropped by distance to its box. */
+interface Solid extends Box { make: () => Collider; collider?: Collider; walls?: boolean }
+interface Loaded {
+  group: THREE.Group; mesh: TileMesh; collider?: Collider; solids: Solid[]; bmesh?: THREE.Mesh; smesh?: THREE.Mesh;
+  /** Pitches, sidewalks and kerbs: in cells for the tiles around the player, one mesh without the low side faces further out. */
+  surfNear?: THREE.Group; surfFar?: THREE.Mesh;
+  detail?: THREE.Group; fine?: { mesh: THREE.InstancedMesh; box: Box; dist: number }[]; grass?: GrassCells; dispose: () => void;
+}
+interface DetailMessage { ix: number; iy: number; detail: BuildingArrays; ms: number; grass?: GrassCells; walls?: { pos: Float32Array; index: Uint32Array; cells: Float32Array }; ledges?: PartArrays; bars?: PartArrays }
+/** Static collision exists within SOLID_IN metres of the player (the camera ray needs it too) and goes past SOLID_OUT. */
+const SOLID_IN = 75, SOLID_OUT = 110;
 
 const flat = (o: THREE.MeshLambertMaterialParameters = {}) => edgeFog(new THREE.MeshLambertMaterial({ flatShading: true, ...o }));
-/** Generated-building geometry: BSoup attributes (generator) or the old boxes padded to them (?gen=0). */
-function buildingGeometry(b: BuildingArrays) {
-  return geometry(b.pos, { normal: [b.normal, 3], color: [b.color, 3], aUvm: [b.uv, 2], aLayer: [b.layer, 1], aWin: [b.win, 4], aWin2: [b.win2, 2] });
+type Attrs = Record<string, [Float32Array | Int8Array, number]>;
+/** Generated-building attributes: BSoup (generator) or the old boxes padded to them (?gen=0). Detail has no windows. */
+const buildingAttrs = (b: BuildingArrays, windows = true): Attrs => ({ normal: [b.normal, 4], color: [b.color, 3], aUvm: [b.uv, 2], aLayer: [b.layer, 1], ...(windows ? { aWin: [b.win, 4], aWin2: [b.win2, 2] } : {}) });
+
+const sphereOf = (b: Box) => new THREE.Box3(new THREE.Vector3(...b.min), new THREE.Vector3(...b.max)).getBoundingSphere(new THREE.Sphere());
+
+/** One mesh per range of the index, all sharing the same buffers, so the frustum can skip most of a tile. */
+function pieces(whole: THREE.BufferGeometry, list: CellRange[], mat: THREE.Material): THREE.Mesh[] {
+  return list.map((r) => {
+    const g = new THREE.BufferGeometry();
+    for (const [k, a] of Object.entries(whole.attributes)) g.setAttribute(k, a);
+    g.setIndex(whole.index); g.setDrawRange(r.start, r.count); g.boundingSphere = sphereOf(r);
+    const m = new THREE.Mesh(g, mat);
+    m.matrixAutoUpdate = false; m.receiveShadow = true;
+    return m;
+  });
 }
+
+/** Unit window ledge (front, top, bottom) and window bar (front, sides): x -1..1 along the wall, y up, z outwards.
+ * The vertex colours repeat the building shader's darkening of wall faces near their foot. */
+function fineGeometry(bar: boolean) {
+  const pos: number[] = [], nor: number[] = [], col: number[] = [], idx: number[] = [];
+  const quad = (p: number[][], n: number[], c: number[]) => { const o = pos.length / 3; p.forEach((q, i) => { pos.push(...q); nor.push(...n); col.push(c[i], c[i], c[i]); }); idx.push(o, o + 1, o + 2, o, o + 2, o + 3); };
+  const lo = 0.745, hi = bar ? 0.9 : lo;
+  quad([[-1, 0, 1], [1, 0, 1], [1, 1, 1], [-1, 1, 1]], [0, 0, 1], [lo, lo, hi, hi]);
+  if (bar) {
+    quad([[1, 0, 1], [1, 0, 0], [1, 1, 0], [1, 1, 1]], [1, 0, 0], [lo, lo, hi, hi]);
+    quad([[-1, 0, 0], [-1, 0, 1], [-1, 1, 1], [-1, 1, 0]], [-1, 0, 0], [lo, lo, hi, hi]);
+  } else {
+    quad([[-1, 1, 1], [1, 1, 1], [1, 1, 0], [-1, 1, 0]], [0, 1, 0], [1, 1, 1, 1]);
+    quad([[-1, 0, 0], [1, 0, 0], [1, 0, 1], [-1, 0, 1]], [0, -1, 0], [1, 1, 1, 1]);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx);
+  return g;
+}
+const FINE = { ledges: fineGeometry(false), bars: fineGeometry(true) };
+
+const flatMat = new THREE.MeshLambertMaterial({ vertexColors: true });
 const treeMat = flat({ vertexColors: true });
 
 function treeGeometry() {
@@ -34,10 +82,10 @@ function treeGeometry() {
 }
 const treeGeo = treeGeometry();
 
-function geometry(pos: Float32Array, attrs: Record<string, [Float32Array, number]> = {}, index?: Uint32Array) {
+function geometry(pos: Float32Array, attrs: Attrs = {}, index?: Uint32Array) {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  for (const [k, [a, n]] of Object.entries(attrs)) g.setAttribute(k, new THREE.BufferAttribute(a, n));
+  for (const [k, [a, n]] of Object.entries(attrs)) if (a.length) g.setAttribute(k, new THREE.BufferAttribute(a, n, a instanceof Int8Array));
   if (index) g.setIndex(new THREE.BufferAttribute(index, 1));
   g.computeBoundingSphere();
   return g;
@@ -54,13 +102,13 @@ function texture(img: ImageBitmap, renderer: THREE.WebGLRenderer) {
 
 /** After upload: let the JS copy go (three only needs it again if the attribute is updated). */
 function freeArray(this: THREE.BufferAttribute) { (this as unknown as { array: ArrayLike<number> | null }).array = null; }
-const NONE = new Float32Array(0);
+const NONE = new Float32Array(0), NONE8 = new Int8Array(0);
 /** Drop a tile's mesh arrays that only fed the GPU, keeping collider inputs, trees, props and the map picture. */
 function stripMesh(m: TileMesh) {
   const r = m.roads, s = m.surfaces;
   m.roads = { pos: NONE, normal: NONE, color: NONE, uv: NONE, road: NONE, road2: NONE } as typeof r;
-  m.surfaces = { surf: { ...s.surf, normal: NONE, color: NONE, uv: NONE, layer: NONE, pitch: NONE, sport: NONE }, water: { pos: NONE, uv: NONE, color: NONE } };
-  m.buildings = { ...m.buildings, normal: NONE, color: NONE, uv: NONE, layer: NONE, win: NONE, win2: NONE };
+  m.surfaces = { surf: { ...s.surf, far: new Uint32Array(0), normal: NONE8, color: NONE, uv: NONE, layer: NONE, pitch: NONE, sport: NONE }, water: { pos: NONE, uv: NONE, color: NONE } };
+  m.buildings = { ...m.buildings, normal: NONE8, color: NONE, uv: NONE, layer: NONE, win: NONE, win2: NONE };
   m.ground = { ...m.ground, uv: NONE as unknown as Float32Array, cls: undefined };
   if (m.signs) m.signs = { ...m.signs, pos: NONE, uv: NONE };
 }
@@ -88,13 +136,13 @@ export class World {
   radius = 3;
   /** Old placeholder trees (no tree models: ?gen=0 or the manifest failed); else treesys.ts draws them. */
   oldTrees = false;
-  /** Tree arrays of the tiles in view (for treesys.ts). */
   /** Grass clumps of the tiles next to the player (grass.ts). */
   *grassArrays() { for (const t of this.loaded.values()) if (t.grass && t.group.visible) yield t.grass; }
   /** Street furniture of the tiles in view (propsys.ts). */
   *propArrays() { for (const t of this.loaded.values()) if (t.group.visible && t.mesh.props?.length) yield t.mesh.props; }
   /** Electricity poles per tile in view (cables: propsys.ts). */
   *poleLists() { for (const t of this.loaded.values()) if (t.group.visible && t.mesh.poles.length) yield t.mesh.poles; }
+  /** Tree arrays of the tiles in view (for treesys.ts). */
   *treeArrays() { for (const t of this.loaded.values()) if (t.group.visible && t.mesh.trees.length) yield t.mesh.trees; }
   /** Tiles within this distance get the near-player building details (generator L0). */
   detailRadius = 1;
@@ -110,9 +158,11 @@ export class World {
   workerMs = { tile: 0, detail: 0, grass: 0 };
   private detailInflight = new Set<string>();
   /** Finished detail passes, added one per frame so a tile entering radius 1 doesn't stall a frame. */
-  private detailQueue: { ix: number; iy: number; detail: BuildingArrays; ms: number; grass?: Float32Array; walls?: Float32Array; ledges?: boolean }[] = [];
-  /** Phones (Low): window sills and shutter boxes only on the player's own tile (perf fix 4). */
-  ledgesOwnTileOnly = false;
+  private detailQueue: DetailMessage[] = [];
+  /** Window ledges are drawn within this distance (m) of the camera, bars within twice that; further away the wall shader paints them. */
+  fineDist = 80;
+  /** Material of the instanced ledges and bars (set by main with the graphics setting). */
+  fineMat: THREE.Material = flatMat;
 
   constructor(readonly index: TileIndex, readonly base: string, private scene: THREE.Scene, private physics: Physics, private renderer: THREE.WebGLRenderer,
     options: { gen?: boolean; layers?: Record<string, number>; landmarks?: unknown; partNames?: string[] } = {}) {
@@ -143,10 +193,11 @@ export class World {
     return new Promise((res) => this.waiters.set(id, res as (v: unknown) => void));
   }
 
-  /** Call every frame with the player's data-frame position. */
-  update(x: number, y: number) {
+  /** Call every frame with the player's data-frame position and the camera (Three.js frame). */
+  update(x: number, y: number, cam: THREE.Vector3) {
     const dq = this.detailQueue.shift();
-    if (dq) this.addDetail(dq.ix, dq.iy, dq.detail, dq.ms, dq.grass, dq.walls, dq.ledges);
+    if (dq) this.addDetail(dq);
+    this.updateSolids(x, -y);
     const [px, py] = tileOf(x, y), R = this.radius;
     for (const [k, t] of this.loaded) {
       const d = Math.max(Math.abs(t.mesh.ix - px), Math.abs(t.mesh.iy - py));
@@ -159,14 +210,11 @@ export class World {
       if (t.smesh) t.smesh.visible = d <= 1;
       if (d <= 1 && !t.collider) t.collider = this.physics.addTile(t.mesh);
       else if (d > 1 && t.collider) { this.physics.remove(t.collider); t.collider = undefined; }
-      const ledges = !this.ledgesOwnTileOnly || d === 0;
-      // A tile's detail level changed (phones: the player moved to or from it): rebuild its detail.
-      if (t.detail && t.detailLedges !== ledges && d <= this.detailRadius && !this.detailInflight.has(k) && this.detailInflight.size < 2) {
+      if (t.surfNear) { t.surfNear.visible = d <= 1; t.surfFar!.visible = d > 1; }
+      if (t.fine) for (const f of t.fine) f.mesh.visible = Math.hypot(boxDist(f.box, cam.x, cam.z), Math.max(0, cam.y - f.box.max[1])) < this.fineDist * f.dist;
+      if (d <= this.detailRadius && !t.detail && !this.detailInflight.has(k) && this.detailInflight.size < 2) {
         const e = this.entries.get(k);
-        if (e) { this.detailInflight.add(k); this.worker.postMessage({ type: 'detail', entry: e, ledges }); }
-      } else if (d <= this.detailRadius && !t.detail && !this.detailInflight.has(k) && this.detailInflight.size < 2) {
-        const e = this.entries.get(k);
-        if (e) { this.detailInflight.add(k); this.worker.postMessage({ type: 'detail', entry: e, ledges }); }
+        if (e) { this.detailInflight.add(k); this.worker.postMessage({ type: 'detail', entry: e }); }
       } else if (d > this.detailRadius && t.detail) this.dropDetail(t);
     }
     if (this.inflight.size >= 2) return;
@@ -189,33 +237,65 @@ export class World {
     this.loaded.clear();
   }
 
-  private addDetail(ix: number, iy: number, arr: BuildingArrays, ms: number, grass?: Float32Array, walls?: Float32Array, ledges = true) {
-    const k = key(ix, iy), t = this.loaded.get(k);
+  private addDetail(m: DetailMessage) {
+    const k = key(m.ix, m.iy), t = this.loaded.get(k), arr = m.detail;
     this.detailInflight.delete(k);
-    this.workerMs.detail = ms;
-    if (!t) return;
-    if (t.detail) this.dropDetail(t); // replaced by a new level
-    if (grass) t.grass = grass;
-    t.detailLedges = ledges;
-    // A tile with no buildings still gets an (empty) detail marker, so it is not asked for again every frame.
-    if (!arr.pos.length) { t.detail = new THREE.Mesh(); t.group.add(t.detail); return; }
-    const mesh = new THREE.Mesh(buildingGeometry(arr), this.buildingMat);
-    for (const at of Object.values(mesh.geometry.attributes) as THREE.BufferAttribute[]) at.onUpload(freeArray);
-    mesh.receiveShadow = true; mesh.castShadow = false; // small parts: shadows would cost more than they show
-    t.detail = mesh; t.group.add(mesh);
+    this.workerMs.detail = m.ms;
+    if (!t || t.detail) return;
+    t.grass = m.grass;
+    // A tile with no buildings still gets an (empty) group, so it is not asked for again every frame.
+    t.detail = new THREE.Group(); t.group.add(t.detail);
+    if (arr.pos.length) {
+      const g = geometry(arr.pos, buildingAttrs(arr, false), arr.index);
+      for (const at of [...Object.values(g.attributes), g.index!] as THREE.BufferAttribute[]) at.onUpload(freeArray);
+      t.detail.add(...pieces(g, ranges(arr.cells), this.buildingMat)); // no shadows: small parts would cost more than they show
+    }
+    t.fine = [];
+    for (const kind of ['ledges', 'bars'] as const) {
+      const p = m[kind];
+      for (const r of p ? ranges(p.cells) : []) {
+        const mesh = new THREE.InstancedMesh(FINE[kind], this.fineMat, 0);
+        mesh.instanceMatrix = new THREE.InstancedBufferAttribute(p!.mat.subarray(r.start * 16, (r.start + r.count) * 16), 16).onUpload(freeArray);
+        mesh.instanceColor = new THREE.InstancedBufferAttribute(p!.col.subarray(r.start * 4, (r.start + r.count) * 4), 4, true).onUpload(freeArray);
+        mesh.count = r.count; mesh.boundingSphere = sphereOf(r); mesh.matrixAutoUpdate = false; mesh.receiveShadow = true; mesh.visible = false;
+        t.fine.push({ mesh, box: r, dist: kind === 'bars' ? 2 : 1 }); // few and high-contrast: bars stay longer
+        t.detail.add(mesh);
+      }
+    }
     // Only garden walls collide; sills, shutters, AC units and the like are too small to matter on foot.
-    if (walls?.length) t.detailCollider = this.physics.addTris(walls);
+    if (m.walls) for (const r of ranges(m.walls.cells)) t.solids.push({ ...r, walls: true, make: () => this.physics.addTris(m.walls!.pos, m.walls!.index, r.start, r.count) });
   }
 
   private dropDetail(t: Loaded) {
     if (!t.detail) return;
-    t.group.remove(t.detail); t.detail.geometry.dispose(); t.detail = undefined; t.grass = undefined;
-    if (t.detailCollider) { this.physics.remove(t.detailCollider); t.detailCollider = undefined; }
+    t.group.remove(t.detail);
+    for (const o of t.detail.children as THREE.Mesh[]) if ((o as THREE.InstancedMesh).isInstancedMesh) (o as THREE.InstancedMesh).dispose(); else o.geometry.dispose();
+    t.detail = undefined; t.fine = undefined; t.grass = undefined;
+    for (const s of t.solids) if (s.walls && s.collider) this.physics.remove(s.collider);
+    t.solids = t.solids.filter((s) => !s.walls);
+  }
+
+  /** Make the nearest missing collision pieces (at once within a few metres, else within a small time budget per
+   * frame) and drop the far ones. x, z: Three.js frame. */
+  private updateSolids(x: number, z: number) {
+    const want: { s: Solid; d: number }[] = [];
+    for (const t of this.loaded.values()) for (const s of t.solids) {
+      const d = boxDist(s, x, z);
+      if (s.collider) { if (d > SOLID_OUT) { this.physics.remove(s.collider); s.collider = undefined; } } else if (d < SOLID_IN) want.push({ s, d });
+    }
+    if (!want.length) return;
+    want.sort((a, b) => a.d - b.d);
+    const t0 = performance.now();
+    for (const { s, d } of want) { if (d > 4 && performance.now() - t0 > 2) break; s.collider = s.make(); }
   }
 
   hasTile(x: number, y: number) { return this.entries.has(key(...tileOf(x, y))); }
 
-  hasCollider(x: number, y: number) { return !!this.loaded.get(key(...tileOf(x, y)))?.collider; }
+  /** Solid ground at (x, y): the tile's terrain and every piece of collision right around the point. */
+  hasCollider(x: number, y: number) {
+    const t = this.loaded.get(key(...tileOf(x, y)));
+    return !!t?.collider && t.solids.every((s) => s.walls || s.collider || boxDist(s, x, -y) > 4);
+  }
 
   private setMask(ix: number, iy: number, v: number) {
     const img = this.mask.image as { data: Uint8Array; width: number };
@@ -241,9 +321,21 @@ export class World {
     add(new THREE.Mesh(gg, gm.material));
     if (m.roads.pos.length) add(new THREE.Mesh(geometry(m.roads.pos, { normal: [m.roads.normal, 3], color: [m.roads.color, 3], aRUv: [m.roads.uv, 2], aRoad: [m.roads.road, 4], aRoad2: [m.roads.road2, 2] }), this.roadMat));
     const sf = m.surfaces.surf, wt = m.surfaces.water;
-    if (sf.pos.length) add(new THREE.Mesh(geometry(sf.pos, { normal: [sf.normal, 3], color: [sf.color, 3], aUvm: [sf.uv, 2], aLayer: [sf.layer, 1], aPitch: [sf.pitch, 4], aSport: [sf.sport, 1] }), this.surfMat));
+    const solids: Solid[] = [];
+    let surfNear: THREE.Group | undefined, surfFar: THREE.Mesh | undefined;
+    if (sf.pos.length) {
+      const g = geometry(sf.pos, { normal: [sf.normal, 4], color: [sf.color, 3], aUvm: [sf.uv, 2], aLayer: [sf.layer, 1], aPitch: [sf.pitch, 4], aSport: [sf.sport, 1] }, sf.index);
+      surfNear = new THREE.Group(); surfNear.add(...pieces(g, ranges(sf.cells, true), this.surfMat)); surfNear.visible = false; group.add(surfNear);
+      for (const o of surfNear.children as THREE.Mesh[]) disposables.push(o.geometry);
+      const fg = new THREE.BufferGeometry(); for (const [n, a] of Object.entries(g.attributes)) fg.setAttribute(n, a);
+      fg.setIndex(new THREE.BufferAttribute(sf.far, 1)); fg.boundingSphere = g.boundingSphere;
+      surfFar = add(new THREE.Mesh(fg, this.surfMat));
+      for (const r of ranges(sf.cells)) solids.push({ ...r, make: () => this.physics.addTris(sf.pos, sf.index, r.start, r.count) });
+    }
     if (wt.pos.length) { const wg = geometry(wt.pos, { uv: [wt.uv, 2], color: [wt.color, 3] }); wg.computeVertexNormals(); add(new THREE.Mesh(wg, this.waterMat)); }
-    const bmesh = m.buildings.pos.length ? add(new THREE.Mesh(buildingGeometry(m.buildings), this.buildingMat), false) : undefined;
+    const bmesh = m.buildings.pos.length ? add(new THREE.Mesh(geometry(m.buildings.pos, buildingAttrs(m.buildings), m.buildings.index), this.buildingMat), false) : undefined;
+    const bp = m.buildings.pos, bi = m.buildings.index;
+    for (const r of ranges(m.buildings.cells)) solids.push({ ...r, make: () => this.physics.addTris(bp, bi, r.start, r.count) });
     if (m.buildMs != null) this.workerMs.tile = m.buildMs;
     let smesh: THREE.Mesh | undefined;
     if (m.signs) {
@@ -268,20 +360,20 @@ export class World {
       disposables.push({ dispose: () => trees.dispose() });
     }
     for (const id of m.protectedIds) this.protectedIds.add(id);
-    // Memory: once on the GPU, vertex arrays are not needed in JS. Keep only what the tile collider reads
-    // (ground grid and index, building and surface positions); drop the rest after upload.
-    const keep = new Set<ArrayLike<number>>([m.ground.pos, m.buildings.pos, m.surfaces.surf.pos]);
+    // Memory: once on the GPU, vertex arrays are not needed in JS. Keep only what the colliders read
+    // (ground, building and surface positions and indices); drop the rest after upload.
+    const keep = new Set<ArrayLike<number>>([m.ground.pos, m.ground.index, bp, bi, sf.pos, sf.index]);
     group.traverse((o) => {
       const g = (o as THREE.Mesh).geometry;
       if (!g || (o as THREE.InstancedMesh).isInstancedMesh) return;
       for (const a of Object.values(g.attributes) as THREE.BufferAttribute[]) if (!keep.has(a.array)) a.onUpload(freeArray);
-      if (g.index && g.index.array !== m.ground.index) g.index.onUpload(freeArray);
+      if (g.index && !keep.has(g.index.array)) g.index.onUpload(freeArray);
     });
     stripMesh(m);
     this.root.add(group);
     this.loaded.set(k, {
-      group, mesh: m, bmesh, smesh,
-      dispose: () => { const me = this.loaded.get(k); if (me) this.dropDetail(me); m.map.image.close(); this.onMapChange(); this.root.remove(group); for (const d of disposables) d.dispose(); if (this.loaded.get(k)?.collider) this.physics.remove(this.loaded.get(k)!.collider!); },
+      group, mesh: m, bmesh, smesh, solids, surfNear, surfFar,
+      dispose: () => { const me = this.loaded.get(k); if (me) this.dropDetail(me); m.map.image.close(); this.onMapChange(); this.root.remove(group); for (const d of disposables) d.dispose(); if (me?.collider) this.physics.remove(me.collider); for (const s of solids) if (s.collider) this.physics.remove(s.collider); },
     });
     this.setMask(m.ix, m.iy, 255);
     this.onMapChange();

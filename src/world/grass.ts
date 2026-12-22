@@ -46,6 +46,21 @@ export function grassPoints(t: TileData, hAt: (x: number, y: number) => number, 
   return new Float32Array(out);
 }
 
+/** A tile's clumps sorted into GC x GC squares of GRASS_CELL metres, so a frame looks only at the squares near the camera.
+ * start[c]..start[c + 1]: the clumps (not floats) of square c = row * GC + column, from the tile corner (x0, z0). */
+export interface GrassCells { pts: Float32Array; start: Uint32Array; x0: number; z0: number }
+export const GRASS_CELL = 16, GC = 256 / GRASS_CELL;
+export function binGrass(pts: Float32Array, x0: number, z0: number): GrassCells {
+  const n = pts.length / GRASS_STRIDE, start = new Uint32Array(GC * GC + 1), out = new Float32Array(pts.length);
+  const at = (v: number) => Math.min(GC - 1, Math.max(0, Math.floor(v / GRASS_CELL)));
+  const cell = (i: number) => at(pts[i * GRASS_STRIDE + 2] - z0) * GC + at(pts[i * GRASS_STRIDE] - x0);
+  for (let i = 0; i < n; i++) start[cell(i) + 1]++;
+  for (let c = 0; c < GC * GC; c++) start[c + 1] += start[c];
+  const next = start.slice();
+  for (let i = 0; i < n; i++) out.set(pts.subarray(i * GRASS_STRIDE, (i + 1) * GRASS_STRIDE), next[cell(i)]++ * GRASS_STRIDE);
+  return { pts: out, start, x0, z0 };
+}
+
 /** One clump: 7 thin leaning blades, dark at the root, lighter at the tip. Height 1 (scaled per instance). */
 function clumpGeometry() {
   const pos: number[] = [], col: number[] = [];
@@ -66,7 +81,7 @@ function clumpGeometry() {
 export class GrassSystem {
   readonly mesh: THREE.InstancedMesh;
   private time = { value: 0 };
-  private since = 1;
+  private seen = '';
   private last = new THREE.Vector3(1e9, 0, 0);
   private m = new THREE.Matrix4(); private q = new THREE.Quaternion(); private s = new THREE.Vector3(); private p = new THREE.Vector3(); private c = new THREE.Color();
   private up = new THREE.Vector3(0, 1, 0);
@@ -91,15 +106,18 @@ transformed.x += sway * transformed.y; transformed.z += sway * 0.6 * transformed
     this.mesh.count = 0; this.mesh.frustumCulled = false; this.mesh.receiveShadow = true;
   }
 
-  update(dt: number, camera: THREE.Vector3, tiles: Iterable<Float32Array>) {
+  update(dt: number, camera: THREE.Vector3, tiles: Iterable<GrassCells>) {
     this.time.value += dt;
-    this.since += dt;
-    if (this.since < 0.3 && camera.distanceToSquared(this.last) < 4) return;
-    this.since = 0; this.last.copy(camera);
+    // Only when the camera moved or tiles came or went; clumps are shrunk to nothing at the radius, so a metre is early enough.
+    const list = [...tiles], seen = list.map((t) => `${t.x0},${t.z0}`).join(' ');
+    if (seen === this.seen && camera.distanceToSquared(this.last) < 1) return;
+    this.seen = seen; this.last.copy(camera);
     const r2 = this.radius ** 2, cap = this.mesh.instanceMatrix.count;
     let n = 0;
-    for (const arr of tiles) {
-      for (let i = 0; i < arr.length && n < cap; i += GRASS_STRIDE) {
+    for (const { pts: arr, start, x0, z0 } of list) for (let row = 0; row < GC; row++) for (let c = 0; c < GC; c++) {
+      const cx = x0 + c * GRASS_CELL, cz = z0 + row * GRASS_CELL;
+      if (Math.max(cx - camera.x, 0, camera.x - cx - GRASS_CELL) ** 2 + Math.max(cz - camera.z, 0, camera.z - cz - GRASS_CELL) ** 2 > r2) continue;
+      for (let i = start[row * GC + c] * GRASS_STRIDE, e = start[row * GC + c + 1] * GRASS_STRIDE; i < e && n < cap; i += GRASS_STRIDE) {
         if (this.keep < 1 && ((i / GRASS_STRIDE) * 0.618) % 1 > this.keep) continue;
         const dx = arr[i] - camera.x, dz = arr[i + 2] - camera.z;
         if (dx * dx + dz * dz > r2) continue;

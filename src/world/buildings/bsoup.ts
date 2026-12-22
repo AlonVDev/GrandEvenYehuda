@@ -1,11 +1,13 @@
 // Triangle soup for generated buildings: position, normal, tint colour, wall/roof UV in metres, texture layer and
 // the window pattern the shader paints (see material.ts). Input in the data frame, stored in the Three.js frame.
+import { packNormals, weld } from '../cells.ts';
 import type { XY } from '../types.ts';
 
 export type V3 = [number, number, number];
 export type RGB = [number, number, number];
 /** Window pattern for a wall: floor height, bay width, floor count, height of floor 0 above the wall's v = 0,
- * window width share of a bay, ground floor is a shop front (1) or not (0). bay 0 = no windows. */
+ * window width share of a bay, flags (1 = shop front on the ground
+ * floor, 2 = window sill, 4 = shutter box, 8 = bars). bay 0 = no windows. */
 export type Win = [number, number, number, number, number, number];
 export interface Paint { col: RGB; layer: number; win?: Win }
 const NO_WIN: Win = [0, 0, 0, 0, 0, 0];
@@ -18,6 +20,10 @@ export class BSoup {
   layer: number[] = [];
   win: number[] = [];
   win2: number[] = [];
+  /** Fine parts drawn as instances of one unit piece (FINE geometries in tiles.ts), only close to the camera:
+   * window ledges and window bars. 19 numbers each: 4 x 4 matrix (Three.js frame), linear colour. */
+  ledges: number[] = [];
+  bars: number[] = [];
 
   /** One triangle with explicit uvs (metres). Its face normal is used for all three vertices. */
   tri(a: V3, b: V3, c: V3, ua: XY, ub: XY, uc: XY, p: Paint) {
@@ -70,13 +76,11 @@ export class BSoup {
 
   /** Thin ledge on a wall (sill, shutter box): front, top and bottom faces only; the ends are too small to see. */
   ledge(cx: number, cy: number, u: XY, hu: number, depth: number, z0: number, z1: number, p: Paint) {
-    const o: XY = [u[1], -u[0]]; // outward = right of u
-    const A: XY = [cx - u[0] * hu, cy - u[1] * hu], B: XY = [cx + u[0] * hu, cy + u[1] * hu];
-    const Af: XY = [A[0] + o[0] * depth, A[1] + o[1] * depth], Bf: XY = [B[0] + o[0] * depth, B[1] + o[1] * depth];
-    this.wall(Af, Bf, z0, z1, z0, p);
-    this.flat([A[0], A[1], z1], [B[0], B[1], z1], [Bf[0], Bf[1], z1], p); this.flat([A[0], A[1], z1], [Bf[0], Bf[1], z1], [Af[0], Af[1], z1], p);
-    this.flat([A[0], A[1], z0], [B[0], B[1], z0], [Bf[0], Bf[1], z0], p, false); this.flat([A[0], A[1], z0], [Bf[0], Bf[1], z0], [Af[0], Af[1], z0], p, false);
+    fine(this.ledges, cx, cy, u, hu, depth, z0, z1, p);
   }
+
+  /** Window bar: a thin upright with its back `off` m from the wall; front and side faces. */
+  bar(cx: number, cy: number, u: XY, hu: number, depth: number, z0: number, z1: number, p: Paint) { fine(this.bars, cx, cy, u, hu, depth, z0, z1, p); }
 
   /** Vertical prism (cylinder approximation) with n sides. */
   cylinder(cx: number, cy: number, r: number, z0: number, z1: number, p: Paint, n = 8) {
@@ -90,15 +94,21 @@ export class BSoup {
 
   get count() { return this.pos.length / 3; }
 
+  /** Indexed arrays (quads share two vertices), normals packed to bytes. */
   out(): BuildingArrays {
-    return {
-      pos: new Float32Array(this.pos), normal: new Float32Array(this.nor), color: new Float32Array(this.col),
-      uv: new Float32Array(this.uv), layer: new Float32Array(this.layer), win: new Float32Array(this.win), win2: new Float32Array(this.win2),
-    };
+    const { index, out: [pos, nor, color, uv, layer, win, win2] } = weld([[this.pos, 3], [this.nor, 3], [this.col, 3], [this.uv, 2], [this.layer, 1], [this.win, 4], [this.win2, 2]]);
+    return { pos, normal: packNormals(nor), color, uv, layer, win, win2, index, cells: new Float32Array(0) };
   }
 }
 
 export interface BuildingArrays {
-  pos: Float32Array; normal: Float32Array; color: Float32Array; uv: Float32Array; layer: Float32Array; win: Float32Array; win2: Float32Array;
+  pos: Float32Array; /** 4 signed bytes */ normal: Int8Array; color: Float32Array; uv: Float32Array; layer: Float32Array; win: Float32Array; win2: Float32Array;
+  /** Triangles, sorted by grid cell when `cells` is filled (cells.ts). */
+  index: Uint32Array; cells: Float32Array;
 }
-export const buildingTransfer = (a: BuildingArrays) => [a.pos.buffer, a.normal.buffer, a.color.buffer, a.uv.buffer, a.layer.buffer, a.win.buffer, a.win2.buffer];
+
+/** Unit piece: x -1..1 along the wall, y 0..1 up, z 0..1 outwards; `u` runs along the wall with outside on its right. */
+function fine(list: number[], cx: number, cy: number, u: XY, hu: number, depth: number, z0: number, z1: number, p: Paint) {
+  list.push(u[0] * hu, 0, -u[1] * hu, 0, 0, z1 - z0, 0, 0, u[1] * depth, 0, u[0] * depth, 0, cx, z0, -cy, 1, p.col[0], p.col[1], p.col[2]);
+}
+export const buildingTransfer = (a: BuildingArrays) => [a.pos.buffer, a.normal.buffer, a.color.buffer, a.uv.buffer, a.layer.buffer, a.win.buffer, a.win2.buffer, a.index.buffer, a.cells.buffer];

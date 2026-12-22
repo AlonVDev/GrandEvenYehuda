@@ -1,5 +1,6 @@
 // Web worker: fetches tiles and builds all geometry off the main thread.
 import { bakeGround, bakeMap, bakeOverview, bakeSigns } from './bake.ts';
+import { cellsOf, originOf, packNormals, partCells } from './cells.ts';
 import { farMesh } from './far.ts';
 import { Soup } from './geom.ts';
 import { type Lang, building, ground, junctions, mapLabels, nearestRoad, protectedIds, roads, signs, specSigns, terrainFn, trees } from './mesher.ts';
@@ -7,7 +8,7 @@ import type { Skyline, TileData, TileEntry, TileMesh } from './types.ts';
 import { BSoup, type BuildingArrays, buildingTransfer } from './buildings/bsoup.ts';
 import { roadRibbons, roadTransfer } from './streets/roads.ts';
 import { surfTransfer, surfaces } from './streets/surfaces.ts';
-import { grassPoints } from './grass.ts';
+import { binGrass, grassPoints } from './grass.ts';
 import { type LandmarkItem, landmarkProps, polesOf, propList } from './props.ts';
 import { groundClasses } from './groundcls.ts';
 import { DEFAULT_LAYERS, type Layers, generate } from './buildings/generate.ts';
@@ -40,13 +41,13 @@ function oldBuildings(t: TileData, hAt: ReturnType<typeof terrainFn>): BuildingA
     let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l;
     for (let k = 0; k < 3; k++) normal.set([nx, ny, nz], i + k * 3);
   }
-  return { pos, normal, color, uv: new Float32Array(n * 2), layer: new Float32Array(n), win: new Float32Array(n * 4), win2: new Float32Array(n * 2) };
+  return { index: new Uint32Array(n).map((_, i) => i), cells: new Float32Array(0), pos, normal: packNormals(normal), color, uv: new Float32Array(n * 2), layer: new Float32Array(n), win: new Float32Array(n * 4), win2: new Float32Array(n * 2) };
 }
 
-function genBuildings(t: TileData, hAt: ReturnType<typeof terrainFn>, detail: BSoup | null, walls?: number[], ledges = true) {
+function genBuildings(t: TileData, hAt: ReturnType<typeof terrainFn>, detail: BSoup | null, walls?: number[]) {
   const mass = new BSoup(), plots = new Map((t.plots ?? []).map((p) => [p.id, p]));
   for (const b of t.buildings) {
-    try { generate(b, hAt, mass, { layers, pois: t.pois, plot: plots.get(b.id), detail, walls, ledges }); }
+    try { generate(b, hAt, mass, { layers, pois: t.pois, plot: plots.get(b.id), detail, walls }); }
     catch (err) { console.warn('building', b.id, err); }
   }
   return mass;
@@ -63,6 +64,7 @@ function meshTile(t: TileData): { mesh: TileMesh; transfer: Transferable[] } {
   const props = new Float32Array([...propList(t, hAt), ...landmarkProps(t, hAt, landmarks, partNames, (id, part) => tops.get(id)?.get(part))]);
   const t0 = performance.now();
   const bld = gen ? genBuildings(t, hAt, null).out() : oldBuildings(t, hAt);
+  Object.assign(bld, cellsOf(bld.pos, bld.index, 64, originOf(t))); // colliders are built per cell near the player
   const ms = performance.now() - t0;
   // Shop and POI sign boards are gone for good (owner, 2026-12-16); only signs written in a building spec remain.
   const pois = specSigns(t, lang), streets = junctions(t, lang);
@@ -102,10 +104,13 @@ self.onmessage = async (ev: MessageEvent) => {
       await yieldToUrgent();
       const t0 = performance.now(), d = new BSoup();
       const wl: number[] = [];
-      if (gen) genBuildings(t, terrainFn(t), d, wl, m.ledges !== false);
-      const walls = new Float32Array(wl);
-      const detail = d.out(), t1 = performance.now(), grass = grassPoints(t, terrainFn(t), 1.5);
-      postMessage({ type: 'detail', ledges: m.ledges !== false, ix: t.ix, iy: t.iy, detail, grass, walls, ms: t1 - t0, grassMs: performance.now() - t1 }, { transfer: [...buildingTransfer(detail), grass.buffer, walls.buffer] });
+      if (gen) genBuildings(t, terrainFn(t), d, wl);
+      const wp = new Float32Array(wl), walls = { pos: wp, ...cellsOf(wp, new Uint32Array(wp.length / 3).map((_, i) => i), 64, originOf(t)) };
+      const detail = d.out();
+      Object.assign(detail, cellsOf(detail.pos, detail.index, 128, originOf(t)));
+      const ledges = partCells(d.ledges, 64, 3, originOf(t)), bars = partCells(d.bars, 64, 3, originOf(t));
+      const t1 = performance.now(), grass = binGrass(grassPoints(t, terrainFn(t), 1.5), t.bounds[0], -t.bounds[3]);
+      postMessage({ type: 'detail', ledges, bars, ix: t.ix, iy: t.iy, detail, grass, walls, ms: t1 - t0, grassMs: performance.now() - t1 }, { transfer: [...buildingTransfer(detail), grass.pts.buffer, grass.start.buffer, walls.pos.buffer, walls.index.buffer, ...[ledges, bars].flatMap((p) => [p.mat.buffer, p.col.buffer])] });
     } else if (m.type === 'mapTile') {
       // Big map only: picture and labels, no meshing.
       const t = await load(m.entry), image = bakeMap(t, m.size);

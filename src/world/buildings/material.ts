@@ -75,7 +75,8 @@ varying vec2 vUvm;\nvarying float vLayer;\nvarying vec4 vWin;\nvarying vec2 vWin
     float fh = vWin.x, bay = vWin.y, hh = vUvm.y - vWin.w;
     if (hh > 0.0 && hh < vWin.z * fh) {
       float fi = floor(hh / fh), fy = hh - fi * fh;
-      bool shop = vWin2.y > 0.5 && fi < 0.5;
+      int fl = int(vWin2.y + 0.5);
+      bool shop = (fl & 1) == 1 && fi < 0.5;
       float sill = shop ? 0.3 : 0.9, top = shop ? fh - 0.4 : min(fh - 0.45, 2.3);
       float hw = bay * (shop ? 0.85 : vWin2.x) * 0.5, bx = mod(vUvm.x, bay) - bay * 0.5;
       float fr = 0.06, rv = 0.1;
@@ -88,10 +89,18 @@ varying vec2 vUvm;\nvarying float vLayer;\nvarying vec4 vWin;\nvarying vec2 vWin
         bool frame = abs(bx) > hw - fr || fy < sill + fr || fy > top - fr || (!shop && hw > 0.55 && abs(bx) < fr * 0.5);
         bool reveal = !frame && (fy > top - fr - rv || abs(bx) > hw - fr - rv * 0.6);
         vec3 w = frame ? frameC : reveal ? glass * 0.55 : glass;
+        if ((fl & 8) == 8 && fi < 0.5 && abs(bx) < hw) { // window bars: 2.4 cm every 12 cm, an even shade where they are too fine to see
+          float bpx = fwidth(vUvm.x) + 1e-4, bd = abs(mod(bx + hw + 0.06, 0.12) - 0.06);
+          w = mix(w, vec3(0.022, 0.024, 0.026), mix(1.0 - smoothstep(0.012 - bpx * 0.5, 0.012 + bpx * 0.5, bd), 0.2, clamp(bpx * 16.0 - 0.6, 0.0, 1.0)));
+        }
         diffuseColor.rgb = mix(diffuseColor.rgb * 0.8, w, aa);
         // At night about 45% of windows are lit, warm, a few cool (TV); fixed per window.
         float wid = fract(sin(dot(vec3(floor(vUvm.x / bay), fi, floor(vWin.y * 97.0 + vUvm.y * 0.0)), vec3(12.9898, 78.233, 37.719))) * 43758.5453);
         if (!frame && wid < 0.45 * uNight) gLit = (wid < 0.06 ? vec3(0.25, 0.32, 0.5) : vec3(0.75, 0.48, 0.22)) * (0.8 + gy * 0.3) * uNight;
+      } else if (!shop && ((fl & 2) == 2 && abs(bx) < hw + 0.06 && fy > sill - 0.06 && fy <= sill || (fl & 4) == 4 && abs(bx) < hw + 0.03 && fy >= top && fy < top + 0.2)) {
+        // Window sill and shutter box as painted strips: the same colours and shade as the ledge pieces near the player.
+        vec3 ledge = fy >= top ? vec3(0.687, 0.658, 0.604) : vec3(0.815, 0.791, 0.738);
+        diffuseColor.rgb = mix(diffuseColor.rgb * 0.86, ledge * 0.745, aa);
       } else if (aa < 1.0) {
         diffuseColor.rgb *= mix(0.86, 1.0, aa);
       }

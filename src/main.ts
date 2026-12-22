@@ -6,7 +6,7 @@ import { Player } from './player.ts';
 import { lang } from './i18n.ts';
 import { MiniMap } from './minimap.ts';
 import { UI, type Settings } from './ui.ts';
-import { setEdgeField } from './world/edgefog.ts';
+import { edgeFog, setEdgeField } from './world/edgefog.ts';
 import { GIVE, PlayArea } from './world/playarea.ts';
 import { World, tileOf } from './world/tiles.ts';
 import { NIGHT, type Manifest, createBuildingMaterial, layersOf } from './world/buildings/material.ts';
@@ -71,6 +71,7 @@ const partNames = Object.keys(lmManifest?.landmarkParts ?? {}).sort();
 const landmarks = Object.fromEntries(Object.entries(lmManifest?.landmarks ?? {}).filter(([k, v]) => !k.startsWith('_') && typeof v === 'object').map(([k, v]) => [k, (v as { items?: unknown[] }).items ?? []]));
 const world = new World(index, base, scene, physics, renderer, { gen, layers: layersOf(manifest), landmarks, partNames });
 world.buildingMat = bmat.material;
+world.fineMat = edgeFog(highQuality ? new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0 }) : new THREE.MeshLambertMaterial({ vertexColors: true }));
 world.roadMat = createRoadMaterial(highQuality);
 world.highQuality = highQuality;
 setGroundLayers(layersOf(manifest));
@@ -106,7 +107,7 @@ function applySettings(s: Settings) {
   renderer.setPixelRatio(low ? 1 : Math.min(devicePixelRatio, 2));
   world.radius = low ? 2 : 3;
   world.detailRadius = 1; // near-player details on every device, phones too (owner, 2026-12-15)
-  world.ledgesOwnTileOnly = low; // phones: sills and shutter boxes only on the player's own tile (perf fix 4)
+  world.fineDist = low ? 45 : 80; // window ledges and bars; painted by the wall shader further out
   sun.castShadow = !low;
   (scene.fog as THREE.Fog).far = low ? 1800 : 2800;
   input.sensitivity = s.sensitivity;
@@ -150,7 +151,7 @@ const debugEl = document.querySelector<HTMLElement>('#debug')!;
 let frames = 0, fpsTime = 0, fps = 0;
 if (debug) {
   debugEl.hidden = false;
-  Object.assign(window, { game: { teleport, world, area, sky, treeSys, player, renderer, follow, ui, input, minimap, get pos() { const p = player.position; return { x: p.x, y: -p.z, z: p.y }; } } });
+  Object.assign(window, { game: { teleport, world, area, sky, scene, camera, treeSys, propSys, grass, physics, player, renderer, follow, ui, input, minimap, get pos() { const p = player.position; return { x: p.x, y: -p.z, z: p.y }; } } });
 }
 
 let last = performance.now();
@@ -164,7 +165,7 @@ renderer.setAnimationLoop((now) => {
   if (playing && a.map) minimap.toggle();
   if (playing && debug && a.fly) { player.fly = !player.fly; if (!player.fly) teleport(player.position.x, -player.position.z); }
   const p = player.position;
-  world.update(p.x, -p.z);
+  world.update(p.x, -p.z, camera.position);
   const frozen = !spawned || !world.hasCollider(p.x, -p.z);
   if (!frozen) ui.ready();
   if (playing || !player.fly) player.update(dt, a, follow.yaw, frozen || !playing, follow.pitch);

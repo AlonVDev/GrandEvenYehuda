@@ -48,11 +48,12 @@ test('a block and a villa generate closed, finite geometry within the triangle b
     const m = new BSoup(), d = new BSoup(), r = generate(b, flat, m, { detail: d });
     const mo = m.out(), dout = d.out();
     for (const a of [mo.pos, mo.normal, mo.uv, mo.win, dout.pos]) assert.ok(a.every(Number.isFinite));
-    assert.ok(mo.pos.length / 9 < maxMass, `${b.id} mass ${mo.pos.length / 9} tris`);
-    assert.ok(dout.pos.length / 9 < maxDetail, `${b.id} detail ${dout.pos.length / 9} tris`);
+    assert.ok(mo.index.length / 3 < maxMass, `${b.id} mass ${mo.index.length / 3} tris`);
+    assert.ok(dout.index.length / 3 < maxDetail, `${b.id} detail ${dout.index.length / 3} tris`);
     const ys = mo.pos.filter((_, i) => i % 3 === 1);
     assert.ok(Math.max(...ys) >= 50 + r.wallTop - 0.01, 'reaches the wall top');
-    for (let i = 0; i < mo.normal.length; i += 3) assert.ok(Math.abs(Math.hypot(mo.normal[i], mo.normal[i + 1], mo.normal[i + 2]) - 1) < 1e-4);
+    for (let i = 0; i < mo.normal.length; i += 4) assert.ok(Math.abs(Math.hypot(mo.normal[i], mo.normal[i + 1], mo.normal[i + 2]) / 127 - 1) < 0.01);
+    assert.ok(d.ledges.length > 0 && d.ledges.length % 19 === 0 && d.ledges.every(Number.isFinite), 'window ledges as instances');
   }
 });
 
@@ -76,7 +77,7 @@ test('every building on the start tiles generates; same input, same output', () 
       generate(b, hAt, m, { pois: t.pois, plot: t.plots?.find((p) => p.id === b.id), detail: d });
       const o = m.out();
       assert.ok(o.pos.every(Number.isFinite) && d.out().pos.every(Number.isFinite), b.id);
-      tris += o.pos.length / 9; dtris += d.count / 3;
+      tris += o.index.length / 3; dtris += d.count / 3;
     }
     assert.ok(tris < 60000 && dtris < 120000, `${f}: mass ${tris}, detail ${dtris}`);
     const b = t.buildings[0], a1 = new BSoup(), a2 = new BSoup();
@@ -107,7 +108,7 @@ test('spec features: parts on parts, round part with dome, arcade, entrance with
   const ys = mo.pos.filter((_, i) => i % 3 === 1);
   assert.ok(Math.max(...ys) > 50 + 0.6 + 6.8 + 2.9, 'the part on top stands on the main part');
   assert.ok(Math.max(...ys) > 59 + 1, 'the dome rises over the 9 m tank');
-  assert.ok(dout.pos.length / 9 > 40, 'steps, ramp, awning and bars in the detail');
+  assert.ok(dout.index.length / 3 > 40, 'steps, ramp and awning in the detail');
 });
 
 test('compass facades: an edge facing east is E', () => {

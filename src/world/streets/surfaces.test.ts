@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { pointInRing } from '../geom.ts';
 import { terrainFn } from '../mesher.ts';
 import type { TileData } from '../types.ts';
-import { poolDeck, surfaces } from './surfaces.ts';
+import { poolDeck, surfTransfer, surfaces } from './surfaces.ts';
 
 const base = { v: 1, ix: 0, iy: 0, bounds: [0, 0, 256, 256], roads: [], sidewalks: [], buildings: [], pois: [], terrain: { n: 33, cm: new Array(33 * 33).fill(5000) } } as unknown as TileData;
 const sq = (x: number, y: number, w: number, h: number): [number, number][] => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
@@ -22,7 +22,7 @@ test('pitch, playground, pool and water make finite surfaces; the pool has a bas
   const ys = surf.pos.filter((_, i) => i % 3 === 1);
   assert.ok(Math.min(...ys) < 49, 'basin floor under the ground');
   assert.ok(surf.sport.some((s) => s === 1), 'football lines');
-  for (let i = 0; i < surf.normal.length; i += 3) assert.ok(Math.abs(Math.hypot(surf.normal[i], surf.normal[i + 1], surf.normal[i + 2]) - 1) < 1e-4);
+  for (let i = 0; i < surf.normal.length; i += 4) assert.ok(Math.abs(Math.hypot(surf.normal[i], surf.normal[i + 1], surf.normal[i + 2]) / 127 - 1) < 0.01);
 });
 
 test('pools in the data: the deck face reaches below the ground all round, the basin stays inside the deck', () => {
@@ -46,7 +46,7 @@ test('a pool split by the tile border: one deck height, open at the cut; without
   const half = (iy: number, y: number, deck_z?: number) => ({ ...base, iy, bounds: [0, iy * 256, 256, iy * 256 + 256], areas: [{ id: 'p', kind: 'pool', ring: sq(100, y, 20, 10), deck_z }] }) as unknown as TileData;
   const tiles = [half(0, 246, 47), half(1, 256, 47)];
   // Triangles lying in the border plane (three z = -256): the wall across the pool.
-  const inCut = (t: TileData) => { const p = surfaces(t, h).surf.pos; let n = 0; for (let i = 0; i < p.length; i += 9) if ([2, 5, 8].every((k) => Math.abs(p[i + k] + 256) < 1e-3)) n++; return n; };
+  const inCut = (t: TileData) => { const { pos: p, index: x } = surfaces(t, h).surf; let n = 0; for (let i = 0; i < x.length; i += 3) if ([0, 1, 2].every((k) => Math.abs(p[x[i + k] * 3 + 2] + 256) < 1e-3)) n++; return n; };
   for (const t of tiles) {
     const { water } = surfaces(t, h), z = [...water.pos].filter((_, i) => i % 3 === 2), y = [...water.pos].filter((_, i) => i % 3 === 1);
     assert.ok(y.every((v) => Math.abs(v - 46.8) < 1e-4), 'same water level');
@@ -57,4 +57,11 @@ test('a pool split by the tile border: one deck height, open at the cut; without
   }
   assert.ok(inCut(half(0, 246)) > 0);
   assert.ok(Math.abs(poolDeck({ ring: sq(0, 0, 10, 10) }, () => 40).z - 40.15) < 1e-9);
+});
+
+test('the transfer list has no buffer twice, with and without sports lines', () => {
+  for (const areas of [[], [{ id: 'a', kind: 'pitch', ring: sq(10, 10, 100, 60), sport_guess: 'football' }]]) {
+    const l = surfTransfer(surfaces({ ...base, areas } as unknown as TileData, () => 50));
+    assert.equal(new Set(l).size, l.length);
+  }
 });

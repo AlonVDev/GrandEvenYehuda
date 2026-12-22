@@ -2,6 +2,7 @@
 // lines painted in the shader, playgrounds (rubber), swimming pools (coping, tiled basin, water) and water
 // bodies. Pure: runs in the worker and in node tests. Data frame in, Three.js frame out.
 import { ShapeUtils, Vector2 } from 'three';
+import { cellsOf, originOf, packNormals, weld } from '../cells.ts';
 import { centroid, orientedBox, rgb, signedArea } from '../geom.ts';
 import type { Area, TileData, XY } from '../types.ts';
 import type { Layers } from '../buildings/generate.ts';
@@ -13,7 +14,10 @@ type V3 = [number, number, number];
 /** Sports for the line painter: 0 none, 1 football, 2 basketball, 3 tennis, 4 generic (outline and halfway). */
 export const SPORT: Record<string, number> = { football: 1, soccer: 1, basketball: 2, tennis: 3 };
 
-export interface SurfArrays { pos: Float32Array; normal: Float32Array; color: Float32Array; uv: Float32Array; layer: Float32Array; pitch: Float32Array; sport: Float32Array }
+export interface SurfArrays { pos: Float32Array; /** 4 signed bytes */ normal: Int8Array; color: Float32Array; uv: Float32Array; layer: Float32Array;
+  /** Empty when the tile has no sports lines (the shader's defaults mean none). */ pitch: Float32Array; sport: Float32Array;
+  /** Triangles sorted by 64 m cell (cells.ts), and the same without kerb and sidewalk side faces for far tiles. */
+  index: Uint32Array; cells: Float32Array; far: Uint32Array }
 export interface WaterArrays { pos: Float32Array; uv: Float32Array; /** pools light blue, ponds dark */ color: Float32Array }
 
 /** Pool deck height (top of the coping), the pool's inner outline, where the water starts, and the foot of the
@@ -38,19 +42,25 @@ class Out {
   pos: number[] = []; nor: number[] = []; col: number[] = []; uv: number[] = []; layer: number[] = []; pitch: number[] = []; sport: number[] = [];
   /** Texture steep faces by height (else they take the ground plan's coordinates and smear). */
   walls = false;
+  /** Side faces a hand high (kerbs, sidewalk edges): under a pixel from the next tiles on. */
+  low = false;
+  private lows: boolean[] = [];
   tri(a: V3, b: V3, c: V3, col: [number, number, number], layer: number, local?: (p: V3) => [number, number], ext: [number, number] = [0, 0], sport = 0) {
     const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
     let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
     const l = Math.hypot(nx, ny, nz); if (l < 1e-9) return; nx /= l; ny /= l; nz /= l;
+    this.lows.push(this.low);
     for (const p of [a, b, c]) {
       this.pos.push(p[0], p[2], -p[1]); this.nor.push(nx, nz, -ny); this.col.push(...col);
       if (this.walls && Math.abs(nz) < 0.3) this.uv.push(p[0] * -ny + p[1] * nx, p[2]); else this.uv.push(p[0], p[1]); this.layer.push(layer);
       const lp = local ? local(p) : [0, 0]; this.pitch.push(lp[0], lp[1], ext[0], ext[1]); this.sport.push(sport);
     }
   }
-  out(): SurfArrays {
-    const f = (a: number[]) => new Float32Array(a);
-    return { pos: f(this.pos), normal: f(this.nor), color: f(this.col), uv: f(this.uv), layer: f(this.layer), pitch: f(this.pitch), sport: f(this.sport) };
+  out(origin: [number, number]): SurfArrays {
+    const { index, out: [pos, nor, color, uv, layer, pitch, sport] } = weld([[this.pos, 3], [this.nor, 3], [this.col, 3], [this.uv, 2], [this.layer, 1], [this.pitch, 4], [this.sport, 1]]);
+    const plain = !this.sport.some((s) => s > 0), none = () => new Float32Array(0); // one buffer each: they are transferred
+    return { pos, normal: packNormals(nor), color, uv, layer, pitch: plain ? none() : pitch, sport: plain ? none() : sport,
+      ...cellsOf(pos, index, 64, origin), far: index.filter((_, i) => !this.lows[Math.floor(i / 3)]) };
   }
 }
 
@@ -136,7 +146,7 @@ export function surfaces(t: TileData, hAt: Height, layers: Layers = DEFAULT_LAYE
   sidewalksAndKerbs(o, t, hAt, L);
   crossingsAndIslands(o, t, hAt, L);
   void centroid;
-  return { surf: o.out(), water: { pos: new Float32Array(wpos), uv: new Float32Array(wuv), color: new Float32Array(wcol) } };
+  return { surf: o.out(originOf(t)), water: { pos: new Float32Array(wpos), uv: new Float32Array(wuv), color: new Float32Array(wcol) } };
 }
 
 export const surfTransfer = (s: { surf: SurfArrays; water: WaterArrays }) =>
@@ -175,9 +185,11 @@ function sidewalksAndKerbs(o: Out, t: TileData & { kerbs?: { pts: XY[]; side?: s
     for (let i = 0; i < P.length - 1; i++) {
       o.tri(R1[i], R1[i + 1], L1[i + 1], pave, L('paving_behaton')); o.tri(R1[i], L1[i + 1], L1[i], pave, L('paving_behaton'));
       // edges down to the ground (left edge faces left, right edge faces right)
+      o.low = true;
       const dn = (p: V3): V3 => [p[0], p[1], p[2] - H - 0.12];
       o.tri(dn(L1[i]), L1[i + 1], dn(L1[i + 1]), edge, L('curb_concrete')); o.tri(dn(L1[i]), L1[i], L1[i + 1], edge, L('curb_concrete'));
       o.tri(dn(R1[i]), dn(R1[i + 1]), R1[i + 1], edge, L('curb_concrete')); o.tri(dn(R1[i]), R1[i + 1], R1[i], edge, L('curb_concrete'));
+      o.low = false;
     }
   }
   // Kerb stones: 0.22 m wide, top 0.17 m above the road edge; dropped to 0.03 m with short ramps at drops.
@@ -203,8 +215,10 @@ function sidewalksAndKerbs(o: Out, t: TileData & { kerbs?: { pts: XY[]; side?: s
       up(fa, fb, bb); up(fa, bb, ba);
       // face towards the road: pick the winding whose normal points away from the back edge
       const n1x = (fb[1] - fa[1]), n1y = -(fb[0] - fa[0]), away = (n1x * (fa[0] - ba[0]) + n1y * (fa[1] - ba[1])) > 0;
+      o.low = true;
       if (away) { o.tri(fa0, fb0, fb, shade(kerbCol, 0.9), L('curb_concrete')); o.tri(fa0, fb, fa, shade(kerbCol, 0.9), L('curb_concrete')); }
       else { o.tri(fb0, fa0, fa, shade(kerbCol, 0.9), L('curb_concrete')); o.tri(fb0, fa, fb, shade(kerbCol, 0.9), L('curb_concrete')); }
+      o.low = false;
     }
   }
 }

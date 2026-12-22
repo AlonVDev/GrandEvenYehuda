@@ -67,7 +67,7 @@ export function rectangles(ring: XY[]): { c: XY; u: XY; a: number; b: number }[]
   return out.length ? out : null;
 }
 
-export interface GenContext { layers?: Layers; pois?: Poi[]; plot?: Plot; detail?: BSoup | null; /** Filled with each spec part's roof-slab height (z, parapet not included), by part id ('main' for one-part buildings). */ tops?: Map<string, number>; /** false: no window sills or shutter boxes (phones, tiles around the player's own) */ ledges?: boolean; /** Collects plot-wall triangle positions (Three.js frame) for the collider; small detail parts get none. */ walls?: number[] }
+export interface GenContext { layers?: Layers; pois?: Poi[]; plot?: Plot; detail?: BSoup | null; /** Filled with each spec part's roof-slab height (z, parapet not included), by part id ('main' for one-part buildings). */ tops?: Map<string, number>; /** Collects plot-wall triangle positions (Three.js frame) for the colliders; small detail parts get none. */ walls?: number[] }
 
 /** Generate one building into `mass` (and `ctx.detail`). Returns the resolved description (for tests and stats). */
 export function generate(b: Building, hAt: Height, mass: BSoup, ctx: GenContext = {}): Resolved {
@@ -163,10 +163,10 @@ function genPart(b: Building, ring: XY[], holes: XY[][], hAt: Height, mass: BSou
         const fn = fo?.per_floor ? pick(fo.per_floor, i) : undefined, l = len(p, q);
         const fb = none ? 0 : fn != null ? (fn > 0 ? l / fn : 0) : bay;
         const fw = fo?.glass_ratio != null ? Math.min(0.85, Math.max(0.15, fo.glass_ratio * 3)) : w;
-        mass.wall(p, q, Math.max(z0, f === 0 ? z0 : zf), zt, g, paint([R.floorH, fb, 1, floor0 + f * R.floorH, fw, shop && f === 0 ? 1 : 0]));
+        mass.wall(p, q, Math.max(z0, f === 0 ? z0 : zf), zt, g, paint([R.floorH, fb, 1, floor0 + f * R.floorH, fw, (shop && f === 0 ? 1 : 0) + (fo?.per_floor ? 0 : ledgeFlags(fo?.shutters ?? R.windows.shutters, fo?.bars ?? (R.windows.bars && f === 0)))]));
       }
       mass.wall(p, q, Math.max(z0, top), parapetTop, g, paint());
-    } else mass.wall(p, q, z0, parapetTop, g, paint([R.floorH, bay, R.floors, floor0, w, shop ? 1 : 0]));
+    } else mass.wall(p, q, z0, parapetTop, g, paint([R.floorH, bay, R.floors, floor0, w, (shop ? 1 : 0) + ledgeFlags(R.windows.shutters, R.windows.bars)]));
   });
   for (const h of holes) h.forEach((p, i) => mass.wall(p, h[(i + 1) % h.length], gmin, parapetTop, g, { col: wallCol, layer: wallLayer }));
   if (R.pilotis) pilotis(mass, ring, g, gmin, g + R.pilotis, wallCol, wallLayer, L);
@@ -199,9 +199,9 @@ function genPart(b: Building, ring: XY[], holes: XY[][], hAt: Height, mass: BSou
       const bars = fo?.bars ?? (R.windows.bars && f === 0);
       for (let k = 0; k < n; k++) {
         const t = (k + 0.5) * bay, x = p[0] + u[0] * t, y = p[1] + u[1] * t;
-        if (!isShop && ctx.ledges !== false) detail.ledge(x, y, u, ww / 2 + 0.06, 0.1, sill - 0.06, sill, frame);
-        if ((fo?.shutters ?? R.windows.shutters) && !isShop && ctx.ledges !== false) detail.ledge(x, y, u, ww / 2 + 0.03, 0.14, wtop, wtop + 0.2, shutter);
-        if (bars) for (let m = 1; m * 0.12 < ww; m++) detail.box(x + u[0] * (m * 0.12 - ww / 2) + o[0] * 0.06, y + u[1] * (m * 0.12 - ww / 2) + o[1] * 0.06, u, 0.012, 0.012, sill, wtop, barP);
+        if (!isShop) detail.ledge(x, y, u, ww / 2 + 0.06, 0.1, sill - 0.06, sill, frame);
+        if ((fo?.shutters ?? R.windows.shutters) && !isShop) detail.ledge(x, y, u, ww / 2 + 0.03, 0.14, wtop, wtop + 0.2, shutter);
+        if (bars) for (let m = 1; m * 0.12 < ww; m++) detail.bar(x + u[0] * (m * 0.12 - ww / 2) + o[0] * 0.048, y + u[1] * (m * 0.12 - ww / 2) + o[1] * 0.048, u, 0.012, 0.024, sill, wtop, barP);
       }
     }
   });
@@ -215,6 +215,11 @@ function genPart(b: Building, ring: XY[], holes: XY[][], hAt: Height, mass: BSou
   if (R.roof.form === 'flat' && !holes.length && ring.length < 20) roofEquipment(detail, ring, top, R, L, rand);
   return R;
 }
+
+/** Window flags for the shader (Win[5], plus 1 for a shop front): 2 = sill painted, 4 = shutter box painted,
+ * 8 = bars painted on the lowest storey of the wall. The
+ * strips take over where the ledge pieces are not drawn (further away) and lie behind them up close. */
+const ledgeFlags = (shutters: boolean, bars: boolean) => 2 + (shutters ? 4 : 0) + (bars ? 8 : 0);
 
 const longestOf = (ring: XY[], same: (i: number) => boolean) => Math.max(1, ...ring.map((p, i) => (same(i) ? len(p, ring[(i + 1) % ring.length]) : 0)));
 
