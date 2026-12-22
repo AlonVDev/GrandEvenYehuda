@@ -60,7 +60,7 @@ something. Whoever adds a decision to the log updates the matching line here.
   roads and sidewalks move together (docs/plans/alignment.md). The owner
   approved building and pushing it if every test and picture check passes.
 - Heights: measured landmarks win (council 6.9 m, bank 6.5, synagogue 6.0,
-  museum 4.3, Beit Yechiel hall 4.8, guard house 8.2, Carasso center 15.2 m /
+  museum 4.3, Beit Yechiel hall 4.8 (both in w1083704041), guard house 8.2 (w9000000001), Carasso center 15.2 m /
   5 floors), locked; rule floors 3.0 m + 0.7 m roof/parapet.
 - Street widths: parking lanes/bays and real sidewalk widths (measured on the
   council street, rules elsewhere) are being added (2026-12-16).
