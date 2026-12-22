@@ -1,2 +1,2 @@
 # Roofs from the aerial photo (roof_from_aerial.py)
-analysed 1243 buildings (no imagery: 1512); forms {'hipped': 501, 'flat': 619, 'unknown': 123}; roof applied from GovMap on 1039 (form differs from the rule on 604)
+analysed 1484 buildings (no imagery: 1271); forms {'hipped': 598, 'flat': 724, 'unknown': 162}; roof applied from GovMap on 1350 (form differs from the rule on 797)

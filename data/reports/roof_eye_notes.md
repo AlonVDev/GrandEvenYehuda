@@ -193,3 +193,5 @@ One line per building: id, what is wrong (read by eye; no footprint was changed)
 - w1086910265: looks like a yard or unfinished shed, no clear roof
 - w1086910318: blurry, old or unfinished sheds, roof unclear
 - w1086946587: no building (open storage yard with pallets and containers)
+
+Totals after 2026-12-22: 1,484 read; 74 roofs stay mixed (truly split); 118 carry `mixed: true` (main form recorded, part differs).
