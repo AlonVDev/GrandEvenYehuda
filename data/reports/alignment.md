@@ -1,10 +1,10 @@
 # Map correction (apply_alignment.py)
-- buildings aerial: 1093
-- buildings area: 1495
+- buildings aerial: 1108
+- buildings area: 1480
 - buildings moved in touching groups: 2
 - buildings osm: 167
 - neighbouring road points within 15 m that move over 1.5 m differently: 1
-- new kinks: 0
+- new kinks: 1
 - road pieces with lanes set beside a parking strip: 167
 - road ways aerial: 154
 - road ways area: 889
@@ -12,4 +12,5 @@
 - roundabouts: 32
 - roundabouts placed on the seen island: 8
 - small areas moved: 111
-- median road point move 2.10 m, median building move 1.71 m
+- kinks at [('w27607595', 0, -369, 0, 17)]
+- median road point move 2.10 m, median building move 1.73 m

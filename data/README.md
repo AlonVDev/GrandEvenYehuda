@@ -134,7 +134,7 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 - Areas get `surface` + `surface_src: "rule"`: parking `asphalt` (+ `bays`, `bay_dir` for lots of 120 m2 or more; 80 lots), playground `rubber` (27), pitches by `sport_guess` (45). New derived area kinds `pedestrian` (10 pieces, paving_stones, `road`) and `plaza` (1, the closed pedestrian loop of the central square), `src: "derived"`, rebuilt each run.
 
 ## Spec conflicts fixed (2026-12-15)
-- `street_edge`: a spec's `main_facade.edge` overrides it (`src: "spec"`: synagogue edge 3, Leumi bank edge 3, Beit Yechiel hall edge 0); edges under 5 m are skipped when a longer facing edge exists, and the longest of the edges within 2 m of the nearest one wins.
+- `street_edge`: a spec's `main_facade.edge` overrides it (`src: "spec"`: synagogue edge 1, Leumi bank edge 3, Beit Yechiel hall edge 0); edges under 5 m are skipped when a longer facing edge exists, and the longest of the edges within 2 m of the nearest one wins.
 - `scripts/apply_photo_facts.py` (before improve_heights.py) applies photo facts to tiles and records: `shape` (cylinder), `color_src: "photo"`, `levels`, `roof_src: "photo"`. New facts: round reservoir w1083211405 (cylinder, flat roof, 8 m guess, no longer a hipped red-tile villa) and the Dongi well house w1083704049. The pump-house facts on w1083704044 and w1082860942 are lowered to guess with a `disputed` note (the photos they cite show w1083704049 per the catalogue and the surveyor).
 - Guard house w1087141032: the OSM ring is a plain 4-point rectangle 11 x 24 m (267 m2) with no sub-structure; nothing in the data says whether it includes a yard. The spec's 6.5 x 6.5 m sub-rectangle stays until a wide photo (see specs/photo_walk.md) settles it.
 - Merged: `merge_specs.py` ships the 8 surveyor specs into the tiles as `spec`.
@@ -172,3 +172,13 @@ Heights: only a few OSM buildings have height/levels; the rest are rule-based gu
 
 ## Aerial roofs beyond the pilot (2026-12-21)
 - `roof_from_aerial.py` now runs on every building with complete captured imagery (`raw/govmap/ortho`, capture: `govmap_targets.py`, `govmap_capture.mjs`, progress `reports/aerial_capture.md`). Warm beige or brown "flat" roofs are not trusted. Hand check of 20 applied roofs: 13 right before that rule, 17 of a fresh 20 after it (misses: pitched grey or dark roofs read as flat). In practice almost only flat roofs reach the confidence cut.
+
+## Map correction (2026-12-22; `make_base.py`, `basemap.py`, `apply_alignment.py`, `insert_outlines.py`, `clear_roads.py`, `check_alignment.py`; plan `docs/plans/alignment.md`)
+- `data/base/` = the ORIGINAL geometry (OSM roads, outlines, areas, POIs, canopy trees, graph), frozen once. Tiles are always base + the current moves in `measurements/alignment-moves.json`, so `build_all.sh` gives the same result every run and can be run again after new aerial tiles (`measurements/align_all.sh` first; it measures against the base). Never edit base files.
+- Frames: a point read on the aerial + (0.25, 0.24) m = game position (`basemap.PAR`). Added outlines, observed crossings, eye-read trees and spec rings with `"frame": "aerial_true"` get only that.
+- `pos` on roads and buildings: `aerial` = measured on the picture; `area` = follows what the measured things around it share (a guess); `osm` = original place, nothing measured within 350 m. Buildings: `cleared_m` = an unseen house stepped aside from a road. Roads: `w_src` measured | observed, `w_class` = the class width it replaced, `cut_m` = dead end shortened before a building, `narrowed`.
+- `config/alignment_overrides.json`: verdicts by eye per building (moved, fits, new building, demolished...), hand-read moves, and `touch_ok` (what may touch asphalt, with the reason).
+- `specs/added/outlines.json`: missing buildings (ids w9000000001 and up are ours) and replaced outlines, counter-clockwise like all rings.
+- `crossings[].src: "aerial"` = seen on the picture (`mark` = its id in `observed/street_marks.json`); `road_w` is now kerb to kerb including parking strips, x, y the middle of it.
+- `trees_obs` = one letter per tree of `trees_v2`: `.` not read, b broadleaf, p palm, c cypress, o olive/grey, n bare, u unsure. About 6,400 trees have an eye-read position and crown.
+- `check_alignment.py` (in `build_all.sh`) stops the build on lost ids, broken roads, new kinks, or objects and houses on asphalt.

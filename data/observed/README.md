@@ -4,6 +4,8 @@ Observation only. Nothing here changes tiles, the pipeline or the game. Source: 
 
 ## Frame and shift
 - `x`, `y`: local metric frame **as seen on the aerial** (tile georeferencing only, **no shift applied**). Not snapped to our roads.
+- Since the map correction (2026-12-22) use `x + 0.25`, `y + 0.24` for the game frame. `game_x`, `game_y` below belong to the old, uncorrected map: do not use them any more.
+- About 30 crossings carry the walking direction in `heading` instead of the road direction; `add_crossings.py` handles both.
 - `game_x`, `game_y` (marks and extras): the same point in the current game frame, `x + 0.75`, `y + 1.25`. This undoes the pipeline's shared shift (game + (-0.75 E, -1.25 N) = image, `roof_from_aerial.SHIFT`). It is the one shared shift only; local offsets of about 2 m remain (see `measurements/outline-offsets.json`).
 - For a new project, use `x`, `y`.
 

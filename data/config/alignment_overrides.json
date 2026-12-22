@@ -1,0 +1,572 @@
+{
+ "about": "Verdicts by eye on the 2026 aerial (map correction, 2026-12-22) for the buildings the program was unsure about (109 'check', 62 conflicts). `move` = total move from data/base in metres, read by eye (+-1 m), replaces the proposed one. Nothing is deleted for a verdict. touch_ok = buildings that may touch asphalt or a sidewalk, with the reason.",
+ "buildings": {
+  "w1082005574": {
+   "verdict": "moved",
+   "move": [
+    0.5,
+    -2.9
+   ]
+  },
+  "w1082005583": {
+   "verdict": "moved",
+   "move": [
+    -0.6,
+    -0.9
+   ]
+  },
+  "w1082005628": {
+   "verdict": "fits"
+  },
+  "w1082637112": {
+   "verdict": "moved",
+   "move": [
+    1.9,
+    2.5
+   ]
+  },
+  "w1082637173": {
+   "verdict": "fits"
+  },
+  "w1082861030": {
+   "verdict": "moved",
+   "move": [
+    0.7,
+    2.2
+   ]
+  },
+  "w1082861031": {
+   "verdict": "fits"
+  },
+  "w1082861053": {
+   "verdict": "new building, other shape"
+  },
+  "w1083115930": {
+   "verdict": "moved",
+   "move": [
+    -3.0,
+    -3.5
+   ]
+  },
+  "w1083116045": {
+   "verdict": "fits"
+  },
+  "w1083116047": {
+   "verdict": "wrong shape (same building, extended or drawn too simply)"
+  },
+  "w1083116051": {
+   "verdict": "fits"
+  },
+  "w1083116089": {
+   "verdict": "new building, other shape"
+  },
+  "w1083141739": {
+   "verdict": "fits"
+  },
+  "w1083141747": {
+   "verdict": "wrong shape (same building, extended or drawn too simply)"
+  },
+  "w1083141750": {
+   "verdict": "new building, other shape"
+  },
+  "w1083141756": {
+   "verdict": "fits"
+  },
+  "w1083141787": {
+   "verdict": "demolished or empty plot"
+  },
+  "w1083141836": {
+   "verdict": "wrong shape (same building, extended or drawn too simply)"
+  },
+  "w1083141873": {
+   "verdict": "fits"
+  },
+  "w1083141874": {
+   "verdict": "fits"
+  },
+  "w1083141876": {
+   "verdict": "fits"
+  },
+  "w1083211310": {
+   "verdict": "new building, other shape"
+  },
+  "w1083211339": {
+   "verdict": "demolished or empty plot"
+  },
+  "w1083211360": {
+   "verdict": "new building, other shape"
+  },
+  "w1083211363": {
+   "verdict": "fits"
+  },
+  "w1083211380": {
+   "verdict": "fits"
+  },
+  "w1083211390": {
+   "verdict": "fits"
+  },
+  "w1083211402": {
+   "verdict": "wrong shape (same building, extended or drawn too simply)"
+  },
+  "w1083211413": {
+   "verdict": "fits"
+  },
+  "w1083211429": {
+   "verdict": "wrong shape (same building, extended or drawn too simply)"
+  },
+  "w1083211465": {
+   "verdict": "fits"
+  },
+  "w1083211468": {
+   "verdict": "fits"
+  },
+  "w1083211488": {
+   "verdict": "fits"
+  },
+  "w1083211509": {
+   "verdict": "fits"
+  },
+  "w1083211510": {
+   "verdict": "fits"
+  },
+  "w1083211518": {
+   "verdict": "fits"
+  },
+  "w1083211521": {
+   "verdict": "fits"
+  },
+  "w1083211546": {
+   "verdict": "hidden under trees"
+  },
+  "w1083211551": {
+   "verdict": "fits"
+  },
+  "w1083211565": {
+   "verdict": "new building, other shape"
+  },
+  "w1083211567": {
+   "verdict": "fits"
+  },
+  "w1083438444": {
+   "verdict": "fits"
+  },
+  "w1083438448": {
+   "verdict": "fits"
+  },
+  "w1083438465": {
+   "verdict": "fits"
+  },
+  "w1083438474": {
+   "verdict": "new building, other shape"
+  },
+  "w1083438475": {
+   "verdict": "fits"
+  },
+  "w1083438578": {
+   "verdict": "new building, other shape"
+  },
+  "w1083438585": {
+   "verdict": "fits"
+  },
+  "w1083438586": {
+   "verdict": "fits"
+  },
+  "w1083438614": {
+   "verdict": "fits"
+  },
+  "w1083438657": {
+   "verdict": "wrong shape (same building, extended or drawn too simply)"
+  },
+  "w1083438683": {
+   "verdict": "fits"
+  },
+  "w1083466408": {
+   "verdict": "fits"
+  },
+  "w1083466425": {
+   "verdict": "new building, other shape"
+  },
+  "w1083466429": {
+   "verdict": "fits"
+  },
+  "w1083466432": {
+   "verdict": "fits"
+  },
+  "w1083466436": {
+   "verdict": "fits"
+  },
+  "w1083466454": {
+   "verdict": "fits"
+  },
+  "w1083466461": {
+   "verdict": "fits"
+  },
+  "w1083466470": {
+   "verdict": "fits"
+  },
+  "w1083466530": {
+   "verdict": "wrong shape (same building, extended or drawn too simply)"
+  },
+  "w1083466531": {
+   "verdict": "fits"
+  },
+  "w1083466534": {
+   "verdict": "new building, other shape"
+  },
+  "w1083466535": {
+   "verdict": "fits"
+  },
+  "w1083466537": {
+   "verdict": "fits"
+  },
+  "w1083466539": {
+   "verdict": "fits"
+  },
+  "w1083466550": {
+   "verdict": "fits"
+  },
+  "w1083513359": {
+   "verdict": "fits"
+  },
+  "w1083513360": {
+   "verdict": "new building, other shape"
+  },
+  "w1083513364": {
+   "verdict": "fits"
+  },
+  "w1083513365": {
+   "verdict": "fits"
+  },
+  "w1083513367": {
+   "verdict": "fits"
+  },
+  "w1083513390": {
+   "verdict": "fits"
+  },
+  "w1083513391": {
+   "verdict": "fits"
+  },
+  "w1083513413": {
+   "verdict": "fits"
+  },
+  "w1083513451": {
+   "verdict": "moved",
+   "move": [
+    -0.8,
+    5.1
+   ]
+  },
+  "w1083513454": {
+   "verdict": "fits"
+  },
+  "w1083689769": {
+   "verdict": "fits"
+  },
+  "w1083689804": {
+   "verdict": "fits"
+  },
+  "w1083704043": {
+   "verdict": "moved",
+   "move": [
+    -2.9,
+    1.9
+   ]
+  },
+  "w1083704050": {
+   "verdict": "fits"
+  },
+  "w1083704058": {
+   "verdict": "new building, other shape"
+  },
+  "w1083704066": {
+   "verdict": "demolished or empty plot"
+  },
+  "w1083736529": {
+   "verdict": "new building, other shape"
+  },
+  "w1086910195": {
+   "verdict": "fits"
+  },
+  "w1086910262": {
+   "verdict": "fits"
+  },
+  "w1086910263": {
+   "verdict": "fits"
+  },
+  "w1086910320": {
+   "verdict": "fits"
+  },
+  "w1086910379": {
+   "verdict": "fits"
+  },
+  "w1086910381": {
+   "verdict": "demolished or empty plot"
+  },
+  "w1086946580": {
+   "verdict": "fits"
+  },
+  "w1086946587": {
+   "verdict": "demolished or empty plot"
+  },
+  "w1087141046": {
+   "verdict": "fits"
+  },
+  "w1087158138": {
+   "verdict": "wrong shape (same building, extended or drawn too simply)"
+  },
+  "w1087158139": {
+   "verdict": "fits"
+  },
+  "w1087158160": {
+   "verdict": "fits"
+  },
+  "w1087158233": {
+   "verdict": "fits"
+  },
+  "w1087158268": {
+   "verdict": "fits"
+  },
+  "w1087158281": {
+   "verdict": "frame or ruin"
+  },
+  "w1242495323": {
+   "verdict": "moved",
+   "move": [
+    -0.2,
+    -6.9
+   ]
+  },
+  "w1242495325": {
+   "verdict": "moved",
+   "move": [
+    -0.8,
+    -5.0
+   ]
+  },
+  "w1242495343": {
+   "verdict": "fits"
+  },
+  "w1242495381": {
+   "verdict": "moved",
+   "move": [
+    -1.5,
+    -5.6
+   ]
+  },
+  "w1242495382": {
+   "verdict": "moved",
+   "move": [
+    -0.5,
+    -5.2
+   ]
+  },
+  "w1242495383": {
+   "verdict": "moved",
+   "move": [
+    -2.3,
+    -3.0
+   ]
+  },
+  "w1242495384": {
+   "verdict": "moved",
+   "move": [
+    -0.5,
+    -4.1
+   ]
+  },
+  "w1246002415": {
+   "verdict": "moved",
+   "move": [
+    -1.5,
+    -4.5
+   ]
+  },
+  "w1561017141": {
+   "verdict": "moved",
+   "move": [
+    0.7,
+    1.0
+   ]
+  },
+  "w1082005639": {
+   "verdict": "no imagery yet"
+  },
+  "w1087141048": {
+   "verdict": "fits"
+  },
+  "w1087141058": {
+   "verdict": "no imagery yet"
+  },
+  "w1083141723": {
+   "verdict": "fits"
+  },
+  "w1083141734": {
+   "verdict": "fits"
+  },
+  "w1082901612": {
+   "verdict": "no imagery yet"
+  },
+  "w1082901578": {
+   "verdict": "fits"
+  },
+  "w1082901579": {
+   "verdict": "no imagery yet"
+  },
+  "w1082901585": {
+   "verdict": "no imagery yet"
+  },
+  "w1087141041": {
+   "verdict": "fits"
+  },
+  "w1087141052": {
+   "verdict": "fits"
+  },
+  "w1086910214": {
+   "verdict": "fits"
+  },
+  "w1083116038": {
+   "verdict": "no imagery yet"
+  },
+  "w1083116071": {
+   "verdict": "fits"
+  },
+  "w1082901576": {
+   "verdict": "fits"
+  },
+  "w1082901577": {
+   "verdict": "fits"
+  },
+  "w1082901589": {
+   "verdict": "fits"
+  },
+  "w1082901592": {
+   "verdict": "fits"
+  },
+  "w1082901629": {
+   "verdict": "fits"
+  },
+  "w1083116056": {
+   "verdict": "fits"
+  },
+  "w1083211398": {
+   "verdict": "fits"
+  },
+  "w1086910198": {
+   "verdict": "fits"
+  },
+  "w1083115974": {
+   "verdict": "fits"
+  },
+  "w1083115975": {
+   "verdict": "fits"
+  },
+  "w1083141856": {
+   "verdict": "fits"
+  },
+  "w1083116050": {
+   "verdict": "fits"
+  },
+  "w1083141811": {
+   "verdict": "no imagery yet"
+  },
+  "w1083141823": {
+   "verdict": "no imagery yet"
+  },
+  "w1083141824": {
+   "verdict": "no imagery yet"
+  },
+  "w1083211544": {
+   "verdict": "wrong shape (same building, extended or drawn too simply)"
+  },
+  "w1083211550": {
+   "verdict": "fits"
+  },
+  "w1083704083": {
+   "verdict": "fits"
+  },
+  "w1083689779": {
+   "verdict": "no imagery yet"
+  },
+  "w1083689781": {
+   "verdict": "fits"
+  },
+  "w1083513404": {
+   "verdict": "fits"
+  },
+  "w1083438500": {
+   "verdict": "fits"
+  },
+  "w1083438504": {
+   "verdict": "no imagery yet"
+  },
+  "w1083736534": {
+   "verdict": "fits"
+  },
+  "w1083211383": {
+   "verdict": "fits"
+  },
+  "w1083211391": {
+   "verdict": "fits"
+  },
+  "w1083211512": {
+   "verdict": "fits"
+  },
+  "w1083211491": {
+   "verdict": "fits"
+  },
+  "w1083513385": {
+   "verdict": "fits"
+  },
+  "w1083513332": {
+   "verdict": "fits"
+  },
+  "w1083513333": {
+   "verdict": "fits"
+  },
+  "w1083513453": {
+   "verdict": "fits"
+  },
+  "w1083513456": {
+   "verdict": "fits"
+  },
+  "w1083689759": {
+   "verdict": "fits"
+  },
+  "w1083466438": {
+   "verdict": "fits"
+  },
+  "w1082637155": {
+   "verdict": "fits"
+  },
+  "w1242495330": {
+   "verdict": "fits"
+  },
+  "w1242495331": {
+   "verdict": "fits"
+  },
+  "w1242495332": {
+   "verdict": "fits"
+  },
+  "w1242495333": {
+   "verdict": "no imagery yet"
+  },
+  "w1083466544": {
+   "verdict": "not a house outline: covers a large garden"
+  },
+  "w1086910429": {
+   "verdict": "fits"
+  }
+ },
+ "touch_ok": {
+  "w1133432531": "outside the seen area; the road already ran through this outline in OSM",
+  "w176754623": "outside the seen area; the road already ran through this outline in OSM",
+  "w1086946579": "petrol station: cars really drive under the canopy",
+  "w1083141811": "no imagery yet; the driveway or the house is off, look again when the tile arrives",
+  "w1087158075": "no imagery yet; corner at the kerb",
+  "w9000000002": "Dongi well house: really stands at the kerb of the roundabout",
+  "w1083211550": "real roof edge is at the kerb line of the main street",
+  "w1083211544": "outline has a part (north-east) that is not on the aerial; needs a new outline",
+  "w1083211542": "its parcel also holds w1083211544, whose wrong part reaches the road",
+  "w1086910263": "real roof; the driveway beside it is drawn too far south-west (guessed place)"
+ }
+}

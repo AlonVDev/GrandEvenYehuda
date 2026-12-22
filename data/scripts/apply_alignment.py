@@ -80,6 +80,7 @@ def main():
         for i in ns: fixed[i] = tuple(t - mv[i])
         stat["roundabouts"] += 1
     mv = mv + correct(X, links, sta, fixed)
+    Q = np.asarray(X, float) + mv; g_ = np.round(Q / BM.TS) * BM.TS; mv = mv + np.where(np.abs(Q - g_) < 0.7, g_ - Q, 0.0)      # a point next to a tile border goes onto it: a sliver of road beyond the border would be dropped and open the joint
     # ---- write the roads
     for T in tiles.values(): T["roads"] = []; T["sidewalks"] = []
     st_of = {r["id"]: r["status"] for r in AL}
@@ -166,7 +167,7 @@ def main():
                     if pg.area < 2: continue
                     pg = orient(pg, 1.0); a = {z: v for z, v in q[0].items() if z not in ("ring", "holes", "deck_z")}; a["ring"] = [[rnd(x), rnd(y)] for x, y in list(pg.exterior.coords)[:-1]]
                     if pg.interiors: a["holes"] = [[[rnd(x), rnd(y)] for x, y in list(h.coords)[:-1]] for h in pg.interiors]
-                    tiles[(ix, iy)]["areas"].append(a)
+                    a["ring"] = [q for n, q in enumerate(a["ring"]) if q != a["ring"][n - 1]]; tiles[(ix, iy)]["areas"].append(a)
     for T in tiles.values(): T["pois"] = []; T["traffic"] = []
     for v in BM.layer("points").values():
         for key in ("pois", "traffic"):

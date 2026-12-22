@@ -74,7 +74,7 @@ docs/                Sources, decisions, plans and QA
 ## Known gaps
 
 - This is an approximation, not a surveyed digital twin. Many building heights, roof styles, tree species, crossings, lamps and other details are inferred by rules; bridge deck heights are estimates too.
-- GovMap-derived roof work covers a pilot area, not the whole town. The project records permission as relayed by the owner; exact terms still need documenting.
+- Roof looks, measured road widths, and corrected road, building, crossing and tree positions come from the 2026 GovMap aerial photo only where its tiles have been captured; elsewhere positions follow the measured surroundings or stay as in OpenStreetMap (`pos` field, see data/README.md). The project records permission as relayed by the owner; exact terms still need documenting.
 - The playable boundary has a visual buffer rather than an unrestricted surrounding world. Some English shop names are unavailable in source data.
 - The road graph does not model turn restrictions or access tags; the documented driving milestone was on hold. The source log also flags non-commercial restrictions on GlobalBuildingAtlas height inputs.
 

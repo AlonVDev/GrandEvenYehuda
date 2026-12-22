@@ -2,7 +2,7 @@
 Schema: `data/config/building_spec.schema.json` (JSON Schema draft 7). Examples: `data/specs/examples/` (council = partial, from photo facts; villa and apartment block = no-information defaults, all `src: rule`). Validate: `data/.venv/bin/python -c "import json,jsonschema;..."` (jsonschema is installed in data/.venv).
 
 - One file per building, `specs/<id>.json`, later (the surveyor owns `data/specs/`). The footprint is never in the spec: it comes from the tile.
-- Every value is `{v, src, conf, refs?, note?}`. `src`: photo, osm, fact, rule, owner, overture. `conf`: known, inferred, guess. `status`: default (rules only), partial, surveyed.
+- Every value is `{v, src, conf, refs?, note?}`. `src`: photo, aerial (read on the 2026 orthophoto, ranked between photo and rule), osm, fact, rule, owner, overture. `conf`: known, inferred, guess. `status`: default (rules only), partial, surveyed.
 - Unknown field = use the default written in the schema description. A spec can be tiny (just `id`, `status`, one field). The generator must work with no spec at all, from the record in `buildings/` (height, floors, roof, colour).
 - Parts: default one part `main` for the whole footprint; wings/towers use `area.ring` (local metres) or `area.frac`.
 - Facades: `street` (side facing the nearest road, resolved by the generator), `back`, `left`, `right` (seen from the street), or compass letters.
@@ -26,7 +26,7 @@ Schema: `data/config/building_spec.schema.json` (JSON Schema draft 7). Examples:
 - `merge_specs.py` ships `awnings` and `entrances` and part `arcade`/`area` unchanged (values only).
 
 ## Aerial readings, added buildings and campuses, 2026-12-22
-- **Aerial as a source:** the schema has no `aerial` value for `src`. Values read from the 2026 orthophoto use `src: "photo"` with `refs: ["a1"]` (the orthophoto). Heights and floors from shadows are `conf: "guess"` with the error in the note.
+- **Aerial as a source:** since 2026-12-22 values read from the 2026 orthophoto use `src: "aerial"` with `refs: ["a1"]`. Heights and floors from shadows are `conf: "guess"` with the error in the note. Area rings read on it carry `"frame": "aerial_true"`; `merge_specs.py` adds the picture's offset.
 - **Frame:** part rings drawn on the aerial carry `"frame": "aerial_true"` inside `area`. They follow the roof outline on the image, wall lean not removed. Never shift them with the footprint. All rings in this folder are in this frame now.
 - **Added buildings:** `added/outlines.json`, list `add` (`id, ring, h, levels, roof, type, conf, note`). Our ids start at `w9000000001`, above every OSM id, so they pass the schema. Their specs are normal files, `<id>.json`. `merge_specs.py` ignores them until a tile holds the id. The list `replace` holds better outlines for buildings whose OSM ring is wrong. These steps still need a script (map).
 - **Campuses:** the schema has no campus field. All blocks of one school carry the same `walls.colour` with `src: "rule"` and a "Campus match" note. It is a rule value, not an observation.

@@ -65,6 +65,7 @@ def seen_parking(roads, marks):
 def plan(r, ls, MEAS={}, SEEN={}):
     """(driving width, parking per side, its source, sidewalk width per side, its source) of one road piece, before anything is narrowed. `w_class` = the class width of a road that got a measured one."""
     way = r["id"].split("_p")[0]; mid = ls.interpolate(0.5, normalized=True); ss = r.get("sidewalk_sides") or {"left": False, "right": False}; w0 = r.get("w_class", r["w"]); m = MEAS.get(r["id"]) or {}; W = m.get("W") or None
+    if r["kind"] == "service" and (W or 0) > 7.5: W = None      # a yard or car park, not a road
     centre = math.hypot(mid.x - START[0], mid.y - START[1]) < 250
     sw = {s: (SW_CLASS.get(r["kind"].replace("_link", ""), 0.0) + (0.5 if centre else 0.0)) if ss[s] else 0.0 for s in ("left", "right")}
     pk = {"left": {"type": "none", "width_m": 0.0}, "right": {"type": "none", "width_m": 0.0}}; psrc = swsrc = "rule"; round_ = r.get("roundabout")
@@ -155,6 +156,8 @@ def main():
                         elif "narrowed" not in r: r["narrowed"] = True
             r["parking"] = {**pk, "src": psrc}; r["sidewalk_w"] = {"left": rnd(sw["left"]), "right": rnd(sw["right"])}; r["sidewalk_w_src"] = swsrc
             stat["roads"] += 1; stat["narrowed"] += bool(r.get("narrowed")); stat["with parking"] += any(pk[s]["type"] != "none" for s in pk); stat["measured asphalt"] += r.get("w_src") == "measured"; stat["parking " + psrc] += any(pk[s]["type"] != "none" for s in pk); stat["sidewalk widths " + swsrc] += any(sw.values())
+    if based:
+        import clear_roads; cl = clear_roads.clear(idx, tiles, CAR); bl[:] = [Polygon(b["ring"]).buffer(0.2) for T in tiles.values() for b in T["buildings"]]; bt = STRtree(bl)
     # 2. rebuild the generated sidewalks
     surf = []; surf_way = []
     for T in tiles.values():
@@ -182,6 +185,7 @@ def main():
         stat["sidewalk pieces"] += made
     L.save_tiles(idx, tiles)
     rep = f"# Road widths (road_widths.py)\nRoad pieces {stat['roads']}; with parking {stat['with parking']}; sidewalk width narrowed to avoid buildings on {stat['narrowed']}; generated sidewalk pieces rebuilt {stat['sidewalk pieces']}.\nPieces with measured asphalt {stat['measured asphalt']}; parking seen by eye {stat['parking seen']}, measured {stat['parking measured']}, by rule {stat['parking rule']}; sidewalk widths from the aerial {stat['sidewalk widths aerial']}, by rule {stat['sidewalk widths rule']} (cut to the parcel line on {stat['sidewalks cut to the parcel line']} sides).\n"
+    if based: rep += f"Buildings and asphalt kept apart (clear_roads.py): {cl}.\n"
     open(L.D + "/reports/road_widths.md", "w").write(rep); print(rep)
 
 if __name__ == "__main__": main()

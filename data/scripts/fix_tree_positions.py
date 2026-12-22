@@ -68,6 +68,7 @@ def main():
         bld += [Polygon(b["ring"]).buffer(0.3) for b in T["buildings"]]
     U = unary_union(car + sw + bld + pool).buffer(MARGIN)       # forbidden for trunks (road/sidewalk/building plus margin)
     Uc = unary_union(car + sw + (bld + pool if based else []))                              # the surfaces trunks may not stand on
+    U = unary_union([Polygon(g.exterior, [h for h in g.interiors if Polygon(h).area > 4]) for g in getattr(U, "geoms", [U])])      # slivers between a lane and its parking strip are no place for a tree
     Ug = list(getattr(U, "geoms", [U])); Utree = STRtree(Ug); shapely.prepare(Uc); shapely.prepare(U)
     allt = np.array([(t[0], t[1]) for T in tiles.values() for t in (T.get("trees_v2") or [])] or [[0, 0]])
     before = stats(allt, car, sw)

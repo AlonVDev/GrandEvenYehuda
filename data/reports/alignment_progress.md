@@ -1,7 +1,5 @@
 # Map correction: progress (resumable state)
-Plan: docs/plans/alignment.md. Everything is rebuilt by `sh data/scripts/build_all.sh` from `data/base/` (original geometry) + `measurements/alignment-moves.json` (current moves).
-- [x] base/, basemap.py, apply_alignment.py, insert_outlines.py
-- [x] measured asphalt and sidewalk widths (road_widths.py)
-- [x] build_all.sh starts from the base and stops at the first failing step
-- [x] observed crossings (add_crossings.py), observed trees (fix_tree_positions.py), `aerial` source in specs
-- [ ] landmark placements, checks script, verdicts on the 109 + 62 buildings, repeat tests, spot check
+Plan: docs/plans/alignment.md. Everything is rebuilt by `sh data/scripts/build_all.sh` from `data/base/` (original geometry) + `measurements/alignment-moves.json` (current moves), about 4.5 minutes.
+All steps are built: base, moves, outlines, widths, crossings, trees, specs, landmark positions, verdicts by eye (`config/alignment_overrides.json`), `check_alignment.py`.
+Tested 2026-12-22: two runs give identical tiles; one changed move changes 8 files, and reverting it gives the first result back.
+When new aerial tiles arrive: `sh data/measurements/align_all.sh`, then `build_all.sh`, then look at any new line of `check_alignment.py`.

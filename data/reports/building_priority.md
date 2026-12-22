@@ -16,7 +16,7 @@ Counts: A 31, B 1, C 0, D 445, E 2281 (total 2758). With a Commons photo: 29; wi
 | 7 | w9000000002 | A | landmark | 9 | 11.7 | 0 | Dongi well house | 407 |
 | 8 | w1083704049 | A | landmark | 8 | 12.0 | 3 | Bonding Real Estate Marketing and Development | 389 |
 | 9 | w1083211453 | A | landmark | 6 | 12.1 | 3 |  | 77 |
-| 10 | w1083704043 | A | landmark | 6 | 11.5 | 3 |  | 333 |
+| 10 | w1083704043 | A | landmark | 6 | 11.5 | 3 |  | 335 |
 | 11 | w9000000001 | A | landmark | 9 | 7.7 | 0 | Guard house (Beit HaShomer) | 727 |
 | 12 | w1083704047 | A | landmark | 4 | 11.2 | 2 |  | 372 |
 | 13 | w1083211544 | A | landmark | 2 | 12.4 | 1 |  | 111 |
