@@ -190,3 +190,6 @@ One line per building: id, what is wrong (read by eye; no footprint was changed)
 - w1083438516: roof almost wholly under trees
 - w1083438515: no building visible (garden paving and plants)
 - w1082901618: round reservoir, outline matches
+- w1086910265: looks like a yard or unfinished shed, no clear roof
+- w1086910318: blurry, old or unfinished sheds, roof unclear
+- w1086946587: no building (open storage yard with pallets and containers)
