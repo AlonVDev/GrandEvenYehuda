@@ -20,6 +20,7 @@ for ln in open(O.OBS + "/readings/marks.txt"):
     a, b = loc(cell, u1, v1), loc(cell, u2, v2); ln_ = math.dist(a, b)
     if ln_ < 0.5: continue                                   # placeholder notes, not marks
     m = {"k": k, "type": KIND[k], "conf": CONF[conf], "cell": cell}
+    if "z" in f[8:]: m["z"] = True                              # second batch (obs_batch2.py): may repeat a mark already read in the same cell
     if k == "R": m.update(x=a[0], y=a[1], heading=None, length_m=2 * ln_, width_m=2 * ln_)     # size = diameter of the central island
     else:
         h = hd(b[0] - a[0], b[1] - a[1]); m.update(x=(a[0] + b[0]) / 2, y=(a[1] + b[1]) / 2, heading=(h + 90) % 180 if k in ACROSS else h, length_m=ln_, width_m=w * K if w else None, a=a, b=b)
@@ -31,7 +32,7 @@ for ln in open(O.OBS + "/readings/marks.txt"):
 rank = {"sure": 0, "likely": 1, "guess": 2}; out = []
 for m in sorted(marks, key=lambda m: (not m.get("e"), -m["length_m"], rank[m["conf"]])):
     lim = {"R": 9.0, "O": 4.0, "K": 10.0, "P": 3.5, "I": 3.0}.get(m["k"], 2.8)
-    if any(o["k"] == m["k"] and o["cell"] != m["cell"] and math.hypot(o["x"] - m["x"], o["y"] - m["y"]) <= lim and (m["heading"] is None or adiff(o["heading"], m["heading"]) < 35) for o in out): continue
+    if any(o["k"] == m["k"] and (o["cell"] != m["cell"] or o.get("z") or m.get("z")) and math.hypot(o["x"] - m["x"], o["y"] - m["y"]) <= lim and (m["heading"] is None or adiff(o["heading"], m["heading"]) < 35) for o in out): continue
     out.append(m)
 def join(o, m):
     """one strip read in two pieces (cell boundary): same road heading, on one line across the road, overlapping -> their union"""

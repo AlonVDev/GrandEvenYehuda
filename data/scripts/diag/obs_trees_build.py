@@ -8,7 +8,7 @@ import obs_common as O
 SX, SY = O.R.SHIFT; D = O.L.D + "/review/observed-trees"
 TYPE = {"P": "palm", "C": "cypress_columnar", "B": "broadleaf", "O": "olive_grey", "E": "bare", "U": "unsure"}
 eye = {}
-for ln in open(O.OBS + "/readings/trees_eye.jsonl"): r = json.loads(ln); eye[r["cell"]] = r
+for ln in open(O.OBS + "/readings/trees_eye.jsonl"): r = json.loads(ln); p = eye.setdefault(r["cell"], {"false": [], "types": {}, "add": []}); p["false"] += r["false"]; p["types"].update(r["types"]); p["add"] += r["add"]
 trees = []; stats = collections.Counter()
 files = {os.path.basename(f)[:-5]: f for f in glob.glob(D + "/c*.json")}
 for name in sorted(set(files) | set(eye)):                  # cells read by eye without an automatic pre-pass (partial imagery) count too
