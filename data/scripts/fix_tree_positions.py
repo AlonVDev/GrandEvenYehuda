@@ -11,6 +11,7 @@
 Since the map correction (2026-12-22), with data/base/ present: the trees start again from their ORIGINAL canopy positions every time, then the trees read by eye on the 2026 aerial (observed/trees.json, src "eye";
 aerial-true + 0.25, 0.24 m) are used: a canopy tree within 4 m of one moves onto it and takes its crown, an eye tree with no canopy tree is added. A canopy tree is never removed because no eye tree is near;
 only inside `tree_areas` of config/seen_fixes.json (roundabout islands, read tree by tree) do the listed trees replace all others.
+(a tree of `tree_areas` may stand on the paving of its island)
 Trunks may not stand on asphalt, on a sidewalk, inside a building or in a pool: they move to the nearest free spot. `trees_obs` = one letter per tree of trees_v2: "." not read,
 b broadleaf, p palm, c cypress, o olive/grey, n bare, u unsure (add_tree_species.py uses it).
 Report: reports/trees_fix_a.md"""
@@ -77,13 +78,14 @@ def main():
     Ug = list(getattr(U, "geoms", [U])); Utree = STRtree(Ug); shapely.prepare(Uc); shapely.prepare(U)
     allt = np.array([(t[0], t[1]) for T in tiles.values() for t in (T.get("trees_v2") or [])] or [[0, 0]])
     before = stats(allt, car, sw)
+    Ucar = unary_union(car); shapely.prepare(Ucar); isl = {(rnd(t[0] + BM.PAR[0]), rnd(t[1] + BM.PAR[1])) for a in SN.FIX.get("tree_areas", []) for t in a["trees"]} if based else set()      # a tree seen on a small paved island stays there: only asphalt moves it
     moved, far, outq = 0, [], collections.defaultdict(list)
     for k, T in tiles.items():
         for key in ("trees_v2", "ring_trees_v2"):
             src = T.get(key) or []; keep = []
             for x, y, r, *o in src:
                 p = Point(x, y)
-                if not Uc.contains(p): keep.append([x, y, r, *o]); continue
+                if not Uc.contains(p) or ((x, y) in isl and not Ucar.contains(p)): keep.append([x, y, r, *o]); continue
                 cand = [Ug[j] for j in Utree.query(p, predicate="within")] or [U]
                 bd = cand[0].boundary
                 # nearest point on the boundary of the forbidden zone that does not lie in another forbidden piece
