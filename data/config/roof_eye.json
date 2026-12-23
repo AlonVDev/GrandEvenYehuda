@@ -1,4 +1,56 @@
 {
+"r22318928_0": {
+"colour": "dark",
+"conf": 0.9,
+"extras": [
+"parapet"
+],
+"form": "flat"
+},
+"r22318928_1": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"parapet"
+],
+"form": "flat"
+},
+"r22318928_2": {
+"colour": "white",
+"conf": 0.75,
+"extras": [],
+"form": "flat"
+},
+"r22318928_3": {
+"colour": "white",
+"conf": 0.75,
+"extras": [],
+"form": "gable"
+},
+"w1019209778": {
+"colour": "white",
+"conf": 0.9,
+"extras": [],
+"form": "gable"
+},
+"w1019209779": {
+"colour": "white",
+"conf": 0.9,
+"extras": [],
+"form": "gable"
+},
+"w1019209780": {
+"colour": "white",
+"conf": 0.9,
+"extras": [],
+"form": "gable"
+},
+"w1019209781": {
+"colour": "white",
+"conf": 0.9,
+"extras": [],
+"form": "gable"
+},
 "w1082005518": {
 "colour": "brown",
 "conf": 0.75,
@@ -32,11 +84,29 @@
 ],
 "form": "hipped"
 },
+"w1082005525": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"solar_heater",
+"parapet"
+],
+"form": "flat"
+},
 "w1082005543": {
 "colour": "dark",
 "conf": 0.9,
 "extras": [],
 "form": "hipped"
+},
+"w1082005545": {
+"colour": "white",
+"conf": 0.9,
+"extras": [
+"parapet",
+"pergola"
+],
+"form": "flat"
 },
 "w1082005571": {
 "colour": "white",
@@ -1881,6 +1951,15 @@
 "extras": [],
 "form": "flat"
 },
+"w1082901584": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"solar_heater",
+"parapet"
+],
+"form": "flat"
+},
 "w1082901587": {
 "colour": "grey",
 "conf": 0.9,
@@ -2150,6 +2229,14 @@
 "conf": 0.4,
 "extras": [],
 "form": "unsure"
+},
+"w1082901689": {
+"colour": "white",
+"conf": 0.9,
+"extras": [
+"panels"
+],
+"form": "gable"
 },
 "w1083115911": {
 "colour": "grey",
@@ -6727,6 +6814,12 @@
 "extras": [],
 "form": "hipped"
 },
+"w1083466487": {
+"colour": "red",
+"conf": 0.75,
+"extras": [],
+"form": "mixed"
+},
 "w1083466495": {
 "colour": "red",
 "conf": 0.9,
@@ -7953,6 +8046,20 @@
 "form": "hipped",
 "mixed": true
 },
+"w1083689763": {
+"colour": "brown",
+"conf": 0.9,
+"extras": [
+"solar_heater"
+],
+"form": "hipped"
+},
+"w1083689764": {
+"colour": "red",
+"conf": 0.75,
+"extras": [],
+"form": "mixed"
+},
 "w1083689767": {
 "colour": "brown",
 "conf": 0.9,
@@ -7998,6 +8105,18 @@
 "form": "gable",
 "mixed": true
 },
+"w1083689775": {
+"colour": "red",
+"conf": 0.9,
+"extras": [],
+"form": "hipped"
+},
+"w1083689776": {
+"colour": "red",
+"conf": 0.75,
+"extras": [],
+"form": "gable"
+},
 "w1083689777": {
 "colour": "brown",
 "conf": 0.9,
@@ -8015,6 +8134,56 @@
 "conf": 0.75,
 "extras": [],
 "form": "gable"
+},
+"w1083689780": {
+"colour": "brown",
+"conf": 0.75,
+"extras": [
+"solar_heater"
+],
+"form": "mixed"
+},
+"w1083689781": {
+"colour": "brown",
+"conf": 0.75,
+"extras": [],
+"form": "gable",
+"mixed": true
+},
+"w1083689782": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"solar_heater",
+"parapet"
+],
+"form": "flat"
+},
+"w1083689783": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"panels",
+"solar_heater",
+"parapet"
+],
+"form": "flat"
+},
+"w1083689784": {
+"colour": "brown",
+"conf": 0.75,
+"extras": [
+"solar_heater"
+],
+"form": "gable"
+},
+"w1083689785": {
+"colour": "red",
+"conf": 0.9,
+"extras": [
+"solar_heater"
+],
+"form": "hipped"
 },
 "w1083689788": {
 "colour": "white",
@@ -8053,6 +8222,14 @@
 "conf": 0.75,
 "extras": [],
 "form": "gable"
+},
+"w1083689794": {
+"colour": "brown",
+"conf": 0.9,
+"extras": [
+"solar_heater"
+],
+"form": "hipped"
 },
 "w1083689795": {
 "colour": "brown",
@@ -8164,6 +8341,22 @@
 "w1083689822": {
 "colour": "red",
 "conf": 0.75,
+"extras": [
+"solar_heater"
+],
+"form": "gable"
+},
+"w1083689826": {
+"colour": "red",
+"conf": 0.75,
+"extras": [
+"solar_heater"
+],
+"form": "gable"
+},
+"w1083689827": {
+"colour": "red",
+"conf": 0.9,
 "extras": [
 "solar_heater"
 ],
@@ -9184,6 +9377,12 @@
 "extras": [],
 "form": "unsure"
 },
+"w1086910304": {
+"colour": "brown",
+"conf": 0.9,
+"extras": [],
+"form": "hipped"
+},
 "w1086910316": {
 "colour": "grey",
 "conf": 0.9,
@@ -9379,6 +9578,23 @@
 ],
 "form": "flat"
 },
+"w1086910374": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"panels",
+"parapet"
+],
+"form": "flat"
+},
+"w1086910375": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"panels"
+],
+"form": "flat"
+},
 "w1086910379": {
 "colour": "grey",
 "conf": 0.9,
@@ -9402,6 +9618,12 @@
 "conf": 0.9,
 "extras": [],
 "form": "gable"
+},
+"w1086910393": {
+"colour": "grey",
+"conf": 0.4,
+"extras": [],
+"form": "unsure"
 },
 "w1086910425": {
 "colour": "grey",
@@ -9452,6 +9674,12 @@
 "extras": [
 "parapet"
 ],
+"form": "flat"
+},
+"w1086946579": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [],
 "form": "flat"
 },
 "w1086946580": {
@@ -10290,6 +10518,14 @@
 "extras": [],
 "form": "hipped"
 },
+"w1242495359": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"parapet"
+],
+"form": "flat"
+},
 "w1242495364": {
 "colour": "grey",
 "conf": 0.75,
@@ -10491,6 +10727,14 @@
 ],
 "form": "flat"
 },
+"w1246002411": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"parapet"
+],
+"form": "flat"
+},
 "w1246002415": {
 "colour": "white",
 "conf": 0.9,
@@ -10528,6 +10772,14 @@
 "form": "gable",
 "mixed": true
 },
+"w176754623": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"panels"
+],
+"form": "flat"
+},
 "w176754934": {
 "colour": "other",
 "conf": 0.75,
@@ -10541,6 +10793,18 @@
 "panels"
 ],
 "form": "flat"
+},
+"w176754936": {
+"colour": "other",
+"conf": 0.9,
+"extras": [],
+"form": "gable"
+},
+"w176754945": {
+"colour": "other",
+"conf": 0.75,
+"extras": [],
+"form": "gable"
 },
 "w314692253": {
 "colour": "grey",
@@ -10622,6 +10886,56 @@
 "conf": 0.75,
 "extras": [],
 "form": "gable"
+},
+"w805226700": {
+"colour": "grey",
+"conf": 0.75,
+"extras": [
+"panels"
+],
+"form": "gable"
+},
+"w805234152": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"parapet"
+],
+"form": "flat"
+},
+"w805234171": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"parapet"
+],
+"form": "flat"
+},
+"w805237679": {
+"colour": "grey",
+"conf": 0.75,
+"extras": [
+"parapet"
+],
+"form": "flat",
+"mixed": true
+},
+"w805237680": {
+"colour": "grey",
+"conf": 0.75,
+"extras": [
+"parapet"
+],
+"form": "flat",
+"mixed": true
+},
+"w805237685": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"parapet"
+],
+"form": "flat"
 },
 "w805237686": {
 "colour": "grey",
@@ -10707,7 +11021,55 @@
 ],
 "form": "flat"
 },
+"w9000000006": {
+"colour": "grey",
+"conf": 0.75,
+"extras": [
+"panels"
+],
+"form": "gable"
+},
 "w9000000007": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"solar_heater",
+"parapet"
+],
+"form": "flat"
+},
+"w9000000008": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"solar_heater",
+"parapet"
+],
+"form": "flat"
+},
+"w9000000009": {
+"colour": "white",
+"conf": 0.9,
+"extras": [
+"parapet"
+],
+"form": "flat"
+},
+"w9000000010": {
+"colour": "dark",
+"conf": 0.9,
+"extras": [
+"solar_heater"
+],
+"form": "hipped"
+},
+"w9000000011": {
+"colour": "dark",
+"conf": 0.9,
+"extras": [],
+"form": "hipped"
+},
+"w9000000012": {
 "colour": "grey",
 "conf": 0.9,
 "extras": [
@@ -10744,6 +11106,41 @@
 ],
 "form": "flat"
 },
+"w9000000016": {
+"colour": "white",
+"conf": 0.75,
+"extras": [],
+"form": "flat"
+},
+"w9000000017": {
+"colour": "grey",
+"conf": 0.75,
+"extras": [
+"parapet"
+],
+"form": "flat"
+},
+"w9000000019": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"solar_heater",
+"parapet"
+],
+"form": "flat"
+},
+"w9000000020": {
+"colour": "white",
+"conf": 0.9,
+"extras": [],
+"form": "flat"
+},
+"w9000000021": {
+"colour": "grey",
+"conf": 0.75,
+"extras": [],
+"form": "gable"
+},
 "w9000000022": {
 "colour": "dark",
 "conf": 0.9,
@@ -10751,6 +11148,73 @@
 "solar_heater"
 ],
 "form": "hipped"
+},
+"w9000000023": {
+"colour": "grey",
+"conf": 0.75,
+"extras": [
+"parapet"
+],
+"form": "flat"
+},
+"w9000000024": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"parapet"
+],
+"form": "flat"
+},
+"w9000000025": {
+"colour": "white",
+"conf": 0.9,
+"extras": [
+"parapet"
+],
+"form": "flat"
+},
+"w9000000026": {
+"colour": "white",
+"conf": 0.9,
+"extras": [
+"parapet"
+],
+"form": "flat"
+},
+"w9000000027": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"solar_heater",
+"parapet"
+],
+"form": "flat"
+},
+"w9000000028": {
+"colour": "grey",
+"conf": 0.75,
+"extras": [
+"parapet"
+],
+"form": "flat"
+},
+"w9000000029": {
+"colour": "white",
+"conf": 0.9,
+"extras": [
+"solar_heater",
+"parapet"
+],
+"form": "flat"
+},
+"w9000000030": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"solar_heater",
+"parapet"
+],
+"form": "flat"
 },
 "w9000000031": {
 "colour": "white",
@@ -10762,6 +11226,66 @@
 "form": "flat"
 },
 "w9000000032": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"solar_heater",
+"parapet"
+],
+"form": "flat"
+},
+"w9000000033": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"solar_heater"
+],
+"form": "hipped",
+"mixed": true
+},
+"w9000000034": {
+"colour": "other",
+"conf": 0.75,
+"extras": [],
+"form": "hipped",
+"mixed": true
+},
+"w9000000035": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"solar_heater",
+"parapet"
+],
+"form": "flat"
+},
+"w9000000036": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"parapet"
+],
+"form": "flat"
+},
+"w9000000037": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"solar_heater",
+"parapet"
+],
+"form": "flat"
+},
+"w9000000038": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"solar_heater",
+"parapet"
+],
+"form": "flat"
+},
+"w9000000039": {
 "colour": "grey",
 "conf": 0.9,
 "extras": [
@@ -10805,17 +11329,114 @@
 "extras": [],
 "form": "flat"
 },
+"w9000000058": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"solar_heater",
+"parapet"
+],
+"form": "flat"
+},
+"w9000000059": {
+"colour": "white",
+"conf": 0.9,
+"extras": [
+"parapet"
+],
+"form": "flat"
+},
+"w9000000060": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [],
+"form": "hipped"
+},
+"w9000000061": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [],
+"form": "hipped"
+},
+"w9000000062": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"solar_heater",
+"parapet"
+],
+"form": "flat"
+},
+"w9000000066": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [],
+"form": "hipped"
+},
+"w9000000067": {
+"colour": "grey",
+"conf": 0.75,
+"extras": [
+"parapet"
+],
+"form": "flat"
+},
 "w9000000069": {
 "colour": "grey",
 "conf": 0.9,
 "extras": [],
 "form": "gable"
 },
+"w9000000070": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"solar_heater",
+"parapet"
+],
+"form": "flat"
+},
+"w9000000071": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"parapet"
+],
+"form": "flat"
+},
+"w9000000072": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"panels",
+"solar_heater",
+"parapet"
+],
+"form": "flat"
+},
 "w9000000073": {
 "colour": "brown",
 "conf": 0.9,
 "extras": [],
 "form": "hipped"
+},
+"w9000000074": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"panels",
+"solar_heater",
+"parapet"
+],
+"form": "flat"
+},
+"w9000000075": {
+"colour": "grey",
+"conf": 0.9,
+"extras": [
+"parapet"
+],
+"form": "flat"
 },
 "w9000000076": {
 "colour": "white",
