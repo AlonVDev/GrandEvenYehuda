@@ -74,5 +74,114 @@
    "spots_without": 6,
    "seen_on_those": 0
   }
+ },
+ "batch2": {
+  "cells": [
+   "c17_37",
+   "c9_53",
+   "c26_-19",
+   "c-4_38",
+   "c17_13",
+   "c35_-21",
+   "c15_30",
+   "c15_36",
+   "c30_31",
+   "c34_-20",
+   "c-7_-9",
+   "c3_38",
+   "c1_-15",
+   "c33_29",
+   "c5_21",
+   "c-3_39",
+   "c35_-17",
+   "c-8_-10",
+   "c26_-21",
+   "c34_-1",
+   "c29_51",
+   "c30_51",
+   "c-1_-24",
+   "c13_36",
+   "c15_39",
+   "c7_51",
+   "c-5_-8",
+   "c18_29",
+   "c27_-18",
+   "c-2_-6"
+  ],
+  "reader": "same reader as batch 2, fresh crops without marks (not independent)",
+  "zebra": {
+   "recorded": 21,
+   "read_again": 23,
+   "matched": 21,
+   "recorded_not_seen_again": [],
+   "seen_now_not_recorded": [
+    [
+     "c-7_-9",
+     [
+      -243.6,
+      -319.4
+     ]
+    ],
+    [
+     "c26_-21",
+     [
+      1064.8,
+      -799.2
+     ]
+    ]
+   ],
+   "centre_error_m": {
+    "median": 0.43,
+    "p90": 1.16
+   },
+   "end_error_m": {
+    "median": 0.42,
+    "p90": 1.52,
+    "max": 3.27
+   }
+  },
+  "bump": {
+   "recorded": 2,
+   "read_again": 0,
+   "matched": 0,
+   "recorded_not_seen_again": [
+    [
+     "c3_38",
+     "B",
+     "l"
+    ],
+    [
+     "c18_29",
+     "B",
+     "l"
+    ]
+   ],
+   "seen_now_not_recorded": [],
+   "centre_error_m": {
+    "median": null,
+    "p90": null
+   },
+   "end_error_m": {
+    "median": null,
+    "p90": null,
+    "max": null
+   }
+  },
+  "after_zoom": {
+   "both_recorded_bumps_confirmed": "c3_38 and c18_29 show the two-line marking on a zoomed crop; the second reading had passed over them",
+   "bumps_missed_by_batch2": "7 bumps in the car-park aisles of cells c-9_-10..c-6_-9 (one of them in the sample, c-8_-10); added. Other aisles of this kind may still be missing",
+   "zebras_missed": "1 under tree shade (c26_-20, found through sample cell c26_-21); added"
+  },
+  "missing_from_game_recheck": {
+   "checked": 75,
+   "not_a_crossing": [
+    "speed bump read as zebra (c29_21), retyped",
+    "nothing visible (c13_32), removed"
+   ],
+   "duplicates": [
+    "c-7_-10 second record of one zebra, removed",
+    "c26_-18/c27_-18 one zebra read twice, merged"
+   ]
+  }
  }
 }
