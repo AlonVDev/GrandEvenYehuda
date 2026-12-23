@@ -1,0 +1,269 @@
+{
+ "frame": "aerial local metres (game = aerial + (0.25, 0.24))",
+ "islands": [
+  {
+   "way": "w28194852",
+   "at": [
+    61.4,
+    207.0
+   ],
+   "island_radius_m": 31.4,
+   "what": "very large island: round concrete tank or tower in a walled court, mown lawn ring cut by radial paths, small young trees on the lawn, dry planting in the south-west half",
+   "items": [
+    {
+     "kind": "round_structure",
+     "at": [
+      63.7,
+      210.2
+     ],
+     "radius_m": 10.5
+    }
+   ],
+   "by": "eye"
+  },
+  {
+   "way": "w37085996",
+   "at": [
+    714.1,
+    526.3
+   ],
+   "island_radius_m": 2.0,
+   "what": "mini island in brick paving: low shrubs only",
+   "items": [
+    {
+     "kind": "shrub",
+     "at": [
+      714.1,
+      526.3
+     ],
+     "radius_m": 1.6
+    }
+   ],
+   "by": "eye"
+  },
+  {
+   "way": "w379458210",
+   "at": [
+    -230.5,
+    -361.3
+   ],
+   "island_radius_m": 9.8,
+   "what": "paved apron, then a red-gravel bed with a pale rock in the middle and two small shrubs east of it",
+   "items": [
+    {
+     "kind": "rock",
+     "at": [
+      -230.1,
+      -361.3
+     ],
+     "radius_m": 2.2
+    },
+    {
+     "kind": "shrub",
+     "at": [
+      -227.4,
+      -359.2
+     ],
+     "radius_m": 1.4
+    },
+    {
+     "kind": "shrub",
+     "at": [
+      -225.9,
+      -359.9
+     ],
+     "radius_m": 1.1
+    }
+   ],
+   "by": "eye"
+  },
+  {
+   "way": "w805222824",
+   "at": [
+    1420.0,
+    -781.0
+   ],
+   "island_radius_m": 8.5,
+   "what": "gravel rim, dense dark low planting, three trees, a white three-blade ornament",
+   "items": [
+    {
+     "kind": "tree",
+     "at": [
+      1424.2,
+      -776.5
+     ],
+     "radius_m": 2.7
+    },
+    {
+     "kind": "tree",
+     "at": [
+      1419.2,
+      -785.5
+     ],
+     "radius_m": 3.3
+    },
+    {
+     "kind": "tree",
+     "at": [
+      1415.4,
+      -776.7
+     ],
+     "radius_m": 2.2
+    },
+    {
+     "kind": "ornament",
+     "at": [
+      1419.2,
+      -780.0
+     ],
+     "radius_m": 0.9
+    }
+   ],
+   "by": "eye"
+  },
+  {
+   "way": "w1082005483",
+   "at": [
+    -259.4,
+    -318.7
+   ],
+   "island_radius_m": 6.8,
+   "what": "brown brick ring, three olive-grey trees around a metal sculpture",
+   "items": [
+    {
+     "kind": "tree",
+     "at": [
+      -259.5,
+      -316.1
+     ],
+     "radius_m": 2.2
+    },
+    {
+     "kind": "tree",
+     "at": [
+      -260.9,
+      -320.8
+     ],
+     "radius_m": 2.0
+    },
+    {
+     "kind": "tree",
+     "at": [
+      -257.5,
+      -320.4
+     ],
+     "radius_m": 2.0
+    },
+    {
+     "kind": "sculpture",
+     "at": [
+      -259.2,
+      -319.1
+     ],
+     "radius_m": 1.2
+    }
+   ],
+   "by": "eye"
+  },
+  {
+   "way": "w1086910412",
+   "at": [
+    1100.8,
+    1791.0
+   ],
+   "island_radius_m": 12.6,
+   "what": "long oval (about 25 x 12 m, long axis north-west to south-east) edged with stone blocks: conifer-like and olive trees, dark shrubs, small flags",
+   "items": [
+    {
+     "kind": "tree",
+     "at": [
+      1094.7,
+      1796.0
+     ],
+     "radius_m": 2.4
+    },
+    {
+     "kind": "tree",
+     "at": [
+      1100.3,
+      1791.3
+     ],
+     "radius_m": 3.7
+    },
+    {
+     "kind": "shrub",
+     "at": [
+      1106.2,
+      1786.0
+     ],
+     "radius_m": 2.9
+    }
+   ],
+   "by": "eye"
+  },
+  {
+   "way": "w1086910450",
+   "at": [
+    1224.4,
+    1191.7
+   ],
+   "island_radius_m": 4.9,
+   "what": "small paved ring with one dense tree",
+   "items": [
+    {
+     "kind": "tree",
+     "at": [
+      1224.5,
+      1191.4
+     ],
+     "radius_m": 3.6
+    }
+   ],
+   "by": "eye"
+  },
+  {
+   "way": "w1235564528",
+   "at": [
+    610.1,
+    1243.1
+   ],
+   "island_radius_m": 6.0,
+   "what": "gravel bed with many small plants and one clipped hedge patch, no trees",
+   "items": [
+    {
+     "kind": "hedge",
+     "at": [
+      612.8,
+      1241.0
+     ],
+     "radius_m": 2.6
+    }
+   ],
+   "by": "eye"
+  },
+  {
+   "way": "w1246002412",
+   "at": [
+    1320.2,
+    -299.3
+   ],
+   "island_radius_m": 6.5,
+   "what": "bare soil, nothing standing (new road)",
+   "items": [],
+   "by": "eye"
+  }
+ ],
+ "still_no_imagery": [
+  "w37048357",
+  "w37082893",
+  "w37083015",
+  "w37084395",
+  "w851884749",
+  "w1086910200",
+  "w1086910433",
+  "w1235564531",
+  "w1235564534",
+  "w1235564537",
+  "w1242495403"
+ ]
+}

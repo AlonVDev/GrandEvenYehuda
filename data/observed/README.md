@@ -60,3 +60,7 @@ Scripts in `data/scripts/diag/` (need numpy, scipy, Pillow, shapely, pyproj, mat
 - `obs_trees.py` (2 processes, caches per cell; delete `data/review/observed-trees` to redo all), `obs_tree_sheets.py <label> <n>`, `obs_tree_add.py`, `obs_trees_build.py`, `obs_streets.py`, `obs_validate.py`.
 
 No faces, plates or names are recorded.
+
+## Batch 2 (tiles fetched 2026-12-23)
+337 road cells (`readings/batch2_cells.json`, `scripts/diag/obs_batch2.py`): 317 never read, 20 re-read in their newly covered part only. Marks are flagged `z` in `marks.txt`; all positions by eye from one reader, not second-checked. Tree crowns under closed canopy are estimates.
+`roundabout_islands.json` (`scripts/diag/obs_islands.py`): 9 more roundabout islands read; 11 still have no imagery. These are not yet in `config/seen_fixes.json` `tree_areas`.
