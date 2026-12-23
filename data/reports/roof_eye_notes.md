@@ -195,3 +195,86 @@ One line per building: id, what is wrong (read by eye; no footprint was changed)
 - w1086946587: no building (open storage yard with pallets and containers)
 
 Totals after 2026-12-22: 1,484 read; 74 roofs stay mixed (truly split); 118 carry `mixed: true` (main form recorded, part differs).
+
+## 2026-12-23 reading (423 newly imaged buildings)
+
+Outlines that don't match (read by eye):
+
+- w1242495367: outline offset about 4 m north
+- w772663704: outline offset about 3 m north
+- w772663702: outline offset about 3 m north
+- w1242495365: outline offset about 4 m north
+- w1242495366: outline offset about 3 m north
+- w1242495368: outline offset about 5 m north
+- w1242495369: outline offset about 5 m north
+- w1082005543: outline offset about 4 m north, half on a bare lot
+- w1083736567: outline offset about 4 m south-west, misses the red roof
+- w1083736627: no building (dark net over ground)
+- w1242495427: outline offset about 3 m north
+- w1087140997: small round red-roofed structure, outline offset about 3 m north
+- w1242495435: outline offset about 3 m north
+- w1242495432: outline offset about 3 m north
+- w1242495433: outline offset about 3 m north
+- w1086910292: shade sails, not a building
+- w1242495436: outline offset about 4 m east
+- w1242495438: outline offset about 3 m north
+- w1242495439: outline offset about 3 m north
+- w1242495440: outline offset about 3 m north
+- w1086910252: no building (parking bays)
+- w1082901640: outline offset about 5 m south-west, on a bare lot
+- w1082901668: outline offset about 3 m south-east of a curved glass roof
+- w1082901644: outline offset about 3 m north, trees over it
+- w1082901687: no building visible (vegetation)
+- w1083689763: outline offset about 3 m north
+- w176754623: outline offset about 4 m north
+- w1083689794: outline offset about 3 m north
+- w1083689784: outline offset about 3 m north
+- w1083689785: outline offset about 4 m north-west
+- w1086910393: yard with vehicles, no clear roof
+- w1083689826: outline offset about 3 m north
+- w1242495359: outline offset about 5 m north, over the gap between two roofs
+- w1082901584: outline offset about 3 m east
+- w1083438610: outline offset about 3 m north-west
+- w1083438611: outline offset about 4 m north-west, over the parking
+- w1242495361: outline offset about 3 m north
+- w1087158037: outline offset about 3 m north-west
+- w1087158076: outline much larger than the white roof (takes in a shade sail)
+- w1242495360: outline offset about 3 m north
+- w1087158113: outline offset about 3 m north
+- w805237690: outline offset about 3 m north
+- w805237684: outline offset about 3 m north
+- w1082005540: outline offset about 4 m north
+- w1083736589: outline offset about 3 m north-west
+- w1083736569: outline offset about 4 m north-west
+- w1083736636: outline offset about 4 m north-west, over the yard
+- w1083736575: outline offset about 3 m north-west of a small white shed
+- w1082005530: outline offset about 3 m north
+- w1086910274: outline offset about 3 m north-west
+- w1242495426: outline offset about 3 m north
+- w1082005536: outline offset about 3 m north-west
+- w1086910360: outline offset about 3 m south-west
+- w1242495430: outline offset about 3 m north
+- w1242495431: outline offset about 3 m north
+- w1242495434: outline offset about 4 m north
+- w1086910298: outline offset about 3 m north-east
+- w1086910359: outline offset about 3 m south-west, roof extends beyond
+- w1083736648: outline offset about 4 m north-west
+- w1083736652: outline takes in the yard to the west
+- w1086910344: empty lot, no building
+- w1086910355: only a small sheet shed, mostly inside
+- w1087140900: outline offset about 3 m north-east
+- w1087140904: outline offset about 3 m north
+- w1086910227: no building (yard under a tree)
+- w1086910231: outline offset about 3 m north-east
+- w1086910300: empty lot, no building
+- w1086910268: outline mostly over the garden beside the flat roof
+- w1086910305: empty lot with only a small shed
+- w1082901683: outline offset about 4 m south-east
+- w1083736649: building site, outline does not match any finished roof
+- w1083736653: outline offset about 4 m north, mostly on the parking
+- w1082901642: outline takes in a junk yard east of the roof
+- w1082901686: outline offset about 4 m south-east
+- w1086910249: building site, no roof
+- w1087174170: outline offset about 4 m north
+
+Totals after 2026-12-23: 1,907 read. Six added buildings (w9000000001, 041, 044, 047, 065, 068) still have no full imagery.
