@@ -1,0 +1,717 @@
+diff --git a/docs/requests.md b/docs/requests.md
+index f5cd800..ced6b12 100644
+--- a/docs/requests.md
++++ b/docs/requests.md
+@@ -11,8 +11,9 @@ The coder never edits data/. Each request has a priority and the milestone that
+ 10. **Roof extras seen on the aerial** (2026-12-22). `buildings[].roof_extras`: any of `"panels"`, `"solar_heater"`, `"pergola"`, `"roof_room"`. Written by `data/scripts/add_roof_extras.py` from `config/roof_eye.json`; run it after every tile rebuild. A tag adds the thing; a missing tag proves nothing (many readings skipped them), so flat homes keep their rule-made water heater. Only the kind is known: the game lays panels in rows on flat roofs and on the south-most slope of tiled ones.
+ 11. **Street details seen on the aerial** (2026-12-22). `marks[] {k: "bump"|"stop"|"island"|"bays", x, y, a, l, w, n?, o?, c?}`: middle, `a` degrees counter-clockwise from east, `l` metres along `a`, `w` across it; `n` bays in the row, `o` 1/-1 for a bump on a one-way road, `c` 1/2/3 where a tile border cuts the start, the end or both. Written by `data/scripts/add_street_marks.py` from `observed/street_marks.json`; run it after roads, sidewalks and buildings are final. For whoever owns `data/observed`: 16 of the 23 "stop lines" there are really the two lines of a speed bump, m13, m23 and m24 are not bumps, and m192, m199 and m204 are not stop lines. The step corrects this itself (`FIXES`).
+ 12. **Street markings at tile borders, and a few mirrored islands** (2026-12-22).
+-   - `crossings[]` and `marks[]` within 5 m of a tile border are only in their own tile, so the lines of the street in the next tile don't stop at them (10 places, e.g. zebras at 1023,164 and 589,-1). Wanted: the same records also in the neighbour, with `ghost: true`; the game would use them for lines only.
+-   - Traffic islands whose angle `a` looks mirrored (read with y pointing down): 786.5,194.4 (129 > 51), 791.4,204.6 (124 > 56), 859.5,1078.4 (157 > 23), 1041.2,185 (107 > 73); perhaps 911.9,169.4 (167 > 13).
++   - `crossings[]` and `marks[]` within 5 m of a tile border are only in their own tile, so the lines of the street in the next tile don't stop at them (10 places, e.g. zebras at 1023,164 and 589,-1). Wanted: the same records also in the neighbour, with `ghost: true`; the game uses them for lines only (ready since 2026-12-23: a ghost ends the lines and is not drawn).
++   - Traffic islands with a mirrored angle: done by edges (33d36e1).
++   - Open: HaMeyasdim near 896,178: the parking strip swaps sides between w1083211436 and w1591346559 and the road bends there, so the lines kink.
+    - No change needed: generated sidewalks and kerbs on the inner side of roundabouts (`gw<id>l`), kerbs through parking rows and islands, and sidewalk ends on the asphalt are left out by the game.
+ 
+ ## Done
+diff --git a/src/world/buildings/gardens.ts b/src/world/buildings/gardens.ts
+index e7c8db6..905b9d3 100644
+--- a/src/world/buildings/gardens.ts
++++ b/src/world/buildings/gardens.ts
+@@ -22,7 +22,7 @@ export interface GardenStyle {
+   hedge: Hedge; /** hedge behind a see-through fence */ behind: boolean;
+ }
+ /** Leaf colour, flower colour (or none) and how far from a clean clipped box it grows (1 = clipped). */
+-interface Hedge { leaf: RGB; flower?: RGB; wild: number }
++export interface Hedge { leaf: RGB; flower?: RGB; wild: number }
+ 
+ const HEDGES: [number, Hedge][] = [
+   [0.3, { leaf: rgb('#4c7434'), wild: 1 }], // ficus, privet
+@@ -58,7 +58,7 @@ const scale = (c: RGB, k: number): RGB => [c[0] * k, c[1] * k, c[2] * k];
+ const mix = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+ const h2 = (i: number, j: number) => { const s = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return s - Math.floor(s); };
+ /** Smooth noise 0..1 over the ground plan. */
+-function noise(x: number, y: number) {
++export function noise(x: number, y: number) {
+   const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g);
+   return (h2(i, j) * (1 - u) + h2(i + 1, j) * u) * (1 - v) + (h2(i, j + 1) * (1 - u) + h2(i + 1, j + 1) * u) * v;
+ }
+@@ -126,7 +126,7 @@ const PROFILE: [number, number, [number, number], number][] = [
+ const PROFILE_LOW = PROFILE.filter((_, i) => i !== 4).map((p): typeof p => (p[0] === 0.68 ? [0.9, 0.95, [0.6, 0.8], 1.05] : p));
+ 
+ /** A hedge as one leafy body with an uneven outline, plus loose twigs along its edges (cards). */
+-function hedge(s: BSoup, A: XY, B: XY, inw: XY, h: number, H: Hedge, hAt: Height, layer: number, fine: boolean) {
++export function hedge(s: BSoup, A: XY, B: XY, inw: XY, h: number, H: Hedge, hAt: Height, layer: number, fine: boolean) {
+   const l = len(A, B), half = 0.36 * (0.85 + 0.15 * H.wild), prof = fine ? PROFILE : PROFILE_LOW;
+   if (l < 0.6) return;
+   const n = Math.max(1, Math.round(l / (fine ? 0.8 : 3))), u: XY = [(B[0] - A[0]) / l, (B[1] - A[1]) / l];
+diff --git a/src/world/props.ts b/src/world/props.ts
+index fe4d17b..eebeaf1 100644
+--- a/src/world/props.ts
++++ b/src/world/props.ts
+@@ -34,7 +34,7 @@ type Height = (x: number, y: number) => number;
+ interface Light { x: number; y: number; h: number; arms: number; facing: number; kind: string; ring?: boolean; style?: string }
+ interface Junction { x: number; y: number; signal?: boolean; legs: { dir: XY; width: number; drive: boolean }[]; ring_zone?: boolean }
+ interface BusStop { x: number; y: number; facing: number; shelter?: boolean; bench?: boolean; ring_zone?: boolean }
+-interface Crossing { x: number; y: number; ang: number; road_w: number; kind: string }
++interface Crossing { x: number; y: number; ang: number; road_w: number; kind: string; ghost?: boolean }
+ 
+ /** Three.js yaw that turns a model's front (+Z) to face data-frame direction (dx, dy). */
+ export const yawFor = (dx: number, dy: number) => Math.atan2(dx, -dy);
+@@ -61,7 +61,7 @@ export function propList(t: TileData & { lights?: Light[]; junctions?: Junction[
+     }
+   }
+   for (const c of t.crossings ?? []) {
+-    if (c.kind !== 'signal') continue;
++    if (c.kind !== 'signal' || c.ghost) continue;
+     const [ux, uy] = deg(c.ang), vx = -uy, vy = ux, off = c.road_w / 2 + 0.6;
+     put('ped_light', c.x + vx * off, c.y + vy * off, -vx, -vy, 2.8);
+     put('ped_light', c.x - vx * off, c.y - vy * off, vx, vy, 2.8);
+diff --git a/src/world/streets/islands.test.ts b/src/world/streets/islands.test.ts
+new file mode 100644
+index 0000000..81be622
+--- /dev/null
++++ b/src/world/streets/islands.test.ts
+@@ -0,0 +1,69 @@
++import assert from 'node:assert/strict';
++import { readFileSync, readdirSync } from 'node:fs';
++import { test } from 'node:test';
++import { BSoup } from '../buildings/bsoup.ts';
++import { CARD_STRIDE } from '../buildings/gardens.ts';
++import { terrainFn } from '../mesher.ts';
++import { propList } from '../props.ts';
++import type { TileData } from '../types.ts';
++import { type Around, SEE, islandPieces, plantIslands, planted, ringTiles } from './islands.ts';
++import { type OnRoad, type Strip, blocks, onStrip, stripOf } from './lines.ts';
++import { surfaces } from './surfaces.ts';
++
++const dir = new URL('../../../data/chunks/', import.meta.url);
++const tiles = readdirSync(dir).filter((x) => /^c_/.test(x)).map((f) => [f, JSON.parse(readFileSync(new URL(f, dir), 'utf8'))] as [string, TileData & OnRoad]);
++const L = () => 1;
++const at = new Map(tiles.map(([, t]) => [`${t.ix},${t.iy}`, t]));
++const around = (t: TileData): Around => { const near = ringTiles(t).map(([x, y]) => at.get(`${t.ix + x},${t.iy + y}`)).filter((q) => q != null); return { near, hAt: (x, y) => terrainFn(at.get(`${Math.floor(x / 256)},${Math.floor(y / 256)}`) ?? t)(x, y) }; };
++
++test('whole town: plants on islands stay below a driver\'s eyes, off the asphalt, and every roundabout has some', () => {
++  const rings = new Set<string>(), green = new Set<string>(); let most = 0;
++  for (const [f, t] of tiles) {
++    const a = around(t), pieces = islandPieces(t, a.near), h = a.hAt;
++    if (!pieces.length && !(t.marks ?? []).some(planted)) continue;
++    for (const p of pieces) rings.add(p.c.map(Math.round).join());
++    const s = new BSoup(); plantIslands(s, t, a, L, false);
++    most = Math.max(most, s.pos.length / 9);
++    const roads: Strip[] = t.roads.filter((r) => (r as { roundabout_c?: unknown }).roundabout_c).map((r) => stripOf(r, 0, 0));
++    const see = (x: number, y: number, z: number, what: string) => {
++      const up = z - h(x, y); assert.ok(up < SEE + 0.08 && up > -0.3, `${f}: ${what} ${up.toFixed(2)} m high at ${x.toFixed(1)}, ${y.toFixed(1)}`);
++      assert.ok(!roads.some((r) => onStrip(r, x, y, -0.05)), `${f}: ${what} on the road at ${x.toFixed(1)}, ${y.toFixed(1)}`);
++      for (const p of pieces) if (Math.hypot(x - p.c[0], y - p.c[1]) < p.R) green.add(p.c.map(Math.round).join());
++    };
++    for (let i = 0; i < s.pos.length; i += 3) see(s.pos[i], -s.pos[i + 2], s.pos[i + 1], 'plant');
++    for (let i = 0; i < s.twigs.length; i += CARD_STRIDE) see(s.twigs[i] + s.twigs[i + 6], -(s.twigs[i + 2] + s.twigs[i + 8]), s.twigs[i + 1] + s.twigs[i + 7], 'twig');
++  }
++  assert.ok(rings.size >= 30, `${rings.size} roundabouts`);
++  assert.deepEqual([...rings].filter((c) => !green.has(c)), []);
++  assert.ok(most < 2600, `${most} triangles in one tile`);
++});
++
++test('roundabout on a tile border: one tile lays the whole island, on the ground of all of them', () => {
++  const laid = new Map<string, number>(); let split = 0;
++  for (const [f, t] of tiles) {
++    const a = around(t); if (!a.near.length) continue;
++    split++;
++    const { pos, index } = surfaces({ ...t, areas: [], sidewalks: [], crossings: [], marks: [] } as TileData, terrainFn(t), undefined, undefined, undefined, a).surf;
++    for (const c of new Map(islandPieces(t, a.near).map((p) => [p.c.join(), p])).values()) {
++      const R = Math.min(...islandPieces(t, a.near).filter((p) => p.c.join() === c.c.join()).flatMap((p) => p.bed.map((q) => Math.hypot(q[0] - p.c[0], q[1] - p.c[1])))), k0 = c.c.map(Math.round).join();
++      laid.set(k0, (laid.get(k0) ?? 0) + 1);
++      for (let q = 0.1; q < 6.2; q += 0.37) for (const k of [0.15, 0.5, 0.85]) {
++        const x = c.c[0] + Math.cos(q) * R * k, y = c.c[1] + Math.sin(q) * R * k; let h = NaN;
++        for (let i = 0; i < index.length && Number.isNaN(h); i += 3) {
++          const [p, v, r] = [0, 1, 2].map((j) => [pos[index[i + j] * 3] - x, -pos[index[i + j] * 3 + 2] - y, pos[index[i + j] * 3 + 1]]), s = [v[0] * r[1] - v[1] * r[0], r[0] * p[1] - r[1] * p[0], p[0] * v[1] - p[1] * v[0]], d = s[0] + s[1] + s[2];
++          if (Math.abs(d) > 1e-6 && s.every((w) => w / d > -1e-6)) h = (s[0] * p[2] + s[1] * v[2] + s[2] * r[2]) / d;
++        }
++        const up = h - a.hAt(x, y); assert.ok(up > 0.02 && up < 0.8, `${f}: ground ${up.toFixed(2)} m up at ${x.toFixed(1)}, ${y.toFixed(1)}`);
++      }
++    }
++  }
++  assert.ok(split > 8, `${split} tiles`); assert.deepEqual([...laid].filter(([, n]) => n !== 1), []);
++});
++
++test('ghost copies of the next tile\'s zebras and islands end the lines but are not drawn', () => {
++  const flat = () => 0, base = { v: 1, ix: 0, iy: 0, bounds: [0, 0, 256, 256], buildings: [], areas: [], pois: [], sidewalks: [], roads: [], terrain: { n: 33, cm: new Array(33 * 33).fill(0) } } as unknown as TileData;
++  const t = (ghost: boolean) => ({ ...base, crossings: [{ x: 50, y: 50, ang: 0, road_w: 7, kind: 'signal', ghost }], marks: [{ k: 'island', x: 80, y: 80, a: 0, l: 6, w: 2, ghost }] }) as TileData & OnRoad;
++  assert.ok(surfaces(t(false), flat).surf.pos.length > 0); assert.equal(surfaces(t(true), flat).surf.pos.length, 0);
++  assert.ok(propList(t(false), flat).length > 0); assert.equal(propList(t(true), flat).length, 0);
++  assert.equal(blocks(t(true), []).length, 2);
++});
+diff --git a/src/world/streets/islands.ts b/src/world/streets/islands.ts
+new file mode 100644
+index 0000000..ed80d25
+--- /dev/null
++++ b/src/world/streets/islands.ts
+@@ -0,0 +1,293 @@
++// What grows on roundabouts and planted medians. The ones the 2026 aerial shows are laid out as seen there (LOOKS),
++// the others by rule from their size. The ground (rim, raised bed, mounds) goes into the surfaces mesh, which one walks
++// on; shrubs, stones and low walls go into the near-player detail mesh, which doesn't collide, their loose leaves and
++// flowers with the hedge twigs. Everything stays under SEE above the street, so drivers see across. Pure.
++import { rgb, rng } from '../geom.ts';
++import { CAR_ROADS } from '../mesher.ts';
++import type { Road, StreetMark, TileData, XY } from '../types.ts';
++import type { BSoup, Paint, RGB, V3 } from '../buildings/bsoup.ts';
++import { CARD, type Hedge, hedge, noise } from '../buildings/gardens.ts';
++import { join, stripOf } from './lines.ts';
++import { type Out, normals, resample } from './surfaces.ts';
++
++type Height = (x: number, y: number) => number;
++type Lay = (k: string) => number;
++/** Nothing planted here is higher than this above the street (m): a car driver's eyes are at 1.1 m. */
++export const SEE = 0.95;
++/** Height of the stones and the paved rim, and of the bed in the middle (m). */
++export const RIM_H = 0.18, BED_H = 0.44;
++
++/** Red paving stones on islands. */
++export const BRICK: RGB = [1.2, 0.74, 0.62];
++
++type Mat = 'soil' | 'gravel' | 'lawn' | 'brick' | 'cover' | 'dry';
++const MATS: Record<Mat, [RGB, string]> = {
++  soil: [[1.15, 0.97, 0.88], 'soil'], gravel: [[0.66, 0.6, 0.5], 'gravel'], lawn: [[1.05, 0.85, 1.5], 'grass'],
++  brick: [BRICK, 'paving_behaton'], cover: [rgb('#71803f'), 'hedge'], dry: [[1.05, 0.88, 0.66], 'dry_grass'],
++};
++const PLANTS = {
++  round: { leaf: rgb('#4f7038'), wild: 1.1 }, golden: { leaf: rgb('#858c44'), wild: 1.3 }, grey: { leaf: rgb('#77855f'), wild: 1.5 },
++  lantana: { leaf: rgb('#5f7f3c'), flower: rgb('#d9a32e'), wild: 1.6 }, rose: { leaf: rgb('#567a3a'), flower: rgb('#b8406f'), wild: 1.6 },
++  lavender: { leaf: rgb('#6f8060'), flower: rgb('#8a76b8'), wild: 1.8 }, tuft: { leaf: rgb('#a08a4e'), wild: 2.2 },
++} satisfies Record<string, Hedge>;
++type Plant = keyof typeof PLANTS;
++
++/** x, y from the middle, radius, height, plant. */
++type Shrub = [number, number, number, number, Plant];
++/** Raised bed between two radii, from angle a - h to a + h (degrees); `lens`: its inner edge bows to the outer one at the ends. */
++interface Mound { a: number; h: number; r0: number; r1: number; mat: Mat; lens?: boolean }
++/** Low dry-stone edge: radius, from and to (degrees), and its own middle. */
++interface Wall { r: number; a0: number; a1: number; at?: XY }
++export interface Look {
++  base: Mat; /** other ground in the middle, out to this share of the radius */ inner?: [number, Mat];
++  /** paved ring inside the stones (m) */ rim?: number; flat?: boolean;
++  mounds?: Mound[]; shrubs?: Shrub[]; rocks?: [number, number, number][]; walls?: Wall[]; /** paved strips outwards: angle, from, to, width */ paths?: [number, number, number, number][];
++}
++
++/** n plants round the middle at radius r, the first at `from` degrees. */
++const round = (n: number, r: number, size: number, h: number, p: Plant[], from = 0): Shrub[] => Array.from({ length: n }, (_, i) => { const a = ((from + (i * 360) / n) * Math.PI) / 180; return [r * Math.cos(a), r * Math.sin(a), size * (0.88 + 0.24 * ((i * 0.618) % 1)), h, p[i % p.length]]; });
++const cross = (mat: Mat, r0: number, r1: number, h: number, from = 0): Mound[] => [0, 90, 180, 270].map((a) => ({ a: a + from, h, r0, r1, mat }));
++
++/** Roundabouts on the aerial, by their middle. */
++const LOOKS: [number, number, Look][] = [
++  [-18, -152, { base: 'brick', flat: true, rim: 1.9, mounds: [0, 90, 180, 270].map((a) => ({ a, h: 41, r0: 3.9, r1: 7.2, mat: 'soil', lens: true })), walls: [{ r: 2.6, a0: 0, a1: 360 }],
++    shrubs: [[0, 0, 1.9, 0.6, 'round'], ...round(4, 5.6, 0.55, 0.32, ['tuft'])] }],
++  [-22, -352, { base: 'lawn', inner: [0.245, 'soil'], rim: 1.2,
++    walls: [{ r: 6.7, a0: 0, a1: 360, at: [0, -1.4] }, { r: 12.2, a0: 95, a1: 318, at: [0, -1.4] }, { r: 15.6, a0: -40, a1: 165, at: [0, -1.4] }, { r: 21.5, a0: -38, a1: 92, at: [0, -1.4] }, { r: 22.5, a0: 205, a1: 318, at: [0, -1.4] }],
++    mounds: [{ a: 26, h: 62, r0: 15.4, r1: 20, mat: 'soil' }, { a: 262, h: 48, r0: 7.6, r1: 11.4, mat: 'soil' }],
++    shrubs: [...round(16, 17.8, 0.6, 0.34, ['tuft', 'lavender', 'tuft'], -30).slice(0, 6), ...round(9, 9.6, 0.55, 0.3, ['tuft', 'grey'], 215).slice(0, 3), [-3.4, -3.8, 0.9, 0.45, 'round'], [0.4, -5, 0.8, 0.42, 'grey'], [3.6, -4, 0.8, 0.42, 'lantana'], [9.4, 5.2, 1.5, 0.5, 'grey'], [-17.5, 7, 2, 0.5, 'round'], [-18.4, 3.4, 1.7, 0.5, 'grey'], [-18.5, -4, 1.9, 0.5, 'round'], [-7.6, -15.4, 1.3, 0.45, 'grey'], [0, -17.6, 1.2, 0.4, 'lantana'], [9.4, -16, 1.4, 0.45, 'grey'], [-7, 16.6, 1.1, 0.45, 'rose']],
++    rocks: [[-8, 14.8, 0.5], [-6.4, 14.9, 0.4], [2.4, -18.4, 0.45], [-1.8, -18.6, 0.4], [8, -17.2, 0.45], [2, 0.5, 0.4], [-2, -6, 0.45], [2.4, -6.4, 0.35]] }],
++  [-191, 429, { base: 'gravel', inner: [0.66, 'soil'], shrubs: [[0.1, 0, 1.35, 0.5, 'grey'], [-1, 1, 0.6, 0.34, 'lantana'], [0.9, -1.1, 0.6, 0.34, 'lantana']], walls: [{ r: 2.35, a0: 0, a1: 360 }] }],
++  [226, -194, { base: 'gravel', rim: 1.4, mounds: [{ a: 88, h: 34, r0: 2, r1: 4.9, mat: 'cover' }, { a: 188, h: 33, r0: 1.9, r1: 4.9, mat: 'cover' }, { a: 275, h: 33, r0: 2, r1: 4.9, mat: 'cover' }, { a: 8, h: 33, r0: 1.7, r1: 4.9, mat: 'cover' }],
++    shrubs: [...round(4, 3.7, 0.8, 0.26, ['lantana', 'round', 'golden', 'round'], 8), ...round(4, 3.9, 0.6, 0.24, ['golden', 'lantana'], 24), [0, 0.2, 1, 0.45, 'round']], rocks: [[1.5, -1.4, 0.35], [-1.4, -1.5, 0.3], [-1.5, 1.3, 0.35]] }],
++  [154, -367, { base: 'gravel', rim: 1.4, shrubs: [...[4.4, 3.4, 2.4, 1.4].map((y): Shrub => [-1.6, y, 0.62, 0.42, 'golden']), ...[-4.6, -3.6, -2.6].map((x): Shrub => [x, 0.4, 0.62, 0.42, 'golden']), ...[-4.4, -3.4, -2.4, -1.4].map((x): Shrub => [x, -1.7, 0.6, 0.4, 'round']), [1, -2.7, 0.8, 0.45, 'grey'], [2.8, 2.4, 0.8, 0.45, 'lantana'], [3.8, 0.6, 0.7, 0.42, 'round']],
++    rocks: [[0.4, 0.3, 0.6], [1.2, 0.7, 0.45], [0.7, -0.6, 0.4], [3.2, -2.2, 0.4]] }],
++  [62, 208, { base: 'lawn', inner: [0.61, 'dry'], rim: 1.2, walls: [{ r: 18.4, a0: -128, a1: 58 }, { r: 18.4, a0: 120, a1: 165 }],
++    paths: [28, 3, -14, -34, -54, -76, -98, -120, -138, 152].map((a): [number, number, number, number] => [a, 18.8, 28.6, 0.75]),
++    shrubs: [...round(30, 14.4, 1.05, 0.5, ['tuft', 'grey', 'tuft', 'golden'], 176).slice(0, 12), ...round(24, 16.6, 0.9, 0.45, ['tuft', 'golden', 'grey'], 170).slice(0, 10)] }],
++  [137, 359, { base: 'soil', shrubs: [...round(9, 4.9, 0.6, 0.32, ['tuft']), ...round(6, 2.9, 0.62, 0.34, ['tuft', 'tuft', 'lantana'], 20)] }],
++  [438, 225, { base: 'soil', rim: 1.4, shrubs: [...round(11, 3.6, 0.95, 0.46, ['round', 'golden', 'round', 'rose']), ...round(6, 1.9, 0.9, 0.48, ['round', 'grey'], 25)] }],
++  [591, -15, { base: 'brick', inner: [0.72, 'soil'], shrubs: [[1.6, 1, 1.1, 0.46, 'grey'], [-0.2, -2, 0.8, 0.4, 'lantana'], [-2.6, -0.8, 0.8, 0.4, 'grey'], [1.8, -1.2, 0.7, 0.36, 'rose'], [0.4, 2.7, 0.8, 0.4, 'round']], rocks: [[-0.6, -3.1, 0.4], [0.3, -3.3, 0.35], [-2.8, 1.6, 0.35]] }],
++  [571, -425, { base: 'soil', rim: 1.4, mounds: [{ a: 175, h: 38, r0: 3.4, r1: 6.5, mat: 'gravel' }],
++    shrubs: [...round(8, 5.6, 1.15, 0.48, ['round', 'grey', 'golden', 'round'], -95).slice(0, 6), [-4.2, 1.2, 1.1, 0.46, 'golden'], [1.6, 1.8, 0.9, 0.42, 'lantana'], [-0.8, 3.4, 1.1, 0.46, 'round'], [0.4, -2.6, 0.9, 0.42, 'rose'], [-2.4, -2.2, 0.9, 0.42, 'grey']], rocks: [[-3.6, -0.6, 0.45], [-4.8, -1.6, 0.4], [2.6, -0.4, 0.4]] }],
++  [554, 179, { base: 'soil', inner: [0.56, 'gravel'], rim: 1.2, shrubs: [[-2.7, 3.7, 1.35, 0.5, 'round'], [1.4, 4.4, 1.35, 0.5, 'round'], [4.7, 0.3, 1.3, 0.5, 'round'], [2.2, -4.1, 1.4, 0.5, 'round'], [-1.9, -4.2, 1.35, 0.5, 'round'], [-4.6, -0.4, 1.4, 0.5, 'round'], ...round(6, 5.5, 0.5, 0.3, ['tuft', 'lavender'], 62)], rocks: [[0, 0.2, 0.5], [0.7, -0.2, 0.35]] }],
++  [784, -514, { base: 'soil', shrubs: [[0.2, 0, 1.6, 0.5, 'golden'], [-1.4, 1, 0.7, 0.36, 'round'], [1.1, -1.3, 0.7, 0.36, 'lantana']] }],
++  [938, -606, { base: 'soil', rim: 1.3, shrubs: [...round(7, 3.4, 1, 0.46, ['golden', 'round', 'grey']), [0.6, 5.6, 0.95, 0.46, 'round'], [-2.4, 6.4, 0.95, 0.46, 'round'], [-1.4, 4.2, 1, 0.46, 'golden'], ...round(5, 5.6, 0.7, 0.36, ['grey', 'lantana'], 210).slice(0, 3)] }],
++  [1050, 1472, { base: 'gravel', rim: 0.01, inner: [0.3, 'soil'], mounds: [{ a: 95, h: 60, r0: 1.4, r1: 3.6, mat: 'soil' }], shrubs: [[0, 0.1, 1.1, 0.46, 'grey'], [-1.6, -2.4, 0.95, 0.44, 'round'], [0.1, -2.7, 0.9, 0.42, 'round'], [1.6, 0.9, 1, 0.44, 'round'], [-1.4, 2, 0.7, 0.34, 'tuft'], [0.6, 2.6, 0.7, 0.34, 'lantana']], rocks: [[-2.6, 0.3, 0.35], [2.6, -1.4, 0.35]] }],
++  [610, 1241, { base: 'soil', rim: 1.2, mounds: [{ a: -28, h: 46, r0: 1.3, r1: 5, mat: 'lawn' }], shrubs: [...round(13, 4.6, 0.58, 0.34, ['round', 'tuft', 'golden'], 30).slice(0, 9), ...round(9, 3, 0.55, 0.32, ['tuft', 'round'], 38).slice(0, 7), [-1, 0.6, 0.6, 0.34, 'round'], [0.6, 1.2, 0.55, 0.32, 'tuft'], [-0.6, -1.2, 0.55, 0.32, 'tuft']] }],
++  [1421, -777, { base: 'lawn', rim: 1.2, mounds: [{ a: 180, h: 30, r0: 4.6, r1: 6.4, mat: 'gravel' }, { a: 0, h: 26, r0: 5.2, r1: 6.5, mat: 'gravel' }], shrubs: [[-4, 3.6, 1.3, 0.48, 'golden'], [-5, 1.8, 0.9, 0.4, 'grey'], [4.2, 3.9, 1.5, 0.5, 'golden'], [5, 2.2, 1.1, 0.46, 'round'], [-0.4, -5, 1.7, 0.5, 'golden'], [1.4, -5, 1.1, 0.46, 'round'], [-5, -3, 0.8, 0.38, 'lantana']] }],
++];
++/** Medians and islands with plants on the aerial, by their middle; the other traffic islands there are paved. */
++const GREEN: XY[] = [[247, -387], [202, -381], [266, -389], [65, -361]];
++export const planted = (m: StreetMark) => m.k === 'island' && GREEN.some(([x, y]) => Math.hypot(m.x - x, m.y - y) < 2);
++
++/** A roundabout without an aerial: `R` is the radius of its bed. */
++function byRule(x: number, y: number, R: number, long: boolean): Look {
++  const r = rng(`island${Math.round(x / 4)},${Math.round(y / 4)}`), v = long ? 2 : Math.floor(r() * 3), mixed: Plant[][] = [['round', 'lantana', 'golden'], ['grey', 'rose', 'round'], ['golden', 'lavender', 'round']], P = mixed[Math.floor(r() * 3)];
++  const n = (d: number, gap: number) => Math.max(4, Math.round((2 * Math.PI * d) / gap)), rocks = (d: number, k: number) => Array.from({ length: k }, (): [number, number, number] => { const a = r() * 6.28, q = d * (0.4 + 0.6 * r()); return [q * Math.cos(a), q * Math.sin(a), 0.28 + 0.24 * r()]; });
++  if (R < 2.6) return { base: 'soil', shrubs: [[0, 0, R * 0.55, 0.42, P[0]]], rocks: rocks(R * 0.75, 3) };
++  if (R < 4.4) return { base: 'soil', shrubs: [[0, 0, 1.2, 0.5, P[0]], ...round(n(R * 0.68, 1.9), R * 0.68, 0.62, 0.34, [P[1], P[2]], r() * 90)], rocks: rocks(R * 0.8, 4) };
++  if (R > 8) return { base: 'lawn', inner: [0.52, 'soil'], walls: [{ r: R * 0.53, a0: 0, a1: 360 }], shrubs: [[0, 0, 1.4, 0.5, P[0]], ...round(n(R * 0.38, 2.4), R * 0.38, 0.95, 0.44, P, r() * 90), ...round(n(R * 0.2, 2.2), R * 0.2, 0.75, 0.36, [P[1]], r() * 90)], rocks: rocks(R * 0.45, 5) };
++  if (v === 0) return { base: 'soil', inner: [0.54, 'gravel'], shrubs: round(n(R * 0.76, 2.9), R * 0.76, 1.1, 0.48, P, r() * 60), rocks: rocks(R * 0.4, 5) };
++  if (v === 1) return { base: 'gravel', mounds: cross('cover', 1.7, R - 0.35, 33, r() * 90), shrubs: [[0, 0, 1, 0.46, P[0]], ...round(4, R * 0.62, 0.8, 0.26, [P[1], P[2]], 0)], rocks: rocks(1.6, 3) };
++  return { base: 'soil', shrubs: [...round(n(R * 0.74, 2.3), R * 0.74, 0.9, 0.44, P, r() * 60), ...round(n(R * 0.36, 2.4), R * 0.36, 0.85, 0.42, [P[2], P[0]], r() * 60)], rocks: rocks(R * 0.55, 6) };
++}
++
++export type RingRoad = Road & { roundabout_c?: [number, number, number] };
++/** The part of a roundabout's island inside one piece of its ring road. It follows the road as drawn (some are drops, not circles). */
++export interface Piece {
++  c: XY; look: Look; s: number[]; /** Points `d` metres from the middle of the road towards the island, k = share of the way on to its middle. */ line: (d: number, k?: number) => XY[];
++  /** Middle of the road to the stones, and to the bed. */ off: number; in: number; /** The bed's outline and its mean radius. */ bed: XY[]; R: number;
++  /** Laid out by rule: positions stretch with the shape. */ fit: boolean;
++}
++const own = (r: Road) => (r as RingRoad).roundabout_c;
++/** Tiles (steps east, north) that a roundabout of this one reaches into. */
++export function ringTiles(t: TileData): XY[] {
++  const out = new Map<string, XY>();
++  for (const r of t.roads) { const c = own(r); if (c) for (const i of [-1, 1]) for (const j of [-1, 1]) { const d: XY = [Math.floor((c[0] + i * c[2]) / 256) - t.ix, Math.floor((c[1] + j * c[2]) / 256) - t.iy]; if (d[0] || d[1]) out.set(d.join(), d); } }
++  return [...out.values()];
++}
++/** The tiles from ringTiles and the ground across all of them: a roundabout on a border is laid as a whole by one tile. */
++export interface Around { near: TileData[]; hAt: Height }
++/** The ring roads of the islands this tile lays, put together again where a tile border cut them. */
++function rings(t: TileData, near: TileData[]): Road[] {
++  const all = [t, ...near].sort((a, b) => a.ix - b.ix || a.iy - b.iy), out: Road[] = [];
++  const same = (r: Road, c: readonly number[]) => { const d = own(r); return !!d && Math.hypot(d[0] - c[0], d[1] - c[1]) < 1; };
++  const car = (r: Road) => CAR_ROADS.has(r.kind) && r.pts.length > 1, centres: [number, number, number][] = [];
++  for (const r of t.roads) { const c = own(r); if (c && car(r) && !centres.some((d) => same(r, d))) centres.push(c); }
++  for (const c of centres) {
++    if (all.find((q) => q.roads.some((r) => car(r) && same(r, c))) !== t) continue; // another tile lays it
++    const parts = all.flatMap((q) => q.roads.filter((r) => car(r) && same(r, c))).map((r) => ({ ...r, nodes: r.nodes ?? r.pts.map(() => null) }));
++    for (let i = 0; i < parts.length; i++) {
++      const a = parts[i]; if (a.nodes[a.nodes.length - 1] !== null) continue;
++      const end = a.pts[a.pts.length - 1], k = parts.findIndex((b, j) => j !== i && b.nodes[0] === null && b.w === a.w && Math.hypot(b.pts[0][0] - end[0], b.pts[0][1] - end[1]) < 0.5);
++      if (k < 0) continue;
++      parts[i] = { ...a, pts: [...a.pts, ...parts[k].pts.slice(1)], nodes: [...a.nodes, ...parts[k].nodes.slice(1)] }; parts.splice(k, 1); i = -1;
++    }
++    for (const q of parts) { // a cut close to a point of the road leaves a sliver whose direction means nothing
++      let last = q.pts[0];
++      const keep = q.pts.map((p, i) => { const ok = i === 0 || i === q.pts.length - 1 || Math.hypot(p[0] - last[0], p[1] - last[1]) > 0.3; if (ok) last = p; return ok; });
++      out.push({ ...q, pts: q.pts.filter((_, i) => keep[i]), nodes: q.nodes.filter((_, i) => keep[i]) });
++    }
++  }
++  return out;
++}
++export function islandPieces(t: TileData, near: TileData[] = []): Piece[] {
++  const strips = rings(t, near).map((r) => stripOf(r, 0, 0)), out: Piece[] = [];
++  if (strips.length) join(strips);
++  for (const s of strips) {
++    const c = (s.r as RingRoad).roundabout_c; if (!c) continue;
++    const P = resample(s.r.pts), N = normals(P), off = s.r.w / 2 + 0.02;
++    if (s.from) N[0] = [-s.from.dir[1], s.from.dir[0]]; if (s.to) N[N.length - 1] = [-s.to.dir[1], s.to.dir[0]];
++    const n = N.length - 1, e = P[n].p; // closed ring: the same stone at both ends
++    if (Math.hypot(P[0].p[0] - e[0], P[0].p[1] - e[1]) < 0.05) { const x = N[0][0] + N[n][0], y = N[0][1] + N[n][1], l = Math.hypot(x, y) || 1; N[0] = N[n] = [x / l, y / l]; }
++    if (P.some((q) => Math.hypot(q.p[0] - c[0], q.p[1] - c[1]) < off + 1.5)) continue;
++    const line = (d: number, k = 0) => P.map((q, i): XY => {
++      const e = N[i][0] * (c[0] - q.p[0]) + N[i][1] * (c[1] - q.p[1]) >= 0 ? d : -d, x = q.p[0] + N[i][0] * e, y = q.p[1] + N[i][1] * e;
++      return [x + (c[0] - x) * k, y + (c[1] - y) * k];
++    });
++    const seen = LOOKS.find((l) => Math.hypot(l[0] - c[0], l[1] - c[1]) < 4)?.[2], inner = c[2] - off - 0.2;
++    // Most of the bigger islands on the aerial have a paved rim, about 1.3 m wide.
++    const wide = line(off + 0.2).every((p) => Math.hypot(p[0] - c[0], p[1] - c[1]) > 4.5), rim = seen ? seen.rim ?? 0 : wide ? 1.3 : 0;
++    const bed = line(off + 0.2 + rim), far = bed.map((q) => Math.hypot(q[0] - c[0], q[1] - c[1])), look = seen ?? byRule(c[0], c[1], inner - rim, Math.max(...far) > 1.35 * Math.min(...far));
++    out.push({ c: [c[0], c[1]], look, s: P.map((q) => q.s), line, off, in: off + 0.2 + rim, bed, R: inner - rim, fit: !seen });
++  }
++  return out;
++}
++
++/** Height of the bed above the ground, e metres in from its edge and k of the way to the middle. */
++const rise = (l: Look, e: number, k: number) => (l.flat ? RIM_H : RIM_H + 0.14 * Math.min(1, e / 0.4) + (BED_H - RIM_H - 0.14) * k);
++/** Is the point (from the middle) in this piece's part of the bed, `clear` metres from its edge? Then the bed's height there. */
++function bedAt(p: Piece, x: number, y: number, clear: number): number | null {
++  if (Math.hypot(x, y) < 0.01) { x = 0.01; y = 0.003; }
++  for (let i = 0; i < p.bed.length - 1; i++) {
++    const ax = p.bed[i][0] - p.c[0], ay = p.bed[i][1] - p.c[1], bx = p.bed[i + 1][0] - p.c[0], by = p.bed[i + 1][1] - p.c[1], d = ax * by - ay * bx, sg = Math.sign(d);
++    const u = (x * by - y * bx) / d, v = (ax * y - ay * x) / d; // x, y = u a + v b
++    if (!sg || u < 0 || v <= 0) continue;
++    const R = Math.hypot(ax, ay), e = (1 - u - v) * R;
++    return e < clear ? null : rise(p.look, e, 1 - u - v);
++  }
++  return null;
++}
++/** Where something of the layout goes: by rule it stretches with the bed's shape. */
++function fitted(p: Piece, x: number, y: number): XY {
++  if (p.fit) for (let i = 0; i < p.bed.length - 1; i++) {
++    const ax = p.bed[i][0] - p.c[0], ay = p.bed[i][1] - p.c[1], bx = p.bed[i + 1][0] - p.c[0], by = p.bed[i + 1][1] - p.c[1], d = ax * by - ay * bx, u = (x * by - y * bx) / d, v = (ax * y - ay * x) / d;
++    if (d && u >= 0 && v > 0) { const r = Math.hypot(x, y), k = Math.min(1.6, r / (u + v) / p.R); return [x * k, y * k]; }
++  }
++  return [x, y];
++}
++const polar = (r: number, deg: number): XY => [r * Math.cos((deg * Math.PI) / 180), r * Math.sin((deg * Math.PI) / 180)];
++
++/** The bed inside the rim: raised soil, lawn, gravel or paving, and the mounds on it. */
++export function drawBed(o: Out, p: Piece, hAt: Height, L: Lay) {
++  const [cx, cy] = p.c, l = p.look, up = (a: V3, b: V3, d: V3, m: Mat) => { const [col, k] = MATS[m]; if ((b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0]) >= 0) o.tri(a, b, d, col, L(k)); else o.tri(a, d, b, col, L(k)); };
++  const cut = l.inner ? 1 - l.inner[0] : -1, n = Math.max(1, Math.ceil(p.R / 5)), ks = [0, l.flat ? 0 : Math.min(0.3, 0.4 / p.R)];
++  for (let i = 1; i < n; i++) ks.push(i / n);
++  if (cut > 0) ks.push(cut);
++  ks.sort((a, b) => a - b);
++  const st = ks.filter((k, i) => i === 0 || k - ks[i - 1] > 0.02 || k === cut);
++  const rows = st.map((k) => p.bed.map(([x, y]): V3 => { const X = x + (cx - x) * k, Y = y + (cy - y) * k; return [X, Y, hAt(X, Y) + rise(l, k * Math.hypot(x - cx, y - cy), k)]; }));
++  const mid: V3 = [cx, cy, hAt(cx, cy) + (l.flat ? RIM_H : BED_H)];
++  for (let j = 0; j < st.length; j++) {
++    const m = cut > 0 && st[j] >= cut - 1e-6 ? l.inner![1] : l.base, a = rows[j], b = rows[j + 1];
++    for (let i = 0; i < a.length - 1; i++) if (b) { up(a[i], a[i + 1], b[i + 1], m); up(a[i], b[i + 1], b[i], m); } else up(a[i], a[i + 1], mid, m);
++  }
++  const at = (r: number, deg: number, h: number): V3 | null => { const [x, y] = fitted(p, ...polar(r, deg)), z = bedAt(p, x, y, 0); return z == null ? null : [cx + x, cy + y, hAt(cx + x, cy + y) + z + h]; };
++  for (const m of l.mounds ?? []) {
++    const n = Math.max(4, Math.ceil((m.h * 2 * m.r1) / 57 / 1.8)); let was: (V3 | null)[] | null = null;
++    for (let i = 0; i <= n; i++) {
++      const u = (2 * i) / n - 1, a = m.a + u * m.h, r0 = m.lens ? m.r0 + (m.r1 - m.r0) * Math.abs(u) ** 1.8 : m.r0, w = m.r1 - r0, end = i === 0 || i === n, h = 0.13, e = Math.min(0.35, w * 0.3);
++      const now = [at(r0, a, -0.02), at(r0 + e, a, end ? -0.02 : h), at(m.r1 - e, a, end ? -0.02 : h), at(m.r1, a, -0.02)];
++      if (was) for (let k = 0; k < 3; k++) { const [q, r, s, v] = [was[k], now[k], now[k + 1], was[k + 1]]; if (q && r && s) up(q, r, s, m.mat); if (q && s && v) up(q, s, v, m.mat); }
++      was = now;
++    }
++  }
++  for (const [a, r0, r1, w] of l.paths ?? []) {
++    const n = Math.ceil((r1 - r0) / 3), da = (r: number) => ((w / 2 / r) * 180) / Math.PI;
++    for (let i = 0; i < n; i++) {
++      const ra = r0 + ((r1 - r0) * i) / n, rb = r0 + ((r1 - r0) * (i + 1)) / n, q = [at(ra, a - da(ra), 0.05), at(rb, a - da(rb), 0.05), at(rb, a + da(rb), 0.05), at(ra, a + da(ra), 0.05)];
++      if (q.every((v) => v)) { const [b, c, d, e] = q as V3[]; const P = (x: V3, y: V3, z: V3) => ((y[0] - x[0]) * (z[1] - x[1]) - (y[1] - x[1]) * (z[0] - x[0]) >= 0 ? o.tri(x, y, z, PALE, L('curb_concrete')) : o.tri(x, z, y, PALE, L('curb_concrete'))); P(b, c, d); P(b, d, e); }
++    }
++  }
++}
++const PALE: RGB = rgb('#cfc5ae'), STONE: RGB = rgb('#cdbfa8');
++
++/** Everything that stands on the islands of a tile (near-player detail pass). `fine`: High graphics. */
++export function plantIslands(s: BSoup, t: TileData, { near, hAt }: Around, L: Lay, fine: boolean) {
++  for (const p of islandPieces(t, near)) {
++    const [cx, cy] = p.c, l = p.look;
++    const low = (x: number, y: number, r: number) => Math.min(hAt(x - r, y), hAt(x + r, y), hAt(x, y - r), hAt(x, y + r)) * 0.7 + hAt(x, y) * 0.3; // sits in the slope
++    const onMound = (x: number, y: number) => (l.mounds ?? []).some((m) => { const r = Math.hypot(x, y), d = (((Math.atan2(y, x) * 180) / Math.PI - m.a + 540) % 360 + 360) % 360 - 180, u = Math.abs(d) / m.h; return u < 0.85 && r < m.r1 - 0.2 && r > (m.lens ? m.r0 + (m.r1 - m.r0) * u ** 1.8 : m.r0) + 0.2; });
++    for (const [x0, y0, r, h, k] of l.shrubs ?? []) {
++      const [x, y] = fitted(p, x0, y0);
++      const z = bedAt(p, x, y, Math.min(r * 0.8, 0.9)); if (z == null) continue;
++      const g = z + (onMound(x0, y0) ? 0.1 : 0);
++      shrub(s, cx + x, cy + y, low(cx + x, cy + y, r) + g, r, Math.min(h, SEE - g - 0.1), PLANTS[k], L('hedge'), fine);
++    }
++    for (const [x0, y0, r] of l.rocks ?? []) { const [x, y] = fitted(p, x0, y0); const z = bedAt(p, x, y, r); if (z != null) rock(s, cx + x, cy + y, hAt(cx + x, cy + y) + z, r, L('concrete')); }
++    for (const w of l.walls ?? []) wall(s, p, w, hAt, L('stone'), fine);
++  }
++  for (const m of t.marks ?? []) if (planted(m) && !m.ghost) {
++    // Low hedges along the median with gaps between them.
++    const a = (m.a * Math.PI) / 180, u: XY = [Math.cos(a), Math.sin(a)], r = rng(`median${m.x},${m.y}`), g: Height = (x, y) => hAt(x, y) + 0.12;
++    for (let d = -m.l / 2 + 0.8; d < m.l / 2 - 1.6; ) {
++      const e = Math.min(m.l / 2 - 0.8, d + 3 + 5 * r()), k: Plant = r() < 0.55 ? 'round' : r() < 0.5 ? 'golden' : 'lantana', at = (q: number): XY => [m.x + u[0] * q, m.y + u[1] * q];
++      hedge(s, at(d), at(e), [-u[1], u[0]], 0.5 + 0.1 * r(), PLANTS[k], g, L('hedge'), fine);
++      d = e + 0.5 + 1.2 * r();
++    }
++  }
++}
++
++/** A low round bush, wider than high, with loose leaves and flowers near the camera. */
++function shrub(s: BSoup, x: number, y: number, z: number, r: number, h: number, H: Hedge, layer: number, fine: boolean) {
++  const n = fine ? (r > 1 ? 11 : 8) : r > 1 ? 7 : 6, rows: [number, number, number][] = fine ? [[0.78, 0, 0.5], [1, 0.42, 0.8], [0.72, 0.86, 1.05]] : [[0.84, 0, 0.55], [0.92, 0.62, 0.95]];
++  type P = { p: V3; n: V3; c: RGB };
++  const tint = (px: number, py: number, k: number): RGB => {
++    const q = k * (0.8 + 0.4 * noise(px * 2.1, py * 2.1)), f = H.flower ? Math.max(0, Math.min(0.55, (noise(px * 2.3 + 9, py * 2.3) - 0.42) * 2)) * Math.max(0, k - 0.5) * 2 : 0;
++    return [0, 1, 2].map((i) => (H.leaf[i] * (1 - f) + (H.flower?.[i] ?? 0) * f) * q) as RGB;
++  };
++  const R = rows.map(([w, v, k]) => Array.from({ length: n }, (_, i): P => {
++    const a = (i / n) * Math.PI * 2, j = 1 + (noise(x * 3 + Math.cos(a) * 1.7 + v * 5, y * 3 + Math.sin(a) * 1.7) - 0.5) * 0.3 * H.wild, px = x + Math.cos(a) * r * w * j, py = y + Math.sin(a) * r * w * j, nz = 0.25 + v;
++    const l = Math.hypot(1, nz);
++    return { p: [px, py, z + (v ? h * v * (1 + (j - 1) * 0.6) : -0.08)], n: [Math.cos(a) / l, Math.sin(a) / l, nz / l], c: tint(px, py, k) };
++  }));
++  const top: P = { p: [x, y, z + h], n: [0, 0, 1], c: tint(x, y, 1.12) }, uv = (q: P): XY => [q.p[0] + q.p[2] * 0.6, q.p[1] + q.p[2] * 0.8];
++  const face = (a: P, b: P, c: P) => s.smooth(a.p, b.p, c.p, a.n, b.n, c.n, a.c, b.c, c.c, uv(a), uv(b), uv(c), layer);
++  for (let i = 0; i < n; i++) {
++    const j = (i + 1) % n;
++    for (let k = 0; k < R.length - 1; k++) { face(R[k][i], R[k][j], R[k + 1][j]); face(R[k][i], R[k + 1][j], R[k + 1][i]); }
++    face(R[R.length - 1][i], R[R.length - 1][j], top);
++  }
++  const q = rng(`shrub${x.toFixed(1)},${y.toFixed(1)}`), count = Math.round((fine ? 26 : 9) * r * (0.7 + 0.3 * H.wild));
++  for (let k = 0; k < count; k++) {
++    const a = q() * Math.PI * 2, v = q(), out = Math.sqrt(1 - v * v * 0.85), size = (0.1 + 0.06 * q()) * (0.8 + 0.2 * H.wild), c = Math.cos(a), d = Math.sin(a), lean = 0.9 * out;
++    const px = x + c * r * 0.9 * out, py = y + d * r * 0.9 * out, pz = Math.min(z + h * (0.25 + 0.72 * v) - size * 0.6, z + h - size * 1.3), tw = (q() - 0.5) * 1.4, e: XY = [-d * Math.cos(tw) + c * Math.sin(tw), c * Math.cos(tw) + d * Math.sin(tw)];
++    const fl = H.flower && q() < 0.45, kk = 0.85 + 0.45 * q(), col = (fl ? H.flower! : H.leaf).map((w) => w * kk) as RGB;
++    s.twigs.push(px, pz, -py, e[0] * size, (q() - 0.5) * size * 0.5, -e[1] * size, c * lean * size, size * 1.9, -d * lean * size, ...col, fl ? CARD.flower : CARD.leaf, q());
++  }
++}
++
++/** A field stone, half buried. */
++function rock(s: BSoup, x: number, y: number, z: number, r: number, layer: number) {
++  const q = rng(`rock${x.toFixed(1)},${y.toFixed(1)}`), n = 5, k = 0.8 + 0.3 * q(), p: Paint = { col: STONE.map((v) => v * k) as RGB, layer }, a0 = q() * 6, h = Math.min(0.42, r * 0.75);
++  const ring = (w: number, v: number) => Array.from({ length: n }, (_, i): V3 => { const a = a0 + (i / n) * Math.PI * 2, j = w * r * (0.8 + 0.35 * q()); return [x + Math.cos(a) * j, y + Math.sin(a) * j * 0.8, z + v]; }), lo = ring(1, -0.06), hi = ring(0.66, h);
++  for (let i = 0; i < n; i++) { const j = (i + 1) % n; s.quad(lo[i], lo[j], hi[j], hi[i], [i, 0], [i + 1, 0], [i + 1, h], [i, h], p); if (i > 1) s.flat(hi[0], hi[i - 1], hi[i], p); }
++}
++
++/** Low edge of pale field stones along an arc. */
++function wall(s: BSoup, p: Piece, w: Wall, hAt: Height, layer: number, fine: boolean) {
++  const [ox, oy] = w.at ?? [0, 0], n = Math.max(6, Math.ceil(((w.a1 - w.a0) * w.r) / 57 / (fine ? 1.1 : 2))), q = rng(`wall${w.r},${p.c[0]}`);
++  const st = Array.from({ length: n + 1 }, (_, i) => {
++    const a = w.a0 + ((w.a1 - w.a0) * i) / n, h = 0.24 + 0.1 * q(), j = (q() - 0.5) * 0.1;
++    return [-0.2, 0.2].map((d) => { const [x, y] = polar(w.r + d + j, a), z = bedAt(p, x + ox, y + oy, 0); return z == null ? null : { x: p.c[0] + x + ox, y: p.c[1] + y + oy, g: hAt(p.c[0] + x + ox, p.c[1] + y + oy) + z, h }; });
++  });
++  if (w.a1 - w.a0 === 360) st[n] = st[0];
++  for (let i = 0; i < n; i++) {
++    const [a, b] = st[i], [d, c] = st[i + 1]; if (!a || !b || !c || !d) continue;
++    const k = 0.82 + 0.3 * q(), P: Paint = { col: STONE.map((v) => v * k) as RGB, layer }, T = (v: { x: number; y: number; g: number; h: number }): V3 => [v.x, v.y, v.g + v.h], F = (v: { x: number; y: number; g: number }): V3 => [v.x, v.y, v.g - 0.05];
++    const u0 = i * (fine ? 1.1 : 2), u1 = u0 + (fine ? 1.1 : 2);
++    s.quad(F(b), F(c), T(c), T(b), [u0, 0], [u1, 0], [u1, 0.3], [u0, 0.3], P); s.quad(F(d), F(a), T(a), T(d), [u1, 0], [u0, 0], [u0, 0.3], [u1, 0.3], P);
++    s.flat(T(a), T(b), T(c), P); s.flat(T(a), T(c), T(d), P);
++  }
++}
+diff --git a/src/world/streets/lines.test.ts b/src/world/streets/lines.test.ts
+index 4ee9195..3a8c99a 100644
+--- a/src/world/streets/lines.test.ts
++++ b/src/world/streets/lines.test.ts
+@@ -98,7 +98,7 @@ test('roundabout island: follows its ring, on the slope of the ground, and stays
+   let hi = 0;
+   for (let i = 0; i < s.pos.length; i += 3) {
+     const x = s.pos[i], y = -s.pos[i + 2], h = s.pos[i + 1] - slope(x, y);
+-    assert.ok(h > -0.2 && h < 0.25, `${h}`); if (h > 0.1) hi = Math.max(hi, Math.hypot((x - 100) / (14 - 3.4), (y - 100) / (20 - 3.4)));
++    assert.ok(h > -0.2 && h < 0.62, `${h}`); if (h > 0.1) hi = Math.max(hi, Math.hypot((x - 100) / (14 - 3.4), (y - 100) / (20 - 3.4)));
+   }
+   assert.ok(hi > 0.9 && hi < 1.03, `${hi}`);
+ });
+diff --git a/src/world/streets/lines.ts b/src/world/streets/lines.ts
+index 972ae2d..d0aeb09 100644
+--- a/src/world/streets/lines.ts
++++ b/src/world/streets/lines.ts
+@@ -4,7 +4,7 @@
+ import type { Road, StreetMark, XY } from '../types.ts';
+ import { islandHalf } from './marks.ts';
+ 
+-export interface Crossing { x: number; y: number; ang: number; road_w: number; kind: string }
++export interface Crossing { x: number; y: number; ang: number; road_w: number; kind: string; /** copy of the next tile's: not drawn, only ends the lines */ ghost?: boolean }
+ /** What lies on the streets of a tile: lines stop at it. */
+ export interface OnRoad { crossings?: Crossing[]; marks?: StreetMark[] }
+ /** A road with its asphalt: metres from the centre line to the left and right edge. */
+diff --git a/src/world/streets/marks.ts b/src/world/streets/marks.ts
+index 58cf38f..70a24f7 100644
+--- a/src/world/streets/marks.ts
++++ b/src/world/streets/marks.ts
+@@ -4,6 +4,7 @@
+ import type { StreetMark, XY } from '../types.ts';
+ import { type Kerb, PAINT_LAYER, along, kerbLayer } from './kerbs.ts';
+ import { type Span, spans } from './lines.ts';
++import { BRICK, planted } from './islands.ts';
+ import { type Out, type V3, stone } from './surfaces.ts';
+ 
+ type RGB = [number, number, number];
+@@ -15,13 +16,12 @@ export const BUMP_H = 0.09, BUMP_RAMP = 1.25;
+ // ASPHALT: brings the asphalt texture down to the roads' tone, as under the zebras (material.ts).
+ const LINE = 0.4, KERB_W = 0.22, ISLAND_H = 0.15;
+ const WHITE: RGB = [0.8, 0.8, 0.77], ASPHALT: RGB = [0.34, 0.34, 0.36];
+-/** Red paving stones on islands. */
+-export const BRICK: RGB = [0.95, 0.72, 0.62];
+ 
+ type Standing = { k: Kerb; keep: Span[]; len: number }[];
+ /** `top(x, y)`: the asphalt, or the ground beside it. */
+ export function drawMarks(o: Out, marks: StreetMark[], top: (x: number, y: number) => number, L: (k: string) => number, kerbs: Standing = []) {
+   for (const m of marks) {
++    if (m.ghost) continue; // drawn by the next tile
+     const a = (m.a * Math.PI) / 180, u: XY = [Math.cos(a), Math.sin(a)], v: XY = [-u[1], u[0]];
+     /** Point at (along, across) from the mark's middle, h above the asphalt. */
+     const P = (s: number, t: number, h: number): V3 => { const x = m.x + u[0] * s + v[0] * t, y = m.y + u[1] * s + v[1] * t; return [x, y, top(x, y) + h]; };
+@@ -88,10 +88,10 @@ export function islandHalf(m: StreetMark, s: number): number {
+   return d >= r ? hw : Math.sqrt(Math.max(0, r * r - (r - d) * (r - d))) * (hw / r);
+ }
+ 
+-/** Raised island: paving in the middle, kerb stones painted light and dark in turn round it. */
++/** Raised island: paving (or soil, with plants: islands.ts) in the middle, kerb stones painted light and dark in turn round it. */
+ function island(o: Out, m: StreetMark, P: (s: number, t: number, h: number) => V3, L: (k: string) => number) {
+   const hl = m.l / 2, n = Math.max(4, Math.ceil(m.l)), st: number[] = [];
+-  const cut = m.c ?? 0, r = Math.min(m.w / 2, hl);
++  const cut = m.c ?? 0, r = Math.min(m.w / 2, hl), [col, top]: [RGB, string] = planted(m) ? [[1.15, 0.97, 0.88], 'soil'] : [BRICK, 'paving_behaton'];
+   for (let i = 0; i <= n; i++) st.push(-hl + (m.l * i) / n);
+   for (const e of [-1, 1]) if (!(cut & (e < 0 ? 1 : 2))) st.push(e * (hl - r * 0.05), e * (hl - r * 0.3)); // rounder ends
+   st.sort((a, b) => a - b);
+@@ -99,7 +99,7 @@ function island(o: Out, m: StreetMark, P: (s: number, t: number, h: number) => V
+   for (let i = 0; i < st.length - 1; i++) {
+     const [s0, s1] = [st[i], st[i + 1]], w0 = islandHalf(m, s0), w1 = islandHalf(m, s1), i0 = Math.max(0, w0 - KERB_W), i1 = Math.max(0, w1 - KERB_W);
+     if (s1 - s0 < 1e-3) continue;
+-    if (i0 + i1 > 0) { const a = P(s0, -i0, ISLAND_H), b = P(s1, -i1, ISLAND_H), c = P(s1, i1, ISLAND_H), d = P(s0, i0, ISLAND_H); up(a, b, c, BRICK, L('paving_behaton')); up(a, c, d, BRICK, L('paving_behaton')); }
++    if (i0 + i1 > 0) { const a = P(s0, -i0, ISLAND_H), b = P(s1, -i1, ISLAND_H), c = P(s1, i1, ISLAND_H), d = P(s0, i0, ISLAND_H); up(a, b, c, col, L(top)); up(a, c, d, col, L(top)); }
+     o.low = true;
+     for (const e of [-1, 1]) {
+       const a = P(s0, e * w0, ISLAND_H + 0.01), b = P(s1, e * w1, ISLAND_H + 0.01), c = P(s1, e * i1, ISLAND_H + 0.01), d = P(s0, e * i0, ISLAND_H + 0.01), a0 = P(s0, e * w0, -0.1), b0 = P(s1, e * w1, -0.1);
+diff --git a/src/world/streets/surfaces.ts b/src/world/streets/surfaces.ts
+index 0ec510f..319cadf 100644
+--- a/src/world/streets/surfaces.ts
++++ b/src/world/streets/surfaces.ts
+@@ -9,9 +9,10 @@ import { CAR_ROADS } from '../mesher.ts';
+ import type { Layers } from '../buildings/generate.ts';
+ import { DEFAULT_LAYERS } from '../buildings/generate.ts';
+ import { type Kerb, type KerbPaint, PAINT_LAYER, behind, kerbLayer, kerbPaint, standing } from './kerbs.ts';
+-import { type Span, type Strip, join, onStrip, spans, stripOf } from './lines.ts';
++import { type Span, type Strip, onStrip, spans, stripOf } from './lines.ts';
+ import { parkingOf } from './roads.ts';
+-import { BRICK, type RoadTop, drawMarks, sheet } from './marks.ts';
++import { type Around, BRICK, RIM_H, drawBed, islandPieces } from './islands.ts';
++import { type RoadTop, drawMarks, sheet } from './marks.ts';
+ 
+ type Height = (x: number, y: number) => number;
+ export type V3 = [number, number, number];
+@@ -112,7 +113,7 @@ function slab(o: Out, a: Area, hAt: Height, lift: number, col: [number, number,
+ const shade = (c: [number, number, number], k: number): [number, number, number] => [c[0] * k, c[1] * k, c[2] * k];
+ const hash = (s: string) => { let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) | 0; return Math.abs(h % 1000) / 1000; };
+ 
+-export function surfaces(t: TileData, hAt: Height, layers: Layers = DEFAULT_LAYERS, road: RoadTop = () => null, gAt: Height = hAt): { surf: SurfArrays; water: WaterArrays } {
++export function surfaces(t: TileData, hAt: Height, layers: Layers = DEFAULT_LAYERS, road: RoadTop = () => null, gAt: Height = hAt, around: Around = { near: [], hAt }): { surf: SurfArrays; water: WaterArrays } {
+   const o = new Out(), wpos: number[] = [], wuv: number[] = [], wcol: number[] = [];
+   const L = (k: string) => layers[k] ?? 0;
+   const white: [number, number, number] = [1, 1, 1];
+@@ -157,7 +158,7 @@ export function surfaces(t: TileData, hAt: Height, layers: Layers = DEFAULT_LAYE
+   sidewalksAndKerbs(o, t, kerbs, hAt, L);
+   /** The asphalt (roads.ts roadTop), else the drawn ground just beside it. */
+   const top = (x: number, y: number) => Math.max(road(x, y) ?? -Infinity, gAt(x, y) + 0.02);
+-  crossingsAndIslands(o, t, hAt, L, top);
++  crossingsAndIslands(o, t, around, L, top);
+   drawMarks(o, t.marks ?? [], top, L, kerbs);
+   void centroid;
+   return { surf: o.out(originOf(t)), water: { pos: new Float32Array(wpos), uv: new Float32Array(wuv), color: new Float32Array(wcol) } };
+@@ -167,7 +168,7 @@ export const surfTransfer = (s: { surf: SurfArrays; water: WaterArrays }) =>
+   [...Object.values(s.surf).map((a) => a.buffer), s.water.pos.buffer, s.water.uv.buffer, s.water.color.buffer];
+ 
+ /** Points every <= 3 m along a polyline, with the distance along it. */
+-function resample(pts: XY[], step = 3) {
++export function resample(pts: XY[], step = 3) {
+   const out: { p: XY; s: number }[] = [];
+   let s = 0;
+   for (let i = 0; i < pts.length - 1; i++) {
+@@ -180,7 +181,7 @@ function resample(pts: XY[], step = 3) {
+ }
+ 
+ /** Offsets (left/right normals) along resampled points. */
+-function normals(pts: { p: XY }[]) {
++export function normals(pts: { p: XY }[]) {
+   return pts.map((q, i) => {
+     const a = pts[Math.max(0, i - 1)].p, b = pts[Math.min(pts.length - 1, i + 1)].p, l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+     return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l] as XY;
+@@ -303,8 +304,9 @@ function kerbStations(pts: XY[], paint: KerbPaint[], cuts: number[]) {
+ 
+ /** S5: zebra crossings (data crossings[]: OSM, footway, photo and rule ones) with stop lines at signalised ones,
+  * painted in the shader (sport 5/6); roundabout islands as raised lawns with a kerb. */
+-function crossingsAndIslands(o: Out, t: TileData & { crossings?: { x: number; y: number; ang: number; road_w: number; kind: string }[] }, hAt: Height, L: (k: string) => number, top: Height) {
++function crossingsAndIslands(o: Out, t: TileData & { crossings?: { x: number; y: number; ang: number; road_w: number; kind: string; ghost?: boolean }[] }, around: Around, L: (k: string) => number, top: Height) {
+   for (const c of t.crossings ?? []) {
++    if (c.ghost) continue;
+     const a = (c.ang * Math.PI) / 180, u: XY = [Math.cos(a), Math.sin(a)], v: XY = [-u[1], u[0]];
+     const hl = c.kind === 'signal' ? 3.4 : 1.6, hw = c.road_w / 2;
+     const P = (su: number, sv: number, h: number): V3 => { const x = c.x + u[0] * su + v[0] * sv, y = c.y + u[1] * su + v[1] * sv; return [x, y, top(x, y) + h]; };
+@@ -314,31 +316,18 @@ function crossingsAndIslands(o: Out, t: TileData & { crossings?: { x: number; y:
+     for (let vv = -hw + 0.4; vv + 0.5 <= hw - 0.3; vv += 1) quad(-zl, zl, vv, vv + 0.5);
+     if (c.kind === 'signal') { quad(zl + 1, zl + 1.4, 0, hw - 0.3); quad(-zl - 1.4, -zl - 1, -hw + 0.3, 0); }
+   }
+-  // Roundabout islands: lawn from the inner edge of each piece of the ring to the middle, on the ground's own slope, with
+-  // painted stones round it. It follows the ring as drawn (not a circle: some are drops), piece by piece across tiles.
+-  const strips = t.roads.filter((r) => CAR_ROADS.has(r.kind) && r.pts.length > 1).map((r) => stripOf(r, 0, 0));
+-  if (strips.some((s) => ringOf(s.r))) join(strips);
+-  for (const s of strips) {
+-    const c = ringOf(s.r); if (!c) continue;
+-    const P = resample(s.r.pts), N = normals(P), off = s.r.w / 2 + 0.02;
+-    if (s.from) N[0] = [-s.from.dir[1], s.from.dir[0]]; if (s.to) N[N.length - 1] = [-s.to.dir[1], s.to.dir[0]];
+-    if (P.some((q) => Math.hypot(q.p[0] - c[0], q.p[1] - c[1]) < off + 1.5)) continue;
+-    const line = (d: number, h: number, k = 0) => P.map((q, i): V3 => {
+-      const e = N[i][0] * (c[0] - q.p[0]) + N[i][1] * (c[1] - q.p[1]) >= 0 ? d : -d, x0 = q.p[0] + N[i][0] * e, y0 = q.p[1] + N[i][1] * e, x = x0 + (c[0] - x0) * k, y = y0 + (c[1] - y0) * k;
+-      return [x, y, hAt(x, y) + h];
+-    });
+-    const foot = line(off, -0.12), front = line(off, 0.2), back = line(off + 0.22, 0.2), rim = line(off + 0.2, 0.18), mid: V3 = [c[0], c[1], hAt(c[0], c[1]) + 0.18];
+-    const len = P[P.length - 1].s, k = Math.max(2, Math.round(len / 2) * 2) / len;
+-    // All of the bigger islands on the aerial have a paved rim, about 1.3 m wide, round the plants.
+-    const wide = rim.every((p) => Math.hypot(p[0] - c[0], p[1] - c[1]) > 4.5), bed = wide ? line(off + 1.5, 0.18) : rim, half = bed.map(([x, y]): V3 => { const a = (x + c[0]) / 2, b = (y + c[1]) / 2; return [a, b, hAt(a, b) + 0.18]; });
+-    const up = (a: V3, b: V3, d: V3, col = PLANTS, l = L('grass')) => ((b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0]) >= 0 ? o.tri(a, b, d, col, l) : o.tri(a, d, b, col, l));
+-    for (let i = 0; i < P.length - 1; i++) {
+-      stone(o, foot, front, back, i, P[i].s * k, P[i + 1].s * k, kerbLayer('black'));
+-      if (wide) { up(rim[i], rim[i + 1], bed[i + 1], BRICK, L('paving_behaton')); up(rim[i], bed[i + 1], bed[i], BRICK, L('paving_behaton')); }
+-      up(bed[i], bed[i + 1], half[i + 1]); up(bed[i], half[i + 1], half[i]); up(half[i], half[i + 1], mid);
++  // Roundabout islands: painted stones, a paved rim on the bigger ones and the planted bed (islands.ts), on the ground's
++  // own slope, piece by piece of the ring road across tiles.
++  for (const p of islandPieces(t, around.near)) {
++    const hAt = around.hAt;
++    const at = (d: number, h: number) => p.line(d).map(([x, y]): V3 => [x, y, hAt(x, y) + h]), { s } = p;
++    const foot = at(p.off, -0.12), front = at(p.off, 0.2), back = at(p.off + 0.22, 0.2), rim = at(p.off + 0.2, RIM_H), bed = at(p.in, RIM_H), len = s[s.length - 1], k = Math.max(2, Math.round(len / 2) * 2) / len;
++    const up = (a: V3, b: V3, d: V3) => ((b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0]) >= 0 ? o.tri(a, b, d, BRICK, L('paving_behaton')) : o.tri(a, d, b, BRICK, L('paving_behaton')));
++    for (let i = 0; i < s.length - 1; i++) {
++      stone(o, foot, front, back, i, s[i] * k, s[i + 1] * k, kerbLayer('black'));
++      if (p.in > p.off + 0.25) { up(rim[i], rim[i + 1], bed[i + 1]); up(rim[i], bed[i + 1], bed[i]); }
+     }
++    drawBed(o, p, hAt, L);
+   }
+ }
+-/** Plants on a roundabout: duller than the lawn of a pitch. */
+-const PLANTS: [number, number, number] = [1.1, 0.72, 2.2];
+ const ringOf = (r: Road) => (r as Road & { roundabout_c?: [number, number, number] }).roundabout_c;
+diff --git a/src/world/tiles.ts b/src/world/tiles.ts
+index ee9b6bd..a74783f 100644
+--- a/src/world/tiles.ts
++++ b/src/world/tiles.ts
+@@ -178,7 +178,7 @@ export class World {
+     this.mask = new THREE.DataTexture(new Uint8Array(w * h), w, h, THREE.RedFormat);
+     this.mask.needsUpdate = true;
+     scene.add(this.root);
+-    this.worker.postMessage({ type: 'base', base, gen: options.gen, layers: options.layers, landmarks: options.landmarks, partNames: options.partNames, fine: options.fine });
++    this.worker.postMessage({ type: 'base', base, tiles: index.tiles, gen: options.gen, layers: options.layers, landmarks: options.landmarks, partNames: options.partNames, fine: options.fine });
+     this.worker.onmessage = (ev) => this.onMessage(ev.data);
+   }
+ 
+diff --git a/src/world/types.ts b/src/world/types.ts
+index 26ae718..d78fae5 100644
+--- a/src/world/types.ts
++++ b/src/world/types.ts
+@@ -29,6 +29,7 @@ export interface Poi { id: string; kind: string; x: number; y: number; name?: st
+ export interface StreetMark {
+   k: 'bump' | 'stop' | 'island' | 'bays'; x: number; y: number; a: number; l: number; w: number;
+   /** Bays in the row. */ n?: number; /** Bump on a one-way road: 1 = traffic along a, -1 = against it. */ o?: number;
++  /** Copy of the next tile's: not drawn, only ends the painted lines (lines.ts). */ ghost?: boolean;
+   /** Cut at a tile border: 1 = at its start, 2 = at its end, 3 = both. */ c?: number;
+ }
+ export interface TileData {
+diff --git a/src/world/worker.ts b/src/world/worker.ts
+index ab5ece3..273e0d8 100644
+--- a/src/world/worker.ts
++++ b/src/world/worker.ts
+@@ -8,12 +8,15 @@ import type { Skyline, TileData, TileEntry, TileMesh } from './types.ts';
+ import { BSoup, type BuildingArrays, buildingTransfer } from './buildings/bsoup.ts';
+ import { roadRibbons, roadTop, roadTransfer } from './streets/roads.ts';
+ import { surfTransfer, surfaces } from './streets/surfaces.ts';
++import { type Around, plantIslands, ringTiles } from './streets/islands.ts';
+ import { binGrass, grassPoints } from './grass.ts';
+ import { type LandmarkItem, landmarkProps, polesOf, propList } from './props.ts';
+ import { groundClasses } from './groundcls.ts';
+ import { DEFAULT_LAYERS, type Layers, generate } from './buildings/generate.ts';
+ 
+ let base = '';
++/** All tiles, by "ix,iy". */
++let entries = new Map<string, TileEntry>();
+ let lang: Lang = 'he';
+ /** Building generator on (default) or the old boxes (?gen=0); texture layers from the manifest. */
+ let gen = true;
+@@ -55,10 +58,18 @@ function genBuildings(t: TileData, hAt: ReturnType<typeof terrainFn>, detail: BS
+   return mass;
+ }
+ 
+-function meshTile(t: TileData): { mesh: TileMesh; transfer: Transferable[] } {
++/** The tiles that a roundabout on this tile's border reaches into (few have one), and the ground across them. */
++async function around(t: TileData): Promise<Around> {
++  const own = terrainFn(t), near = (await Promise.all(ringTiles(t).map(([dx, dy]) => { const e = entries.get(`${t.ix + dx},${t.iy + dy}`); return e ? load(e).catch(() => null) : null; }))).filter((q) => q != null);
++  if (!near.length) return { near, hAt: own };
++  const fns = new Map(near.map((q) => [`${q.ix},${q.iy}`, terrainFn(q)]));
++  return { near, hAt: (x, y) => (fns.get(`${Math.floor(x / 256)},${Math.floor(y / 256)}`) ?? own)(x, y) };
++}
++
++function meshTile(t: TileData, a: Around): { mesh: TileMesh; transfer: Transferable[] } {
+   const hAt = terrainFn(t);
+   const rd = roadRibbons(t.roads, hAt, groundFn(t), t);
+-  const sf = surfaces(t, hAt, layers, roadTop(rd), groundFn(t));
++  const sf = surfaces(t, hAt, layers, roadTop(rd), groundFn(t), a);
+   // Landmark parts: roof heights come from the generator (parts' roof slabs) for the buildings that have them.
+   const lmIds = t.buildings.filter((b) => landmarks[b.id]);
+   const tops = new Map<string, Map<string, number>>();
+@@ -93,20 +104,23 @@ const yieldToUrgent = async () => { while (urgent) await urgentDone; };
+ self.onmessage = async (ev: MessageEvent) => {
+   const m = ev.data;
+   try {
+-    if (m.type === 'base') { base = m.base; gen = m.gen ?? true; layers = m.layers ?? DEFAULT_LAYERS; landmarks = m.landmarks ?? {}; partNames = m.partNames ?? []; fine = m.fine ?? true; }
++    if (m.type === 'base') { base = m.base; entries = new Map(((m.tiles ?? []) as TileEntry[]).map((e) => [`${e.ix},${e.iy}`, e])); gen = m.gen ?? true; layers = m.layers ?? DEFAULT_LAYERS; landmarks = m.landmarks ?? {}; partNames = m.partNames ?? []; fine = m.fine ?? true; }
+     else if (m.type === 'lang') lang = m.lang;
+     else if (m.type === 'tile') {
+       const t = await load(m.entry);
++      const a = await around(t);
+       await yieldToUrgent();
+-      const { mesh, transfer } = meshTile(t);
++      const { mesh, transfer } = meshTile(t, a);
+       postMessage({ type: 'tile', mesh }, { transfer });
+     } else if (m.type === 'detail') {
+       // Near-player details (generator L0): sills, shutters, doors, balconies, AC units, roof equipment.
+       const t = await load(m.entry);
++      const near = await around(t);
+       await yieldToUrgent();
+       const t0 = performance.now(), d = new BSoup();
+       const wl: number[] = [];
+       if (gen) genBuildings(t, terrainFn(t), d, wl);
++      plantIslands(d, t, near, (k) => layers[k] ?? 0, fine);
+       const wp = new Float32Array(wl), walls = { pos: wp, ...cellsOf(wp, new Uint32Array(wp.length / 3).map((_, i) => i), 64, originOf(t)) };
+       const detail = d.out();
+       Object.assign(detail, cellsOf(detail.pos, detail.index, 128, originOf(t)));
